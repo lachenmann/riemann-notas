@@ -1,7 +1,7 @@
 \subsection{Completar la base y controlar la altura del determinante}
 \label{subsec:guia-altura-base}
 
-\fuente{Edición compacta de \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Endgame/LongForms.lean\#L36-L58}{\texttt{grh-lean}, revisión \texttt{72fead1}, \texttt{LongForms.lean}, líneas 36--58}. Reconstruimos \texttt{Data.heightLe\_volume\_rows} y el argumento de \texttt{one\_determinant}. Se citan la existencia de filas auxiliares, las propiedades de la proyección, la inyectividad del levantamiento y la integridad del emparejamiento.}
+\fuente{Edición compacta de \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Endgame/LongForms.lean\#L36-L58}{\texttt{grh-lean}, revisión \texttt{72fead1}, \texttt{LongForms.lean}, líneas 36--58}. Reconstruimos \texttt{Data.heightLe\_volume\_rows} y el argumento de \texttt{one\_determinant}. La proyección se estudia en el §\ref{subsec:guia-proyeccion}. Se citan la existencia de filas auxiliares, la inyectividad del levantamiento y la integridad del emparejamiento.}
 
 Conocemos una cota para el covolumen de los levantamientos de $n$ filas, pero
 $Z(\vartheta)=\det(\Theta_\vartheta^*\Theta_\vartheta)$ se calcula en
@@ -52,8 +52,7 @@ Así \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13d
 con $\nu=D-n$ filas. Por las
 \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Rows/MonomialCoefficientVector.lean\#L43-L70}{propiedades de la proyección},
 $\rho_\iota\Theta_{\theta_\iota}z_i$ conserva la integridad en los lugares
-indicados y $\|\Theta_1z_i\|_\sigma^2\le e^\beta$, con
-$\beta=x^{99}+x_1^2b^2$.
+indicados y $\|\Theta_1z_i\|_\sigma^2\le e^\beta$, con $\beta=x^{99}+x_1^2b^2$ por \eqref{eq:d11-cadena} y \eqref{eq:d11-norma}.
 
 \paragraph{Un determinante independiente del lugar.}
 Sea $X=(y_1,\ldots,y_n,z_1,\ldots,z_{\nu})$ y sea $G_\vartheta$ la

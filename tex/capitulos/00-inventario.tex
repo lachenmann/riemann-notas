@@ -4,8 +4,8 @@
 
 \paragraph{Análisis y elección de los datos.}
 
-De las veinte tareas de exposición de los §§0.17--0.26, diez se
-desarrollan en los apartados que siguen y diez quedan pendientes.
+De las veinte tareas de exposición de los §§0.17--0.26, trece se
+desarrollan en los apartados que siguen y siete quedan pendientes.
 Los enlaces remiten a la revisión \texttt{72fead1}. Los identificadores
 se conservan para facilitar el cotejo.
 
@@ -45,11 +45,11 @@ un conjunto generador y los que deben valer en todo un módulo.
 
 \textbf{D10. \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Columns/LocalStatement.lean\#L285}{Divisibilidad local}.} \textcolor{grisnota}{Desarrollada en §\ref{subsec:guia-divisibilidad}.} Para cada entero $\beta_p<\gamma_p-E_p+1$ se obtiene un módulo con exponente de índice $l\le CE_p$. Sirve a la vez para todos los caracteres de nivel coprimo con $p$ y todos sus datos buenos.\par\nobreak{\setlength{\parskip}{0pt}\footnotesize\raggedright \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Columns/LocalStatement.lean\#L285}{\texttt{exists\_indexDvd\_Bmu\_divisible}}\par}
 
-\textbf{D11. \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Rows/MonomialCoefficientVector.lean\#L47}{Proyección sobre las filas}.} \textcolor{grisnota}{§§0.21 y 0.23.} Justificar que $|\mathcal G|e_0g$ conserva la integridad del levantamiento con su escalar y añade a lo sumo $x^{99}$ al exponente al pasar a la suma de normas por clases para el carácter trivial.\par\nobreak{\setlength{\parskip}{0pt}\footnotesize\raggedright \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Rows/MonomialCoefficientVector.lean\#L47}{\texttt{goodProjTranslate\_mem\_integralForms}} \enspace{}·\enspace \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Rows/MonomialCoefficientVector.lean\#L58}{\texttt{normSqAt\_goodProjTranslate\_le}}\par}
+\textbf{D11. \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Rows/MonomialCoefficientVector.lean\#L47}{Proyección sobre las filas}.} \textcolor{grisnota}{Desarrollada en §\ref{subsec:guia-proyeccion}.} El factor $|\mathcal G|$ elimina los denominadores de la proyección. La norma al cuadrado, sumada sobre clases para el carácter trivial, añade a lo sumo $x^{99}$ al exponente.\par\nobreak{\setlength{\parskip}{0pt}\footnotesize\raggedright \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Rows/MonomialCoefficientVector.lean\#L47}{\texttt{goodProjTranslate\_mem\_integralForms}} \enspace{}·\enspace \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Rows/MonomialCoefficientVector.lean\#L58}{\texttt{normSqAt\_goodProjTranslate\_le}}\par}
 
-\textbf{D12. \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Filling/ColumnCoords.lean\#L51}{Pérdida al ramificar}.} \textcolor{grisnota}{Parcial, §0.22.} El §0.34 ya obtiene $C>0$, los $f$ lugares de $\pi_N$ y la cota $C/(N-1)$ de los núcleos. Queda identificar las coordenadas de Weyl con las de Bessel y verificar la acción unitaria que se usa en D13.\par\nobreak{\setlength{\parskip}{0pt}\footnotesize\raggedright \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Filling/ColumnCoords.lean\#L51}{\texttt{columnCoords}} \enspace{}·\enspace \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Seesaw/IndexTypes.lean\#L173}{\texttt{exists\_pi\_mul\_star}} \enspace{}·\enspace \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Columns/ColumnDefs.lean\#L35}{\texttt{card\_piPlaces}} \enspace{}·\enspace \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Columns/ChainValuation.lean\#L214}{\texttt{finrank\_ker\_one\_sub\_centralGen\_le}}\par}
+\textbf{D12. \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Filling/ColumnCoords.lean\#L51}{Pérdida al ramificar}.} \textcolor{grisnota}{Desarrollada en §\ref{subsec:guia-coordenadas}.} El §0.34 da $C>0$, los $f$ lugares y la cota de los núcleos. El cambio de Weyl a Bessel conserva las dimensiones de preimagen. Las traslaciones son unitarias en el espacio de formas.\par\nobreak{\setlength{\parskip}{0pt}\footnotesize\raggedright \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Filling/ColumnCoords.lean\#L51}{\texttt{columnCoords}} \enspace{}·\enspace \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Seesaw/IndexTypes.lean\#L173}{\texttt{exists\_pi\_mul\_star}} \enspace{}·\enspace \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Columns/ColumnDefs.lean\#L35}{\texttt{card\_piPlaces}} \enspace{}·\enspace \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Columns/ChainValuation.lean\#L214}{\texttt{finrank\_ker\_one\_sub\_centralGen\_le}}\par}
 
-\textbf{D13. \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Filling/Moments.lean\#L301}{Momentos de las traslaciones}.} \textcolor{grisnota}{§0.22.} Deducir la cota de preimagen anterior a la ramificación, con error $19C/(2b^4)$. Verificar la unitariedad, la fórmula de Petersson, la cota de las proyecciones descartadas y el rango en términos de la masa.\par\nobreak{\setlength{\parskip}{0pt}\footnotesize\raggedright \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Filling/Moments.lean\#L301}{\texttt{exists\_translate\_finrank\_comap\_le}} \enspace{}·\enspace \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Filling/PoincareSeries.lean\#L177}{\texttt{petersson\_poincare}} \enspace{}·\enspace \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Trace/BadShare.lean\#L92}{\texttt{bad\_share\_le}} \enspace{}·\enspace \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Filling/RowDimension.lean\#L15}{\texttt{finrank\_rows\_le\_mass}}\par}
+\textbf{D13. \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Filling/Moments.lean\#L301}{Momentos de las traslaciones}.} \textcolor{grisnota}{Desarrollada en §\ref{subsec:guia-momentos}.} La fórmula de Petersson, el descarte de tipos y el segundo momento dan la cota de preimagen con error $19C/(2b^4)$ antes de ramificar. La cota de dimensión usa parte de D16.\par\nobreak{\setlength{\parskip}{0pt}\footnotesize\raggedright \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Filling/Moments.lean\#L301}{\texttt{exists\_translate\_finrank\_comap\_le}} \enspace{}·\enspace \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Filling/PoincareSeries.lean\#L177}{\texttt{petersson\_poincare}} \enspace{}·\enspace \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Trace/BadShare.lean\#L92}{\texttt{bad\_share\_le}} \enspace{}·\enspace \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Filling/RowDimension.lean\#L15}{\texttt{finrank\_rows\_le\_mass}}\par}
 
 \paragraph{Resultados que aún se citan.}
 Cada tarea cuenta la deducción del resultado indicado. En D07 se usan
@@ -58,15 +58,17 @@ de Bessel, el doble levantamiento y el cálculo del vector de vacío.
 D09 usa la aproximación por representantes cortos, las cotas de Schur y del
 jet escalar y el teorema de ramificación. D10 cita la divisibilidad de los
 jets, el cálculo de Fourier en el nivel, la transferencia de Hecke y las
-cotas de divisores elementales. Los apartados indican dónde se aplica
-cada resultado.
+cotas de divisores elementales. D11 usa la transformación del núcleo theta. D12 recibe los sistemas
+locales de Bessel. D13 cita la convergencia absoluta, las estimaciones
+de energía con restricciones y del complemento de Bessel, la cota local
+de la traza, los grados de Green y la transferencia de trazas. Esta
+última usa la rigidez de las etiquetas y, por ella, las inyectividades
+del caso trivial de D16.
 
-\paragraph{Qué queda ya explicado.}
-Las Notas~2 y 5--7 permiten estudiar los índices, los determinantes de
-Gram y los marcos. Aquí se justificaron el racional común, las pérdidas
-por traslación y la selección de pocas imágenes. Para cerrar D13 queda
-por probar que cada subespacio de filas admite una traslación con la
-cota de preimagen requerida antes de ramificar.
+\paragraph{Vuelta al argumento principal.}
+El resultado de D13 se aplica en el §0.22 a cada subespacio de filas.
+Así se justifica la selección de pocas traslaciones con las entradas
+indicadas. D11 vuelve a usarse al completar la base en el §0.23.
 
 \clearpage
 
@@ -91,7 +93,7 @@ siguientes permiten aplicar esos cálculos a los levantamientos concretos.
 \textbf{D20. \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Selmer/FitTwistsExist.lean\#L24}{Caracteres con pocas congruencias}.} \textcolor{grisnota}{§§0.23--0.25.} Construir una familia que satisfaga simultáneamente la coprimalidad, los presupuestos de denominadores para las $m$ potencias y las alturas de los cocientes ramificados. Las dos comparaciones deben admitir la misma familia.\par\nobreak{\setlength{\parskip}{0pt}\footnotesize\raggedright \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Selmer/FitTwistsExist.lean\#L24}{\texttt{exists\_isFitFamily}} \enspace{}·\enspace \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Selmer/FitTwists.lean\#L256}{\texttt{IsFitFamily}}\par}
 
 \paragraph{Orden de lectura.}
-Primero conviene estudiar D11, el paso de la cota puntual a la norma por clases. Después, completar las coordenadas de D12 y pasar a los momentos de D13. En la parte aritmética, D20 usa construcciones de filas y
+Conviene empezar por D14 y D15 para completar la base y estudiar sus productos de Gram. D16 interviene tanto en la dimensión de D13 como en la comparación de volúmenes. En la parte aritmética, D20 usa construcciones de filas y
 estimaciones de Selmer. Las Notas~6, 8 y 11--26 sirven de antecedentes.
 Para trasladar sus comparaciones a esta edición hace falta identificar
 los módulos y demostrar la uniformidad de las cotas al variar los datos.

@@ -1,5 +1,17 @@
 # Estado del cuaderno
 
+## H9.35–37 — Proyección, coordenadas y momentos, 11 de diciembre de 2026
+
+**D11.** El [§0.38](tex/capitulos/00-proyeccion.tex), pp. 92–93, explica cómo conservar la integridad al proyectar sobre las filas. Para el carácter trivial, el paso de la cota puntual a la suma sobre las clases añade a lo sumo x⁹⁹ al exponente.
+
+**D12.** El [§0.39](tex/capitulos/00-coordenadas.tex), pp. 94–95, transporta la dimensión de la preimagen de las coordenadas de Weyl a las de Bessel. La acción unitaria se comprueba en el espacio de formas. Al ramificar se aplica la cota del núcleo del §0.34.
+
+**D13.** El [§0.40](tex/capitulos/00-momentos.tex), pp. 96–102, deduce la existencia de una traslación por un promedio. Antes de ramificar, el error es 19C/(2b⁴). La p. 102 separa el coste del defecto de Gram, los dos descartes de tipos y el segundo momento. La comparación de dimensiones de la p. 97 usa parte de D16 a través de la transferencia de trazas. La p. 60 identifica las demás entradas que se citan.
+
+**Control.** El PDF de 411 páginas añade veinte ecuaciones y conserva la numeración de las 1225 etiquetas anteriores. Los 2194 enlaces internos tienen destino válido. Las 26 notas y las fuentes conservan el texto y la composición salvo los folios. Se cotejaron los pasajes de la revisión `72fead1` y se comprobaron identidades en ejemplos finitos. No hubo una nueva ejecución de Lean.
+
+**Para continuar.** El [inventario](tex/capitulos/00-inventario.tex) registra trece tareas desarrolladas y siete pendientes. Retomar el [§0.23](tex/capitulos/00-altura-base.tex) con las filas auxiliares de D14 y el emparejamiento integral de D15. Al desarrollar D16, volver también a la comparación de la p. 97.
+
 ## H9.31–34 — Columnas, cadenas y cotas locales, 11 de diciembre de 2026
 
 **D07.** El [§0.34](tex/capitulos/00-generadores.tex), pp. 76–79, construye generadores integrales con una misma cota para todos los conjugados. La reserva de un factor 4 por cada lugar sobre el generador del nivel permite tomar las diferencias centrales. El argumento por órbitas da también la cota del núcleo que usa el §0.22.
@@ -12,7 +24,7 @@
 
 **Control.** La edición de 400 páginas añade 25 ecuaciones. Conserva la numeración de las 1196 etiquetas anteriores y los 2136 enlaces internos tienen destino válido. Las 26 notas y las fuentes coinciden con la edición anterior salvo los folios. Se comprobaron las 38 referencias del inventario en la revisión `72fead1`. Se mantienen las entradas especializadas que enumera la p. 60. El cotejo fue textual, sin nueva ejecución de Lean.
 
-**Para continuar.** El [inventario](tex/capitulos/00-inventario.tex) registra diez tareas desarrolladas y diez pendientes. Seguir por D11, la proyección sobre las filas. D12 conserva pendiente el cambio de coordenadas de Weyl a Bessel y la verificación de la acción unitaria para los momentos de D13.
+**Situación al término de H9.34.** Quedaban diez tareas, a partir de la proyección sobre las filas.
 
 ## H9.28–30 — Primos auxiliares, datos y torre ciclotómica, 11 de diciembre de 2026
 

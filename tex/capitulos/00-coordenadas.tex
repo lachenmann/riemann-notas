@@ -1,0 +1,113 @@
+\subsection{De las coordenadas de Weyl a las de Bessel}
+\label{subsec:guia-coordenadas}
+
+\fuente{Edición compacta de \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Filling/ColumnCoords.lean\#L36-L53}{\texttt{grh-lean}, revisión \texttt{72fead1}, \texttt{ColumnCoords.lean}, líneas 36--53}. Reconstruimos el cambio de coordenadas de \texttt{Data.columnCoords} y la identificación de la aplicación que interviene en los momentos.}
+
+En el §\ref{subsec:guia-generadores} escogimos las columnas por su
+integridad y el tamaño de sus conjugadas. Para acotar la dimensión de
+una preimagen tenemos más libertad. Podemos cambiar la base de todo el
+espacio de columnas, aunque la nueva base ya no sea corta. ¿Qué base
+permite calcular los productos de Petersson de las series de Poincaré?
+
+\paragraph{El cambio en un solo lugar.}
+En el lugar infinito $v$ sea $I_v$ el conjunto de índices de Weyl para
+el peso inicial y $J_v$ el conjunto de componentes de la función de
+Bessel $\mathcal W_v$. El grupo de $X_0$ actúa en el grupo de $Y_0$
+por la inclusión que escribiremos $h\mapsto[h]$. Sea $S_v$ la matriz
+de Schur del peso y $h^{\mathsf t}$ la traspuesta de $h$.
+
+De la \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Filling/FillingData.lean\#L51-L107}{existencia del sistema local} usamos aquí la
+\href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/DiscreteSeries/BesselExistence.lean\#L19-L27}{ley de transformación} siguiente. Hay matrices inversas
+$A_v:\C^{J_v}\to\C^{I_v}$ y $A'_v$ tales que
+\[
+ A_v\mathcal W_v([h]y)
+ =S_v(h^{\mathsf t})^{\mathsf t} A_v\mathcal W_v(y).
+\]
+La existencia de las funciones con esta ley y las estimaciones
+analíticas exigidas al sistema son entradas. Para deducir la matriz
+que actúa en las columnas, multipliquemos por $z^{\mathsf t}$ a la
+izquierda. Si $D_v=A_v^{\mathsf t}$, obtenemos
+\begin{equation}
+ (D_v z)\cdot\mathcal W_v([h]y)
+ =\bigl(D_v S_v(h^{\mathsf t})z\bigr)\cdot\mathcal W_v(y).
+ \label{eq:d12-local}
+\end{equation}
+El punto indica la suma de los productos de las componentes, sin
+conjugar. Conjugar una de las dos entradas alteraría la linealidad en
+los coeficientes de la serie. La conjugación aparecerá al emparejar
+\emph{dos} series por el producto de Petersson.
+
+\paragraph{Todas las inmersiones.}
+Sean $I=\prod_v I_v$, $J_B=\prod_v J_v$ y
+$\mathcal W_i(y)=\prod_v\mathcal W_{v,i_v}(y_v)$ para $i\in J_B$.
+En las bases producto se define
+\[
+ D_B=\bigotimes_v D_v,\qquad
+ (D_B)_{i,\alpha}=\prod_v(D_v)_{i_v,\alpha_v}.
+\]
+Al multiplicar por $\bigotimes_v(A'_v)^{\mathsf t}$, la suma sobre el
+índice intermedio se separa en un producto de sumas. Cada una da una
+delta de Kronecker, y el producto da la identidad. La multiplicación
+en el orden inverso da la otra identidad. Para un tensor puro,
+\eqref{eq:d12-local} se multiplica lugar por lugar. Por linealidad vale
+entonces para toda columna, con $D_B$ y $\bigotimes_v S_v(h_v^{\mathsf t})$.
+Esto explica a la vez la invertibilidad y la compatibilidad con la acción.
+
+\clearpage
+\paragraph{La traslación que precede a la evaluación.}
+Pongamos $\lambda=\texttt{latticeScale}(0)$, escalar adélico unitario,
+y denotemos por $Z_\lambda$ la traslación central correspondiente.
+Su inversa es $Z_{\lambda^{-1}}$. El \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Seesaw/BesselGeneric.lean\#L13-L28}{ajuste de las bases de los retículos}
+utiliza $\eta=\lambda^{-1}$, entendido como matriz escalar. En la
+\href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Seesaw/BesselGeneric.lean\#L52-L63}{expresión del período inicial} se evalúa la forma en
+$a_f\eta$. Si primero trasladamos por $\lambda$, queda
+$\phi(a_f\eta\lambda)=\phi(a_f)$. Omitir la traslación identificaría la
+serie con la de otra columna.
+
+Con las clases $\mathcal C$ y los representantes $u_c$ de
+\eqref{eq:d07-clases}, el isomorfismo completo es
+\begin{equation}
+ \begin{aligned}
+ \mathcal A:V&\longrightarrow \ell^2(\mathcal C\times J_B),\\
+ (\mathcal A\phi)_{c,i}&=\bigl[D_B((Z_\lambda\phi)(u_c))\bigr]_i,
+ & C&=|\mathcal C|\,|J_B|>0 .
+ \end{aligned}
+ \label{eq:d12-cambio}
+\end{equation}
+Para invertirlo aplicamos $D_B^{-1}$ en cada clase, extendemos por la
+ley de transformación del §\ref{subsec:guia-generadores} y deshacemos
+$Z_\lambda$. La primera extensión es unívoca porque los estabilizadores
+son triviales. El \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Filling/FillingData.lean\#L142-L149}{nivel de las columnas}
+es precisamente la preimagen del nivel principal por la inclusión finita.
+Así se usan las mismas clases en la evaluación y en la serie.
+
+\paragraph{Dónde hace falta una isometría.}
+Denotemos por $Q$ la \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Filling/PoincareSeries.lean\#L154-L171}{serie de Poincaré en coordenadas de Bessel}.
+Por \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Filling/FillingTheorem.lean\#L11-L15}{definición}, $\Pi=Q\mathcal A$. Para cualquier subespacio $F\subseteq W$,
+\begin{equation}
+ \dim\{\phi:T_s\Pi(c_*\phi)\in F\}
+ =\dim\{v:E_0\rho(s)Qv\in F\}\qquad(c_*\in\C^\times).
+ \label{eq:d12-preimagen}
+\end{equation}
+En efecto, $n c_*\ne0$, $F$ es un subespacio y $\mathcal A$ es biyectiva.
+Este paso no compara normas de columnas.
+
+En cambio, la acción de $\mathcal G$ en $H$ sí debe ser unitaria. Dos
+representantes de $s$ difieren por el nivel principal, que fija las
+formas. La \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/Lib/Adelic/CuspForms/Petersson.lean\#L147-L155}{invariancia de la medida del cociente} bajo
+traslación a la derecha da, para un representante $k_s$,
+\[
+ \langle\rho(s)y,\rho(s)z\rangle
+ =\int \overline{y(g k_s)}\,z(g k_s)\dd g=\langle y,z\rangle .
+\]
+También $E_0$ es ortogonal. En una representación unitaria de un grupo
+finito, un idempotente central actúa por cero o por la identidad en
+cada sumando irreducible de una descomposición ortogonal.
+
+\paragraph{La pérdida al volver a las columnas ramificadas.}
+Por el §\ref{subsec:guia-generadores}, $\pi_N\overline{\pi_N}=N$ da $f$
+factores centrales y cada núcleo tiene dimensión a lo sumo $C/(N-1)$.
+Para $R=\prod_{w\mid\pi_N}(1-z_w)$ la pérdida en \eqref{eq:d12-preimagen}
+al precomponer por $R$ es, por tanto, a lo sumo $fC/(N-1)$.
+El §\ref{subsec:guia-suficiencia} ya hizo esa suma. Estimaremos ahora
+el miembro derecho de \eqref{eq:d12-preimagen} antes de precomponer.

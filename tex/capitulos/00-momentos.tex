@@ -1,0 +1,440 @@
+\subsection{Los momentos de las traslaciones y la dimensión de la preimagen}
+\label{subsec:guia-momentos}
+
+\fuente{Edición compacta de \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Filling/Moments.lean\#L298-L345}{\texttt{grh-lean}, revisión \texttt{72fead1}, \texttt{Moments.lean}, líneas 298--345}. Reconstruimos \texttt{Fits.exists\_translate\_finrank\_comap\_le} y su \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Filling/FillingTheorem.lean\#L16-L40}{aplicación a las filas}. Los resultados sobre energía que se toman como entradas se especifican en el curso de la prueba.}
+
+¿Por qué ha de haber una traslación que aporte bastantes direcciones
+nuevas? Una columna de norma grande puede pertenecer por entero al
+espacio $F$ que ya hemos construido. Lo que necesitamos controlar es
+cuánto de la familia cae en $F$, en promedio sobre las traslaciones.
+Mantengamos $H,\rho,E_0,Q$ de los dos apartados anteriores y pongamos
+$\delta=b^{-4}$. Para $F\subseteq W$, sea $\varphi=\dim F/D$, con
+$\varphi=0$ si $D=0$. Probaremos
+\begin{equation}
+ \exists s\in\mathcal G,\qquad
+ \dim(E_0\rho(s)Q)^{-1}F
+ \le \frac C2(1+\varphi+19\delta).
+ \label{eq:d13-meta}
+\end{equation}
+Aquí $\|\cdot\|_{\rm HS}$ denotará la norma de Hilbert--Schmidt.
+Su cuadrado se obtiene sumando los cuadrados de las normas de las
+imágenes de una base ortonormal, o bien tomando la traza de $T^*T$
+para el operador $T$ considerado.
+
+El exponente $-4$ deja margen para ramificar después. La constante
+del término principal exige normalizar las series antes de estimarlas.
+
+\paragraph{El producto de dos series.}
+Sea $e_a$ el vector de coordenada $a=(c,i)\in\mathcal C\times J_B$.
+En las \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Filling/PoincareSeries.lean\#L45-L103}{coordenadas de los retículos} escribimos
+$h_c$ para la imagen finita del representante $u_c$, $K$ para el
+estabilizador y $K(g)$ para el núcleo de la reducción de $K$ sobre
+$\mathcal G$. Para la variable de integración finita usamos
+$u=[\eta]\,\mathrm{finiteEquiv}(g_f)$ en la notación de la
+\href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Filling/PoincareSeries.lean\#L73-L103}{identificación finita}. De este modo, al multiplicar por
+$\gamma$ a la izquierda, $u$ pasa a $\gamma_f u$. El factor $[\eta]$
+cancela la conjugación que interviene en esa identificación. Denotemos por $\beta_c$ la función
+de corte cuyas traslaciones por los unipotentes racionales del nivel
+de $c$ suman uno. La serie $Qe_a$ periodiza la función
+$\beta_c(y)\mathcal W_i(y)$ en el infinito con la parte finita soportada en la
+clase lateral $h_cK(g)$, en las coordenadas ya ajustadas.
+
+Para $a'=(c',i')$ formemos la \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Filling/Setup.lean\#L359-L370}{matriz de amplitudes}
+\[
+ A(s)_{aa'}=\sum_{\gamma}
+ \int \beta_c(y)\beta_{c'}(\gamma_\infty^{-1}y)\,
+ \mathcal W_i(y)\overline{\mathcal W_{i'}(\gamma_\infty^{-1}y)}\dd y .
+\]
+Recorremos los \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Filling/Setup.lean\#L228-L242}{elementos racionales} del grupo de $Y_0$ para
+los cuales $h_c^{-1}\gamma_f h_{c'}\in K$ tiene reducción $s$.
+Sea $v_g>0$ el volumen del nivel principal. La fórmula de
+\href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Filling/PoincareSeries.lean\#L173-L196}{Petersson} es
+\begin{equation}
+ \langle \rho(s)Qe_{a'},Qe_a\rangle=v_g A(s)_{aa'} .
+ \label{eq:d13-petersson}
+\end{equation}
+
+En efecto, desplegamos la segunda serie sobre el cociente racional y
+reindexamos la primera por $\gamma^{-1}$. Lo permiten la
+\href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Filling/PoincareSeries.lean\#L138-L152}{fórmula de integración en el cociente} y la
+\href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Filling/AmplitudeSums.lean\#L60-L70}{convergencia absoluta} de las amplitudes.
+En la primera clase lateral escribimos el argumento finito como $h_c k$,
+$k\in K(g)$. Para que contribuya la otra serie debe cumplirse
+$h_{c'}^{-1}\gamma_f^{-1}h_c k k_s\in K(g)$, con $k_s$ de reducción $s$.
+Por normalidad esto equivale a la condición de la suma. La integral finita
+vale entonces $v_g$ y la integral restante da la entrada escrita arriba.
+
+\clearpage
+\paragraph{La diagonal que fija la escala.}
+Sea $S$ el subgrupo de Bessel, producto del subgrupo unipotente por
+el grupo de $X_0$. Separemos $A=A_S+A_{\rm ext}$ según que $\gamma$
+pertenezca o no a $S$. Sea $\nu>0$ el
+\href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Filling/Setup.lean\#L154-L157}{covolumen unipotente} con la normalización de las funciones locales.
+Para $s=1$ se tiene
+\begin{equation}
+ A_S(1)=\nu I_C .
+ \label{eq:d13-diagonal}
+\end{equation}
+En efecto, la condición de nivel en $S$ obliga a que coincidan las dos
+clases. La parte en el grupo de $X_0$ queda en el estabilizador de una
+clase y es trivial. Queda la suma sobre los unipotentes de esa clase.
+El carácter es trivial allí y la suma de los segundos cortes es uno.
+Al integrar el primer corte en la dirección unipotente resulta $\nu$.
+La ortonormalidad de las componentes en el cociente da $\prod_v
+\mathbf 1_{i_v=i'_v}$. Es el \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Filling/AmplitudeSums.lean\#L198-L219}{cálculo de la diagonal de Bessel}.
+
+Normalicemos $P=(v_g\nu)^{-1/2}Q$. Solo en este apartado escribiremos
+$P_s=\rho(s)P$ para la traslación anterior a la proyección. Los mapas
+del §\ref{subsec:guia-cortas} ya incluyen la proyección y la restricción
+a las columnas ramificadas. Por unitariedad y \eqref{eq:d13-petersson},
+
+\begin{equation}
+ \langle P_t e_{a'},P_s e_a\rangle
+ =\nu^{-1} A(s^{-1}t)_{aa'},\qquad
+ P^*P-I_C=\nu^{-1}\overline{A_{\rm ext}(1)}.
+ \label{eq:d13-gram}
+\end{equation}
+La barra aparece porque la entrada $(a,a')$ de $P^*P$ es
+$\langle Pe_a,Pe_{a'}\rangle$, con los argumentos en el orden inverso
+al de la primera fórmula. La normalización no modifica ninguna
+preimagen de $F$.
+
+\paragraph{La dimensión con la que se compara el segundo momento.}
+Pongamos $d_\infty=\prod_v\deg_v$, producto de los grados de los
+sistemas de Bessel, y $M_r=\operatorname{mass}(E,r)$, la
+\href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/Lib/Adelic/Unitary/SpaceDefs.lean\#L311-L316}{masa} del retículo estándar de rango $r$. Es la suma
+de los inversos de los órdenes de los estabilizadores al nivel máximo.
+Con $n=|\mathcal G|$ usaremos
+\begin{equation}
+ D\le n d_\infty M_r,\qquad
+ \mathcal E=\frac{C^2}{d_\infty M_r}.
+ \label{eq:d13-masa}
+\end{equation}
+Para justificar la \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Filling/RowDimension.lean\#L13-L25}{primera desigualdad}, pasemos de $Y_0$ al
+espacio definido $W_m$. La \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Trace/GoodFormTransfer.lean\#L113-L118}{igualdad de dimensiones buenas}
+se obtiene aplicando la igualdad de trazas al operador identidad.
+Aquí se cita la \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Trace/GoodFormTransfer.lean\#L52-L58}{transferencia de trazas} con la
+\href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Trace/LabelRigidity.lean\#L33-L44}{rigidez de las etiquetas} y la
+\href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Trace/GoodIdempotent.lean\#L145-L160}{separación de los parámetros} de estos dos espacios.
+Es la especialización de D16 al último paso. En particular, la rigidez
+usa la inyectividad de la cadena y del levantamiento auxiliar con
+carácter trivial. Estas dos entradas siguen pendientes de desarrollo.
+
+Al incluir las formas buenas en todas las de nivel principal, basta contar
+estas últimas. En el grupo definido la realización algebraica da una
+copia del peso por clase porque el nivel elegido tiene estabilizadores
+triviales. Por la fórmula de dimensión de Weyl la dimensión del peso es
+$d_\infty$, con los mismos parámetros que en los sistemas locales.
+Al refinar el nivel máximo, cada clase con estabilizador $U$ se divide
+en $n/|U|$ clases, pues $U$ actúa libremente en las $n$ clases laterales
+del nivel principal. La \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/Lib/Adelic/Hecke/ClassMean.lean\#L140-L145}{suma} da $nM_r$.
+De aquí resulta \eqref{eq:d13-masa}, incluso si $D=0$.
+
+\clearpage
+\paragraph{Cuántos tipos se descartan.}
+Agrupemos los factores de $\mathcal G=\mathcal G_0\times\mathcal G_1$
+según el primo $g_i$. El \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Seesaw/IndexTypes.lean\#L301-L314}{idempotente bueno} es
+$e_0=p_0\otimes p_1$. Cada $p_i$ suma los
+\href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/Lib/LocalGL/Green/LabelIdempotents.lean\#L120-L125}{idempotentes de las tuplas buenas} de la familia $i$.
+Si $x_i=1-p_i$, necesitamos la estimación
+\begin{equation}
+ x_i(1)\le \tfrac12 b^{-8}.
+ \label{eq:d13-mal}
+\end{equation}
+Aquí $x_i(1)$ es el coeficiente de la identidad en el álgebra de grupo.
+El argumento de la traza del §\ref{subsec:guia-proyeccion} lo identifica
+con la proporción del espacio regular descartada por $p_i$.
+
+Fijemos $q=g_i$ y $M'=M_\omega$. En cada uno de los $f$ lugares se
+consideran polinomios mónicos de grado $r$ sobre $\mathbf F_q$.
+Una \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Trace/BadShare.lean\#L53-L57}{tupla buena} requiere en cada lugar un polinomio libre
+de cuadrados, sin raíz cero ni raíz de $X^{M'}-1$. Además, en algún
+lugar debe ser irreducible con una raíz de orden $q^r-1$.
+Por la \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/Lib/LocalGL/Green/LabelDegree.lean\#L32-L38}{cota de grado de los caracteres de Green}, cada etiqueta
+permitida aporta al menos $\mu=(1-r/q)q^{-r}$ al coeficiente local
+en la identidad. Las contribuciones de las tuplas son productos.
+
+Entre los $q^r$ polinomios, a lo sumo $(1+M')q^{r-1}$ tienen una raíz
+prohibida. Los divisibles por el cuadrado de un mónico de grado $j\ge1$
+son a lo sumo $q^j q^{r-2j}$ para $2j\le r$. Sumando se excluyen a lo
+sumo $r q^{r-1}$ más. Al multiplicar por $\mu$ queda al menos
+$1-\varepsilon$, donde $\varepsilon=(1+M'+2r)/q$.
+
+¿Cuánto se pierde por exigir una etiqueta primitiva? Hay
+$\varphi_{\rm Eul}(q^r-1)/r$ polinomios primitivos. Cada generador de
+$\mathbf F_{q^r}^\times$ tiene grado $r$ y su órbita tiene $r$ elementos.
+Por \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/Lib/General/Analysis/OstrowskiTaussky.lean\#L10-L15}{$u\le\varphi_{\rm Eul}(u)(2\log u+1)$} y
+$(1-r/q)(1-q^{-r})\ge1/2$, su número multiplicado por $\mu$ es al menos
+$1/[2r(2r\log q+1)]$. Tomemos $L=9B$. Como
+\[
+ 2r(2r\log q+1)L\le f,
+\]
+las tuplas sin ninguna etiqueta primitiva pesan, al contar cada tupla
+con el peso mínimo $\mu^f$, a lo sumo $(1-L/f)^f$. Resulta
+\[
+ p_i(1)\ge(1-\varepsilon)^f-(1-L/f)^f
+ \ge1-f\varepsilon-e^{-L}.
+\]
+En esta resta contamos tuplas, sin atribuir a $\mu$ el valor de una
+cota superior. En efecto, si $N_0$ cuenta las tuplas permitidas lugar
+por lugar y $N_1'$ cuenta todas las que carecen de etiqueta primitiva,
+hay al menos $N_0-N_1'$ tuplas buenas. Multiplicamos esa diferencia
+por $\mu^f$ y solo entonces estimamos los dos términos.
+
+Verifiquemos los márgenes de \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Trace/BadShare.lean\#L88-L136}{esta cuenta}.
+Tenemos $x^{11}\le 2^s\le f\le x^{12}$, donde $s$ es el exponente de
+la torre, $r\le3x^5$, $\log q\le11B$ y $B\le x^{1/100}$.
+Así el miembro izquierdo de la desigualdad para $L$ es a lo sumo
+$4000 x^{10}B^2\le x^{11}$. Además \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Data/ChosenPlaceLevels.lean\#L92-L94}{$M'\le b^{1/9}$},
+$q\ge b^{10}$ y $f,r\le b^{1/9}$ dan $q\ge4r$,
+$f\varepsilon\le b^{-9}$ y $e^{-L}=b^{-9}$. Esto prueba \eqref{eq:d13-mal}.
+
+\clearpage
+\paragraph{Del grupo regular a las columnas.}
+La proporción \eqref{eq:d13-mal} por sí sola no dice cuánta norma de
+$P$ se pierde. Las columnas podrían concentrarse en los tipos que se
+descartan. Para medir esa pérdida introducimos, para un idempotente
+central $z$ de la familia $i$, las matrices
+\[
+ H_i^T(z)=\nu^{-1}\sum_{t\in\mathcal G_i} z(t) A_T(\jmath_i(t)^{-1}),
+ \qquad T=S,\ {\rm ext},
+\]
+donde $\jmath_i$ inserta el factor $i$ y deja el otro igual a uno.
+Por ortogonalidad y \eqref{eq:d13-gram},
+\begin{equation}
+ \|\rho(\jmath_i z)P\|_{\rm HS}^2
+ =\Ree\operatorname{tr}\bigl(H_i^S(z)+H_i^{\rm ext}(z)\bigr).
+ \label{eq:d13-traza}
+\end{equation}
+En efecto, para cada $v=Pe_a$ se tiene
+$\|\rho(\jmath_i z)v\|^2=\langle v,\rho(\jmath_i z)v\rangle$.
+Trasladar el segundo argumento al primero explica el inverso de $t$.
+
+\paragraph{Los términos de Bessel.}
+Usamos la \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Filling/Moments.lean\#L38-L100}{estimación de la traza de Bessel} para los datos
+\href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Filling/FillingAdmissible.lean\#L39-L68}{admisibles de esta construcción}. Si $z(1)\le b^{-8}/2$,
+$\Ree\operatorname{tr} H_i^S(z)\le\delta C$. El origen del umbral es
+la identidad $\sum_t|z(t)|^2=(z^*z)(1)=z(1)$. En el cálculo local se
+promedian las fases unipotentes sobre conjugados. La centralidad permite
+este promedio y la \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Filling/TopFloor.lean\#L384-L391}{estimación local del término principal},
+con la normalización de los volúmenes, acota por $2$ la suma de los
+cuadrados de los módulos de las fases promediadas que acompañan a
+los $z(t)$ en la traza dividida por $C$. Cauchy--Schwarz da
+$\sqrt{2z(1)}\le\delta$.
+
+\paragraph{Los términos exteriores.}
+Para $T=S$ o su complemento escribamos $B_T(s)=A_T(s)/\nu$. Sea
+$\bar S$ la imagen por reducción del subgrupo de Bessel en el
+estabilizador. La \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Filling/Moments.lean\#L186-L218}{cota exterior} que citamos es
+\[
+ \sum_{s:\,s_{1-i}\in\operatorname{pr}_{1-i}\bar S}
+ \|B_{\rm ext}(s)\|_{\rm HS}^2\le b^{-12}|\bar S|C .
+\]
+La convolución por $z$ en la variable $i$ es una
+\href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/Lib/General/Groups/CentralConvolution.lean\#L18-L28}{proyección ortogonal} en la suma de cuadrados.
+El conjunto de la suma es estable bajo esa convolución. En cada
+$s\in\bar S$ la matriz convolucionada tiene la misma norma que en $1$.
+Aquí interviene el \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Filling/Moments.lean\#L274-L295}{transporte por el subgrupo de Bessel} en el
+argumento derecho. Permuta las clases en el segundo índice
+y aplica a sus componentes matrices unitarias y fases de módulo uno.
+Por tanto $|\bar S|\,\|H_i^{\rm ext}(z)\|_{\rm HS}^2\le b^{-12}|\bar S|C$.
+Cauchy--Schwarz da, sin hipótesis de pequeñez sobre $z(1)$,
+\begin{equation}
+ \sum_a\|\operatorname{fila}_a H_i^{\rm ext}(z)\|_2
+ \le\sqrt C\,\|H_i^{\rm ext}(z)\|_{\rm HS}\le b^{-6}C\le\delta C .
+ \label{eq:d13-ext}
+\end{equation}
+
+\paragraph{Dos consecuencias.}
+Tomando $z=1$ en \eqref{eq:d13-ext}, por la simetría hermitiana
+en \eqref{eq:d13-gram} resulta
+\[
+ \sum_a\|(P^*P-I_C)e_a\|\le\delta C .
+\]
+Con $z=x_i$, la traza exterior en valor absoluto está acotada por la
+suma de normas de filas en \eqref{eq:d13-ext}. Junto con la parte
+de Bessel obtenemos $\|\rho(\jmath_i x_i)P\|_{\rm HS}^2\le2\delta C$.
+Los dos proyectores de descarte conmutan. La suma de ambos excede a
+$I-E_0$ en el producto de ambos, que también es una proyección ortogonal.
+Como $E_0$ es central y $\rho(s)$ unitaria,
+\begin{equation}
+ \|(I-E_0)P_s\|_{\rm HS}^2\le4\delta C
+ \qquad(s\in\mathcal G).
+ \label{eq:d13-descarte}
+\end{equation}
+
+\clearpage
+\paragraph{Un segundo momento casi óptimo.}
+Pongamos $U_s=P_sP_s^*$ y
+$\Theta(s)=\|P^*\rho(s)P\|_{\rm HS}^2=\|A(s)/\nu\|_{\rm HS}^2$.
+En el espacio de operadores con producto de Hilbert--Schmidt la
+ciclicidad de la traza da
+\[
+ \langle U_s,U_t\rangle_{\rm HS}
+ =\operatorname{tr}(P_sP_s^*P_tP_t^*)=\Theta(s^{-1}t).
+\]
+Así, además de ser no negativa, $\Theta$ es de tipo positivo, es decir,
+su matriz de traslaciones es una matriz de Gram. Esta segunda propiedad
+permite extender una estimación obtenida bajo condiciones locales al
+grupo entero. La \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Filling/Moments.lean\#L220-L257}{cota que necesitamos} es
+\begin{equation}
+ \sum_s\Theta(s)\le(1+9\delta)\mathcal E .
+ \label{eq:d13-segundo}
+\end{equation}
+
+\paragraph{La entrada analítica y sus restricciones.}
+Trabajemos sobre $q=g_0$. Sea $a=\varrho+1=m/2$, con $r=k+2a-1$.
+En cada lugar elegido sobre $q$ hay un marco de $a$ vectores
+$(e_1,\ldots,e_\varrho,z)$. En el espacio residual, de dimensión $r$,
+denotemos por $J$ la matriz de la forma en las bases locales y por $F_0$
+la matriz de las columnas del marco. Para $s_w$ consideramos los
+\href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/Lib/General/LinearAlgebra/ExtendColumns.lean\#L141-L153}{menores principales iniciales} de
+$Z_w=F_0^{\mathsf t}J s_wF_0$. La segunda familia de vectores es la
+dual, dada por las columnas de $J^{\mathsf t}F_0$ con acción $s_w^{-\mathsf t}$.
+En efecto, $J=J^{\mathsf t}$ y en el
+\href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Filling/LevelBridge.lean\#L113-L130}{lugar conjugado} la acción se escribe
+$J^{-1}s_w^{-\mathsf t}J$. Al multiplicar los vectores por $J$ se
+obtiene la acción dual indicada.
+
+En un conjunto $A_0$ de lugares sobre $q$ fijemos en cada lugar un
+vector no nulo del marco o de su versión dual, permitiendo cualquier
+combinación lineal no nula de sus columnas. Impongamos que $s$ fije
+esos vectores para la acción respectiva. Llamemos $\Omega$ al
+\href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Filling/CrudeBoundDefs.lean\#L24-L39}{conjunto} que cumple esas condiciones y, además, tiene
+algún lugar sobre $q$ donde todos los menores indicados son distintos
+de cero. Si se han fijado vectores en todos los lugares, se retira
+esta última exigencia.
+
+La \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Filling/Moments.lean\#L102-L121}{estimación de energía con restricciones} es
+\begin{equation}
+ \sum_{s\in\Omega}\Theta(s)\le (1-\delta)M(A_0),
+ \qquad M(A_0)=(1+9\delta)\mathcal E\,b^{-6k|A_0|}.
+ \label{eq:d13-restringida}
+\end{equation}
+Se cita aquí la parte analítica, que usa la
+\href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Filling/CrudeEnergy.lean\#L176-L191}{separación de los términos degenerados},
+la \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Filling/FiniteSystem.lean\#L152-L166}{comparación por bloques} y la
+\href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Filling/GlobalSieve.lean\#L169-L186}{criba}. La condición sobre los menores impide deducir
+\eqref{eq:d13-segundo} por mera sustitución de $A_0=\varnothing$.
+
+Probaremos por inducción descendente que toda función $0\le\theta\le\Theta$
+de tipo positivo, soportada donde se fijan los vectores prescritos,
+satisface $\sum_s\theta(s)\le M(A_0)$. Cuando $A_0$ contiene todos los
+lugares, se sigue de \eqref{eq:d13-restringida}. Para efectuar el paso
+inductivo hace falta medir cuánta masa puede concentrarse en un menor
+singular.
+
+\clearpage
+\paragraph{Detectar un menor singular.}
+Sea $T=\sum_s\theta(s)$ y representemos
+$\theta(s^{-1}t)=\langle u_s,u_t\rangle$. En un lugar que aún no se ha
+fijado escribamos $\pi(s)=s_w$. Para $1\le l\le a$ sean $A$ y $A'$
+las primeras $l$ columnas de $F_0$ y $J^{\mathsf t}F_0$. Ambas matrices
+son inyectivas. Supongamos que cada estabilizador de $Av$ o $A'y$,
+con $v,y\ne0$, tiene masa a lo sumo $Y$ para la acción correspondiente.
+El \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Heights/OneDeterminant.lean\#L25-L53}{lema del determinante} afirma que
+\begin{equation}
+ q\!\!\sum_{\det(A'^{\mathsf t}\pi(s)A)=0}\!\!\theta(s)
+ \le 2T+q^{l+r/2}Y .
+ \label{eq:d13-menor}
+\end{equation}
+
+En efecto, si $Z=A'^{\mathsf t}\pi(s)A$ es singular, $|\ker Z|\ge q$.
+Con un carácter aditivo no trivial $\psi$,
+\[
+ |\ker Z|=q^{-l}\sum_{y,v\in\mathbf F_q^l}\psi(y^{\mathsf t}Zv).
+\]
+Los pares con $y=0$ o $v=0$ aportan a lo sumo $2T$ a la suma ponderada
+por $\theta$. Para los demás, usemos las dos bases ortonormales de
+$\ell^2(\mathbf F_q^r)$ dadas por las deltas $\mathbf e_x$ y por
+$f_x(\xi)=q^{-r/2}\psi(-x^{\mathsf t}\xi)$. Formemos
+\[
+ X=\sum_s f_{\pi(s)^{-\mathsf t}A'y}\otimes u_s,\qquad
+ Y'=\sum_t\mathbf e_{\pi(t)Av}\otimes u_t .
+\]
+Cada norma al cuadrado es $n$ veces la masa del estabilizador
+correspondiente, por ortonormalidad y el cambio $t=sh$. Además
+\[
+ \langle X,Y'\rangle=n q^{-r/2}\sum_h
+  \theta(h)\psi(y^{\mathsf t} A'^{\mathsf t}\pi(h)Av).
+\]
+Cauchy--Schwarz acota la suma en módulo por $q^{r/2}Y$. Como hay
+a lo sumo $q^{2l}$ pares, la división por $q^l$ da \eqref{eq:d13-menor}.
+
+\paragraph{Cómo se recupera la masa omitida.}
+Supongamos $T>M(A_0)$. Restringir $\theta$ al estabilizador de otro
+vector conserva el tipo positivo. Basta sustituir $u_s$ por
+$\mathbf e_{s\cdot v_*}\otimes u_s$, con $v_*$ el vector elegido.
+La inducción aplicada a $A_0\cup\{w\}$ permite tomar $Y=T b^{-6k}$.
+Como $q\le b^{11}$, $l\le a$, $r=k+2a-1$ y
+\href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Filling/Setup.lean\#L41-L53}{$2000a\le k$}, se tiene
+$11(l+r/2)\le11(k/2+2a)\le6k$. Por \eqref{eq:d13-menor}, cada menor
+singular cuesta a lo sumo $3T/q$. Fuera de $\Omega$, en el soporte de
+$\theta$, falla algún menor en este lugar $w$. Sumando para los $a$
+tamaños y usando $a\le b$, $q\ge b^{10}$, perdemos a lo sumo
+$3aT/q\le\delta T$. Por \eqref{eq:d13-restringida},
+$(1-\delta)T\le(1-\delta)M(A_0)$, contradicción.
+Con $\theta=\Theta$ y $A_0=\varnothing$ queda probado \eqref{eq:d13-segundo}.
+
+\clearpage
+\paragraph{Cuántas columnas pueden caer en un subespacio.}
+Elijamos ahora $F\subseteq W$. Denotemos por $p_F$ su proyección
+ortogonal en $H$ y por $L_s$ la preimagen de $F$ por $E_0 P_s$.
+Si $v\in L_s$, la componente $E_0 P_s v$ pertenece a $F$, de modo que
+\[
+ \|P_s v\|^2=\|p_F P_s v\|^2+\|(I-E_0)P_s v\|^2 .
+\]
+Sumemos sobre una base ortonormal de $L_s$. El miembro izquierdo es
+$\operatorname{tr}(p_{L_s}P_s^*P_s)$ y difiere de $\dim L_s$ en valor
+absoluto a lo sumo en
+\[
+ \sum_a|\langle p_{L_s}e_a,(P^*P-I_C)e_a\rangle|
+ \le\sum_a\|(P^*P-I_C)e_a\|\le\delta C .
+\]
+Usamos aquí $P_s^*P_s=P^*P$. Extendiendo la base en las dos sumas de
+la derecha y usando \eqref{eq:d13-descarte} se obtiene la
+\href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Heights/OneDeterminant.lean\#L63-L84}{desigualdad de dimensión}
+\begin{equation}
+ \dim L_s\le5\delta C+\|p_F P_s\|_{\rm HS}^2 .
+ \label{eq:d13-varianza}
+\end{equation}
+
+\paragraph{Elegir la traslación.}
+Sea $\overline U=n^{-1}\sum_s U_s$. El cambio $t=sh$ en el producto
+interno doble da
+\[
+ \|\overline U\|_{\rm HS}^2
+ =\frac1{n^2}\sum_{s,t}\Theta(s^{-1}t)
+ =\frac1n\sum_h\Theta(h)\le\frac{(1+9\delta)C^2}{n d_\infty M_r}.
+\]
+Como $\|p_F\|_{\rm HS}^2=\dim F=\varphi D$, Cauchy--Schwarz y
+\eqref{eq:d13-masa} dan
+\begin{align*}
+ \frac1n\sum_s\|p_F P_s\|_{\rm HS}^2
+ &=\operatorname{tr}(p_F\overline U)
+ \le\sqrt{\varphi D}\,\|\overline U\|_{\rm HS}\\
+ &\le C\sqrt{\varphi(1+9\delta)}
+ \le \frac C2(\varphi+1+9\delta).
+\end{align*}
+La igualdad $\dim F=\varphi D$ comprende el caso $D=0$. No hemos
+dividido por $D$ en el argumento.
+
+Alguna traslación no supera el promedio. Para ella,
+\eqref{eq:d13-varianza} prueba \eqref{eq:d13-meta}, pues $P$ y $Q$
+difieren en un escalar no nulo. El coeficiente de $\delta C$ se lee
+ahora término por término,
+\[
+ \underbrace{1}_{\text{defecto de Gram}}+
+ \underbrace{2+2}_{\text{tipos descartados}}+
+ \underbrace{9/2}_{\text{segundo momento}}=\frac{19}{2}.
+\]
+Por ejemplo, si $F$ ocupa la mitad de las filas, la preimagen tiene
+dimensión a lo sumo $(3/4+19\delta/2)C$. Por el teorema del rango,
+la aplicación al cociente $W/F$ aporta al menos $(1/4-19\delta/2)C$
+direcciones independientes antes de ramificar.
+
+La traslación puede depender de $F$. Por \eqref{eq:d12-preimagen} sirve
+para las columnas de partida. Al sumar la pérdida $fC/(N-1)$ volvemos
+a \eqref{eq:suf-dispersion}. Es justo la libertad de volver a elegir
+una traslación cuando crece $F$ lo que aprovecha el
+§\ref{subsec:guia-suficiencia} para obtener \eqref{eq:suf-meta}.

@@ -1,0 +1,109 @@
+\subsection{Por qué la proyección conserva la integridad}
+\label{subsec:guia-proyeccion}
+
+\fuente{En \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Rows/MonomialCoefficientVector.lean\#L38-L70}{\texttt{grh-lean}, revisión \texttt{72fead1}, \texttt{MonomialCoefficientVector.lean}, líneas 38--70}. Se reconstruyen las dos cotas de la proyección, una en cada tipo de lugar.}
+
+El §\ref{subsec:guia-divisibilidad} permite dividir los valores de una
+cadena por ciertas potencias de $p$. Aún falta proyectar sobre las filas.
+Si el proyector introdujese denominadores divisibles por $p$, podríamos
+perder la divisibilidad recién obtenida. Veremos que para todos los
+primos basta una sola corrección y calcularemos cuánto cuesta en el infinito.
+
+\paragraph{Un entero que sirve en todos los lugares.}
+Sea $H$ el \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Trace/GoodIdempotent.lean\#L103-L120}{espacio de formas de nivel principal} en $Y_0$,
+$\rho$ la representación de $\mathcal G$ en $H$ y $n=|\mathcal G|$.
+Escribamos el \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Trace/GoodIdempotent.lean\#L164-L166}{idempotente central} como
+$e_0=\sum_t e(t)[t]$ en $\C[\mathcal G]$. Denotemos por $E_0=\rho(e_0)$
+la proyección de imagen $W$. Para $s\in\mathcal G$ usamos la aplicación
+\begin{equation}
+ T_s z=nE_0\rho(s)z=\sum_{t\in\mathcal G} d(t)\rho(ts)z,
+ \qquad d(t)=n e(t).
+ \label{eq:d11-proyector}
+\end{equation}
+El orden $ts$ resulta de aplicar primero la traslación por $s$.
+
+Para entender el factor $n$, multipliquemos a la izquierda por $e_0$
+en el álgebra del grupo. La imagen de esta proyección es estable por
+la acción $v\mapsto v[t^{-1}]$. La traza de la acción en la imagen
+es la traza en toda el álgebra de $v\mapsto e_0v[t^{-1}]$, pues esta
+composición anula el núcleo. En el vector $[u]$ el coeficiente diagonal
+es $e(utu^{-1})=e(t)$. Al sumar sobre $u$ obtenemos $d(t)$.
+
+Así $d$ es un \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/Lib/LocalGL/Green/MackeyFormula.lean\#L239-L245}{carácter de representación}.
+Cada operador tiene orden finito. Su traza es suma de a lo sumo $n$
+raíces de la unidad, que son \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/Lib/General/Groups/VirtualCharacters.lean\#L55-L58}{enteros algebraicos}.
+En toda inmersión $j:\C\to\C_p$ y para todo $\sigma\in\operatorname{Aut}(\C)$,
+\begin{equation}
+ |j(d(t))|_p\le1,\qquad |\sigma(d(t))|\le n .
+ \label{eq:d11-coef}
+\end{equation}
+Los automorfismos conservan el orden de una raíz de la unidad. Esta es
+la razón de que la segunda desigualdad sea uniforme en $\sigma$.
+
+\paragraph{¿Por qué no basta el proyector solo?}
+En el grupo de dos elementos $\{1,s\}$, el proyector sobre los vectores
+fijos es $(1+s)/2$. En el retículo $\Z_2^2$ con $s$ intercambiando las
+coordenadas, la imagen de $(1,0)$ es $(1/2,1/2)$. Multiplicar por el
+orden del grupo da $(1,1)$. La imagen como espacio complejo sigue siendo
+la misma. Es la propiedad de integridad la que cambia.
+
+\clearpage
+\paragraph{Pasar una traslación a través de la cadena.}
+Sea $\vartheta$ un \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Seesaw/IndexTypes.lean\#L184-L203}{carácter de tipo \texttt{TameChar}}.
+Esta vez no se exige que su parte local sea no trivial en cada lugar
+de $Q$. En el estabilizador del retículo de $Y_m$ se elige un
+\href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Seesaw/GradingsOfY.lean\#L147-L161}{representante} $k_\vartheta(u)$ cuya reducción es
+$\operatorname{diag}(u,1,\ldots,1)$ en los lugares elegidos sobre
+$g_0,g_1$ y la identidad en $Q$.
+
+En el paso de $Y_i$ a $Y_{i+1}$ se levanta la misma matriz, añadiendo
+un bloque identidad. La \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Seesaw/GradingsOfY.lean\#L48-L62}{ley de transformación del núcleo theta}
+da como escalar el producto de los cocientes de los caracteres de
+ambos determinantes. Los determinantes coinciden lugar por lugar.
+Al cambiar la variable de integración por la traslación en $Y_i$,
+el representante pasa a $Y_{i+1}$ con escalar uno. Por
+\href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Seesaw/GradingsOfY.lean\#L109-L143}{inducción y paso a formas algebraicas} se obtiene
+$\iota_\vartheta(\rho(u)z)(y)=\iota_\vartheta z(y k_\vartheta(u))$.
+Por consiguiente,
+\begin{equation}
+ (a\,\iota_\vartheta(T_s z))(y)=
+ \sum_t d(t)\,(a\,\iota_\vartheta z)(y k_\vartheta(ts))
+ \qquad(a\in\C).
+ \label{eq:d11-cadena}
+\end{equation}
+No hace falta que la elección de los representantes sea multiplicativa.
+La distinción entre esta hipótesis sobre $\vartheta$ y la del
+§\ref{subsec:guia-cortas} es útil. Para la proyección basta la
+equivarianza de la cadena en el espacio principal. Al estudiar el
+levantamiento de las filas se trabaja con caracteres cuyas primeras
+$m$ potencias conservan el soporte.
+
+\paragraph{La cuenta local.}
+En un lugar sobre $p$ la norma de Weyl se mide con el retículo
+correspondiente al argumento. Al pasar de $y$ a $yk_\vartheta(ts)$
+\href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/Lib/Adelic/CuspForms/ClassReps.lean\#L32-L39}{el retículo no cambia}, ya que el segundo factor y su
+inverso son integrales. Si $a\,\iota_\vartheta z$ es integral en $j$,
+cada sumando de \eqref{eq:d11-cadena} tiene norma a lo sumo uno por
+\eqref{eq:d11-coef}. La desigualdad ultramétrica da lo mismo para la
+suma. Esto vale incluso cuando $p\mid n$ y sin exigir que $a$ sea integral.
+
+\paragraph{De cada punto a todas las clases.}
+Para $\vartheta=1$, supongamos $\|\iota_1 z(y)\|_\sigma^2\le e^u$ para
+todo $y$. Hay $n$ sumandos con coeficientes de módulo a lo sumo $n$.
+Así, en cada punto la norma es a lo sumo $n^2 e^{u/2}$. Al elevar al
+cuadrado y sumar sobre las clases, cada peso es el inverso del orden
+de un estabilizador y a lo sumo uno. El \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Exchange/AlgebraicPartDefs.lean\#L20-L21}{rango de $Y_m$}
+no excede $n_m$, y para el carácter trivial el nivel contiene el
+principal de módulo $\overline{\pi_G}\pi_N$. Por la
+\href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Columns/SizeEstimates.lean\#L62-L79}{cuenta de clases} del §\ref{subsec:guia-infinito} hay a lo sumo $e^{x^{30}}$ clases.
+Hay a lo sumo $g_i^{r^2}$ matrices en cada grupo sobre $\mathbf F_{g_i}$. Con $f$ lugares por primo, $\log n\le fr^2\log(g_0g_1)\le
+22fr^2B\le x^{24}$, pues $f\le x^{12}$, $r\le3x^5$ y $B\le x^{1/100}$.
+Se sigue que
+\begin{equation}
+ \|\Theta_1 T_s z\|_\sigma^2\le \exp(u+x^{30}+4\log n)
+ \le \exp(u+x^{99}).
+ \label{eq:d11-norma}
+\end{equation}
+En el §\ref{subsec:guia-cortas} tomamos $z=\Pi(c\phi)$ y absorbemos
+$q_*$ por linealidad. En el §\ref{subsec:guia-altura-base} tomamos $s=1$,
+$z=\psi_i$ y, para la integridad, $a=\rho_\iota$ de \eqref{eq:base-escalar}.
