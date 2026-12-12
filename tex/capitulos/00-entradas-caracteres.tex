@@ -1,0 +1,131 @@
+\subsection{Las dos proyecciones y la elección de los caracteres}
+\label{subsec:guia-entradas-caracteres}
+
+La fórmula del producto del §\ref{subsec:guia-formas-largas} empareja dos
+estimaciones en cada inmersión. Para que ambas se refieran al mismo número, hay que
+conservar el índice $j$, el carácter y la potencia a lo largo de la comparación.
+Empecemos por fijar $1\le j\le m$.
+
+\paragraph{D18. La aplicación común de las tablas (§\ref{subsec:guia-comparacion}).}
+Para separar formas buenas se usa la inyectividad de Rallis y se excluye la cúspide
+cerca del supremo. Se citan el primer mínimo, el recuento en el retículo y la
+\href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Weil/FockCoeffDecay.lean\#L10-L16}{caída de los coeficientes de Fock} para desplazamientos no
+nulos. El término central se trata aparte. La
+\href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/Lib/Weil/Fock/ReproducingFormula.lean\#L94-L102}{reproducción} requiere rango de llegada mayor que el doble
+del inicial, módulo principal no trivial, pesos compatibles y menores integrables.
+
+La holomorfía y la propiedad de la media convierten la aproximación de los
+§§\ref{subsec:guia-punto-grande} a \ref{subsec:guia-aislamiento} en un
+\href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Rows/Separation.lean\#L195-L204}{criterio de separación}. Si una forma buena es ortogonal a todos
+los productos indicados, es cero. En dimensión finita, el ortogonal de la imagen de
+$A_j$ es entonces nulo. Se obtiene una sobreyección de un único espacio de tablas,
+independiente de $\xi$.
+
+\paragraph{D18. Por qué hacen falta vectores de prueba (§\ref{subsec:guia-periodos-productos}).}
+El vector contra el que se prueba la ortogonalidad debe estar simultáneamente en la
+parte buena, en el núcleo del operador de Hecke prescrito y en el ortogonal de la
+imagen del levantamiento. En un lugar escindido, con caracteres no ramificados y
+vector de vacío, se usa la \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/Lib/Weil/Unramified/HeckeTransfer.lean\#L81-L89}{transferencia esférica}. El paso por
+las reflexiones requiere la condición de no trivialidad en $Q$, el módulo cuadrado y
+$2r+2\dim V^{\prime\prime}+3<\dim V_j$. Quedan citados el lema de las reflexiones,
+las identidades de Weil, las estimaciones theta y el teorema de Witt integral.
+
+La anulación por filas garantiza que $\Xi_\xi A_j^*y$ satisface la condición de
+prueba. La \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Rows/ComparisonForms.lean\#L194-L206}{identidad de comparación}
+$u_\xi^*\Xi_\xi=\gamma_\xi A_j$, con $\gamma_\xi\ne0$, da además separación en la
+imagen de $u_\xi$. Para la integridad de $\Xi_\xi\zeta$ se controla la tabla
+conjugada en la inmersión conjugada y se exige $\ell\nmid\operatorname N Q(\xi)$. La
+cota de los conjugados en el infinito se usa con $\xi=1$.
+
+\clearpage
+
+\paragraph{D19. Del determinante a la recta (§\ref{subsec:guia-determinantes}).}
+En la \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Rows/LiftVolumeHeight.lean\#L43-L51}{compresión del operador de Gram} interviene la
+proyección sobre la imagen del levantamiento. Se exige integridad en todas las
+inmersiones sobre $\ell$ para la primera familia y, en la elegida, integridad y
+condición de prueba para la segunda. D18 permite construir ambas familias.
+
+La pérdida del determinante tiene exponente $Dr\beta_\ell$. Para los valores de Hecke
+interviene otra proyección, sobre la recta del levantamiento de rango uno. La
+\href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Selmer/RankOneDenominator.lean\#L40-L48}{cota de la recta} exige formas de prueba y estabilizadores
+triviales. Conserva el número de clases como multiplicador del emparejamiento. El
+§\ref{subsec:guia-numero-clases} sigue este factor hasta la normalización final.
+
+\paragraph{D19. El sentido de la desigualdad local (§\ref{subsec:guia-seis-copias}).}
+Para $d$ primo congruente con siete módulo ocho, un retículo con multiplicación
+compleja y un orden $n$ fijado, la \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Curve/KatzDivisibility.lean\#L11-L17}{cota de Katz} proporciona
+alguna serie integral con $\lvert
+f^{(n)}(0)\rvert_\ell\ge\ell^{(\rho_\ell-1/(\ell-1))n}$. También se citan el marco
+ajustado y el cálculo del logaritmo de theta.
+
+En D10 había que controlar todas las entradas. Aquí basta encontrar una que no sea
+demasiado divisible. En los primos que no se escinden, el
+\href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Curve/DepthPairs.lean\#L96-L106}{acoplamiento de Frobenius} exige grados admisibles y una serie de
+término constante uno, realizable en una copia con inversa en cinco. El
+§\ref{subsec:guia-jet-indicador} usa dos grupos de seis y la
+\href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Curve/FrameSections.lean\#L84-L96}{realización integral de secciones} para producir el jet con una
+escala fijada antes de elegir $\ell$.
+
+\paragraph{D19. Cuántas veces se recupera la ganancia (§\ref{subsec:guia-numero-clases}).}
+Se reciben la fórmula theta de dos rectas, las normas de los levantamientos y el
+control de los conjugados de las partes algebraicas. El
+§\ref{subsec:guia-cuatro-bloques} usa también la anulación de D18. La hipótesis de
+familia admisible entra en la recta y en los cocientes ramificados.
+
+El cuadrado duplica el aporte de los $k/2$ cocientes de rango uno. La
+\href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Rows/HeckeValueHeight.lean\#L218-L234}{cota para el cociente inverso} queda en
+$10mx^{999}+k(6B_0-\mathcal U)$ por paso. En el §\ref{subsec:guia-razon-volumen} se
+eleva el factor de valores de Hecke a la potencia $D$.
+
+\clearpage
+
+\paragraph{D20. Antes de introducir el torcido (§\ref{subsec:guia-familia}).}
+Para cada identificación $\iota$ sobre $\ell$ se parte de los sistemas que ocurren en
+formas buenas no nulas de $W_m$. D16 permite usar la misma lista para cada $j$. Se
+citan la \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Selmer/RowsExist.lean\#L57-L66}{existencia de las filas de Galois} y, en un lugar elegido
+fuera de $\ell$, el \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Selmer/RowBalanced.lean\#L120-L129}{equilibrio del retículo} al ampliar el
+anillo de coeficientes.
+
+Se agregan las filas de rango uno. Con $c_\ell=v_\ell(M_0)+2^{-\ell}$, la longitud
+normalizada permitida para la fila de rango $n$ es $(10fn+1)c_\ell$. Para los valores
+de los pares ramificados se admite un aumento de valoración de $9c_\ell$. La
+presentación finita de los cociclos y la \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Selmer/TiltingLemma.lean\#L89-L99}{detección por
+reciprocidad} permiten imponer condiciones locales hasta reducir la longitud al
+límite permitido. Los §§\ref{subsec:guia-pendientes-locales} y
+\ref{subsec:guia-torsion-simultanea} usan las relaciones de interpolación para que
+una sola especialización sirva para la lista entera y las primeras $m$ potencias.
+
+\paragraph{D20. Del grupo de Selmer al operador (§\ref{subsec:guia-ribet}).}
+Para la \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/Lib/Cyclotomic/OddSha/OddShaBound.lean\#L63-L72}{parte impar} se usa un cuerpo CM contenido en un cuerpo
+ciclotómico y anillos con las raíces de la unidad requeridas. Un solo entero $X$
+controla las longitudes por su valoración. Para filas de rango $n$ con los saltos y
+las etiquetas prescritos, la \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Selmer/RibetElement.lean\#L74-L84}{pérdida cristalina conjunta} es a lo
+sumo $4nfL_\ell$, aun con precisiones distintas por bloque. Se citan los divisores
+elementales, el cálculo de Fitting y la fórmula de Amitsur.
+
+Para $E$ con al menos cuatro lugares infinitos, bajo las condiciones ciclotómicas y
+de Frobenius del §\ref{subsec:guia-ribet}, los \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Selmer/TrianglePrimes.lean\#L18-L30}{primos de Taylor
+y Wiles} dan lugares de norma congruente con uno módulo $\ell^\nu$ para cada
+precisión $\nu>0$, con un conjunto ordenado de índices fijo. El
+\href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Selmer/RibetElement.lean\#L116-L125}{coeficiente de Ribet} controla la valoración tras incluir el
+cubo del orden del grupo elegido. El §\ref{subsec:guia-operador-ribet} usa la
+sucesión de raíces, el \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Patching/OnePrimeTie.lean\#L91-L102}{operador local} y la identidad de Higman
+para pasar a la \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Selmer/DenominatorBound.lean\#L42-L51}{cota del denominador}.
+
+\paragraph{D20. Lo que debe ser simultáneo (§\ref{subsec:guia-familia}).}
+La \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Selmer/FitTwistsExist.lean\#L20-L39}{elección} produce $\theta_\iota$ con nivel primo a $\ell$.
+Para cada $j$, una misma mayorante por primo sirve a ambas proyecciones y su suma
+sobre cualquier conjunto finito de primos es a lo sumo $B_0$. La precisión $M=\lfloor
+r b_\ell\rfloor+1$ del §\ref{subsec:guia-familia} se fija antes del torcido. Los
+cocientes ramificados inversos tienen altura a lo sumo $x^{999}$.
+
+Estas son las \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Selmer/FitTwists.lean\#L252-L263}{condiciones de admisibilidad}. La mayorante puede
+depender de $j$. El carácter para una $\iota$ dada permanece fijo. Así, en los
+§§\ref{subsec:guia-altura-base} y \ref{subsec:guia-razon-volumen} se estima el mismo
+$a_\iota=Z(\theta_\iota)/Z(1)$ y se tiene exactamente $a_\iota^2 a_\iota^{-2}=1$.
+
+Para profundizar en D20 conviene seguir primero la elección simultánea del
+§\ref{subsec:guia-torsion-simultanea} y después la conversión de longitud en
+denominador del §\ref{subsec:guia-operador-ribet}. Una cota para cada potencia por
+separado dejaría abierta la compatibilidad con el producto de D17. Una cota para una
+sola inmersión tampoco justificaría sumar los costes una sola vez por primo.

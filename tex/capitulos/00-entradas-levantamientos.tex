@@ -1,0 +1,117 @@
+\subsection{Las filas auxiliares, la inyectividad y el volumen}
+\label{subsec:guia-entradas-levantamientos}
+
+En la cota inferior se reúnen tres operaciones distintas. Hay que completar una base,
+probar que su imagen no pierde dimensión y calcular el volumen de esa imagen. La
+segunda operación permite dividir en la tercera. La primera exige además que la base
+sirva al cambiar de carácter.
+
+\paragraph{D14. Una familia de filas para todos los caracteres (§\ref{subsec:guia-filas-auxiliares}).}
+El \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Exchange/RowsReached.lean\#L137-L145}{teorema de restricción} proporciona un solo trasladado real
+para el cual la ortogonalidad a todas las restricciones de nivel prescrito fuerza la
+anulación. Se usa además la dualidad de los pesos finales. Los
+§§\ref{subsec:guia-descensos} y \ref{subsec:guia-cuadrado} permiten llegar a la
+primera columna por descenso.
+
+En el extremo opuesto se cita la \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Exchange/CrudeRows.lean\#L118-L127}{integridad del período}. Con los
+niveles finales prescritos y datos integrales sobre $\ell\nmid\operatorname N
+Q(\vartheta)$ basta un entero común $N_*\le e^{x^{99}b^2}$. Para el carácter trivial
+y orden $4m+2m^2$, la \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Exchange/CrudeRows.lean\#L153-L161}{cota del período} es
+$e^{x^{200}b^2}\sqrt{B_-B_+}$, con $B_\pm$ cotas cuadráticas de los datos. Al reunir
+ambos cálculos se obtiene la \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Exchange/CrudeRows.lean\#L186-L200}{familia generadora} de D14. La
+normalización depende de $\vartheta$ y las filas se eligen una sola vez. En el
+§\ref{subsec:guia-altura-base} se pasa al cociente por las filas ya disponibles.
+Basta escoger entre las imágenes de los generadores una base de ese cociente. Por eso
+la estimación más costosa se aplica solo a las $D-n$ direcciones que faltaban.
+
+\paragraph{D15. Qué significa emparejar dos datos integrales (§\ref{subsec:guia-emparejamiento}).}
+Para el producto antilineal en la primera variable, el primer vector debe ser
+integral en $\iota\circ{\rm conj}$ y el segundo en $\iota$. Se usan la aproximación
+débil para situar el representante y la invariancia de la forma de Gram.
+
+La \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/Lib/Adelic/CuspForms/LevelForms.lean\#L190-L195}{suma de clases} es integral al multiplicarla por un múltiplo
+común de los órdenes de los estabilizadores. Para el espacio definido de rango a lo
+sumo $2n_m$ y nivel contenido en el \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Data/ChosenPlaceLevels.lean\#L65-L70}{nivel elegido} todos son
+triviales. Así se toma el multiplicador uno en el §\ref{subsec:guia-altura-base}. Si
+quedara un estabilizador de orden divisible por $\ell$, la integridad de cada
+numerador por sí sola no bastaría.
+
+\clearpage
+
+\paragraph{D16. La inyectividad empieza en rango grande (§\ref{subsec:guia-inyectividad}).}
+El espacio doblado de rango $2p$ está escindido. Si el rango de llegada es
+estrictamente mayor que $2p$, la \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/Lib/SiegelWeil/Formula/SiegelWeilFormula.lean\#L15-L24}{fórmula de Siegel y Weil}
+da integrabilidad y sumabilidad de los términos lagrangianos. Se citan también las
+mayorantes de theta y la positividad local para los armónicos conjuntos.
+
+En los §§\ref{subsec:guia-doblamiento} a \ref{subsec:guia-dato-dual} el dato finito
+debe satisfacer la condición de soporte y correlación respecto del nivel del vector.
+Con la arista real y los pesos compatibles, la \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/Lib/Weil/CompactLift/RallisFormula.lean\#L245-L256}{fórmula de
+Rallis} da una constante no nula, el producto interno y la inyectividad en ese nivel.
+El rango grande se comprueba en la primera flecha de cada fila y en los
+levantamientos auxiliares. La extensión a la cadena requiere otro argumento.
+
+\paragraph{D16. Cómo se supera la restricción de rango (§\ref{subsec:guia-cuadrado}).}
+El \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Exchange/ExchangeTheorem.lean\#L11-L21}{intercambio de integrales theta} exige rangos
+complementarios de diferencia $2e$, compatibilidad de las firmas y $2q_-+2\le
+n\le2\mu(v)+2q_-$ en cada lugar infinito. También exige un dato de decrecimiento
+rápido, caracteres con la condición de ramificación prescrita y datos finitos
+asociados.
+
+El escalar $c$ de ese teorema es no nulo. Al adaptar el dato real aparece otra
+constante, $\kappa_*$. El argumento por el núcleo del §\ref{subsec:guia-cuadrado} da
+la inyectividad en las dos cuadrículas sin dividir por ella. El paso al producto de
+Gram en D17 usará la no anulación que se deduce después.
+
+\paragraph{D16. Por qué coinciden las dimensiones (§\ref{subsec:guia-determinantes-firmas}).}
+En un lugar escindido se usa la \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/Lib/GaloisRep/LocalGlobal/LabelCompatibility.lean\#L19-L31}{compatibilidad local y
+global} para una representación asociada a una forma propia con etiqueta de producto.
+La condición sobre el determinante se emplea fuera de $\ell$. Se citan el soporte
+cuspidal de Green y la \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/Lib/LocalGL/TraceFormula/TraceComparison.lean\#L183-L200}{comparación simple} con
+$\mu_{5040}\subset E$ y un número par de lugares infinitos. Para el núcleo cuspidal y
+la separación de pesos se comprueban $B\ge16[E:\mathbb Q](r+1)^3$ y
+$H\ge500r^3+10r^5$.
+
+La resta del §\ref{subsec:guia-traza-simple} asegura que cada elemento del soporte
+tenga polinomio característico irreducible en algún lugar finito. La
+\href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Trace/GoodFormTransfer.lean\#L51-L60}{igualdad de trazas} sobre la parte buena se aplica a la
+identidad para obtener $D$ y a las potencias de un operador común para recuperar su
+determinante.
+
+\clearpage
+
+\paragraph{D17. Qué permite comparar las formas de Gram (§\ref{subsec:guia-volumen-cadena}).}
+Para $1\le j\le m$ se requiere que $\vartheta^j$ sea un torcido admisible. Las dos
+series de Rallis deben tener los mismos coeficientes después de extraer sus
+constantes. La separación de los pesos en ambas firmas, la compatibilidad de los
+niveles y la convergencia para todo par de vectores permiten construir un
+\href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Trace/GoodFormTransfer.lean\#L24-L38}{operador común de Hecke}.
+
+La dimensión común de D16 hace comparables los determinantes. Su igualdad para un
+mismo operador procede de la \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Trace/GoodFormTransfer.lean\#L91-L99}{comparación de trazas de
+potencias}. Dos operadores en espacios de igual dimensión podrían tener determinantes
+distintos. Incluso la igualdad de trazas para un solo operador sería insuficiente.
+Las matrices diagonales con entradas $(1,3)$ y $(2,2)$ tienen traza cuatro y
+determinantes tres y cuatro. Sus cuadrados ya se distinguen por la traza.
+
+\paragraph{D17. Dónde se usa la segunda ley (§\ref{subsec:guia-cuadrado-adjunto}).}
+En la primera cuadrícula, con módulo sin cuadrados y caracteres aditivo y
+multiplicativo primitivos, se cita la \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/Lib/Weil/GaussSum/LocalHomUnit.lean\#L68-L80}{suma de Gauss matricial}
+para funciones que transforman por el carácter del determinante. Se usan la inversión
+de la pareja y la identidad de Petersson. El intercambio tiene aquí rangos
+intermedios iguales.
+
+La transformada del bloque libre y la suma de Gauss dejan una potencia del cardinal
+residual en el módulo cuadrado. Para una familia admisible, la coprimalidad con
+$\ell$ da coste cero. El otro intercambio sí usa las cotas de D20 para los cocientes
+ramificados. La \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Rows/RowVolume.lean\#L32-L49}{factorización del volumen} tiene la forma
+$Z(\vartheta)=\lvert c(\vartheta)\rvert^D\prod_{j=1}^m\lambda_j(\vartheta^j)$.
+
+Para comprobar que el cálculo no es circular, distingamos dos usos de D16. La
+dimensión común permite aplicar la cota de masa de D13 sin conocer aún su
+positividad. El \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Filling/FillingTheorem.lean\#L42-L47}{argumento de las traslaciones} del
+§\ref{subsec:guia-suficiencia} da entonces $D>0$. Esta positividad se usa tanto al
+despejar el descenso en el §\ref{subsec:guia-coste-intercambios} como al excluir la
+anulación del escalar de \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Rows/ComparisonForms.lean\#L207-L212}{comparación} en D18. El coste de
+altura de la cadena es $2m^2tx^{999}$ y el de completar las filas es $4m^2tx^{999}$.
+Ambos se aplican a la misma familia de D20.

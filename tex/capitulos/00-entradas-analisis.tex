@@ -1,0 +1,92 @@
+\subsection{Qué se necesita para excluir un cero}
+\label{subsec:guia-entradas-analisis}
+
+Las tareas D01 a D20 son deducciones. Algunas se apoyan en otras del mismo
+inventario. Para distinguirlas de los resultados que se siguen citando, recorreremos
+las hipótesis en el orden en que se necesitan. Los enlaces de estos cuatro apartados
+remiten a la edición compacta de \texttt{grh-lean}, revisión \texttt{72fead1}.
+Señalan el enunciado o el paso que usa la entrada.
+
+\paragraph{D01. El punto $s=1$ (§\ref{subsec:guia-transformada}).}
+Sean $M\ge1$ y $d$ primo, $d\equiv7\pmod8$, $d\nmid M$. Se usan la continuación de
+las funciones de Dirichlet, su derivada logarítmica en el semiplano de convergencia y
+la no anulación en $\Ree s\ge1$ una vez corregido el polo principal.
+
+En la \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Endgame/PrimeError.lean\#L66-L80}{transformada del error} el término constante se fija con el
+valor regular en uno. Esto permite retirar la singularidad antes de leer los
+residuos. En $0<\Ree s<1$ se restan las multiplicidades de los torcidos de las
+originales. Las propiedades analíticas de las funciones $L$ quedan como referencias.
+
+\paragraph{D02. El signo que necesita Landau (§\ref{subsec:guia-landau}).}
+La \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/Lib/Analytic/Landau/PolarLandau.lean\#L31-L36}{condición polar} incluye medibilidad, crecimiento y polos a lo
+sumo simples. Para $\beta>0$ se añaden $E(v)\le e^{(\beta-1)v}$ para todo $v$
+suficientemente grande y $\Ree r(u)\ge0$ para cada real $u>\beta$.
+
+La medida positiva y el argumento de Taylor del §\ref{subsec:guia-landau} dan la
+\href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/Lib/Analytic/Landau/PolarLandau.lean\#L84-L98}{anulación de los residuos} para $\Ree s>\beta$. Se usan los
+teoremas generales de integración y de prolongación analítica. La estimación en
+ventanas debe haberse convertido ya en una cota unilateral eventual mediante los
+§§\ref{subsec:guia-dos-escalas} y \ref{subsec:guia-cierre}. Una sucesión de puntos
+favorables dejaría sin controlar la densidad entre ellos.
+
+\paragraph{D03. La altura se fija primero (§\ref{subsec:guia-torcidos}).}
+Fijemos un posible cero $\rho$ con $1/2<\beta<\Ree\rho<1$ e
+$Y=\lvert\operatorname{Im}\rho\rvert$. Se usan la reciprocidad cuadrática, Poisson
+para la gaussiana, la estimación de tres rectas y la no anulación clásica en uno. Con
+el producto de Euler y esta última se deduce en el §\ref{subsec:guia-torcidos} que la
+suma de $(\log p)/p$ diverge en la clase reducida elegida.
+
+La \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/Lib/Analytic/QuadraticTwist/ZeroFreeTwist.lean\#L142-L155}{cota de densidad} con $0<9\eta<\beta-1/2$ permite la
+\href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/Lib/Analytic/QuadraticTwist/ZeroFreeTwist.lean\#L189-L201}{elección simultánea} de $d$ para todos los caracteres módulo
+$M$. La región $\Ree s\ge\beta$, $\lvert\operatorname{Im}s\rvert\le Y$, restringida a
+$\Ree s\le1$, contiene a $\rho$ y al segmento real $(\beta,1)$. En el segmento se
+obtiene el signo de D02. En $\rho$ basta que el numerador del residuo sea no nulo,
+pues se han eliminado todos los términos que se restan. El primo puede cambiar al
+variar $Y$.
+
+\clearpage
+
+\paragraph{D04. La uniformidad en el módulo (§\ref{subsec:guia-primos-ventanas}).}
+Fijemos una base entera $D>0$ divisible por cuatro y un exponente natural $A$. Se usa
+la estimación de Mellin para caracteres no principales, la no anulación en uno y la
+cota de Chebyshev para retirar las potencias de exponente mayor que uno.
+
+El \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/Lib/Analytic/Primes/AuxiliaryPrimes.lean\#L33-L46}{control de la derivada} lleva a la
+\href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/Lib/Analytic/Primes/AuxiliaryPrimes.lean\#L65-L89}{ventana de primos}. Desde un único umbral de $W$, para todo
+$k>1$ con $D^k\le W^A$ y todo $W\le U\le W^A$ hay un primo $p\equiv1\pmod{D^k}$ con
+$U\le\log p\le U+W$. La divergencia que bastó para D03 permitiría un primer primo
+demasiado grande.
+
+\paragraph{D05. De primos distintos a una norma (§\ref{subsec:guia-datos}).}
+Fijados los parámetros y $0<\varepsilon<1/100$, se usa D04 en ventanas disjuntas.
+Intervienen la descomposición de los primos que se escinden en $K$ y la finitud del
+grupo de clases de orden $h_K$.
+
+Entre $h_K+1$ pares de ideales conjugados dos primeros factores tienen la misma
+clase. El \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Data/DataExist.lean\#L38-L51}{producto cruzado} es principal y su norma es $g_0g_1$ con
+$g_0\ne g_1$. Para los lugares gruesos se usa una esfera numerosa de la caja de
+Behrend. El \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Data/DataExist.lean\#L16-L35}{control del orden} impide que dos exponentes admisibles
+se confundan al reducir. De ahí se obtiene $H\ge T/\log b$ para cada $x$
+suficientemente grande.
+
+\paragraph{D06. Qué depende de la escala (§\ref{subsec:guia-torre}).}
+Para $K=\mathbb Q(\sqrt{-d})$ y $E=K(\zeta_{N_1})$, los discriminantes de los dos
+cuerpos de partida son coprimos. Se usan las bases enteras cuadrática y ciclotómica,
+la fórmula de la diferente de una extensión monógena y la transitividad de la
+diferente.
+
+La \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Data/Different.lean\#L297-L306}{derivada del polinomio ciclotómico} genera la diferente
+relativa. Al pasar a la absoluta hay que incluir $\sqrt{-d}$. El recuento de lugares
+precede a la elección de las cotas de tamaño. Solo al tomar la
+\href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Seesaw/IndexTypes.lean\#L19-L33}{media geométrica} con los parámetros de D05 se concluye
+$x^{10}\le\operatorname{rd}_E\le x^{12}$.
+
+La dependencia entre estas elecciones explica el orden de la prueba. D03 fija $d$ a
+partir del cero propuesto. D04 y D05 permiten entonces recorrer todos los $x$ grandes
+para ese $d$. El umbral puede depender de él sin afectar a D02.
+
+En una lectura más detallada de D03 conviene detenerse en la
+\href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/Lib/Analytic/QuadraticTwist/ZeroFreeTwist.lean\#L89-L96}{media cuadrática de las series theta}. Para $T>0$, $t\ge
+T^{-1}$, $X\le T^2$ y coeficientes de módulo a lo sumo uno se usa la cota
+$C(j,\eta)T^2t^{-1-2\eta}$, con $j=0,1$. La independencia de $C$ respecto de los
+coeficientes permite aplicar la cota al carácter y a su conjugado.

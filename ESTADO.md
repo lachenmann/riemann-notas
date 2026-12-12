@@ -1,5 +1,17 @@
 # Estado del cuaderno
 
+## H9.69–72 — Revisión de las entradas especializadas, 12 de diciembre de 2026
+
+**Cobertura.** Los 20 grupos de deducciones directas se revisan en 28 entradas. El [§0.72](tex/capitulos/00-entradas-analisis.tex), pp. 203–204, distingue la elección del torcido a altura fija de la uniformidad de las ventanas. El [§0.73](tex/capitulos/00-entradas-columnas.tex), pp. 205–207, precisa para qué columnas y qué torcidos sirven las cotas y la estimación de los momentos.
+
+**Dependencias entre grupos.** El [§0.74](tex/capitulos/00-entradas-levantamientos.tex), pp. 208–210, explica cómo D13 usa la igualdad de dimensiones de D16 antes de probar que hay filas no nulas. Esa positividad interviene después en D17 y D18. El [§0.75](tex/capitulos/00-entradas-caracteres.tex), pp. 211–213, identifica las dos proyecciones de D19 y las condiciones simultáneas que impone D20.
+
+**Alcance.** Se cotejaron enunciados y aplicaciones en la revisión `72fead1`, sin volver a ejecutar Lean. Entre las entradas que merecen un desarrollo ulterior están las estimaciones de energía con restricciones, la comparación simple de trazas y el paso de longitudes de Selmer a denominadores. Sigue pendiente la realización uniforme de los certificados de la Nota 26 en su propio recorrido.
+
+**Control.** La edición de 522 páginas conserva la numeración de las 1468 etiquetas anteriores. Se verificaron los 2681 enlaces internos, las 38 referencias directas y la coincidencia de los 75 enlaces de los cuatro apartados con los del inventario. Esos 75 pasajes pertenecen a 60 archivos Lean.
+
+**Para continuar.** H9.73–76 abordará la auditoría transversal. Rastrear hasta los §§0.17–0.26 las escalas y ventanas, la identidad de las familias de columnas y filas, las dimensiones y normalizaciones de Gram y la compatibilidad de las potencias en la fórmula del producto. H9.77–80 queda para el cierre editorial provisional.
+
 ## H9.65–68 — Descensos y leyes de intercambio, 12 de diciembre de 2026
 
 **Inyectividad.** El [§0.68](tex/capitulos/00-descensos.tex), pp. 190–192, construye los descensos y comprueba la no anulación en la base. El [§0.69](tex/capitulos/00-cuadrado.tex), pp. 193–195, explica cómo la primera ley permite desplazar un descenso y deducir la inyectividad en ambas cuadrículas sin dividir por la constante de proporcionalidad.
@@ -10,7 +22,7 @@
 
 **Control.** La edición de 511 páginas incorpora 30 ecuaciones, conserva la numeración de las 1434 etiquetas anteriores y contiene 2614 enlaces internos con destino válido. Se comprobó la transformada en los 729 argumentos de un ejemplo sobre el cuerpo de tres elementos. También se ensayaron las sumas de Gauss, los signos, la cancelación de pesos y las cuentas de costes.
 
-**Para continuar.** H9.69–72 revisará las entradas especializadas que siguen citadas. Para cada una se identificarán las hipótesis, la conclusión utilizada, el punto de aplicación y la parte que queda remitida a la fuente.
+**Situación al término de H9.68.** Quedaba por revisar las hipótesis, las aplicaciones y el alcance de las entradas especializadas.
 
 ## H9.61–64 — Comparación de trazas de D16, 12 de diciembre de 2026
 

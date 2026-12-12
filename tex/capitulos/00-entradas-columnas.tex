@@ -1,0 +1,126 @@
+\subsection{Las hipótesis que permiten usar las mismas columnas}
+\label{subsec:guia-entradas-columnas}
+
+Una estimación para un conjunto generador permite escoger vectores cortos. Una
+condición de divisibilidad exige controlar las combinaciones que se formarán con
+ellos. Para ver dónde cambia el dominio de la afirmación, sigamos una columna desde
+el retículo inicial hasta la proyección en las filas.
+
+\paragraph{D07. Generar con vectores cortos (§\ref{subsec:guia-generadores}).}
+En el nivel de columnas los estabilizadores son triviales. Para cada clase se usa el
+teorema de Minkowski en el retículo correspondiente y su dual. El primo
+$N\equiv1\pmod4$ se escribe como suma de dos cuadrados para disponer de
+$\pi_N\overline{\pi_N}=N$.
+
+Las $f$ diferencias centrales pueden multiplicar por $4^f$ la norma al cuadrado. La
+\href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Columns/ChainValuation.lean\#L248-L257}{construcción de los generadores} reserva ese factor antes de
+aplicarlas. Se obtiene integridad en todos los lugares finitos y la cota $e^{\mathcal
+B}$ para todos los conjugados de los generadores. Multiplicar uno por enteros
+arbitrariamente grandes muestra por qué esa cota no puede pedirse a todo el módulo.
+
+\paragraph{D08. Un escalar antes de escoger el torcido (§\ref{subsec:guia-cadenas}).}
+En columnas ramificadas se usa la \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Seesaw/BesselGeneric.lean\#L54-L61}{transformación de Bessel} al
+nivel prescrito. La genericidad permite aplicar la \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Seesaw/DoubleLiftValue.lean\#L55-L62}{identidad
+del doble levantamiento} a dos flechas consecutivas. Quedan citados el cálculo de los
+términos constantes y la \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Seesaw/GoodDatumExists.lean\#L84-L91}{proyección de los vacíos
+trasladados}.
+
+Al reagrupar los pares y normalizar el corte finito, la
+\href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Seesaw/SeesawTheorem.lean\#L128-L145}{identidad de las cadenas} da un escalar $c_*\ne0$ que sirve
+para todo torcido $\vartheta$. Para cada uno existe un dato bueno $\Psi_\vartheta$
+tal que $\iota_\vartheta(\Pi(c_*\phi))=B_\mu^{\Psi_\vartheta}\phi$ para toda columna
+ramificada $\phi$. Si se eligiera de nuevo al cambiar $\phi$, las igualdades aisladas
+no identificarían las dos aplicaciones lineales.
+
+El escalar común permite formar las filas antes de comparar sus imágenes para
+distintos caracteres. La uniformidad que se pide al módulo local en el paso siguiente
+es aún mayor.
+
+\clearpage
+
+\paragraph{D09. Qué se acota en el infinito (§\ref{subsec:guia-infinito}).}
+Se trabaja con el carácter trivial. Para un automorfismo $\sigma$ de $\mathbb C$ se
+supone la cota puntual $e^B$ para el cuadrado de la norma de Weyl de $\sigma\phi$. Se
+citan la elección de representantes de tamaño controlado, la
+\href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Rows/MemberKernels.lean\#L42-L52}{estimación del jet escalar} para combinaciones admisibles de
+vacíos trasladados y la \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/Lib/Adelic/CuspForms/DeltaForms.lean\#L43-L52}{cota de Schur} para pesos compatibles con
+los rangos. Esta última asigna un exponente a cada valor singular según la longitud
+de la fila correspondiente.
+
+La \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Columns/LocalStatement.lean\#L198-L210}{estimación de la cadena} se aplica antes de sumar sobre
+clases. Al restringir al último subgrupo se usa el \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/Lib/GLn/Branching/Branching.lean\#L224-L230}{teorema de
+ramificación} de rango $n+1$ a rango $n$ para la matriz entera y se retiene la
+potencia de $N$ del determinante. El exponente resultante es
+$B+h_0+2\sum_{p\in\mathcal P}\gamma_p\log p+\mathcal B$. Se conserva el factor dos
+porque se estima una norma al cuadrado.
+
+\paragraph{D10. Qué se impone en un lugar finito (§\ref{subsec:guia-divisibilidad}).}
+Fijemos $p$, la inmersión $\iota$ y un entero $\beta_p<\gamma_p-E_p+1$. Fuera de
+$\mathcal P$ se toma $\gamma_p=0$. En $\mathcal P$ la
+\href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Curve/JetDivisibility.lean\#L58-L67}{divisibilidad de los jets} presupone integridad en el cono
+nulo hasta el grado requerido y cargas que cubran los acoplamientos indicados. Para
+corregir las colisiones se usa la \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Columns/LocalStatement.lean\#L47-L56}{transferencia de Hecke}. Para
+cada lugar marcado y cada paso, los coeficientes integrales de la transferencia
+sirven para todo el soporte del dato. La \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Columns/TwistedHeckeType.lean\#L141-L150}{cota de divisores
+elementales} se aplica a una imagen ampliada por un múltiplo del retículo. De este
+modo se acota el índice sin suponer inyectivo el operador de Hecke. En $p=N$
+interviene en cambio el \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Seesaw/NamesAtSplitLevel.lean\#L104-L107}{operador de Fourier del nivel}.
+
+El \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Columns/LocalStatement.lean\#L280-L301}{módulo de índice controlado} se elige antes de $\vartheta$
+y de $\Psi$. Su exponente de índice satisface $l\le CE_p$. Para toda columna del
+módulo que sea ramificada, $p^{-\beta_p}B_\mu^\Psi\phi$ es integral si $p$ es coprimo
+con la norma del nivel auxiliar y $\Psi$ es bueno para ese torcido. La condición de
+coprimalidad limita el uso posterior del resultado.
+
+Por ejemplo, si $\gamma_p-E_p=3$, se admite $\beta_p=3$ y se excluye $4$. Si la
+diferencia vale $3{,}2$, se admite $4$. En general el mayor entero permitido es
+$\lceil\gamma_p-E_p\rceil$. La desigualdad estricta evita ganar una unidad ficticia
+en el primer caso.
+
+\clearpage
+
+\paragraph{D11. El entero que precede a la proyección (§\ref{subsec:guia-proyeccion}).}
+Se usa la ley de transformación del núcleo theta para pasar la traslación a través de
+cada flecha. La integridad de los valores de los caracteres del grupo finito controla
+los coeficientes de $\lvert\mathcal G\rvert e_0$.
+
+Si $a\,\iota_\vartheta z$ es integral en el lugar considerado, también lo es
+\href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Rows/MonomialCoefficientVector.lean\#L43-L60}{la imagen de la traslación proyectada} con el mismo
+$a$ y el factor $|\mathcal G|$. Para el carácter trivial, el paso de la cota puntual
+a la suma de clases agrega $x^{99}$ al exponente. Quitar el orden del grupo exigiría
+volver a justificar la integridad.
+
+\paragraph{D12. Cambiar las coordenadas (§\ref{subsec:guia-coordenadas}).}
+Se recibe un \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/DiscreteSeries/BesselExistence.lean\#L19-L26}{sistema local de Bessel} del peso y grado
+prescritos. Sus matrices de cambio son inversas. La trivialidad de los
+estabilizadores permite evaluar libremente en los representantes.
+
+El \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Filling/ColumnCoords.lean\#L48-L53}{isomorfismo de columnas} conserva dimensiones de preimágenes.
+La unitariedad necesaria para los momentos procede de la invariancia de la medida en
+el espacio de formas. Al precomponer con las diferencias centrales de D07 se pierde a
+lo sumo $fC/(N-1)$ en la cota de dimensión.
+
+\paragraph{D13. Elegir la traslación después del subespacio (§\ref{subsec:guia-momentos}).}
+Se cita la convergencia absoluta para desplegar Petersson. Los grados de Green entran
+en el \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Trace/BadShare.lean\#L88-L96}{descarte de tipos}. Se requiere que cada coeficiente descartado
+en la identidad sea a lo sumo $b^{-8}/2$ en parte real. Se usa la
+\href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Filling/TopFloor.lean\#L384-L391}{cota local} al estimar la traza. La \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Filling/Moments.lean\#L186-L196}{energía
+exterior a Bessel} es a lo sumo $b^{-12}\lvert\bar S\rvert C$ al restringir una
+componente a la imagen reducida del subgrupo. En la \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Filling/Moments.lean\#L102-L113}{energía con
+restricciones}, fijar los vectores prescritos en $\Sigma$ aporta
+$b^{-6k\lvert\Sigma\rvert}$ frente a la escala principal.
+
+La \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Filling/RowDimension.lean\#L13-L23}{cota de masa} usa D16 en $j=m$. Se incluyen las formas buenas
+en todas las formas de nivel principal de $W_m$. Solo para estas últimas se
+multiplica el número de clases por la dimensión del peso. Con esas entradas, los
+\href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Filling/Moments.lean\#L298-L308}{momentos} dan, para cada $F$ de proporción $\varphi$, algún $s$ cuya
+preimagen tiene dimensión a lo sumo $C(1+\varphi+19b^{-4})/2$. Esta cuenta precede a
+la pérdida de D12. El §\ref{subsec:guia-suficiencia} puede volver a elegir $s$ cada
+vez que aumenta $F$.
+
+Dentro de D13, la estimación con restricciones merece una lectura aparte. Con
+$\Sigma$ vacío no se fija ningún vector, pero aún se exige que en algún lugar todos
+los menores indicados sean no nulos. Al fijar vectores en todos los lugares se
+levanta esa exigencia. El factor $b^{-6k\lvert\Sigma\rvert}$ compensa la suma sobre
+los lugares donde se anula un menor. Por eso el control del segundo momento global
+por sí solo no sustituye el resultado local.
