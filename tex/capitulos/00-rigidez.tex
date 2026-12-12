@@ -1,0 +1,168 @@
+\subsection{Qué determina la inercia en un lugar del nivel}
+\label{subsec:guia-rigidez}
+
+\fuente{Edición compacta de \texttt{grh-lean}, revisión \texttt{72fead1}.
+\href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/GaloisRep/LabelUniqueness.lean\#L18-L59}{\texttt{LabelUniqueness.lean}, líneas 18--59} y
+\href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Trace/LabelRigidity.lean\#L27-L53}{\texttt{LabelRigidity.lean}, líneas 27--53}.
+Desarrollamos la hipótesis de rigidez del §\ref{subsec:guia-inyectividad}.}
+
+Imaginemos dos formas que tienen los mismos valores propios de Hecke
+lejos del nivel. ¿Hasta dónde podemos distinguirlas en un lugar que
+se excluyó al tomar esos valores propios? La respuesta que necesitamos
+concierne a una clase precisa de polinomios y se obtiene por separado
+para cada espacio de partida.
+
+\paragraph{La afirmación local.}
+Sea $V$ uno de los espacios $Y_0,W_1,\ldots,W_m$. Fijemos un sistema
+$p$ para los operadores de Hecke en los lugares descompuestos exteriores
+al nivel y a sus conjugados. Sea $w$ un lugar elegido sobre $g_0$ o
+$g_1$, con cuerpo residual $k$ de $q$ elementos. Aquí $M=M_\omega$ es
+el exponente de los caracteres. Tenemos
+\href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Selmer/FitTwists.lean\#L150-L158}{$M^2\mid q-1$, $M<q-1$ y $9\mid q-1$}.
+
+Una etiqueta $c$ es un polinomio mónico sin factores repetidos, de
+grado $r$ y término constante no nulo. Es primitiva si es irreducible
+y una raíz genera $\mathbb F_{q^r}^{\,\times}$. Sea $e_{w,c}$ el
+idempotente correspondiente en el factor de $w$. Queremos probar
+\begin{equation}
+ S_V(p,w)=\{c\text{ primitiva}\mid e_{w,c}\mathcal P(V)_p\ne0\},
+ \qquad |S_V(p,w)|\le1 .
+ \label{eq:h61-rigida}
+\end{equation}
+Esta cota permite que la parte propia tenga dimensión grande. También
+permite que el conjunto sea vacío.
+
+\paragraph{Un mismo sistema después de levantar.}
+En $Y_0$ tomamos $L=\iota_1$, la cadena con torcido trivial. En $W_j$
+tomamos $L=U_{j,1}$. Ambas aplicaciones son inyectivas en todo el
+nivel principal y llevan a formas algebraicas sobre un grupo definido.
+Fijado $V$, todas las imágenes no nulas de $\mathcal P(V)_p$ comparten
+los mismos valores propios fuera del nivel. En efecto, si $u$ es uno de los lugares descompuestos permitidos,
+el \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Selmer/FitTwists.lean\#L136-L148}{polinomio de partida} es
+\begin{equation}
+ P_{p,u}(X)=\sum_{i=0}^{r}(-X)^i q_u^{i(i-1)/2}p(u,i),
+ \label{eq:h61-esferico}
+\end{equation}
+donde $p(u,0)=1$ para un sistema que aparece. En el
+\href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Exchange/CharacterLiftNorm.lean\#L134-L143}{paso auxiliar}, sean $\nu,\nu'$ los valores
+de Frobenius de los dos caracteres en los rangos $r,r+t$, con la
+\href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Rows/StackedDeterminants.lean\#L184-L188}{normalización del par}. El nuevo polinomio es
+\[
+ \left(\prod_{\ell=0}^{t-1}(1-q_u^\ell\nu X)\right)
+       P_{p,u}\bigl(q_u^t\nu X/\nu'\bigr).
+\]
+En la
+\href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Exchange/CharacterLiftNorm.lean\#L88-L101}{cadena} se itera esa regla. Ninguna elección
+depende del vector. Los dos destinos pueden tener rangos distintos.
+La comparación por inercia se hará siempre en uno solo de ellos.
+
+\clearpage
+\paragraph{El bloque que transporta la etiqueta.}
+Escribamos $n$ para el rango de llegada. En el lugar $w$ consideremos
+las matrices integrales invertibles $k_0$ que al reducirse preservan
+la bandera prescrita. Sus bloques diagonales tienen tamaños
+$r,t_1,\ldots,t_s$ y matrices $x,x_1,\ldots,x_s$. Para $y$ en el
+espacio de partida, la \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/Lib/GaloisRep/LocalGlobal/ParahoricTypeLabel.lean\#L15-L26}{ley local} es
+\begin{equation}
+ R_w(k_0)Ly=\psi(\det x)\prod_{\ell=1}^s\chi_\ell(\det x_\ell)
+                   \,L(\sigma_w(x)y).
+ \label{eq:h61-bloque}
+\end{equation}
+Aquí $\sigma_w$ es la acción residual de partida. Los caracteres
+$\psi,\chi_\ell$ tienen orden divisor de $M$ y los $\chi_\ell$ son
+distintos entre sí. En el \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Trace/LabelRigidity.lean\#L12-L23}{par auxiliar} hay un
+solo bloque adicional, de carácter trivial, y $\psi$ es el inverso
+del carácter local del par. En la \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Trace/LabelRigidity.lean\#L40-L53}{cadena} el
+primer carácter es trivial y la distinción de los demás se comprueba
+con las potencias de $\omega$.
+
+Fijemos el carácter fiel $T_0$ del modelo de Green en la clausura
+algebraica de $k$, restringido al grupo multiplicativo. A cada carácter
+$\eta$ de $k^\times$ le corresponde un elemento $x_\eta$ de $k^\times$
+en la parametrización del modelo. Esta correspondencia multiplicativa
+conserva los órdenes. Pongamos $a=x_\psi$, $b_\ell=x_{\chi_\ell}$.
+La etiqueta del primer bloque pasa a ser
+\begin{equation}
+ c_a(X)=a^r c(X/a).
+ \label{eq:h61-escala}
+\end{equation}
+En efecto, multiplicar el carácter de Green por $\psi\circ\det$
+\href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/Lib/LocalGL/Green/LabelIdempotents.lean\#L37-L47}{multiplica por $a$ las raíces}. El cambio
+es invertible.
+
+\paragraph{Por qué se conserva un generador.}
+Sea $\zeta$ una raíz primitiva y $N=q^r-1$. Escribamos
+$a=\zeta^u$. Como $N\mid Mu$ y $M^2\mid N$, se tiene $M\mid u$.
+Todo primo divisor de $N$ divide a $u$. Para los divisores de $M$
+acabamos de verlo y para los demás basta $N\mid Mu$. Luego
+$\gcd(1+u,N)=1$ y $a\zeta$ sigue siendo un generador. Esto explica la
+\href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Trace/BadShare.lean\#L32-L41}{condición del cuadrado} en el cambio de escala.
+
+Si $e_{w,c}y\ne0$, también $L(e_{w,c}y)\ne0$. Promediemos
+\eqref{eq:h61-bloque} sobre el parabólico residual contra el conjugado
+de $\Xi_{c_a}(x)\prod_\ell\chi_\ell(\det x_\ell)$, donde $\Xi$
+denota el carácter de Green. Por la ley de giro, los caracteres de
+determinante se cancelan. Todas las fibras sobre $x$ tienen igual
+cardinal, de modo que queda
+\[
+ \frac1{|\operatorname{GL}_r(k)|}\sum_x
+      \overline{\Xi_c(x)}L(\sigma_w(x)y)
+      =\frac{L(e_{w,c}y)}{\Xi_c(1)}\ne0 .
+\]
+Si la componente inducida se anulara, la
+\href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/Lib/LocalGL/Shintani/ShintaniLifting.lean\#L20-L27}{reciprocidad de Frobenius} obligaría a que este
+promedio se anulara en cada trasladado, incluido el original.
+Las demás hipótesis del \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/Lib/GaloisRep/LocalGlobal/ParahoricTypeLabel.lean\#L28-L56}{paso del tipo a la etiqueta}
+se cumplen. Los $b_\ell$ son distintos y
+ninguno es raíz de $c_a$, irreducible de grado $r>1$.
+
+\clearpage
+\paragraph{Dos usos de la compatibilidad.}
+Para reconocer el tipo basta que $c_a\prod_\ell(X-b_\ell)$ sea
+separable. Al pasar a la inercia hay que restituir los tamaños de
+los bloques. El polinomio residual de grado $n$ es
+\begin{equation}
+ P_c(X)=c_a(X)\prod_{\ell=1}^s(X-b_\ell)^{t_\ell},
+ \qquad n=r+\sum_\ell t_\ell .
+ \label{eq:h61-ampliada}
+\end{equation}
+Por ejemplo, el bloque trivial del par auxiliar aporta $(X-1)^t$.
+Suprimir la multiplicidad cambiaría el grado del polinomio.
+
+Elegimos el primo $2$, distinto de la característica de $k$. La
+\href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/Lib/GaloisRep/Main/SphericalAllRanks.lean\#L11-L18}{existencia de una representación asociada}
+proporciona $\rho$ para el sistema levantado. La condición de estar
+asociada se refiere a los polinomios fuera del nivel. Por ello la
+misma $\rho$ sirve para los dos vectores que se quieran comparar.
+Sobre $w$ fijamos un lugar y un elemento $\tau$ de la inercia con
+\href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/Lib/GaloisRep/LocalGlobal/TameExponent.lean\#L57-L63}{exponente moderado uno} para $r!$. Este factorial
+permite leer simultáneamente las raíces de todos los grados hasta $r$.
+
+Sea $\iota_2$ la identificación con la clausura algebraica de
+$\Q_2$ y pongamos $u(\alpha)=\iota_2(T_0(\alpha))$. Para $A=\rho(\tau)$,
+la \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/Lib/GaloisRep/LocalGlobal/LabelCompatibility.lean\#L19-L31}{compatibilidad local y global} da
+\begin{equation}
+ Q_c(X)=\prod_{\alpha:\,P_c(\alpha)=0}(X-u(\alpha)),\qquad
+ Q_c(A)=0,\qquad \det A=\prod_{\alpha:\,P_c(\alpha)=0}u(\alpha).
+ \label{eq:h61-inercia}
+\end{equation}
+Los productos cuentan multiplicidades. El anulador restringe los valores
+propios, pero por sí solo deja indeterminadas sus multiplicidades.
+Por ejemplo, $(X-1)(X-2)$ anula tanto a $I_2$ como a
+$\operatorname{diag}(1,2)$.
+
+\paragraph{La contradicción.}
+Si dos etiquetas primitivas distintas aparecieran, los dos primeros
+factores irreducibles de \eqref{eq:h61-ampliada}, uno por etiqueta,
+serían coprimos. La inyectividad de $u$ obliga a cada valor propio de
+$A$ a proceder de los factores lineales adicionales. Así
+$(\det A)^M=1$, incluso si $A$ no es diagonalizable. En cambio, con
+$\xi=a\zeta$, la segunda igualdad sobre $A$ da
+\begin{equation}
+ (\det A)^M=u\bigl(\xi^{(q^r-1)/(q-1)}\bigr)^M\ne1 .
+ \label{eq:h61-norma}
+\end{equation}
+En efecto, el \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Trace/BadShare.lean\#L43-L51}{producto de los conjugados} tiene
+orden $q-1>M$. Queda probada \eqref{eq:h61-rigida}. Al pasar de
+$V$ a $V'$ el conjunto prohibido para ambos tendrá a lo sumo dos
+elementos. Veremos por qué se dispone de tres candidatos.

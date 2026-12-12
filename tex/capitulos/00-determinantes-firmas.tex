@@ -1,0 +1,155 @@
+\subsection{Dimensiones, sistemas propios y determinantes entre firmas}
+\label{subsec:guia-determinantes-firmas}
+
+\fuente{Edición compacta de \texttt{grh-lean}, revisión \texttt{72fead1}.
+\href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Trace/GoodFormTransfer.lean\#L91-L118}{\texttt{GoodFormTransfer.lean}, líneas 91--118}.
+Seguimos las aplicaciones a D13, D17 y D20 de la igualdad de trazas de D16.}
+
+En la comparación de los levantamientos necesitamos saber cuántas
+filas hay, qué sistemas de Hecke se deben considerar y qué determinante
+corresponde a un operador común. Conviene separar las tres preguntas.
+La primera se responde con un único operador. Las otras dos exigen
+poder variar el argumento de \eqref{eq:h63-igualdad}.
+
+\paragraph{Contar las filas.}
+Para $T=1$ cada elemento de una base ortonormal contribuye uno.
+Como las \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Trace/GoodIdempotent.lean\#L103-L121}{filas} son las formas buenas en
+$Y_0$, obtenemos
+\begin{equation}
+ D=\dim\mathcal B(Y_0)=\dim\mathcal B(W_j)
+ \qquad(1\le j\le m).
+ \label{eq:h64-rango}
+\end{equation}
+Esta es \eqref{eq:d16-dimension}. En $j=m$ se puede contar en el
+grupo definido. El \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Filling/RowDimension.lean\#L13-L25}{argumento de masa} reemplaza
+$\dim\mathcal B(W_m)$ por la cota superior $\dim\mathcal P(W_m)$.
+El sentido de esta desigualdad importa en \eqref{eq:d13-masa}.
+Se ha transferido la dimensión del subespacio que interesa antes
+de ampliarlo.
+
+\paragraph{Contar dentro de un sistema.}
+Conservemos la unión $F$ de los sistemas de ambos espacios principales.
+Si $p\in F$, el proyector \eqref{eq:h63-proyector} preserva las formas
+buenas, y en ellas su imagen es exactamente
+$\mathcal B(V)\cap\mathcal P(V)_p$. En efecto, todo vector de la
+intersección es fijo y la descomposición en partes propias muestra que
+la imagen está contenida en ella. Así
+\begin{equation}
+ \dim\bigl(\mathcal B(V)\cap\mathcal P(V)_p\bigr)
+ =\operatorname{tr}_{\mathcal B(V)}\pi_p
+ =\dim\bigl(\mathcal B(V')\cap\mathcal P(V')_p\bigr).
+ \label{eq:h64-multiplicidad}
+\end{equation}
+Para $p\notin F$ ambas dimensiones son cero. Es una consecuencia
+directa de la igualdad de trazas. La aplicación a los denominadores
+utiliza solo la equivalencia entre las dos anulaciones. Por ejemplo, un sistema que contribuya tres
+dimensiones en un lado contribuye tres también en el otro, sin que
+se elija una correspondencia entre los vectores.
+
+Para ver la importancia de proyectar, supongamos que solo hay dos
+sistemas, con valores $2$ y $5$ para $H$. El proyector del primero
+es $(5I-H)/3$. Si $D=4$ y la traza de $H$ en las formas buenas
+es $11$, la multiplicidad buscada es $(20-11)/3=3$. El dato $D=4$
+por sí solo admitiría cualquiera de las cinco distribuciones posibles.
+
+\clearpage
+\paragraph{Por qué las potencias bastan.}
+Dos matrices de igual tamaño e igual traza pueden tener determinantes
+distintos. Por ejemplo, $\operatorname{diag}(1,3)$ y $2I_2$ tienen
+traza cuatro, pero las trazas de sus cuadrados son diez y ocho.
+El segundo dato permite recuperar los determinantes tres y cuatro,
+pues en dimensión dos
+\[
+ \det A=\tfrac12\bigl((\operatorname{tr}A)^2-\operatorname{tr}(A^2)\bigr).
+\]
+En dimensión $D$ usaremos la misma idea con $D$ potencias.
+
+Sea $A_V$ la restricción de $T$ a $\mathcal B(V)$. La
+\href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Selmer/FitTwists.lean\#L175-L179}{acción sobre las formas buenas} conserva productos.
+Por ello el operador común $T^k$ actúa como $A_V^k$ y como
+$A_{V'}^k$ respectivamente. Si $\lambda_i$ son los valores propios
+de $A_V$ con multiplicidad algebraica, la triangularización sobre
+$\C$ permite escribir, para $f_V(z)=\det(I-zA_V)$,
+\begin{equation}
+ \frac{f'_V(z)}{f_V(z)}
+ =-\sum_{i=1}^D\frac{\lambda_i}{1-z\lambda_i}
+ =-\sum_{k\ge1}\operatorname{tr}(A_V^k)z^{k-1}.
+ \label{eq:h64-log}
+\end{equation}
+La división tiene sentido en series formales porque $f_V(0)=1$.
+Al multiplicar por $f_V$ e igualar los coeficientes de $z^{i-1}$
+obtenemos la recurrencia \eqref{eq:d16-newton}. Partiendo del mismo
+término constante, las trazas comunes hasta $k=D$ determinan los
+mismos coeficientes hasta el grado $D$. De ahí
+\begin{equation}
+ \det(XI-A_V)=X^D f_V(X^{-1})=\det(XI-A_{V'}),\qquad
+ \det A_V=\det A_{V'} .
+ \label{eq:h64-det}
+\end{equation}
+Fijar antes la dimensión evita perder la multiplicidad del valor
+propio cero. Si $D=0$ los productos vacíos dan uno.
+
+\paragraph{La prueba de ausencia que utiliza el código.}
+Para comprobar la \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Trace/GoodFormTransfer.lean\#L100-L110}{transferencia de un sistema}
+basta interpolar en los sistemas de $V'$ y añadir $p$ a la lista. Si
+$p$ está ausente de las formas buenas de $V'$, allí $1-\pi_p$ actúa
+por la identidad. Su determinante vale uno. Por \eqref{eq:h64-det}
+también vale uno en $\mathcal B(V)$. Un vector de la parte $p$ en
+este último espacio pertenecería al núcleo de $1-\pi_p$, luego sería
+cero. Esta prueba explica la elección del complemento del proyector.
+
+\clearpage
+\paragraph{Una lista para todos los pasos.}
+Apliquemos lo anterior a $V=W_j$ y $V'=W_m$. Por contraposición,
+todo sistema de una forma buena no nula en $W_j$ figura en la lista
+finita de $W_m$. Así, al \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Selmer/FitTwistsExist.lean\#L55-L62}{elegir las filas para
+los torcidos} del §\ref{subsec:guia-familia}, basta preparar una fila
+para cada par formado por un paso $j$ y un sistema de esa lista.
+Persiste el índice $j$, porque los datos del levantamiento cambian
+con él. La transferencia ha uniformado la lista de sistemas.
+
+\paragraph{La comparación que exige el volumen.}
+Volvamos a $V=Y_0$ y $V'=W_j$. Fijemos $\vartheta$ admisible,
+$i=j-1$ y $\xi=\vartheta^j$. Por \eqref{eq:d17-comun} hay un
+\href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Trace/GoodFormTransfer.lean\#L24-L47}{elemento común} $p_i$ para las dos series
+de Rallis. Denotemos por $P_i$ y $P'_i$ sus acciones respectivas
+sobre las formas buenas y por $S_i=C_iP_i$ el operador que interviene
+en la cadena. Para $u=u_{j,\xi}$ la segunda identidad de
+\eqref{eq:d17-comun} da
+\begin{equation}
+ u^*u=A_j\delta P'_i,\qquad
+ \lambda_j(\xi)=|A_j\delta|^D\,|\det P'_i| .
+ \label{eq:h64-gram}
+\end{equation}
+Hemos tomado el valor absoluto porque el determinante de Gram es
+positivo y los factores se escriben en $\C$. Como $A_j\ne0$ y
+$\delta>0$, podemos sustituir \eqref{eq:h64-det} en esta igualdad y
+obtener
+\begin{equation}
+ |\det S_i|
+   =\left|\frac{C_i}{A_{i+1}\delta}\right|^D
+                  \lambda_{i+1}(\vartheta^{i+1}).
+ \label{eq:h64-factor}
+\end{equation}
+La mera coincidencia de dimensiones no daría esta identidad.
+Se usó que las dos acciones proceden de un mismo $p_i$, aun cuando
+su construcción haya pasado por un límite de sumas.
+
+\paragraph{La cancelación final.}
+La multiplicatividad del determinante en el producto ordenado de
+\eqref{eq:d17-triangulo} introduce $\delta^{-mD}$, pues $\delta$
+es común a los $m$ pasos. El índice de \eqref{eq:d17-indice}
+introduce $\delta^{mD}$. Los pesos se cancelan como se vio en el
+§\ref{subsec:guia-volumen-cadena}. Queda el
+\href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Rows/RowVolume.lean\#L42-L58}{producto de Gram}
+\begin{equation}
+ Z(\vartheta)=
+ \left|\kappa d c_0 q_\vartheta^a
+             \prod_{i=0}^{m-1}\frac{C_i}{A_{i+1}}\right|^D
+      \prod_{j=1}^m\lambda_j(\vartheta^j).
+ \label{eq:h64-volumen}
+\end{equation}
+Recuperamos \eqref{eq:d17-producto} con el exponente de
+\eqref{eq:h60-exponente}. Queda por examinar en el triángulo la
+construcción de los descensos y el coste de los intercambios que
+originan $\kappa$.

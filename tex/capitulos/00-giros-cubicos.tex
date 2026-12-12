@@ -1,0 +1,110 @@
+\subsection{Tres giros para evitar dos etiquetas}
+\label{subsec:guia-giros-cubicos}
+
+\fuente{Edición compacta de \texttt{grh-lean}, revisión \texttt{72fead1}.
+\href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Trace/BadShare.lean\#L59-L86}{\texttt{BadShare.lean}, líneas 59--86}.
+Reconstruimos \texttt{exists\_labelIdem\_eq\_off\_irreducible}.}
+
+Fijemos $p,w$ y dos espacios $V,V'$ como antes. Para eliminar de
+ambos una contribución al calcular la traza, podríamos buscar cualquier
+etiqueta ausente de los dos. Hay una dificultad. La modificación
+también debe dejar intactos ciertos coeficientes del álgebra de grupo.
+Veremos cómo imponer las dos condiciones a la vez.
+
+\paragraph{Tres polinomios primitivos.}
+Pongamos $G_w=\operatorname{GL}_r(k)$, $N=q^r-1$. Recordemos que
+$r=3^{d+1}$ con $d\ge0$ y $9\mid q-1$. Hay tres raíces cúbicas de
+la unidad en $k$. Para $c$ primitiva consideremos
+\begin{equation}
+ \mathcal O_3(c)=\{c_z(X)=z^r c(X/z)\mid z^3=1\}.
+ \label{eq:h62-orbita}
+\end{equation}
+El argumento de \eqref{eq:h61-escala} con exponente $3$ prueba que
+las tres elecciones conservan la primitividad. Falta excluir que dos
+de ellas den el mismo polinomio.
+
+Sea $\zeta$ una raíz de $c$. Si $c_z=c_{z'}$, dos raíces de un mismo
+irreducible se relacionan por Frobenius. Para algún $0\le i<r$,
+\begin{equation}
+ z'\zeta=(z\zeta)^{q^i}=z\zeta^{q^i},
+ \qquad N\mid 3(q^i-1).
+ \label{eq:h62-frobenius}
+\end{equation}
+Para $0<i<r$ esto es imposible, pues $3(q^{r-1}-1)<q^r-1$.
+Luego $i=0$ y $z=z'$. Esta prueba elemental basta para el
+\href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/Lib/LocalGL/Green/LabelIdempotents.lean\#L24-L35}{caso cúbico del lema de Frobenius}.
+
+Por \eqref{eq:h61-rigida} podemos elegir, para cada $c$ primitiva,
+\begin{equation}
+ Q_{p,w}(c)\in\mathcal O_3(c)\setminus
+       \bigl(S_V(p,w)\cup S_{V'}(p,w)\bigr).
+ \label{eq:h62-eleccion}
+\end{equation}
+Conservamos $Q_{p,w}(c)=c$ para las demás etiquetas.
+La elección depende del sistema y del lugar. Una vez fijada, se usa
+en los dos espacios. Nada asegura que etiquetas iniciales distintas
+tengan imágenes distintas.
+
+\paragraph{Un ejemplo en grado tres.}
+Sobre $\mathbb F_{19}$, el polinomio $c=X^3+X+4$ no tiene raíz en
+el cuerpo base. En el cociente por $c$, escribamos $\zeta$ para la
+clase de $X$. Como $6858=2\cdot3^3\cdot127$, basta comprobar
+\[
+ \zeta^{3429}=-1,\qquad \zeta^{2286}=11,\qquad
+ \zeta^{54}=2\zeta^2+14\zeta+13 .
+\]
+Ninguna potencia es uno. Se obtienen reduciendo con
+$\zeta^3=-\zeta-4$. Así $\zeta$ tiene orden $6858$.
+
+\clearpage
+Para $z=1,7,11$ resultan, respectivamente,
+\begin{equation}
+ X^3+X+4,\qquad X^3+11X+4,\qquad X^3+7X+4 .
+ \label{eq:h62-ejemplo}
+\end{equation}
+Si los dos primeros aparecen uno en cada espacio, queda el tercero.
+Los tres tienen norma de la raíz igual a $-4=15$ en el cuerpo base.
+Así se ve también por qué el determinante usado en la prueba de
+rigidez, tomado aisladamente, no distingue las tres etiquetas.
+
+\paragraph{Qué ve una matriz de polinomio reducible.}
+Escribamos $\Xi_c$ para el carácter de Green. Si $\chi_z$ corresponde
+a $z$, entonces $\chi_z^3=1$ y
+\href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/Lib/LocalGL/Green/LabelIdempotents.lean\#L37-L47}{$\Xi_{c_z}(g)=\Xi_c(g)\chi_z(\det g)$}.
+En particular los grados son iguales. Para el coeficiente de $g$ en el
+\href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/Lib/LocalGL/Green/FrobeniusOrbits.lean\#L59-L63}{idempotente local} esto da
+\begin{equation}
+ [g]e_c=\frac{\Xi_c(1)}{|G_w|}\overline{\Xi_c(g)},\qquad
+ [g]e_{c_z}=\overline{\chi_z(\det g)}\,[g]e_c .
+ \label{eq:h62-coef}
+\end{equation}
+Supongamos reducible el polinomio característico de $g$. Si
+$\Xi_c(g)=0$, ambos coeficientes se anulan. En caso contrario, el
+\href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/Lib/LocalGL/Green/CuspidalSupport.lean\#L23-L32}{soporte de un carácter cuspidal} obliga a que
+$\operatorname{charpoly}(g)=P^b$ para un único irreducible mónico $P$.
+Aquí se usa que $c$ es irreducible. Como $b>1$ divide a $r$, es
+múltiplo de tres. La comparación de términos constantes da
+\[
+ \det g=\bigl((-1)^{\deg P}P(0)\bigr)^b\in(k^\times)^3 .
+\]
+El carácter toma valor uno en ese determinante. Para las etiquetas
+que dejamos intactas la igualdad es inmediata. Obtenemos en todos
+los casos
+\begin{equation}
+ \operatorname{charpoly}(g)\ \text{reducible}
+ \quad\Longrightarrow\quad [g]e_c=[g]e_{Q_{p,w}(c)} .
+ \label{eq:h62-fuera}
+\end{equation}
+
+\paragraph{El papel del rango.}
+En grado tres, los únicos polinomios reducibles que pueden contribuir
+son cubos de factores lineales. En grado nueve se admiten también
+cubos de irreducibles de grado tres. En cambio, en grado seis el
+cuadrado de un cúbico tendría exponente dos. La sola divisibilidad
+del rango por tres dejaría abierta esa posibilidad. La potencia pura
+de tres asegura el paso de potencia propia a cubo.
+
+Hemos satisfecho a la vez una condición sobre vectores, la ausencia
+en \eqref{eq:h62-eleccion}, y otra sobre matrices, la coincidencia de
+coeficientes en \eqref{eq:h62-fuera}. Cada una tendrá un uso distinto
+en la comparación de trazas.

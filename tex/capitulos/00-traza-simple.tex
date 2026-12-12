@@ -1,0 +1,206 @@
+\subsection{Cómo se prepara la comparación simple de trazas}
+\label{subsec:guia-traza-simple}
+
+\fuente{Edición compacta de \texttt{grh-lean}, revisión \texttt{72fead1}.
+\href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Trace/GoodFormTransfer.lean\#L51-L89}{\texttt{GoodFormTransfer.lean}, líneas 51--89} y
+\href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/Lib/LocalGL/TraceFormula/TraceComparison.lean\#L188-L199}{\texttt{TraceComparison.lean}, líneas 188--199}.
+Reconstruimos \texttt{trace\_heckeOnGood\_eq} y examinamos la comparación
+que utiliza.}
+
+La identidad del grupo tiene polinomio característico $(X-1)^r$
+en todos los lugares. Por ello, aun para obtener una dimensión,
+no podemos aplicar directamente a la identidad el teorema que exige
+irreducibilidad en algún lugar finito. Vamos a cambiar la expresión
+cuya traza calculamos sin cambiar su acción sobre las formas.
+
+\paragraph{El proyector de las formas buenas.}
+Sea $\mathcal G=\prod_w\operatorname{GL}_r(k_w)$, donde $w$ recorre los
+lugares elegidos de las dos familias. En cada familia se exige al
+menos una etiqueta primitiva y en cada lugar una etiqueta sin raíces
+en $\{x\in k_w^\times\mid x^M=1\}$. Llamemos $\mathcal C$ al conjunto
+de \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Seesaw/IndexTypes.lean\#L306-L314}{tuplas buenas}. En $\C[\mathcal G]$ pongamos
+\begin{equation}
+ e_0=\sum_{c\in\mathcal C}\bigotimes_w e_{c_w},\qquad
+ E'_p=\sum_{c\in\mathcal C}\bigotimes_w e_{Q_{p,w}(c_w)},\qquad
+ B_p=e_0-E'_p .
+ \label{eq:h63-resta}
+\end{equation}
+Los factores se entienden en su lugar respectivo. El elemento $e_0$
+es un \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Trace/GoodIdempotent.lean\#L164-L166}{idempotente central autoadjunto} y
+su imagen en $\mathcal P(V)$ es el espacio $\mathcal B(V)$ de las
+formas buenas. En $E'_p$ se suma sobre las tuplas originales, incluso
+cuando varias dan el mismo producto nuevo. No necesitamos que $E'_p$
+sea idempotente.
+
+Cada sumando modificado tiene un factor que anula toda la parte $p$
+por \eqref{eq:h62-eleccion}. Basta tomar un lugar primitivo sobre
+$g_0$. Los factores de lugares distintos conmutan, de modo que podemos
+aplicar primero ese factor. Por otra parte, el coeficiente de una
+tupla de matrices en un tensor es el producto de los coeficientes
+locales. Si todos sus polinomios característicos son reducibles,
+\eqref{eq:h62-fuera} da igualdad producto a producto. Así
+\begin{equation}
+ B_p|_{\mathcal P(V)_p}=e_0|_{\mathcal P(V)_p},\qquad
+ [g]B_p\ne0\ \Longrightarrow\
+     \exists w\quad \operatorname{charpoly}(g_w)\ \text{irreducible}.
+ \label{eq:h63-soporte}
+\end{equation}
+La primera igualdad vale también para $V'$. La segunda se refiere al
+propio elemento del álgebra de grupo y permite elegir el lugar después
+de conocer $g$.
+
+\clearpage
+\paragraph{Un proyector para las dos firmas.}
+Sea $F$ la unión de los sistemas que aparecen en los dos espacios
+de nivel principal. La \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Selmer/FitTwists.lean\#L185-L195}{descomposición simultánea}
+y la dimensión finita garantizan que $F$ es finito. Para $p\in F$ y
+cada $d\ne p$ de $F$, escojamos un índice $x_d$ para el cual
+$p(x_d)\ne d(x_d)$. Con $H_x$ el correspondiente operador esférico,
+el \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Selmer/FitTwists.lean\#L160-L166}{polinomio de interpolación} es
+\begin{equation}
+ \pi_p=\prod_{d\in F\setminus\{p\}}
+ \frac{H_{x_d}-d(x_d)1}{p(x_d)-d(x_d)} .
+ \label{eq:h63-proyector}
+\end{equation}
+Actúa por uno en la parte $p$ y por cero en cada otra parte. La
+\href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Selmer/FitTwists.lean\#L168-L184}{acción residual conserva cada parte} porque conmuta
+con los operadores exteriores al nivel. Sobre un vector de la parte
+$d$, solo sobrevive entonces el sumando de índice $d$ en
+$\sum_p\pi_p B_p$. Por \eqref{eq:h63-soporte} la suma actúa como $e_0$.
+
+Sea $T$ un elemento del \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Selmer/FitTwists.lean\#L119-L133}{álgebra común de Hecke}.
+En la descomposición por imagen y núcleo de $e_0$, el operador $Te_0$
+actúa por $T$ en la imagen y por cero en el núcleo. Esto prueba
+\eqref{eq:d16-traza} y permite desarrollar su segundo miembro.
+Representemos $T\pi_p$ por una combinación finita
+$\sum_a b_{p,a}R(a)$ de traslaciones triviales en los lugares elegidos.
+Sea $\widetilde g$ un levantamiento de $g$ soportado en esos lugares
+y $K$ el nivel principal. Si $(u_i)$ es una base ortonormal de
+$\mathcal P(V)$, escribamos
+\begin{equation}
+ \mathcal T_V(b)=\sum_i\langle u_i,R_V(b)u_i\rangle,\qquad
+ \operatorname{tr}_{\mathcal B(V)} T
+ =\sum_{p,a,g} b_{p,a}[g]B_p\,\mathcal T_V(a\widetilde g).
+ \label{eq:h63-desarrollo}
+\end{equation}
+Los índices recorren los soportes finitos y se emplean las mismas
+traslaciones en ambas firmas. Que $T$ preserve cada parte propia
+por separado no se requiere. La selección ya se hizo antes de
+aplicar $T$.
+
+Una traslación aislada puede sacar al vector del nivel. El producto
+interno con $u_i$ equivale a proyectar de vuelta antes de tomar la
+diagonal. Por eso la fórmula tiene sentido término a término.
+
+\paragraph{Toda la clase lateral.}
+Para $b=a\widetilde g$ que contribuye, elijamos $w$ como en
+\eqref{eq:h63-soporte}. Para todo $k_0\in K$, la matriz de $bk_0$
+en $w$ es integral invertible y se reduce a $g_w$. Una factorización
+de su polinomio mónico en el cuerpo local daría, por el lema de Gauss,
+factores mónicos integrales de los mismos grados. Su reducción
+contradiría la irreducibilidad. El mismo lugar sirve para
+\href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Trace/GoodFormTransfer.lean\#L78-L89}{todos los puntos de $bK$}.
+
+\clearpage
+\paragraph{Qué se compara en el grupo unitario.}
+El teorema \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/Lib/LocalGL/TraceFormula/TraceComparison.lean\#L188-L199}{\texttt{Space.exists\_trace\_eq}}
+da un valor de $\mathcal T_V(b)$ independiente de la firma y del
+espacio hermitiano con los datos prescritos. Usa el mismo parámetro
+y nivel, $E$ de tipo CM con $\mu_{5040}\subset E$, un número par de
+lugares infinitos y, para el orden $B$ del núcleo cuspidal y la
+separación $H$ del parámetro, las cotas
+\begin{equation}
+ B=h_2=r^8\ge16[E:\Q](r+1)^3,\qquad
+ H=h=2h_2\ge500r^3+10r^5 .
+ \label{eq:h63-umbrales}
+\end{equation}
+La \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Trace/GoodIdempotent.lean\#L145-L159}{separación para ambas firmas} da los
+núcleos requeridos y la dimensión finita. La condición finita sobre la
+clase lateral es precisamente la comprobada en la página anterior.
+
+\paragraph{Dónde desaparece la firma.}
+Conviene abrir la demostración de la comparación para distinguir dos
+cancelaciones. El \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/Lib/LocalGL/TraceFormula/TraceComparison.lean\#L214-L244}{núcleo reproductor}
+expresa $\operatorname{vol}(K)\mathcal T_V(b)$ mediante la integral
+de la suma sobre puntos racionales $\gamma$ de
+\[
+ e_\infty((x^{-1}\gamma x)_\infty)
+                  \mathbf 1_{bK}((x^{-1}\gamma x)_f).
+\]
+El \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/Lib/LocalGL/TraceFormula/TraceComparison.lean\#L80-L98}{despliegue absolutamente convergente} agrupa
+las integrales por clases, con el centralizador de $\gamma$ en el
+cociente. La condición finita implica irreducibilidad sobre $E$.
+El \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/Lib/LocalGL/TraceFormula/TraceComparison.lean\#L126-L141}{principio de Selberg} deja, para una
+integral no nula, valores propios de módulo uno en el infinito. Son
+distintos por separabilidad.
+
+En un lugar infinito de firma $(u,v)$, $u+v=r$, llamemos
+$I_{u,v}(z_\sigma)$ a la integral del núcleo local sobre conjugados
+de la diagonal cuyos valores propios se ordenan por $\sigma$. La
+\href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/Lib/DiscreteSeries/Character/FormalDegree.lean\#L258-L268}{fórmula orbital de Harish-Chandra} da
+\begin{equation}
+ (-1)^{uv}\sum_{\sigma\in\mathfrak S_r} I_{u,v}(z_\sigma)
+               =u!\,v!\,\overline{\chi_{\rm comp}(z)} .
+ \label{eq:h63-orbital}
+\end{equation}
+El carácter compacto depende del parámetro común. Para asignar los
+signos, el \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/Lib/LocalGL/TraceFormula/ChangingSigns.lean\#L101-L109}{cambio de clases} conserva el
+factor finito al transportar también el centralizador. El producto de
+los signos requeridos es uno porque la firma se repite en un número
+par de lugares. Cada asignación se cuenta $u!v!$ veces al permutar
+entre sí las posiciones de igual signo. Esta
+\href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/Lib/LocalGL/TraceFormula/TraceComparison.lean\#L263-L283}{multiplicidad} cancela el factorial de
+\eqref{eq:h63-orbital}. El producto de los signos $(-1)^{uv}$ vale
+uno. Queda la misma suma para ambas firmas.
+
+\clearpage
+\paragraph{Un recuento de las multiplicidades.}
+En rango tres y firma $(2,1)$ hay tres elecciones para el valor
+propio que se coloca en la posición negativa. Fijada esa elección,
+quedan dos órdenes para los otros dos valores. Si en cambio la
+firma es $(3,0)$, hay una asignación y seis órdenes. En ambos casos
+la división por el número de órdenes de una misma asignación deja
+una contribución por asignación. En general, si $\varepsilon$ es la
+lista de signos y $\eta$ una reordenación suya,
+\[
+ \#\{\sigma:\varepsilon\circ\sigma=\eta\}
+  =|\operatorname{Stab}(\varepsilon)|=u!\,v!.
+\]
+En efecto, fijada una solución, las demás se obtienen multiplicando
+por una permutación que conserva los dos conjuntos de posiciones.
+Para una familia de ordenaciones en los lugares infinitos se toma el
+producto de estos cardinales.
+
+En la prueba, la posibilidad de comparar las asignaciones descansa en
+un hecho aritmético. Una clase contiene una matriz racional $y$ y un
+marco finito $x_f$ considerado módulo el grupo unitario. Al cambiar
+los signos, el \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/Lib/LocalGL/TraceFormula/TraceComparison.lean\#L245-L262}{transporte del marco} reemplaza
+$x_f$ por $Ux_f$ manteniendo $y$. La matriz $U$ conmuta con el
+centralizador racional de $y$, y en particular con $y$. Por tanto,
+para todo $z$ en ese centralizador,
+\begin{equation}
+ (Ux_f)^{-1}z(Ux_f)=x_f^{-1}zx_f .
+ \label{eq:h63-marco}
+\end{equation}
+Se ha sobreentendido la inclusión en los adeles finitos. Esto explica
+por qué se conserva tanto la matriz probada por la indicadora como el
+grupo por el que se integra. La existencia del cambio de clases con
+la condición de signos, el despliegue, la anulación fuera del conjunto
+elíptico y la fórmula orbital se reciben aquí de los resultados citados.
+
+\paragraph{Regreso a las formas buenas.}
+Podemos ahora sustituir $\mathcal T_V(a\widetilde g)$ por
+$\mathcal T_{V'}(a\widetilde g)$ en cada término no nulo de
+\eqref{eq:h63-desarrollo}. Los coeficientes $b_{p,a}$ proceden
+de un único elemento del álgebra y los $B_p$ se eligieron a la vez
+para ambos espacios. Se concluye que
+\begin{equation}
+ \operatorname{tr}_{\mathcal B(V)}T
+      =\operatorname{tr}_{\mathcal B(V')}T
+      \qquad(T\in\mathcal H).
+ \label{eq:h63-igualdad}
+\end{equation}
+Aquí $\mathcal H$ denota el álgebra común fuera del nivel. En
+particular, para calcular la dimensión se puede poner $T=1$ en esta
+última igualdad. La irreducibilidad se exigió a los términos que
+representan la traza tras la resta de \eqref{eq:h63-resta}.

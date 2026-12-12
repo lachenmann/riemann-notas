@@ -80521,5 +80521,818 @@
       "sha256": "3bb16119caa784075666b328b11e648e7a0c25fe23fff14a12be26cdb1c670e8",
       "sha256_anterior": "b4e665b70924049f523ffcf9d869ddfa3705d4bdb62bc576732a7119762111ea"
     }
+  },
+  "h9_61_64_trazas_20261212": {
+    "fecha": "2026-12-12",
+    "base": "1ca5d8936876471a8219024d458e427fab80f392",
+    "manuscrito": [
+      {
+        "etapa": "H9.61",
+        "archivo": "tex/capitulos/00-rigidez.tex",
+        "apartado": "0.64",
+        "paginas": "178–180",
+        "ecuaciones": "0.275–0.281",
+        "alcance": "En un lugar elegido, la ley por bloques, la inyectividad y los caracteres distintos de orden divisor de M dan el tipo ampliado. Para M² divisor de q−1 y M menor que q−1 se deduce la rigidez del anulador y del determinante en la inercia."
+      },
+      {
+        "etapa": "H9.62",
+        "archivo": "tex/capitulos/00-giros-cubicos.tex",
+        "apartado": "0.65",
+        "paginas": "181–182",
+        "ecuaciones": "0.282–0.287",
+        "alcance": "Para r potencia positiva de tres y q congruente con uno módulo nueve, tres giros evitan dos etiquetas y mantienen los coeficientes sobre matrices de polinomio reducible."
+      },
+      {
+        "etapa": "H9.63",
+        "archivo": "tex/capitulos/00-traza-simple.tex",
+        "apartado": "0.66",
+        "paginas": "183–186",
+        "ecuaciones": "0.288–0.295",
+        "alcance": "En los dos espacios con etiquetas rígidas y separación suficiente se interpola sobre la unión de sistemas y se prepara el soporte de la comparación simple. Se explican las hipótesis y las multiplicidades de los signos."
+      },
+      {
+        "etapa": "H9.64",
+        "archivo": "tex/capitulos/00-determinantes-firmas.tex",
+        "apartado": "0.67",
+        "paginas": "187–189",
+        "ecuaciones": "0.296–0.302",
+        "alcance": "Para el álgebra común, la identidad, los proyectores y las potencias dan la dimensión, las multiplicidades y los determinantes. Se sigue también el argumento del complemento del proyector usado en Lean."
+      }
+    ],
+    "concordancia": "D16, §0.43. Aplicaciones al argumento de masa de D13, al producto de Gram de D17 y a la lista de sistemas de D20.",
+    "cotejo": {
+      "repositorio": "https://github.com/lsernau/grh-lean",
+      "revision": "72fead102f663d5c7a407964a13dc0cf9d977207",
+      "directorio": "grh-compact/src",
+      "lean_ejecutado_en_esta_etapa": false,
+      "alcance": "Lectura localizada de enunciados y pruebas. Cotejo de las 38 referencias del inventario y de los rangos enlazados en los §§0.27, 0.43–0.44, 0.47 y 0.64–0.67.",
+      "archivos_con_enlaces_en_inventario_y_desarrollo": [
+        {
+          "archivo": "Lib/Adelic/Adeles/CoprimeValuation.lean",
+          "referencias": [
+            "L229-L231"
+          ],
+          "sha256": "a76a861eb0cfe6607c6c7fc7e4ca2643c237f93a0a8ee4ed41213075d966f82c"
+        },
+        {
+          "archivo": "Lib/Adelic/CuspForms/LevelForms.lean",
+          "referencias": [
+            "L192"
+          ],
+          "sha256": "370aefe782b51ed2262685d7fde6432ee7c278f2f2525711fb0e260614e6f499"
+        },
+        {
+          "archivo": "Lib/Analytic/Landau/PolarLandau.lean",
+          "referencias": [
+            "L88"
+          ],
+          "sha256": "e35bde1b697d2574c802a39830eef54e6bddc34d44ecd644aebc0cc99d83107e"
+        },
+        {
+          "archivo": "Lib/Analytic/Primes/AuxiliaryPrimes.lean",
+          "referencias": [
+            "L69"
+          ],
+          "sha256": "1fcab6011bad8451e0e196550619c173e7de1f68cdad481dd98aaec64467cb5a"
+        },
+        {
+          "archivo": "Lib/Analytic/QuadraticTwist/ZeroFreeTwist.lean",
+          "referencias": [
+            "L147",
+            "L193"
+          ],
+          "sha256": "6813c98ba4f2072b5fe66a0e6dc206f040cd091ea8932707aa9eed1ce2dff91b"
+        },
+        {
+          "archivo": "Lib/CM/KroneckerLimit/LogTheta.lean",
+          "referencias": [
+            "L141-L149"
+          ],
+          "sha256": "dec722d275d9f214833fba6581c890917eca643b0ca962b8e76d23b0f43792db"
+        },
+        {
+          "archivo": "Lib/Cyclotomic/OddSha/OddShaBound.lean",
+          "referencias": [
+            "L62-L72"
+          ],
+          "sha256": "ae4040bbc1a816ccf4834bf4d27392fc930673bf139ecab748f6ec81dd2fdbf5"
+        },
+        {
+          "archivo": "Lib/DiscreteSeries/Character/FormalDegree.lean",
+          "referencias": [
+            "L258-L268"
+          ],
+          "sha256": "96135f2ed2f9152fe6fbfa4dea98852844809882dbe4da3d3eec41db20d92cc2"
+        },
+        {
+          "archivo": "Lib/DiscreteSeries/Holomorphic/HolomorphicMinor.lean",
+          "referencias": [
+            "L42-L51"
+          ],
+          "sha256": "c72c5964ca1b06c178e8cb97de8a3e9e0f1fa22c792d066e72d1edaefe074531"
+        },
+        {
+          "archivo": "Lib/GaloisRep/LocalGlobal/LabelCompatibility.lean",
+          "referencias": [
+            "L19-L31",
+            "L19-L33"
+          ],
+          "sha256": "2246cb317a430babde41e031dd40d3d4c27cbb31cfb8317b96934adfc6eb0cfb"
+        },
+        {
+          "archivo": "Lib/GaloisRep/LocalGlobal/ParahoricTypeLabel.lean",
+          "referencias": [
+            "L15-L26",
+            "L28-L56"
+          ],
+          "sha256": "389ec6d1c62376f745c8aa88fc033c60db299a977f568ad6424a977bfda0f40b"
+        },
+        {
+          "archivo": "Lib/GaloisRep/LocalGlobal/TameExponent.lean",
+          "referencias": [
+            "L28-L32",
+            "L57-L63",
+            "L58-L65"
+          ],
+          "sha256": "9cb40ef5aff937cbfd36bae566ea3c10dd4bf0e6eabe4894bfc922ffe3e05835"
+        },
+        {
+          "archivo": "Lib/GaloisRep/Main/SphericalAllRanks.lean",
+          "referencias": [
+            "L11-L18"
+          ],
+          "sha256": "3ae632883f578b9a2457b6b8a9aa16f4d520bbfe4f6f1f467483b4683a1201e3"
+        },
+        {
+          "archivo": "Lib/LocalGL/Green/CuspidalSupport.lean",
+          "referencias": [
+            "L23-L32"
+          ],
+          "sha256": "5d04a6d04220b11282df3e3e633a7129b45cb313863b4c2affcaa6422c00c2eb"
+        },
+        {
+          "archivo": "Lib/LocalGL/Green/FrobeniusOrbits.lean",
+          "referencias": [
+            "L59-L63"
+          ],
+          "sha256": "fa7b978b23fb4c559f1955e3cd1e3ca3240d06f0347506851aee5ae13ff59d5b"
+        },
+        {
+          "archivo": "Lib/LocalGL/Green/LabelIdempotents.lean",
+          "referencias": [
+            "L24-L35",
+            "L37-L47"
+          ],
+          "sha256": "184c331b6f0ec1c679a6a9e72f2d9827bdb585ee4b5d13ec5eb46cb5b614d3a3"
+        },
+        {
+          "archivo": "Lib/LocalGL/Shintani/ShintaniLifting.lean",
+          "referencias": [
+            "L20-L27"
+          ],
+          "sha256": "284ebc2613daf48290cb1ec47a5c6829479790f964cc0890b50f1229c0aaa36e"
+        },
+        {
+          "archivo": "Lib/LocalGL/TraceFormula/ChangingSigns.lean",
+          "referencias": [
+            "L101-L109"
+          ],
+          "sha256": "d8c69606d6afbd83b5980ee27ced89af5e6bf03b4ed55021caefd04aa0ce6b85"
+        },
+        {
+          "archivo": "Lib/LocalGL/TraceFormula/TraceComparison.lean",
+          "referencias": [
+            "L126-L141",
+            "L188-L199",
+            "L189-L199",
+            "L214-L244",
+            "L245-L262",
+            "L263-L283",
+            "L80-L98"
+          ],
+          "sha256": "36eb77448514e39778c64afc13e773522220c01f6a20825631e6f513d00540b3"
+        },
+        {
+          "archivo": "Lib/SiegelWeil/Formula/SiegelWeilFormula.lean",
+          "referencias": [
+            "L15-L28"
+          ],
+          "sha256": "6a09236266b19b255544e7fd1dc3b57e66e03e328fb83d4ebfda9c708a2b9cae"
+        },
+        {
+          "archivo": "Lib/SiegelWeil/RallisInner/SharpData.lean",
+          "referencias": [
+            "L145-L195",
+            "L226-L278",
+            "L448-L461"
+          ],
+          "sha256": "db566ae4b0be244afd181bd4e3bc0d7fed1f2f665c71f691bc1a38c83a802b3d"
+        },
+        {
+          "archivo": "Lib/Weil/CompactLift/RallisFormula.lean",
+          "referencias": [
+            "L245-L262",
+            "L245-L266"
+          ],
+          "sha256": "25320ed3ba2db7dbcfc248162a6157ed52f626d98f6f0411cf564caaf13cca03"
+        },
+        {
+          "archivo": "Lib/Weil/DualPair/TwoLineTerms.lean",
+          "referencias": [
+            "L143-L151"
+          ],
+          "sha256": "aae60a088b3a3b0d2e99160a489f13836614baf6a85af1986d16ada61d8827cc"
+        },
+        {
+          "archivo": "Lib/Weil/Lift/Edge.lean",
+          "referencias": [
+            "L73-L88"
+          ],
+          "sha256": "e7235677adb98d0ef98ec4fd1eda0e1a65deac45b2d23399e0aa8af449540240"
+        },
+        {
+          "archivo": "Lib/Weil/Unramified/HeckeTransfer.lean",
+          "referencias": [
+            "L81-L91"
+          ],
+          "sha256": "bbf839dad8296ca0c2073b233e9fa38b3f0a5f8722d0222b3cb4351cbfbf6fa8"
+        },
+        {
+          "archivo": "New/Columns/ChainValuation.lean",
+          "referencias": [
+            "L214",
+            "L251"
+          ],
+          "sha256": "50f6e45aa36678e32706b4f1f27389f88adf7f8c28ff4891d011df82ce536a4b"
+        },
+        {
+          "archivo": "New/Columns/ColumnDefs.lean",
+          "referencias": [
+            "L35"
+          ],
+          "sha256": "6b5f211b4f484f6114ad13f7c40c076d79d0f54c2217685f1bb29fcacf3b535f"
+        },
+        {
+          "archivo": "New/Columns/LocalStatement.lean",
+          "referencias": [
+            "L201",
+            "L285"
+          ],
+          "sha256": "b994e882a86b554fdf811d8e2aa213a6eef71a50bc1c8331b04fe396be825b2f"
+        },
+        {
+          "archivo": "New/Curve/DepthPairs.lean",
+          "referencias": [
+            "L11-L38",
+            "L95-L126"
+          ],
+          "sha256": "af32f40b23f3cfc207363edee3e15f1fc654d028de6b8f35f810ba02d1c81e4f"
+        },
+        {
+          "archivo": "New/Curve/FrameSections.lean",
+          "referencias": [
+            "L84-L101"
+          ],
+          "sha256": "06191cdd2d06a5e2361eae02cc36b743da20a7fb4da0c0b53bd479e7956c08af"
+        },
+        {
+          "archivo": "New/Curve/KatzDivisibility.lean",
+          "referencias": [
+            "L11-L17"
+          ],
+          "sha256": "b47fa5e09423cbec4fbaf83cda7b5afd8c8f6ab7f46ead185909166b73a3de49"
+        },
+        {
+          "archivo": "New/Curve/TightFrameExists.lean",
+          "referencias": [
+            "L86-L93"
+          ],
+          "sha256": "298372609bc10b8b11ef6ad128ddef94f07ca2e13cf81a570d9520e179ddc9a2"
+        },
+        {
+          "archivo": "New/Data/ChosenPlaceLevels.lean",
+          "referencias": [
+            "L67"
+          ],
+          "sha256": "e02dfb885b9ba634cd48eeccca9c654dc5a3ab9d3d5b46e72fb9e1f4e670d42f"
+        },
+        {
+          "archivo": "New/Data/DataExist.lean",
+          "referencias": [
+            "L20",
+            "L41",
+            "L49"
+          ],
+          "sha256": "2bec9ae60fca331a0f6de1181a3d0f8bd2910cda0d8bad79a70dad3eaf02fc1f"
+        },
+        {
+          "archivo": "New/Data/Different.lean",
+          "referencias": [
+            "L168",
+            "L174"
+          ],
+          "sha256": "0c42bf4cf5ddb40bffdd0831519a0334a7c9ac1926abfeb446774cebb4179480"
+        },
+        {
+          "archivo": "New/Endgame/PrimeError.lean",
+          "referencias": [
+            "L69"
+          ],
+          "sha256": "2c82bf09ecc6ab9810f456a8e6ab15c79460c19d31c33abec2612d8667240ec5"
+        },
+        {
+          "archivo": "New/Exchange/AlgebraicPartDefs.lean",
+          "referencias": [
+            "L38-L41"
+          ],
+          "sha256": "839c3cc293a34be436c1bb804df2f5eeb0bd65afbd1b61cc1dc80d8b6cffd6e4"
+        },
+        {
+          "archivo": "New/Exchange/ChainNorms.lean",
+          "referencias": [
+            "L16-L37",
+            "L39-L55",
+            "L53"
+          ],
+          "sha256": "1dae6d8f7cabbb684eb4e7cee40ee441c1f6cd7e33597af7c52e216ada98d49b"
+        },
+        {
+          "archivo": "New/Exchange/CharacterLiftNorm.lean",
+          "referencias": [
+            "L103-L116",
+            "L108-L131",
+            "L108-L132",
+            "L108-L148",
+            "L133-L157",
+            "L134-L143",
+            "L147",
+            "L33-L53",
+            "L46-L70",
+            "L77-L87",
+            "L88-L101"
+          ],
+          "sha256": "ba594073d1f2b35d492da469b397f585c2f0dc0ec12f49a4d37940bdcfe71fd0"
+        },
+        {
+          "archivo": "New/Exchange/CostOfSquares.lean",
+          "referencias": [
+            "L28-L36"
+          ],
+          "sha256": "e62d6551503c75a6f8310a3ef699bd02278b1f37999abd741ca5e542475c8bd8"
+        },
+        {
+          "archivo": "New/Exchange/CrudeRows.lean",
+          "referencias": [
+            "L191"
+          ],
+          "sha256": "5414216baabfea71ca9c8ae5c7dd1116671b5d1320e4becd83347fbed60a44a2"
+        },
+        {
+          "archivo": "New/Exchange/TriangleArrows.lean",
+          "referencias": [
+            "L109-L129",
+            "L110-L144",
+            "L50-L65",
+            "L74-L105",
+            "L74-L106",
+            "L74-L96"
+          ],
+          "sha256": "e515469f132d6daf25fef1cb69c94ac1b098aba48e7ce278494ba4d16d403f89"
+        },
+        {
+          "archivo": "New/Exchange/TriangleLevelExponent.lean",
+          "referencias": [
+            "L148-L155"
+          ],
+          "sha256": "614c9db6f1731aefbf5dba2498c607bef8b0971f8cbc957af2ced17aa6394378"
+        },
+        {
+          "archivo": "New/Exchange/TriangleNorms.lean",
+          "referencias": [
+            "L17-L31",
+            "L23-L43",
+            "L36-L49",
+            "L51-L66"
+          ],
+          "sha256": "3e0e8fbd919a4522c4b8b9210204eb7bd35f7fe80429aefdb8d11e64811f0fd1"
+        },
+        {
+          "archivo": "New/Filling/ColumnCoords.lean",
+          "referencias": [
+            "L51"
+          ],
+          "sha256": "59add4f40d9cc2cf00f3b33e27cbb1f3821a4b48a4e90c3b1c7d3f77b2e2bec0"
+        },
+        {
+          "archivo": "New/Filling/FillingTheorem.lean",
+          "referencias": [
+            "L42-L47"
+          ],
+          "sha256": "03a0afc3fbedd7d4618cf8f4efbc5f0fb27028538ebc7cf2fecb7a91b4c49b5a"
+        },
+        {
+          "archivo": "New/Filling/Moments.lean",
+          "referencias": [
+            "L301"
+          ],
+          "sha256": "8f270747f723ba07ae66bd21d245dd900c21b6762a60653b1f5be34045fa4925"
+        },
+        {
+          "archivo": "New/Filling/PoincareSeries.lean",
+          "referencias": [
+            "L177"
+          ],
+          "sha256": "edb910801e1254a61890a96ead60ffab5f87ce0cbb00939fe4a4b6edd2d4bd3b"
+        },
+        {
+          "archivo": "New/Filling/RowDimension.lean",
+          "referencias": [
+            "L13-L25",
+            "L15"
+          ],
+          "sha256": "b74c0f8c32d4959d12d4b8d74440fb8869b9db51f516d732ed483f9f107b0490"
+        },
+        {
+          "archivo": "New/GaloisRep/LabelUniqueness.lean",
+          "referencias": [
+            "L18-L59"
+          ],
+          "sha256": "f8889585ce782637e1db5f477abcc5b8abecffd0fa8c624f1d8844f9cd024e6b"
+        },
+        {
+          "archivo": "New/Patching/OnePrimeTie.lean",
+          "referencias": [
+            "L185-L201",
+            "L91-L104"
+          ],
+          "sha256": "850c82f6e1861c4dffb4299b7d6af165b4f15ef249ccb400e7f077a23749b2de"
+        },
+        {
+          "archivo": "New/Rows/ComparisonForms.lean",
+          "referencias": [
+            "L166-L192",
+            "L200"
+          ],
+          "sha256": "9eaff7d9d71c050a20509b2d4b2ea811e12020f153e6f5371a819b6c8aef7b02"
+        },
+        {
+          "archivo": "New/Rows/GluedFormTheta.lean",
+          "referencias": [
+            "L27-L81",
+            "L82-L143"
+          ],
+          "sha256": "6de1aeb367cb92dc71b5c154f69c8a7e57f6fa2c81dd201f03a732470de3a790"
+        },
+        {
+          "archivo": "New/Rows/HeckeValueHeight.lean",
+          "referencias": [
+            "L149-L216",
+            "L223",
+            "L58-L146"
+          ],
+          "sha256": "9ea7d2391dd74c93eecacbc9919eda761117504604238be09bb3f0125bc83f4b"
+        },
+        {
+          "archivo": "New/Rows/LiftVolumeHeight.lean",
+          "referencias": [
+            "L47",
+            "L76"
+          ],
+          "sha256": "650f05b34e098963f507f91ccb034bc0ed513e563695216d8c1f15bd35061a17"
+        },
+        {
+          "archivo": "New/Rows/MemberOrthogonality.lean",
+          "referencias": [
+            "L55-L70"
+          ],
+          "sha256": "4c2f7265cf94f59a4f177adbd9cbc4d653300c23387520c0fa09c8b34037a4c2"
+        },
+        {
+          "archivo": "New/Rows/MonomialCoefficientVector.lean",
+          "referencias": [
+            "L47",
+            "L58"
+          ],
+          "sha256": "340113c64f839b09e2f7551f768598110bd27f1a9245bcc1177b0db1629dae9d"
+        },
+        {
+          "archivo": "New/Rows/NaturalFormNear.lean",
+          "referencias": [
+            "L62-L78"
+          ],
+          "sha256": "5518644098089f84e9747a88b518b17b360cecc98318711cf7c0736649d7cf5d"
+        },
+        {
+          "archivo": "New/Rows/RowVolume.lean",
+          "referencias": [
+            "L21-L58",
+            "L37",
+            "L42-L58",
+            "L72-L82"
+          ],
+          "sha256": "430308a571735bfa3e62639ea23cee1ddb667f88bc80e50a606e73f7ec1deecd"
+        },
+        {
+          "archivo": "New/Rows/Separation.lean",
+          "referencias": [
+            "L159-L222",
+            "L188-L236"
+          ],
+          "sha256": "794fdd5d5211963a1f0b308459dd1e89755f9cb1e6624f81576f7b94496f591a"
+        },
+        {
+          "archivo": "New/Rows/StackedDeterminants.lean",
+          "referencias": [
+            "L184-L188"
+          ],
+          "sha256": "51157e26a5ebc559ecbe211284a5b71ed05bc8e51b3e9d4e8b3bebb95092969a"
+        },
+        {
+          "archivo": "New/Seesaw/IndexTypes.lean",
+          "referencias": [
+            "L173",
+            "L30",
+            "L306-L314"
+          ],
+          "sha256": "253caeea644439a7de32d2fd95030b82a1d0326034af04e22d486b920eda6b9b"
+        },
+        {
+          "archivo": "New/Seesaw/SeesawTheorem.lean",
+          "referencias": [
+            "L135"
+          ],
+          "sha256": "5574c72f6384ca8bb542d21f0df79152d1b2320e9ac89693b224a97642b2d97b"
+        },
+        {
+          "archivo": "New/Selmer/AptTupleDefs.lean",
+          "referencias": [
+            "L26-L39"
+          ],
+          "sha256": "e2c9f853f03956f89e2ba445843bc70d193496272b4261cae5485659478f4365"
+        },
+        {
+          "archivo": "New/Selmer/DenominatorBound.lean",
+          "referencias": [
+            "L115-L166",
+            "L42-L57"
+          ],
+          "sha256": "263b44d5501b1da008d0597dbcbcbbbe9baecabcafa1b7ed67f14ef5e8265f10"
+        },
+        {
+          "archivo": "New/Selmer/DeterminantBound.lean",
+          "referencias": [
+            "L108-L127",
+            "L72-L80"
+          ],
+          "sha256": "89407a577bc5dcaa1c29fa168210f950b8de8799398759df017b0a476a59a702"
+        },
+        {
+          "archivo": "New/Selmer/FitTwists.lean",
+          "referencias": [
+            "L119-L133",
+            "L136-L148",
+            "L150-L158",
+            "L150-L159",
+            "L160-L166",
+            "L160-L168",
+            "L168-L184",
+            "L169-L184",
+            "L175-L179",
+            "L185-L195",
+            "L186-L197",
+            "L222-L229",
+            "L249-L263",
+            "L256"
+          ],
+          "sha256": "2bc85633c57272bf895de64abfb67495e05119d4e3d29a4e5388605307a42b89"
+        },
+        {
+          "archivo": "New/Selmer/FitTwistsExist.lean",
+          "referencias": [
+            "L20-L65",
+            "L24",
+            "L38-L54",
+            "L55-L62"
+          ],
+          "sha256": "8eb6bdec7a061ab94554f1a7522349353611744b4dd1d438eb9b8cc6ea73c79f"
+        },
+        {
+          "archivo": "New/Selmer/RankOneDenominator.lean",
+          "referencias": [
+            "L39-L56"
+          ],
+          "sha256": "f262fd2fd50a7c5b83831a644af0bf9b13b12b737dce5038ea20843fa5718cb1"
+        },
+        {
+          "archivo": "New/Selmer/RibetElement.lean",
+          "referencias": [
+            "L116-L134",
+            "L34-L38"
+          ],
+          "sha256": "8c97189e462669061001a91dad3b49a2cdbbcbaaf599be650b8efdefe7412d85"
+        },
+        {
+          "archivo": "New/Selmer/RowBalanced.lean",
+          "referencias": [
+            "L120-L131"
+          ],
+          "sha256": "d04f6fd3911a85a285d9bf4cb3211fe297b1795499b84a607852b8779f165d83"
+        },
+        {
+          "archivo": "New/Selmer/RowsExist.lean",
+          "referencias": [
+            "L24-L38",
+            "L57-L83"
+          ],
+          "sha256": "ac50329719f9291a6ddb265645390f78c42df025aaef8c97a032e97bc8cbd6b1"
+        },
+        {
+          "archivo": "New/Selmer/TiltingLemma.lean",
+          "referencias": [
+            "L89-L100"
+          ],
+          "sha256": "65d0efe641798d109d1cddaaedff41a711dd54151eef8bfc98073e3044b346eb"
+        },
+        {
+          "archivo": "New/Selmer/TrianglePrimes.lean",
+          "referencias": [
+            "L18-L31"
+          ],
+          "sha256": "a68cff86f891cf84a3562fcf4a54301bc7f0ce49c17ffac0d07f9471e4024409"
+        },
+        {
+          "archivo": "New/Selmer/TwistForRows.lean",
+          "referencias": [
+            "L8-L43"
+          ],
+          "sha256": "e32959164313cf9290ef36316a6a20a249103b9e5489f3e47720ffe6609bb753"
+        },
+        {
+          "archivo": "New/Selmer/TwistTheorem.lean",
+          "referencias": [
+            "L26-L94",
+            "L98-L123",
+            "L98-L195"
+          ],
+          "sha256": "8262938af8f71e045de622649bf1cd000a4df5be948ba82cb5eb928985d39381"
+        },
+        {
+          "archivo": "New/Selmer/ValueFamilies.lean",
+          "referencias": [
+            "L24-L40"
+          ],
+          "sha256": "dac4ac906bc4c20af98f4c2c7f79a6c995ef6f7967a58ee494999ca439678262"
+        },
+        {
+          "archivo": "New/Trace/BadShare.lean",
+          "referencias": [
+            "L27-L31",
+            "L32-L41",
+            "L32-L50",
+            "L43-L51",
+            "L59-L86",
+            "L92"
+          ],
+          "sha256": "ad3d8e9ae6d0904baabb18a0542f8ad5a1ef9d8b407f6f4690a44d43f03bea1f"
+        },
+        {
+          "archivo": "New/Trace/GoodFormTransfer.lean",
+          "referencias": [
+            "L100-L110",
+            "L114-L118",
+            "L116",
+            "L24-L47",
+            "L51-L89",
+            "L78-L89",
+            "L91-L118",
+            "L91-L98"
+          ],
+          "sha256": "461f22cd40b4e243bf067c3c9d0394cab62d8be2ef387cb2c0f6e8d240667930"
+        },
+        {
+          "archivo": "New/Trace/GoodIdempotent.lean",
+          "referencias": [
+            "L103-L121",
+            "L113-L121",
+            "L145-L159",
+            "L164-L166"
+          ],
+          "sha256": "7126a589a9d8d8d2b1dba97136385716020ecf42256d6d98da473d1dfb5c0a91"
+        },
+        {
+          "archivo": "New/Trace/LabelRigidity.lean",
+          "referencias": [
+            "L12-L23",
+            "L27-L52",
+            "L27-L53",
+            "L40-L53"
+          ],
+          "sha256": "219926580a82dd3cd7480d998941f0b8c45d4f83dbc1a28195b853898d65bdc8"
+        },
+        {
+          "archivo": "New/Weil/FockCoeffDecay.lean",
+          "referencias": [
+            "L10-L18"
+          ],
+          "sha256": "9ae7cd1c91b1bc33197c8586d4a7787b1dcadb1206f4773bb1d445f6aaa7fc83"
+        }
+      ]
+    },
+    "inventario": {
+      "apartado": "0.27",
+      "paginas": "59–61",
+      "desarrolladas": [
+        "D01",
+        "D02",
+        "D03",
+        "D04",
+        "D05",
+        "D06",
+        "D07",
+        "D08",
+        "D09",
+        "D10",
+        "D11",
+        "D12",
+        "D13",
+        "D14",
+        "D15",
+        "D16",
+        "D17",
+        "D18",
+        "D19",
+        "D20"
+      ],
+      "pendientes": [],
+      "referencias": 38,
+      "alcance": "Veinte deducciones directas. Se citan aún la compatibilidad local y global, el soporte cuspidal, la comparación simple de trazas y las leyes del triángulo, entre otras entradas.",
+      "siguiente": "D14 y D16. Descensos y leyes de intercambio en las dos cuadrículas."
+    },
+    "control_algebraico": "Ejemplo X³+X+4 sobre el cuerpo de 19 elementos. Las 756 órbitas primitivas de Frobenius se agrupan de tres en tres por los giros. Se comprobaron 132 cambios de escala, 409112 permutaciones con firmas hasta rango ocho, 25 casos de interpolación y 350 reconstrucciones de polinomios característicos mediante Newton.",
+    "pdf": {
+      "ruta": "pdf/notas-hipotesis-riemann.pdf",
+      "compilacion_sin_advertencias_ni_desbordamientos": true,
+      "inspeccion_visual": "Portada, inicio y final del índice, pp. 61, 112, 115, 122, 177–190, 478, 492–493 y 498.",
+      "paginas": 498,
+      "etiquetas_con_numeracion_conservada": 1402,
+      "etiquetas_nuevas": [
+        "eq:h61-ampliada",
+        "eq:h61-bloque",
+        "eq:h61-escala",
+        "eq:h61-esferico",
+        "eq:h61-inercia",
+        "eq:h61-norma",
+        "eq:h61-rigida",
+        "eq:h62-coef",
+        "eq:h62-ejemplo",
+        "eq:h62-eleccion",
+        "eq:h62-frobenius",
+        "eq:h62-fuera",
+        "eq:h62-orbita",
+        "eq:h63-desarrollo",
+        "eq:h63-igualdad",
+        "eq:h63-marco",
+        "eq:h63-orbital",
+        "eq:h63-proyector",
+        "eq:h63-resta",
+        "eq:h63-soporte",
+        "eq:h63-umbrales",
+        "eq:h64-det",
+        "eq:h64-factor",
+        "eq:h64-gram",
+        "eq:h64-log",
+        "eq:h64-multiplicidad",
+        "eq:h64-rango",
+        "eq:h64-volumen",
+        "subsec:guia-determinantes-firmas",
+        "subsec:guia-giros-cubicos",
+        "subsec:guia-rigidez",
+        "subsec:guia-traza-simple"
+      ],
+      "etiquetas_anteriores_que_avanzan_doce_paginas": 1072,
+      "marcadores": 480,
+      "enlaces_internos_con_destino_valido": 2563,
+      "variacion_visual_a_96_ppp_sin_las_paginas_nuevas_ni_los_folios_desplazados": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        61,
+        112,
+        115,
+        122
+      ],
+      "sha256": "0401bfed10f9e132cb211fc04f562ee8ca10789465ad3714e79c87f8e0bbae41",
+      "sha256_anterior": "3bb16119caa784075666b328b11e648e7a0c25fe23fff14a12be26cdb1c670e8"
+    }
   }
 }

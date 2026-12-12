@@ -1,5 +1,17 @@
 # Estado del cuaderno
 
+## H9.61–64 — Comparación de trazas de D16, 12 de diciembre de 2026
+
+**Rigidez y giros.** El [§0.64](tex/capitulos/00-rigidez.tex), pp. 178–180, distingue el anulador y el determinante en la inercia. El [§0.65](tex/capitulos/00-giros-cubicos.tex), pp. 181–182, explica cómo tres giros permiten evitar dos etiquetas sin cambiar los coeficientes en matrices de polinomio reducible.
+
+**Comparación.** El [§0.66](tex/capitulos/00-traza-simple.tex), pp. 183–186, construye una expresión de la traza con el soporte requerido por la comparación simple. El [§0.67](tex/capitulos/00-determinantes-firmas.tex), pp. 187–189, recupera dimensiones, multiplicidades y determinantes. Se sigue la transferencia de sistemas a la lista de D20 y la cancelación de los factores de Gram en D17.
+
+**Alcance.** La prueba usa la existencia de representaciones asociadas, la compatibilidad local y global, el soporte de los caracteres cuspidales y la fórmula simple de trazas con sus entradas orbitales. Se cotejó la revisión `72fead1` sin volver a ejecutar Lean.
+
+**Control.** La edición de 498 páginas incorpora 28 ecuaciones, conserva la numeración de las 1402 etiquetas anteriores y tiene 2563 enlaces internos con destino válido. Se comprobaron los giros sobre las 756 órbitas primitivas en grado tres sobre el cuerpo de 19 elementos, además de ejemplos de escala, signos, proyectores y determinantes.
+
+**Para continuar.** H9.65–68 reúne D14 y D16. Queda reconstruir la elección de los descensos, las dos leyes de intercambio y el coste de iterarlas, distinguiendo las hipótesis que se usan en cada cuadrícula.
+
 ## H9.57–60 — La fórmula de Rallis en D16 y D17, 12 de diciembre de 2026
 
 **Convergencia.** El [§0.60](tex/capitulos/00-doblamiento.tex), pp. 165–167, explica qué gráficas sobreviven en el doblamiento y justifica el paso a una integral sobre el grupo. El [§0.61](tex/capitulos/00-serie-rallis.tex), pp. 168–170, calcula la masa finita y obtiene la serie de Rallis con convergencia absoluta.
@@ -10,7 +22,7 @@
 
 **Control.** La edición de 486 páginas incorpora 24 ecuaciones, conserva la numeración de las 1374 etiquetas anteriores y tiene 2521 enlaces internos con destino válido. Se comprobaron 700 casos de la fórmula del índice y se obtuvieron los índices 21 y 52 por enumeración independiente.
 
-**Para continuar.** El [inventario](tex/capitulos/00-inventario.tex) mantiene las veinte deducciones directas. En D16 queda explicar cómo la rigidez y los giros cúbicos permiten comparar las trazas de los proyectores del §0.43. Después corresponde revisar las leyes de intercambio del triángulo en D14 y D16.
+**Situación al término de H9.60.** Quedaba por desarrollar la comparación de trazas en D16 y examinar las leyes de intercambio del triángulo de D14 y D16.
 
 ## H9.53–56 — Separación y ortogonalidad de D18, 12 de diciembre de 2026
 
