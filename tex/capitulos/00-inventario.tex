@@ -4,8 +4,8 @@
 
 \paragraph{Análisis y elección de los datos.}
 
-De las veinte tareas de exposición de los §§0.17--0.26, trece se
-desarrollan en los apartados que siguen y siete quedan pendientes.
+De las veinte tareas de exposición de los §§0.17--0.26, dieciséis se
+desarrollan en los apartados que siguen y cuatro quedan pendientes.
 Los enlaces remiten a la revisión \texttt{72fead1}. Los identificadores
 se conservan para facilitar el cotejo.
 
@@ -61,9 +61,8 @@ jets, el cálculo de Fourier en el nivel, la transferencia de Hecke y las
 cotas de divisores elementales. D11 usa la transformación del núcleo theta. D12 recibe los sistemas
 locales de Bessel. D13 cita la convergencia absoluta, las estimaciones
 de energía con restricciones y del complemento de Bessel, la cota local
-de la traza, los grados de Green y la transferencia de trazas. Esta
-última usa la rigidez de las etiquetas y, por ella, las inyectividades
-del caso trivial de D16.
+de la traza y los grados de Green. La transferencia de trazas se
+desarrolla en el §\ref{subsec:guia-inyectividad}.
 
 \paragraph{Vuelta al argumento principal.}
 El resultado de D13 se aplica en el §0.22 a cada subespacio de filas.
@@ -78,11 +77,11 @@ Los §§0.23--0.25 separan el coste de extender la familia, el cociente
 de volúmenes y la aplicación de la fórmula del producto. Los resultados
 siguientes permiten aplicar esos cálculos a los levantamientos concretos.
 
-\textbf{D14. \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Exchange/CrudeRows.lean\#L191}{Filas auxiliares}.} \textcolor{grisnota}{§0.23.} Construir el conjunto generador que permite completar la base. Probar la integridad tras multiplicar por el cociente de escalares, la cota $e^{x_1^2b^2}$ y el coste $4m^2tx^{999}$ de los escalares.\par\nobreak{\setlength{\parskip}{0pt}\footnotesize\raggedright \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Exchange/CrudeRows.lean\#L191}{\texttt{crude\_rows}}\par}
+\textbf{D14. \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Exchange/CrudeRows.lean\#L191}{Filas auxiliares}.} \textcolor{grisnota}{Desarrollada en §\ref{subsec:guia-filas-auxiliares}.} Una familia generadora sirve para todos los caracteres admisibles. La normalización da integridad fuera del nivel auxiliar, cota cuadrática $e^{x_1^2b^2}$ para el carácter trivial y coste de altura $4m^2tx^{999}$.\par\nobreak{\setlength{\parskip}{0pt}\footnotesize\raggedright \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Exchange/CrudeRows.lean\#L191}{\texttt{crude\_rows}}\par}
 
-\textbf{D15. \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/Lib/Adelic/CuspForms/LevelForms.lean\#L192}{Emparejamiento integral}.} \textcolor{grisnota}{§0.23.} Verificar la integridad del producto de las dos familias locales en lugares conjugados. La trivialidad de los estabilizadores debe eliminar el denominador que introducen los pesos de las clases.\par\nobreak{\setlength{\parskip}{0pt}\footnotesize\raggedright \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/Lib/Adelic/CuspForms/LevelForms.lean\#L192}{\texttt{norm\_inner\_le\_one}} \enspace{}·\enspace \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Data/ChosenPlaceLevels.lean\#L67}{\texttt{classAut\_eq\_bot\_of\_le\_chosenLevel}}\par}
+\textbf{D15. \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/Lib/Adelic/CuspForms/LevelForms.lean\#L192}{Emparejamiento integral}.} \textcolor{grisnota}{Desarrollada en §\ref{subsec:guia-emparejamiento}.} Se emparejan las familias integrales en $j\circ c$ y en $j$. La trivialidad de los estabilizadores elimina los denominadores de la suma de clases.\par\nobreak{\setlength{\parskip}{0pt}\footnotesize\raggedright \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/Lib/Adelic/CuspForms/LevelForms.lean\#L192}{\texttt{norm\_inner\_le\_one}} \enspace{}·\enspace \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Data/ChosenPlaceLevels.lean\#L67}{\texttt{classAut\_eq\_bot\_of\_le\_chosenLevel}}\par}
 
-\textbf{D16. \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Exchange/ChainNorms.lean\#L53}{Inyectividad y dimensión}.} \textcolor{grisnota}{§§0.23--0.25.} Probar la inyectividad de la cadena y de cada levantamiento auxiliar, y la igualdad de dimensiones entre las filas y las formas buenas del paso $j$. La no anulación de los determinantes se sigue entonces por positividad.\par\nobreak{\setlength{\parskip}{0pt}\footnotesize\raggedright \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Exchange/ChainNorms.lean\#L53}{\texttt{iotaAtLevel\_injective}} \enspace{}·\enspace \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Exchange/CharacterLiftNorm.lean\#L147}{\texttt{auxLift\_injective}} \enspace{}·\enspace \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Trace/GoodFormTransfer.lean\#L116}{\texttt{finrank\_rows\_eq\_finrank\_goodForms}}\par}
+\textbf{D16. \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Exchange/ChainNorms.lean\#L53}{Inyectividad y dimensión}.} \textcolor{grisnota}{Desarrollada en §\ref{subsec:guia-inyectividad}.} La cadena y cada levantamiento auxiliar son inyectivos. La igualdad de trazas aplicada a la identidad da la dimensión común $D$. El caso $j=m$ se usa también en D13.\par\nobreak{\setlength{\parskip}{0pt}\footnotesize\raggedright \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Exchange/ChainNorms.lean\#L53}{\texttt{iotaAtLevel\_injective}} \enspace{}·\enspace \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Exchange/CharacterLiftNorm.lean\#L147}{\texttt{auxLift\_injective}} \enspace{}·\enspace \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Trace/GoodFormTransfer.lean\#L116}{\texttt{finrank\_rows\_eq\_finrank\_goodForms}}\par}
 
 \textbf{D17. \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Rows/RowVolume.lean\#L37}{Volumen de la cadena}.} \textcolor{grisnota}{§0.24.} Comparar los operadores de los distintos espacios para obtener la factorización de $Z(\vartheta)$ y controlar los escalares con coste $2m^2tx^{999}$. La multiplicación de cotas ya se ha desarrollado.\par\nobreak{\setlength{\parskip}{0pt}\footnotesize\raggedright \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Rows/RowVolume.lean\#L37}{\texttt{volume\_iota\_eq\_prod\_liftVolume}}\par}
 
@@ -92,8 +91,8 @@ siguientes permiten aplicar esos cálculos a los levantamientos concretos.
 
 \textbf{D20. \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Selmer/FitTwistsExist.lean\#L24}{Caracteres con pocas congruencias}.} \textcolor{grisnota}{§§0.23--0.25.} Construir una familia que satisfaga simultáneamente la coprimalidad, los presupuestos de denominadores para las $m$ potencias y las alturas de los cocientes ramificados. Las dos comparaciones deben admitir la misma familia.\par\nobreak{\setlength{\parskip}{0pt}\footnotesize\raggedright \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Selmer/FitTwistsExist.lean\#L24}{\texttt{exists\_isFitFamily}} \enspace{}·\enspace \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Selmer/FitTwists.lean\#L256}{\texttt{IsFitFamily}}\par}
 
+\paragraph{Resultados que aún se citan en D14--D16.}
+D14 utiliza la restricción al subgrupo, las identidades de intercambio de los núcleos, la dualidad de los pesos y las cotas del período final. D15 usa la aproximación débil y la invariancia de la forma de Gram. D16 usa la no anulación de Rallis, las leyes del triángulo, la compatibilidad local y global para las representaciones de Galois asociadas, el lema de los giros cúbicos y la comparación simple de trazas.
+
 \paragraph{Orden de lectura.}
-Conviene empezar por D14 y D15 para completar la base y estudiar sus productos de Gram. D16 interviene tanto en la dimensión de D13 como en la comparación de volúmenes. En la parte aritmética, D20 usa construcciones de filas y
-estimaciones de Selmer. Las Notas~6, 8 y 11--26 sirven de antecedentes.
-Para trasladar sus comparaciones a esta edición hace falta identificar
-los módulos y demostrar la uniformidad de las cotas al variar los datos.
+D17 debe identificar los operadores comunes y calcular el factor de la cadena. D18 y D19 estudian cada levantamiento por separado. D20 proporciona la familia de caracteres que permite combinar ambas cotas. Las Notas~6, 8 y 11--26 sirven de antecedentes para los argumentos de Selmer.

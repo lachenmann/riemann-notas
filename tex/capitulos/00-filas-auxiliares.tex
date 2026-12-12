@@ -1,0 +1,240 @@
+\subsection{Cómo se obtienen las filas que completan la base}
+\label{subsec:guia-filas-auxiliares}
+
+\fuente{Edición compacta de \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Exchange/CrudeRows.lean\#L186-L247}{\texttt{grh-lean}, revisión \texttt{72fead1}, \texttt{CrudeRows.lean}, líneas 186--247}. Reconstruimos \texttt{Data.crude\_rows}. Distinguimos el coste de cambiar de carácter del coste de normalizar una vez toda la familia.}
+
+Al final del §\ref{subsec:guia-momentos} aún podían faltar algunas
+direcciones. Nos basta encontrar formas que, una vez proyectadas,
+generen el cociente por las filas disponibles. En el
+§\ref{subsec:guia-altura-base} vimos por qué podemos tolerar una cota
+mayor para estas formas. Hay, en cambio, una exigencia que se mantiene
+incluso si falta una sola fila. La misma fila ha de servir en todas
+las inmersiones y para todos los caracteres que vayan a compararse.
+
+Escribamos $\mathcal P_0$ para las formas de nivel principal en $Y_0$.
+Sea $\iota_\vartheta$ la cadena completa sobre $\mathcal P_0$.
+Buscamos una familia $\mathcal S$ que genere $\mathcal P_0$ y una
+función $\gamma$ sin ceros tales que, para cada $\psi\in\mathcal S$,
+\begin{equation}
+ \begin{aligned}
+  \frac{\gamma(\vartheta)}{\gamma(1)}\,\iota_\vartheta\psi
+       &\text{ sea integral en toda inmersión sobre }
+           \ell\nmid\operatorname{N}Q(\vartheta),\\
+  \|\sigma((\iota_1\psi)(u))\|_{\rm W}^2
+       &\le \exp(x_1^2b^2)\quad
+         (u\text{ cualquiera},\ \sigma\in\operatorname{Aut}(\C)).
+ \end{aligned}
+ \label{eq:d14-meta}
+\end{equation}
+En la primera línea $\vartheta$ recorre los caracteres admisibles en los
+$m$ pasos. La condición de altura de \eqref{eq:base-escalar} solo se
+pedirá al evaluar $\gamma$ en una familia que satisfaga
+\texttt{IsFitFamily}.
+
+\paragraph{Un espacio donde ya sabemos construir generadores.}
+El grupo de partida puede ser indefinido. Introduzcamos la segunda de
+las dos cuadrículas de espacios unitarios, la que en el extremo
+inicial añade una recta a $Y_0$. Llamemos $\mathcal Z_i$ al espacio
+\href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Exchange/RowsReached.lean\#L36-L54}{\texttt{gridLevelForms}} de su nodo
+$(0,i)$. En $\mathcal Z_m$ disponemos de una realización por formas
+algebraicas sobre un grupo definido.
+
+El descenso sin torcer de $\mathcal Z_m$ a $\mathcal Z_0$ es
+sobreyectivo. En efecto, una forma ortogonal a la imagen da, por
+\href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Exchange/RowsReached.lean\#L19-L34}{adjunción}, un vector cuya cadena
+ponderada tiene norma cero. La inyectividad del
+§\ref{subsec:guia-inyectividad}, aplicada a la segunda cuadrícula,
+anula ese vector. En dimensión finita basta que el complemento
+ortogonal sea cero.
+
+A continuación se restringe al subgrupo que fija la recta añadida.
+Se usa aquí el \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Exchange/RowsReached.lean\#L136-L158}{teorema de restricción}
+que proporciona un trasladado común en el que ninguna forma no nula
+de $\mathcal P_0$ es ortogonal a todas las restricciones. Al representar
+esos emparejamientos en $\mathcal P_0$ obtenemos, por el mismo argumento
+de ortogonalidad, una sobreyección $R:\mathcal Z_m\to\mathcal P_0$.
+Esta aplicación queda fija al variar $\vartheta$.
+
+\clearpage
+\paragraph{El precio de cambiar el camino de un período.}
+Para una forma de prueba $\Xi$ en el extremo de la primera cuadrícula
+y $\phi\in\mathcal Z_m$, consideremos la integral bilineal de $\Xi$
+contra la cadena aplicada a $R\phi$, con la realización automorfa de
+esta última. Multipliquémosla por el índice $I_\vartheta$ del nivel
+final de la cadena en el compacto estándar. La
+\href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Exchange/CrudeRows.lean\#L19-L40}{identidad de partida} expresa ese
+producto como $\alpha P_0(\vartheta,\Xi,\phi)$, con $\alpha$
+independiente de los tres argumentos.
+
+¿Qué varía en $P_j$? En cada una de las
+\href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Exchange/GridMove.lean\#L90-L115}{dos cuadrículas} se desciende de
+$(0,m)$ a $(0,j)$ y se avanza hasta $(j,j)$. Allí se emparejan
+las dos formas. Los datos finitos que ponderan los caminos tienen
+\href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Exchange/GridMove.lean\#L62-L76}{orden} $n$ si satisfacen la ley de
+equivarianza prescrita y admiten la suma corta requerida en el
+código. Esta consta de a lo sumo $\texttt{tupleBound}(\vartheta)^n$
+evaluaciones con coeficientes no nulos de orden finito y las
+condiciones de invariancia en las aristas señaladas. Se empieza en
+$n=4m$.
+
+Para medir la variación de los escalares diremos, siguiendo
+\href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Exchange/CostOfSquares.lean\#L14-L24}{\texttt{CostsSquares}}, que $d$
+tiene coste a lo sumo $k$ si para toda familia admisible $\theta$
+se cumple
+\begin{equation}
+ \operatorname{Alt}\left(
+   \bigl(|d(\theta_\iota)/d(1)|^{-2}\bigr)_\iota;\,
+           2ktx^{999}\right).
+ \label{eq:d14-coste}
+\end{equation}
+Los costes se suman al multiplicar. El \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Exchange/CrudeRows.lean\#L42-L79}{paso
+de $j$ a $j+1$} se lee hacia atrás. Si el período nuevo es un múltiplo
+de $T$ con factor independiente de los tres argumentos, el antiguo lo
+es de $T/d_j(\vartheta)$. El factor común puede depender del punto
+real que interviene en el período.
+
+En cada cuadrícula se \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Exchange/RowLadder.lean\#L36-L46}{desplaza un descenso}
+a través de $j$ levantamientos. Cada intercambio aumenta el orden en
+dos y cuesta a lo sumo una unidad. Al juntar las dos operaciones se
+aplica otra \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Exchange/GridMove.lean\#L237-L254}{identidad de intercambio},
+con transformada de Fourier en el bloque restante. El inverso de la
+constante de \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/Lib/SiegelWeil/RallisInner/SharpData.lean\#L340-L345}{Fourier}
+tiene norma al cuadrado igual a una potencia del cardinal del anillo
+residual, de \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Exchange/CostOfSquares.lean\#L30-L38}{coste cero}.
+El orden aumenta en $4j+2$ y el coste $2j+1$ cabe en esa misma cota.
+Con la cota común, la \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Exchange/CrudeRows.lean\#L106-L114}{composición} da
+\begin{equation}
+ \gamma=\prod_{j=0}^{m-1}d_j,\qquad
+ \sum_{j=0}^{m-1}(4j+2)=2m^2,\qquad n_{\rm fin}=4m+2m^2 .
+ \label{eq:d14-camino}
+\end{equation}
+En particular \eqref{eq:d14-coste} da $4m^2tx^{999}$. Este cálculo
+presupone la \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Exchange/RowLadder.lean\#L13-L30}{ley de un cuadrado}
+y su estimación de altura. Para ver por qué el coste se suma aunque
+el período se lea hacia atrás, tomemos los dos últimos pasos. Si el
+período de llegada es proporcional a $T$, el anterior es proporcional
+a $T/d_{m-1}$. Un paso más da $T/(d_{m-1}d_{m-2})$. La definición
+\href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Exchange/CrudeRows.lean\#L42-L47}{\texttt{HasRoute}} exige que $d_j$
+se haya fijado antes de escoger los datos del período. De ahí que la
+misma $\gamma$ sirva para todas las formas de prueba.
+
+\clearpage
+\paragraph{Recuperar un valor a partir de un período.}
+En el \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Exchange/GridFirstColumns.lean\#L108-L116}{último camino} solo
+quedan levantamientos y un emparejamiento final. Llamemos
+$P_\vartheta(\Xi,\phi)$ a este \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Exchange/GridMove.lean\#L225-L235}{período final}.
+Para cada dato de las aristas se forman las dos cadenas algebraicas
+$B_-(\Xi)$ y $B_+(\phi)$. Se integra sobre las clases del primer
+grupo el emparejamiento de $B_-(\Xi)(h)$ con
+$B_+(\phi)(\operatorname{diag}(h,u_\vartheta^m))$, con la identificación
+de índices del bloque y el escalar de la recta añadida. Se suman luego
+estas integrales con los coeficientes del dato final. Reuniendo los factores
+comunes, la integral inicial multiplicada por $I_\vartheta$ vale
+$\beta P_\vartheta(\Xi,\phi)/\gamma(\vartheta)$.
+
+Sea $d$ la dimensión del peso al final de la cadena.
+Usamos el \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/Lib/GLn/Dual/DualWeights.lean\#L10-L22}{emparejamiento de pesos
+opuestos} $v^{\mathsf T}Au$ con matrices enteras $A,C$ tales que
+$CA=h_* I$, donde $h_*>0$ es el número de ganchos del peso dual.
+Tomemos por $\Xi$ la forma que corresponde a la delta de centro $u$
+y valor de prueba $v$ en ese peso. La
+\href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/Lib/Adelic/CuspForms/AlgebraicForms.lean\#L55-L62}{integración en el grupo
+compacto real} introduce $1/(d I_\vartheta)$, y la
+\href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/Lib/Adelic/CuspForms/DeltaForms.lean\#L119-L126}{suma de clases con la delta}
+evalúa en $u$. Queda
+\begin{equation}
+ \frac{1}{d}\,v^{\mathsf T}A(\iota_\vartheta R\phi)(u)
+   =\frac{\beta}{\gamma(\vartheta)}
+       P_\vartheta(\Xi_{u,v},\phi).
+ \label{eq:d14-delta}
+\end{equation}
+El índice se ha cancelado. La dimensión del peso aún figura en la
+fórmula. La delta se suma sobre las maneras de representar el mismo
+punto. Cada representación da el mismo sumando por la invariancia
+del emparejamiento. Su multiplicidad cancela el inverso del orden del
+estabilizador en la suma de clases.
+
+\paragraph{Una normalización que no depende de la fila.}
+El \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Exchange/CrudeRows.lean\#L118-L151}{cálculo local del período final}
+da un entero $1\le N_*\le\exp(x^{99}b^2)$ común. Si los dos datos de
+entrada tienen los niveles finales prescritos y son integrales en una
+inmersión sobre $\ell\nmid\operatorname{N}Q(\vartheta)$, entonces
+$N_*P_\vartheta$ es integral allí. La razón de que baste un solo entero
+se aprecia al \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Exchange/GridFirstColumns.lean\#L136-L145}{desarrollar el
+período en sumas de clases}. En cada una de las dos cadenas se limpia
+el denominador de cada matriz de jets con un factor uniforme. Al final
+queda el factor de determinante del emparejamiento de ramificación.
+Los factores de norma procedentes de $Q(\vartheta)$ son unidades en
+los lugares considerados. Se citan aquí las cotas locales de esos
+núcleos y del emparejamiento final.
+
+Elijamos $\tau=\beta^{-1}$ si $\beta\ne0$ y $\tau=1$ si $\beta=0$.
+Así $\varepsilon=\tau\beta$ es $1$ o $0$. Definamos
+\[
+ \psi_\phi=\frac{\tau\gamma(1)h_*N_*}{d}R\phi,\qquad
+ F_\vartheta=\frac{\gamma(\vartheta)}{\gamma(1)}\iota_\vartheta\psi_\phi .
+\]
+La aplicación $\phi\mapsto\psi_\phi$ es un múltiplo fijo y no nulo de $R$.
+Por \eqref{eq:d14-delta},
+\begin{equation}
+ v^{\mathsf T}AF_\vartheta(u)=
+     h_*\varepsilon N_*P_\vartheta(\Xi_{u,v},\phi).
+ \label{eq:d14-normal}
+\end{equation}
+Esta precaución permite razonar incluso si el espacio de partida es
+nulo. No hemos dividido por un período que pudiera anularse.
+
+\clearpage
+\paragraph{Las mismas formas sirven para las dos estimaciones.}
+Pongamos $G=\exp(x^{99}b^2)$. En la realización algebraica de
+$\mathcal Z_m$ tomamos todas las formas $G$-cortas en el sentido del
+§\ref{subsec:guia-generadores}. Generan por el
+\href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Columns/ChainValuation.lean\#L101-L110}{lema de generación} aplicado
+\href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Exchange/CrudeRows.lean\#L203-L218}{al nivel de la cuadrícula}. En efecto,
+el nivel está contenido en el elegido, el rango es a lo sumo $2n_m$
+y el peso tiene a lo sumo $b_1r^4$ casillas. Se usa el conductor
+ciclotómico en la diferente y la cota para la base corta cabe en $G$.
+Por la sobreyectividad anterior, las $\psi_\phi$ generan $\mathcal P_0$.
+
+Fijemos una inmersión sobre $\ell$ como en \eqref{eq:d14-meta} y un
+$u$ integral sobre $\ell$. Para leer la coordenada $i$ tomamos como
+$v^{\mathsf T}$ la fila $i$ de $C$. Es integral y la
+\href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/Lib/Adelic/CuspForms/ClassReps.lean\#L104-L114}{delta} conserva la cota
+local. En \eqref{eq:d14-normal} el primer miembro es $h_*F_\vartheta(u)_i$.
+Al cancelar $h_*$ en ambos miembros queda
+$F_\vartheta(u)_i=\varepsilon N_*P_\vartheta(\Xi_{u,v},\phi)$, que
+es integral. La cancelación se hace en el cuerpo y sigue siendo válida si
+$\ell\mid h_*$. La \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/Lib/Adelic/CuspForms/ClassReps.lean\#L68-L71}{aproximación
+débil} extiende la cota del retículo a todo punto.
+
+En el infinito fijemos $\sigma$ y pongamos $U=\sigma(F_1(u))$.
+Por la isometría dual existe $w$ con $\|w\|_{\rm W}=\|U\|_{\rm W}$
+y $w^{\mathsf T}AU=\|U\|_{\rm W}^2$. Tomemos $v=\sigma^{-1}w$.
+La \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/Lib/Adelic/CuspForms/ClassReps.lean\#L116-L126}{cota de la delta}
+no pierde ningún factor, pues los estabilizadores son triviales.
+El \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Exchange/CrudeRows.lean\#L153-L184}{período final para el carácter
+trivial} satisface, con cotas cuadráticas $B_-,B_+$ para los valores
+conjugados de las dos formas,
+\[
+ |\sigma P_1|\le e^{x^{200}b^2}\sqrt{B_-}\sqrt{B_+}.
+\]
+Esta estimación reúne las cotas de los jets, el número de clases en
+cada etapa y la longitud de la suma corta. Aquí podemos tomar
+$B_-=\|U\|_{\rm W}^2$ y $B_+=G$. De \eqref{eq:d14-normal} resulta
+\begin{equation}
+ \|U\|_{\rm W}^2
+ \le h_*N_*e^{x^{200}b^2}\sqrt G\,\|U\|_{\rm W}.
+ \label{eq:d14-arch}
+\end{equation}
+Si $U\ne0$, dividimos por su norma y elevamos al cuadrado. Para
+$L=b_1r^4$, la \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/Lib/GLn/SchurModule/Hook.lean\#L111-L117}{cota de ganchos}
+da $\log h_*\le3L\log L$. Por
+\href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Data/AdmissibleData.lean\#L25-L33}{las escalas} y el
+\href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Data/AdmissibleData.lean\#L99-L105}{redondeo} ($b_1\le 3b$, $r\le3x^5$),
+\[
+ 6L\log L+3x^{99}b^2+2x^{200}b^2\le x_1^2b^2 .
+\]
+En efecto $L\le243bx^{20}$, $\log L\le b$ y $x_1\ge x^{10^6}$.
+Si $U=0$ la cota es inmediata. Queda probada \eqref{eq:d14-meta}.
+Al proyectar como en el §\ref{subsec:guia-proyeccion} se obtienen
+precisamente las filas del segundo bloque de \eqref{eq:base-bloque}.

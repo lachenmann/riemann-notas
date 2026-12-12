@@ -1,5 +1,17 @@
 # Estado del cuaderno
 
+## H9.38–40 — Filas auxiliares, emparejamiento e inyectividad, 11 de diciembre de 2026
+
+**D14.** El [§0.41](tex/capitulos/00-filas-auxiliares.tex), pp. 103–106, construye generadores que permiten completar la base del §0.23. La normalización común preserva la generación. El coste de variar el carácter procede de los intercambios de los dos caminos del período.
+
+**D15.** El [§0.42](tex/capitulos/00-emparejamiento.tex), pp. 107–108, explica por qué se eligen dos inmersiones y cómo se eliminan los denominadores de los estabilizadores. El nivel de llegada permite un subgrupo parabólico en los lugares auxiliares.
+
+**D16.** El [§0.43](tex/capitulos/00-inyectividad.tex), pp. 109–113, establece las dos inyectividades a partir de las entradas citadas. El descenso por el triángulo vale también para la segunda cuadrícula de D14. La transferencia de trazas da la dimensión común en (0.159). Su aplicación con j = m justifica la comparación de D13 en la p. 97.
+
+**Control.** La edición de 422 páginas añade 18 ecuaciones, conserva la numeración de las 1248 etiquetas anteriores y tiene 2242 enlaces internos con destino válido. Se cotejaron las 38 referencias del inventario en la revisión `72fead1`. Las 26 notas y las fuentes conservan el texto y la composición salvo los folios. Se hicieron comprobaciones algebraicas en ejemplos finitos, sin nueva ejecución de Lean.
+
+**Para continuar.** El [inventario](tex/capitulos/00-inventario.tex) registra dieciséis tareas desarrolladas y cuatro pendientes, D17–D20. Retomar (0.60) en el [§0.24](tex/capitulos/00-razon-volumen.tex). D17 requiere construir un mismo operador de Hecke para cada comparación y controlar el escalar del producto de determinantes. Las entradas especializadas que aún se citan figuran en las pp. 59–61.
+
 ## H9.35–37 — Proyección, coordenadas y momentos, 11 de diciembre de 2026
 
 **D11.** El [§0.38](tex/capitulos/00-proyeccion.tex), pp. 92–93, explica cómo conservar la integridad al proyectar sobre las filas. Para el carácter trivial, el paso de la cota puntual a la suma sobre las clases añade a lo sumo x⁹⁹ al exponente.
@@ -10,7 +22,7 @@
 
 **Control.** El PDF de 411 páginas añade veinte ecuaciones y conserva la numeración de las 1225 etiquetas anteriores. Los 2194 enlaces internos tienen destino válido. Las 26 notas y las fuentes conservan el texto y la composición salvo los folios. Se cotejaron los pasajes de la revisión `72fead1` y se comprobaron identidades en ejemplos finitos. No hubo una nueva ejecución de Lean.
 
-**Para continuar.** El [inventario](tex/capitulos/00-inventario.tex) registra trece tareas desarrolladas y siete pendientes. Retomar el [§0.23](tex/capitulos/00-altura-base.tex) con las filas auxiliares de D14 y el emparejamiento integral de D15. Al desarrollar D16, volver también a la comparación de la p. 97.
+**Situación al término de H9.37.** Quedaban siete tareas, a partir de la construcción de las filas auxiliares.
 
 ## H9.31–34 — Columnas, cadenas y cotas locales, 11 de diciembre de 2026
 

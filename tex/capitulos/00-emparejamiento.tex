@@ -1,0 +1,111 @@
+\subsection{Por qué es integral la matriz de los emparejamientos}
+\label{subsec:guia-emparejamiento}
+
+\fuente{Edición compacta de \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/Lib/Adelic/CuspForms/LevelForms.lean\#L175-L195}{\texttt{grh-lean}, revisión \texttt{72fead1}, \texttt{LevelForms.lean}, líneas 175--195}. Reconstruimos \texttt{norm\_inner\_le\_one} y la especialización del \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Data/ChosenPlaceLevels.lean\#L65-L70}{lema de estabilizadores} al nivel elegido.}
+
+En el §\ref{subsec:guia-altura-base} se eligieron dos matrices locales
+para las mismas filas. ¿Por qué no basta la primera? Si $c$ denota
+la conjugación compleja y $j:\C\to\C_\ell$ es una inmersión de cuerpos,
+lo que aparece en la primera variable de un producto hermitiano es
+$j(\overline a)=(j\circ c)(a)$. Son dos maneras de leer un mismo
+coeficiente complejo. Nada exige que le asignen el mismo valor absoluto.
+
+\paragraph{Un ejemplo en dimensión uno.}
+Para $\ell=5$ escojamos la inmersión que lleva $i$ a la raíz de
+$X^2+1$ congruente con $2$ módulo $5$. Como $(2+i)(2-i)=5$, el
+número $2+i$ es una unidad en esta inmersión y $2-i$ tiene valoración
+uno. Para $a=1/(2+i)$ se obtiene
+\[
+ |j(a)|_5=1,\qquad |j(\overline a)|_5=5,\qquad
+ |j(\langle a,a\rangle)|_5=|1/5|_5=5 .
+\]
+La integridad de ambas entradas en $j$ dejaría pasar este ejemplo.
+
+\paragraph{El retículo depende del punto.}
+Escribamos $\mathcal O_j=\{z\in\C:|j(z)|_\ell\le1\}$ y llamemos
+$G_{\rm W}$ a la matriz entera de Gram del peso de Weyl. Sean
+$u,v$ valores en un mismo punto finito $g$. Supongamos que las
+medidas de tamaño en los retículos de Weyl de $g$ satisfacen
+\begin{equation}
+  \operatorname{gauge}_{j\circ c,g}(u)\le1,\qquad
+  \operatorname{gauge}_{j,g}(v)\le1 .
+  \label{eq:d15-gauge}
+\end{equation}
+Si $g$ es integral en todos los lugares sobre $\ell$ y su inverso
+también lo es, estas desigualdades se leen
+\href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/Lib/Adelic/CuspForms/ClassReps.lean\#L33-L46}{coordenada a coordenada}.
+Para reducirnos a ese caso usamos la
+\href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/Lib/Adelic/CuspForms/ClassReps.lean\#L19-L31}{aproximación débil} en el grupo
+unitario. Hay un mismo elemento racional $\gamma$ tal que $\gamma_f g$
+es integral e invertible sobre $\ell$. El cambio simultáneo
+$u'=\rho(\gamma)u$, $v'=\rho(\gamma)v$ conserva ambas medidas al
+pasar a $\gamma_f g$. Por la
+\href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/Lib/GLn/SchurModule/WeightRepBasic.lean\#L121-L124}{invariancia de la forma de
+Gram},
+\begin{equation}
+ j(\overline u^{\mathsf T}G_{\rm W}v)
+   =\sum_{a,b}(j\circ c)(u'_a)(G_{\rm W})_{ab}\,j(v'_b).
+ \label{eq:d15-local}
+\end{equation}
+Cada término tiene valor absoluto a lo sumo uno. Por la desigualdad
+ultramétrica, la suma también. Así el producto pertenece a
+$\mathcal O_j$ sin introducir un factor igual al número de coordenadas.
+
+\clearpage
+\paragraph{El denominador que puede quedar al sumar.}
+Sea $K$ el nivel y $\Gamma$ el grupo de puntos racionales del espacio
+definido estándar. Para cada representante $g$ pongamos
+$a_g=|\Gamma\cap gKg^{-1}|$. Si las formas $f_-,f_+$ satisfacen
+\eqref{eq:d15-gauge} en cada punto, para cualquier entero positivo
+$A$ divisible por todos los $a_g$ se tiene
+\begin{equation}
+ A\langle f_-,f_+\rangle
+ =\sum_{[g]}\frac{A}{a_g}\,
+       \overline{f_-(g)}^{\mathsf T}G_{\rm W} f_+(g)
+ \ \in\ \mathcal O_j .
+ \label{eq:d15-clases}
+\end{equation}
+En efecto, al multiplicar la \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/Lib/GLn/Dual/ClassSum.lean\#L108-L110}{suma de
+clases} por $A$, los pesos se vuelven enteros. Si algún $a_g$ fuese
+divisible por $\ell$, la integridad de los sumandos sin el peso no
+permitiría por sí sola borrar $A$.
+
+\paragraph{Por qué aquí se puede tomar $A=1$.}
+Sea $s$ el rango del grupo definido. El
+\href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/Lib/Shimura/IntegralModel/NeatLevel.lean\#L323-L337}{criterio de nivel libre}
+se aplica a lugares distintos $w$ en los que $K$ se reduce a la
+identidad, si $K$ estabiliza el retículo estándar y
+\begin{equation}
+       \prod_w q_w>(2s)^{[E:\Q]} .
+ \label{eq:d15-libre}
+\end{equation}
+Veamos la razón de esta desigualdad. Si $\gamma\in\Gamma\cap gKg^{-1}$,
+su traza es integral en todo lugar finito por invariancia bajo
+conjugación. El entero algebraico $z=s-\operatorname{tr}\gamma$
+pertenece a cada uno de los ideales $w$. Si fuese distinto de cero,
+$|\operatorname{N}_{E/\Q}z|$ sería al menos el producto de sus normas.
+Pero en cada inmersión compleja $\gamma$ es unitaria, de modo que
+$|\sigma z|\le2s$. Al multiplicar se contradice \eqref{eq:d15-libre}.
+Luego la traza vale $s$. Los $s$ valores propios tienen módulo uno
+y la suma de sus partes reales vale $s$, así que todos valen uno.
+La diagonalización unitaria da $\gamma=1$.
+
+Para $s\le2n_m$ el \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Data/ChosenPlaceLevels.lean\#L54-L70}{producto de las
+normas elegidas} satisface \eqref{eq:d15-libre}. Esta conclusión se
+hereda al reducir el nivel. Conviene distinguir dos subgrupos. En
+\eqref{eq:d14-delta} el \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Seesaw/GradingsOfY.lean\#L29-L33}{nivel principal}
+exige la identidad tanto sobre los primos elegidos como en $Q(\vartheta)$.
+En el \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Seesaw/GradingsOfY.lean\#L96-L99}{nivel de llegada} de
+\href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Seesaw/GradingsOfY.lean\#L139-L145}{$\iota_\vartheta$} se permite en
+$Q(\vartheta)$ una matriz triangular superior por bloques. Se sigue
+exigiendo la identidad sobre los primos elegidos. Eso basta para
+\href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Endgame/LongForms.lean\#L56-L58}{aplicar el criterio} en ambos casos.
+
+\paragraph{Vuelta a las dos matrices.}
+Fijemos $\theta_\iota$ una vez. En \eqref{eq:base-bloque} usamos la fila
+$a$ de $M_{j\circ c}$ para formar $f_-$ y la fila $b$ de $M_j$ para
+formar $f_+$. Por \eqref{eq:d15-clases} la entrada $(a,b)$ de
+$\overline{M_{j\circ c}}\,G_{\theta_\iota}M_j^{\mathsf T}$ pertenece
+a $\mathcal O_j$. Lo mismo vale para el determinante, que es un
+polinomio entero en las entradas. Esta es la afirmación que permite
+pasar de \eqref{eq:base-bloque} a \eqref{eq:base-local}.

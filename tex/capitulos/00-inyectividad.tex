@@ -1,0 +1,296 @@
+\subsection{La inyectividad de los levantamientos y la dimensión común}
+\label{subsec:guia-inyectividad}
+
+\fuente{Edición compacta de \texttt{grh-lean}, revisión \texttt{72fead1}. Estudiamos tres resultados sobre los levantamientos del nivel principal. Son \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Exchange/ChainNorms.lean\#L39-L55}{\texttt{iotaAtLevel\_injective}}, \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Exchange/CharacterLiftNorm.lean\#L108-L148}{\texttt{auxLift\_injective}} y \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Trace/GoodFormTransfer.lean\#L114-L118}{\texttt{finrank\_rows\_eq\_finrank\_goodForms}}.}
+
+Si un levantamiento anulara una combinación no trivial de las filas
+de una base, el determinante usado en \eqref{eq:base-gram} se anularía.
+Hay además otra dificultad. Los levantamientos auxiliares parten de
+grupos que pueden tener firmas distintas. ¿Por qué interviene en cada
+paso el mismo número $D$ de filas?
+
+\paragraph{Qué se necesita para un solo levantamiento.}
+Sea $1\le j\le m$. Escribamos $\mathcal P(W_j)$ para las formas de
+nivel principal sobre $W_j$ y $U_{j,\xi}$ para
+\href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Selmer/FitTwists.lean\#L222-L229}{\texttt{auxLift}} en todo ese espacio.
+Aquí $\xi$ puede ser cualquier carácter de tipo \texttt{TameChar}.
+Por \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Exchange/CharacterLiftNorm.lean\#L103-L116}{adjunción},
+\begin{equation}
+ \langle U_{j,\xi}y,\Xi\rangle
+       =\langle y,\theta_{j,\xi}\Xi\rangle_{\rm Pet}.
+ \label{eq:d16-adjunto}
+\end{equation}
+La \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Exchange/CharacterLiftNorm.lean\#L33-L53}{identificación del adjunto}
+con la realización algebraica del levantamiento theta permite aplicar
+un resultado de no anulación. Comprobemos las condiciones que lo hacen
+aplicable.
+
+El rango de origen es $r$ y el de llegada es
+\href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Exchange/AlgebraicPartDefs.lean\#L38-L41}{$r+t=6r>2r$}. En los lugares
+auxiliares, la invariancia de $y$ convierte la suma de traslaciones
+del dato finito en un indicador multiplicado por
+$g_Q=\prod_{w\in Q(\xi)}|\operatorname{GL}_r(k_w)|$.
+Si $J$ es la inclusión de las primeras $r$ coordenadas, este
+\href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Exchange/CharacterLiftNorm.lean\#L46-L70}{dato $F$} cumple
+\begin{equation}
+ F(X)\ne0\ \Longrightarrow\ J^{\mathsf T}X=I_r,\qquad
+ \sum_X |F(X)|^2=g_Q^2
+          \left(\prod_{w\in Q(\xi)}q_w\right)^{tr}>0 .
+ \label{eq:d16-soporte}
+\end{equation}
+En cada lugar de $Q(\xi)$ se eligen libremente $tr$ entradas del
+bloque inferior. En los lugares elegidos sobre el nivel original
+el bloque está fijado. Si $Q(\xi)$ es vacío los productos valen uno.
+
+Hay así un inverso por la izquierda común a todo el soporte. El
+módulo incluye los lugares elegidos y la parte moderada es trivial
+fuera de él. Por el \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/Lib/SiegelWeil/RallisInner/SharpData.lean\#L448-L461}{criterio
+para el dato finito} se obtiene la condición \texttt{IsSharp}. La
+forma $y$ está fija por el nivel principal más pequeño que impone
+también las congruencias auxiliares. Con el dato real de los pesos
+compatibles se aplica el \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/Lib/Weil/CompactLift/RallisFormula.lean\#L245-L262}{teorema
+de Rallis} en rango grande. Usamos su conclusión de no anulación, según la cual el levantamiento solo se anula si $y=0$. La identificación anterior da
+$\ker U_{j,\xi}=0$. Esta deducción requiere la no anulación que acompaña
+a la fórmula del producto interno. Una serie podría tener cancelaciones.
+
+\clearpage
+\paragraph{Una cadena cuyos pasos salen del rango grande.}
+Para la cadena sobre $Y_0$ fijemos ahora $\vartheta$ admisible en los
+$m$ pasos. El rango de partida crece a lo largo de la cadena. No
+podemos repetir sin más la comparación $6r>2r$. El
+\href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Exchange/TriangleArrows.lean\#L50-L65}{triángulo de espacios} permite
+volver siempre al primer levantamiento de una de sus filas.
+
+Omitamos $\vartheta$ en la notación. En la posición $(i,n)$ hay un
+espacio $F_{i,n}$, con $i+n\le m$. Denotemos por $a_{i,n}$ la flecha
+de $F_{i,n}$ a $F_{i,n+1}$ y por $d_{i,n}$ el descenso de
+$F_{i,n+1}$ a $F_{i+1,n}$. Un mismo espacio inicial $V$ se incluye
+isométricamente por $J_i$ en $F_{i,0}$. Los pesos $w_n$ son enteros
+positivos. Pongamos
+\[
+ A_{i,0}=1,\qquad A_{i,n+1}=w_n a_{i,n} A_{i,n}.
+\]
+Dos propiedades de la \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Exchange/TriangleNorms.lean\#L17-L31}{construcción}
+son suficientes para el argumento.
+
+Primero, $d_{i,0}a_{i,0}J_i y=J_{i+1}v$ para cierto $v\in V$, y
+$v=0$ implica $y=0$. En efecto, el
+\href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Exchange/TriangleArrows.lean\#L74-L105}{cálculo de la primera flecha}
+usa el indicador de una inclusión y la no anulación en rango grande.
+La invariancia de la forma obtenida al descender permite escribirla
+como $J_{i+1}v$. Por adjunción, el emparejamiento con $J_{i+1}y$
+da la norma al cuadrado de $a_{i,0}J_i y$. Si $v=0$, esta norma se
+anula y la primera flecha obliga a que $y=0$.
+
+Segundo, la \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Exchange/TriangleArrows.lean\#L110-L144}{ley de intercambio}
+permite desplazar el descenso una posición. Aplicada sucesivamente
+da, para $i+n<m$, un escalar $s_{i,n}$ tal que
+\begin{equation}
+ A_{i+1,n}d_{i,0}a_{i,0}
+    =s_{i,n}\,d_{i,n}A_{i,n+1}.
+ \label{eq:d16-descenso}
+\end{equation}
+Para $n=0$ basta $s_{i,0}=1/w_0$. En el paso siguiente multiplicamos
+a la izquierda por $w_n a_{i+1,n}$. El cuadrado sustituye
+$w_n a_{i+1,n}d_{i,n}$ por un múltiplo de
+$d_{i,n+1}a_{i,n+1}$. Incorporando el peso $w_{n+1}$ se obtiene la
+\href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Exchange/TriangleNorms.lean\#L36-L49}{misma identidad} para $n+1$.
+
+Supongamos $A_{i,n+1}J_i y=0$. Por \eqref{eq:d16-descenso},
+$A_{i+1,n}J_{i+1}v=0$. La inducción sobre la longitud, iniciada por
+la isometría $J_i$, da $v=0$ y por tanto $y=0$. Importa la dirección
+de la igualdad. En ningún paso hemos dividido por $s_{i,n}$.
+
+Por ejemplo, si la cadena tiene longitud dos y $i=0$, la hipótesis
+es $w_1a_{0,1}w_0a_{0,0}J_0y=0$. El descenso $d_{0,1}$ aplicado a
+ese cero sigue dando cero. La identidad del cuadrado nos sitúa en
+la fila siguiente, donde obtenemos
+\[
+    w_0a_{1,0}\underbrace{d_{0,0}a_{0,0}J_0y}_{J_1v}=0.
+\]
+Bastan ahora las primeras flechas de las filas uno y cero, en ese
+orden. Nunca se pidió que $a_{0,1}$ fuera inyectiva sobre todo su
+dominio.
+
+\clearpage
+\paragraph{Las dos aplicaciones del triángulo.}
+La \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Exchange/TriangleArrows.lean\#L109-L129}{construcción} admite las dos
+cuadrículas. En la segunda acabamos de justificar la inyectividad
+necesaria para la sobreyección del §\ref{subsec:guia-filas-auxiliares}.
+En la primera, la \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Exchange/ChainNorms.lean\#L39-L55}{normalización de
+Petersson} da, con $K_{\rm fin}$ el nivel de llegada y $d$ la
+dimensión del peso,
+\begin{equation}
+ \|\iota_\vartheta y\|^2
+   =[K_0:K_{\rm fin}]\,d\,\|A_{0,m}J_0y\|_{\rm Pet}^2 .
+ \label{eq:d16-cadena}
+\end{equation}
+Ambos factores son positivos. Por el argumento anterior la cadena
+es inyectiva sobre $\mathcal P_0$, y también lo es su restricción
+$\Theta_\vartheta$ a las filas.
+
+\paragraph{Qué información conserva un sistema de Hecke.}
+Para comparar las dimensiones necesitamos ahora los levantamientos
+con carácter trivial. Tomemos $V=Y_0$ o $V=W_j$. Denotemos por
+$\mathcal P(V)_p$ el subespacio propio simultáneo para un sistema $p$
+en los lugares descompuestos fuera del nivel. En un lugar elegido
+$w$ de cuerpo residual $k_w$ y cardinal $q$, una
+\href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Trace/BadShare.lean\#L27-L31}{etiqueta primitiva} es una etiqueta
+irreducible de grado $r$ con una raíz de orden $q^r-1$. Decimos que
+\href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Selmer/FitTwists.lean\#L150-L159}{aparece} si su idempotente local actúa
+de manera no nula sobre $\mathcal P(V)_p$.
+
+La \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Trace/LabelRigidity.lean\#L27-L52}{rigidez} afirma que para cada
+$(p,w)$ aparece a lo sumo una etiqueta primitiva en cada espacio.
+Veamos qué necesita esta afirmación. Para $Y_0$ se usa $\iota_1$ y
+para $W_j$, $U_{j,1}$. Una componente no nula sigue siendo no nula al
+levantarla. Fuera del nivel, los polinomios de Hecke quedan determinados
+por $p$ tanto en la \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Exchange/CharacterLiftNorm.lean\#L88-L101}{cadena}
+como en el \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Exchange/CharacterLiftNorm.lean\#L133-L157}{levantamiento
+auxiliar}. En $w$ la acción por bloques conserva la etiqueta, con
+un cambio fijo de escala en las raíces, y añade factores lineales
+procedentes de caracteres de determinante de orden divisor de
+$M=M_\omega$. Se usan aquí la distinción de los caracteres de los
+bloques y $M^2\mid q-1$, que conserva la
+\href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Trace/BadShare.lean\#L32-L50}{primitividad} bajo ese cambio de escala.
+
+El paso aritmético de \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/GaloisRep/LabelUniqueness.lean\#L18-L59}{unicidad}
+usa la representación de Galois asociada al sistema levantado y la
+\href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/Lib/GaloisRep/LocalGlobal/LabelCompatibility.lean\#L19-L33}{compatibilidad
+local y global} en la inercia. Se elige el primo auxiliar $2$, distinto
+de la característica residual. En la lectura por un carácter fiel,
+los valores propios de un mismo \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/Lib/GaloisRep/LocalGlobal/TameExponent.lean\#L58-L65}{elemento de inercia de exponente uno} son raíces del
+polinomio correspondiente a cada etiqueta ampliada, y el determinante
+es el producto prescrito de sus raíces. Son dos conclusiones distintas
+de la compatibilidad, ambas necesarias. Más precisamente, si $P$ es
+la etiqueta ampliada, $T_0$ el carácter fiel y $\iota_2$ la realización
+$2$-ádica, el \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/Lib/GaloisRep/LocalGlobal/TameExponent.lean\#L28-L32}{polinomio
+que se lee} es
+\[
+       \prod_{\alpha:\,P(\alpha)=0}
+             \bigl(X-\iota_2(T_0(\alpha))\bigr),
+\]
+con multiplicidades. Se usa una misma representación asociada para
+las dos formas levantadas que se comparan dentro de un espacio, pues poseen
+el mismo sistema fuera del nivel. La fidelidad permite reconocer una
+raíz común antes de aplicar $T_0$.
+
+\clearpage
+\paragraph{De la rigidez a una igualdad de trazas.}
+Si hubiese dos etiquetas primitivas distintas, sus polinomios
+irreducibles, tras el mismo cambio de escala, no tendrían raíces
+comunes. Todo valor propio común tendría que provenir de los factores
+lineales, cuyos órdenes dividen $M$. El determinante elevado a $M$ valdría uno. Por otro lado, para una raíz primitiva $\zeta$ el producto
+de las raíces de su polinomio es
+\[
+ \zeta^{1+q+\cdots+q^{r-1}}
+     =\zeta^{(q^r-1)/(q-1)} ,
+\]
+de orden $q-1>M$. Los factores lineales desaparecen al elevar a $M$,
+de modo que la fórmula del determinante lo impide. Así se obtiene la
+rigidez. Todavía podrían aparecer etiquetas diferentes en los dos
+espacios.
+
+Consideremos los sistemas que aparecen en uno u otro espacio. Por la
+\href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Selmer/FitTwists.lean\#L186-L197}{descomposición en subespacios propios}
+son finitos en número. Un \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Selmer/FitTwists.lean\#L160-L168}{operador común} $\pi_p$
+selecciona la parte $p$ en ambos. Para construirlo, por cada otro
+sistema $p'$ elijamos un operador $T$ que los separe y multipliquemos
+los factores $(T-p'(T))/(p(T)-p'(T))$. En el álgebra del grupo finito
+$\mathcal G$ el \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Seesaw/IndexTypes.lean\#L306-L314}{proyector $e_0$}
+es suma de productos de idempotentes locales. Cada tupla buena tiene
+una etiqueta primitiva sobre cada uno de los dos primos de nivel.
+
+Para cada $p$ sustituimos las etiquetas primitivas por otras ausentes
+de ambos espacios en la parte $p$. El \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Trace/BadShare.lean\#L59-L86}{lema
+de los giros cúbicos} lo permite porque $r=3^{a+1}$ y $9\mid q-1$.
+La órbita de una etiqueta primitiva bajo los tres giros tiene tres
+elementos y a lo sumo dos están prohibidos. Las etiquetas no primitivas
+se dejan intactas. Los coeficientes
+del idempotente local coinciden con los originales en las matrices de
+polinomio característico reducible. Sea $E'_p$ la suma modificada.
+Cada producto modificado anula la parte $p$, de modo que, para un
+operador de Hecke $T$ fuera del nivel,
+\begin{equation}
+ \operatorname{tr}_{\rm buenas}T
+ =\sum_p\operatorname{tr}_{\mathcal P(V)}
+       \bigl(T\pi_p(e_0-E'_p)\bigr).
+ \label{eq:d16-traza}
+\end{equation}
+En efecto, la acción de $\mathcal G$
+\href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Selmer/FitTwists.lean\#L169-L184}{conmuta} con los operadores de Hecke.
+En la parte $p$, $\pi_p(e_0-E'_p)$ actúa como $e_0$, y en las demás
+partes vale cero. Al sumar se recupera $e_0$, cuya imagen son las
+\href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Trace/GoodIdempotent.lean\#L113-L121}{formas buenas}.
+La diferencia de la derecha solo tiene soporte en elementos con
+polinomio característico irreducible en algún lugar elegido. Esa
+irreducibilidad persiste al levantar la matriz y multiplicar por el
+nivel principal. En efecto, la reducción no cambia y una factorización
+mónica en el cuerpo local daría, por el lema de Gauss, una
+factorización mónica en el cuerpo residual. Los operadores fuera del nivel dejan intacta dicha
+componente.
+
+Se aplica ahora la \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/Lib/LocalGL/TraceFormula/TraceComparison.lean\#L189-L199}{comparación
+simple de trazas} término a término. Se usa que $E$ contiene una \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/Lib/Adelic/Adeles/CoprimeValuation.lean\#L229-L231}{raíz primitiva de orden $5040$},
+que el número de lugares infinitos es par y que se cumplen las
+\href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Trace/GoodIdempotent.lean\#L145-L159}{cotas de separación y del núcleo
+cuspidal} para ambas firmas. Con $h_2=r^8$ y $h=2h_2$ se tienen
+$h_2\ge16[E:\Q](r+1)^3$ y $h\ge500r^3+10r^5$. Resultan
+\href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Trace/GoodFormTransfer.lean\#L51-L89}{trazas iguales} en $Y_0$ y $W_j$.
+
+\clearpage
+\paragraph{Qué aporta la identidad y qué aportan las potencias.}
+Con $T=1$ en \eqref{eq:d16-traza} obtenemos para todo $1\le j\le m$
+\begin{equation}
+ D=\dim_{\C}W
+   =\dim_{\C}\operatorname{goodForms}(W_j).
+ \label{eq:d16-dimension}
+\end{equation}
+Aquí $W$ es el espacio de filas sobre $Y_0$, mientras que $W_j$
+designa el espacio hermitiano del que proviene el grupo del paso $j$.
+La igualdad de dimensiones compara subespacios de formas. No se ha
+elegido una identificación entre sus vectores.
+
+Con $j=m$ recuperamos la comparación que faltaba en
+\eqref{eq:d13-masa}. En efecto, el grupo de $W_m$ es definido. Se puede
+sustituir la dimensión de sus formas buenas por la de todas las formas
+de nivel principal para obtener una cota superior. En la
+\href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Filling/RowDimension.lean\#L13-L25}{cuenta de clases} cada clase aporta
+$d_\infty$ dimensiones porque el estabilizador es trivial por el
+§\ref{subsec:guia-emparejamiento}. Con $|\mathcal G|$ clases de nivel
+por unidad de masa se obtiene
+\[
+ D\le |\mathcal G|\,d_\infty M_r.
+\]
+Así se puede comparar el segundo momento con $D$ sin suponer que las
+columnas de la construcción ya generen el espacio de filas.
+
+Para la comparación del §\ref{subsec:guia-razon-volumen} hay más
+información. Apliquemos la igualdad de trazas a las potencias $T^k$,
+$1\le k\le D$. En cada espacio escribamos
+$\det(1-zT)=\sum_{i=0}^D c_i z^i$. Por las identidades de Newton,
+\begin{equation}
+ c_0=1,\qquad i c_i=-\sum_{k=1}^i c_{i-k}\operatorname{tr}(T^k).
+ \label{eq:d16-newton}
+\end{equation}
+Por inducción todos los coeficientes coinciden. En particular
+$(-1)^Dc_D$ da el \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Trace/GoodFormTransfer.lean\#L91-L98}{mismo determinante}
+en los dos espacios. Esta conclusión exige que el operador de Hecke
+sea común. En la comparación de volúmenes habrá que construirlo a
+partir de los productos internos de los levantamientos.
+
+\paragraph{Los cocientes están definidos.}
+Para una aplicación inyectiva $L$ entre espacios hermitianos de
+dimensión finita, $\langle y,L^*Ly\rangle=\|Ly\|^2>0$ si $y\ne0$.
+Apliquémoslo a $\Theta_\vartheta$ y a la restricción $u_{j,\xi}$ de
+$U_{j,\xi}$ a las formas buenas. Se obtiene
+\begin{equation}
+ Z(\vartheta)=\det(\Theta_\vartheta^*\Theta_\vartheta)>0,\qquad
+ \lambda_j(\xi)=\det(u_{j,\xi}^*u_{j,\xi})>0 .
+ \label{eq:d16-positivo}
+\end{equation}
+En dimensión cero los determinantes vacíos valen uno. Ya podemos
+formar los cocientes de los §§\ref{subsec:guia-altura-base} y
+\ref{subsec:guia-formas-largas}. Para deducir \eqref{eq:razon-cadena}
+queda calcular el escalar que relaciona el volumen de la cadena con
+el producto de estos $m$ determinantes.
