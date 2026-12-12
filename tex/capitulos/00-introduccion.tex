@@ -262,11 +262,98 @@ $0<\sigma<1$ se llama \emph{no trivial}; $\sigma=1/2$ es la
 \end{picture}
 \end{center}
 
-La conjugación y la ecuación funcional producen las simetrías
+Para los ceros no triviales, la conjugación y la ecuación funcional dan las simetrías
 $\rho\mapsto\overline\rho$ y $\rho\mapsto1-\rho$. Una figura simétrica
 puede contener puntos a ambos lados de su eje: la simetría por sí sola no
 demuestra RH. Lo que se debe excluir es cualquier cero no trivial con
 parte real distinta de $1/2$.
+
+\paragraph{La hipótesis de Riemann sin presuponer la franja.}
+¿Por qué el cero $-2$ no produce un cero en $3$? La ecuación funcional
+relaciona los valores de la función completada. En $-2$, el cero de
+$\zeta$ se compensa con un polo de $\Gamma(s/2)$. En efecto,
+$\xi(-2)=\xi(3)\ne0$, pues $\zeta(3)>0$ por su serie. Antes de reflejar
+un cero de $\zeta$ hay que comprobar que también lo sea de la completada.
+
+El argumento de
+\href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Main.lean\#L198-L204}{\texttt{New.zeta\_zeros\_on\_line}}
+parte de la no anulación de las funciones $L$ de Dirichlet a la derecha
+de la recta crítica, con la excepción del polo del carácter principal.
+Solo utiliza el caso de módulo $1$. Como veremos en el §0.6, la
+función $L$ del único carácter de ese módulo es $\zeta$. Basta, pues,
+suponer que
+\[
+ \Ree z>\tfrac12,\qquad z\ne1
+ \quad\Longrightarrow\quad \zeta(z)\ne0. \tag{H}
+\]
+La excepción afecta únicamente al punto $1$. Por ejemplo, (H) excluye
+los ceros en $1+it$ para todo $t\ne0$. Probaremos que
+\[
+ \zeta(\rho)=0,\qquad \rho\ne1,\qquad \rho\notin\{-2,-4,-6,\ldots\}
+ \quad\Longrightarrow\quad \Ree\rho=\tfrac12.
+\]
+Esta es la \href{https://github.com/leanprover-community/mathlib4/blob/56a005855ea17e0b0958f73ec801ae140b0a1679/Mathlib/NumberTheory/LSeries/RiemannZeta.lean\#L182-L186}{formulación de RH en Mathlib}.
+Al restringirla a la franja abierta recuperamos \eqref{eq:intro-rh}.
+Recíprocamente, el teorema~0.3 sitúa los ceros aquí considerados en la
+franja y permite aplicarles \eqref{eq:intro-rh}. Lo interesante de la
+demostración que sigue es que deduce la igualdad a partir de (H) sin
+utilizar esa localización previa.
+
+\begin{proof}
+Escribamos $\beta=\Ree\rho$. Como $\zeta(\rho)=0$ y $\rho\ne1$, la
+primera aplicación de (H), en $z=\rho$, da $\beta\le1/2$.
+
+Para obtener la desigualdad opuesta usaremos la misma completada que
+\href{https://github.com/leanprover-community/mathlib4/blob/56a005855ea17e0b0958f73ec801ae140b0a1679/Mathlib/NumberTheory/LSeries/RiemannZeta.lean\#L104-L108}{Mathlib}.
+Escribimos
+\[
+ \Gamma_{\R}(s)=\pi^{-s/2}\Gamma(s/2),\qquad
+ \Lambda_\zeta(s)=\Gamma_{\R}(s)\zeta(s),\qquad
+ \xi(s)=\tfrac12 s(s-1)\Lambda_\zeta(s).
+\]
+Estas identidades se entienden por continuación meromorfa. Como
+$(1-s)((1-s)-1)=s(s-1)$, la ecuación funcional de $\xi$ da
+$\Lambda_\zeta(1-s)=\Lambda_\zeta(s)$ fuera de $0$ y $1$.
+
+Veamos primero qué sucede en el origen. De $\Gamma(1+s/2)=(s/2)\Gamma(s/2)$
+y \eqref{eq:intro-xi} se obtiene, pasando al límite,
+\[
+ \tfrac12=\xi(0)
+ =\lim_{s\to0}(s-1)\pi^{-s/2}\Gamma(1+s/2)\zeta(s)=-\zeta(0).
+\]
+Así, $\zeta(0)=-1/2$ y $\rho\ne0$. Los demás polos de $\Gamma_{\R}$
+son los enteros negativos pares, excluidos por hipótesis. Se sigue que
+$\Gamma_{\R}(\rho)$ es finito y
+\[
+ \Lambda_\zeta(1-\rho)=\Lambda_\zeta(\rho)
+ =\Gamma_{\R}(\rho)\zeta(\rho)=0.
+\]
+Ahora $\Ree(1-\rho)=1-\beta\ge1/2>0$. Allí $\Gamma_{\R}$ es finito y
+no se anula. Podemos dividir por $\Gamma_{\R}(1-\rho)$ y concluir que
+$\zeta(1-\rho)=0$. Además, $1-\rho\ne1$ porque $\rho\ne0$.
+La segunda aplicación de (H), en $z=1-\rho$, da $1-\beta\le1/2$.
+Junto con $\beta\le1/2$, esto prueba que $\beta=1/2$.
+\end{proof}
+
+\begin{observacion}[El valor en cero y los ceros triviales]
+En \href{https://github.com/leanprover-community/mathlib4/blob/56a005855ea17e0b0958f73ec801ae140b0a1679/Mathlib/NumberTheory/LSeries/RiemannZeta.lean\#L150-L156}{Mathlib}
+se escribe $\zeta(s)=\Lambda_\zeta(s)/\Gamma_{\R}(s)$ para $s\ne0$.
+El \href{https://github.com/leanprover-community/mathlib4/blob/56a005855ea17e0b0958f73ec801ae140b0a1679/Mathlib/Analysis/SpecialFunctions/Gamma/Deligne.lean\#L76-L77}{factor gamma}
+recibe el valor cero en sus polos $-2n$, para todo entero $n\ge0$.
+Esta convención importa porque en Lean $a/0=0$ para todo $a\in\C$.
+Para deducir de $\zeta(\rho)=0$ que $\Lambda_\zeta(\rho)=0$ hay que
+descartar que se anule el denominador. El código separa $n=0$, que se
+descarta por el valor de $\zeta(0)$, de $n=m+1$, que corresponde a los
+ceros triviales. En el sentido inverso, un numerador nulo basta para
+que el cociente sea cero.
+\end{observacion}
+
+En la prueba formal, \texttt{h 1 1 s} y \texttt{h 1 1 (1 - s)} son
+las dos aplicaciones de (H). El primer $1$ designa el módulo y el
+segundo, el carácter principal. La \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/Main.lean\#L4-L6}{declaración final}
+proporciona la hipótesis \texttt{h} mediante \texttt{New.grh}.
+La demostración anterior explica cómo se obtiene RH una vez probada
+la no anulación en el semiplano.
 
 \subsection{Congruencias y caracteres de Dirichlet}
 

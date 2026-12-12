@@ -72054,5 +72054,70 @@
       ],
       "sha256": "ce5d40a4bbc184a83cb8dae1c3d7af91a70b83213af7ecc717fa41ff6680c429"
     }
+  },
+  "h9_14_zeta_sin_hipotesis_de_franja_20261211": {
+    "fecha": "2026-12-11",
+    "base": "9cdad5cadce8722b5a80a28f9fe8404d8e0708d9",
+    "manuscrito": {
+      "archivo": "tex/capitulos/00-introduccion.tex",
+      "ubicacion": "§0.4, pp. 17–18, después de la figura de la franja crítica",
+      "titulo": "La hipótesis de Riemann sin presuponer la franja",
+      "modificacion": "Se precisa la simetría de los ceros no triviales. Se conserva (0.5) y se demuestra el enunciado de Mathlib bajo la hipótesis (H). Se deduce ζ(0) mediante ξ(0) y la recurrencia de gamma. El código cita riemannZeta_zero."
+    },
+    "cotejo": {
+      "repositorio": "https://github.com/lsernau/grh-lean",
+      "revision": "72fead102f663d5c7a407964a13dc0cf9d977207",
+      "directorio": "grh-compact/src",
+      "lean_ejecutado_en_esta_etapa": false,
+      "declaraciones": [
+        {
+          "archivo": "Statements.lean",
+          "lineas": "3–8",
+          "alcance": "DirichletLNonvanishingRightOfHalf exige Re z > 1/2 y la disyunción χ ≠ 1 o z ≠ 1. RiemannZetaZerosOnLine excluye 1 y −2(n+1) para todo n natural."
+        },
+        {
+          "archivo": "New/Main.lean",
+          "lineas": "198–204",
+          "alcance": "New.zeta_zeros_on_line aplica h al carácter principal de módulo 1 en s y 1−s. El caso s = 0 se excluye por ζ(0) = −1/2. Los demás valores −2n que anulan Gammaℝ en Lean se excluyen por hipótesis. La simetría de la completada da el cero reflejado. No se presupone 0 < Re s < 1 ni se invoca New.zeros_on_line."
+        },
+        {
+          "archivo": "Main.lean",
+          "lineas": "4–6",
+          "alcance": "riemannHypothesis proporciona New.grh como argumento al lema. riemannZeta_eq_zero_re reutiliza esa conclusión. El cuaderno no ha reconstruido aún la prueba de New.grh."
+        }
+      ],
+      "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+      "mathlib": {
+        "Mathlib/NumberTheory/LSeries/DirichletContinuation.lean": "66–68. LFunction_modOne_eq.",
+        "Mathlib/NumberTheory/LSeries/RiemannZeta.lean": "104–108, 150–156, 172–174 y 182–186. Simetría, valor en el origen, fórmula del cociente fuera del origen, ceros triviales y RiemannHypothesis.",
+        "Mathlib/Analysis/SpecialFunctions/Gamma/Deligne.lean": "46, 69–72 y 76–77. Definición de Gammaℝ, no anulación en parte real positiva y valores asignados en sus polos."
+      }
+    },
+    "pdf": {
+      "ruta": "pdf/notas-hipotesis-riemann.pdf",
+      "compilacion_sin_advertencias_ni_desbordamientos": true,
+      "inspeccion_visual": "Lectura ampliada de las pp. 17–18 y hojas de contacto del índice. Se verificaron los folios del 2 al 337. Comparación RGB a 96 ppp de las nuevas pp. 19–337 con las antiguas pp. 18–336 hasta la coordenada vertical 788 pt para excluir los folios.",
+      "paginas": 337,
+      "etiquetas_con_numeracion_conservada": 1096,
+      "etiquetas_que_avanzan_una_pagina": 1089,
+      "marcadores_cotejados": 429,
+      "enlaces_internos_con_destino_valido": 1861,
+      "fuera_de_las_paginas_17_y_18_cambian_a_96_ppp_sin_folios": [
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13
+      ],
+      "sha256": "cf7a53c1b47d247c7194d8fcb4087abba080b11e836cb1059a971c626c41b213",
+      "sha256_anterior": "ce5d40a4bbc184a83cb8dae1c3d7af91a70b83213af7ecc717fa41ff6680c429"
+    }
   }
 }

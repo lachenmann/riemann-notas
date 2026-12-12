@@ -1,12 +1,20 @@
 # Estado del cuaderno
 
+## H9.14 — La hipótesis de Riemann sin presuponer la franja, 11 de diciembre de 2026
+
+El §0.4, pp. 17–18, reconstruye [`New.zeta_zeros_on_line`](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Main.lean#L198-L204). De la no anulación a la derecha de la recta crítica para el módulo 1 se deducen las dos desigualdades para la parte real del cero. Se calcula el valor en cero, se explica el caso de −2 y se distingue la convención de Mathlib en los polos de gamma de la identidad meromorfa. La prueba toma como hipótesis la especialización de `New.grh`. Se cotejaron los textos de H9.12 sin volver a ejecutar Lean.
+
+La edición tiene 337 páginas. Las 1096 etiquetas conservan su numeración y los 1861 enlaces internos tienen destino válido. Las antiguas pp. 18–336 pasan a las pp. 19–337 sin cambios de composición salvo los folios. El desarrollo de H9.13 pasa a la p. 21.
+
+**Para continuar**, reconstruir el comienzo de `New.grh`. Partir de un presunto cero a la derecha de la recta crítica, justificar la elección de ε, el cambio al módulo 18480q y el paso de la función L a `entireL`. Identificar con precisión la cota unilateral que se necesita después.
+
 ## H9.13 — La simetría de los ceros, 11 de diciembre de 2026
 
 El §0.7, p. 20, desarrolla [`New.zeros_on_line`](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Main.lean#L192-L196). La ecuación funcional cambia el carácter y el signo de la altura. La conjugación permite volver a la altura inicial y al carácter de partida. El ejemplo de conductor 5 y módulo 15 muestra qué sucede con el factor de Euler en 3. El argumento toma la no anulación en el semiplano como hipótesis. El cotejo se hizo sobre la revisión de H9.12, sin volver a ejecutar Lean.
 
 El PDF conserva 336 páginas y la numeración de las 1096 etiquetas. Cambiaron el índice de la p. 2 y las pp. 20–24. La guía y las 26 notas conservan su composición.
 
-**Para continuar**, desarrollar `New.zeta_zeros_on_line` en el §0.4. Explicar por qué la especialización al módulo 1 resuelve la franja abierta y qué hace falta para tratar el enunciado sin hipótesis de franja. Separar el valor en cero, los enteros negativos pares y el polo.
+**Objetivo de H9.13 cumplido en H9.14.** Desarrollar `New.zeta_zeros_on_line` en el §0.4. Explicar por qué la especialización al módulo 1 resuelve la franja abierta y qué hace falta para tratar el enunciado sin hipótesis de franja. Separar el valor en cero, los enteros negativos pares y el polo.
 
 ## H9.12 — Cierre de la verificación formal, 11 de diciembre de 2026
 
