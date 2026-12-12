@@ -2,7 +2,7 @@
 
 **12 de diciembre de 2026 · Punto de partida para retomar el proyecto**
 
-La edición de referencia es [H9.80](https://github.com/lachenmann/riemann-notas/tree/1a51942527d6c1a0ee5627a8585fb9bd3bc640a0). El manuscrito se mantiene sin cambios. Al retomar el trabajo, leer estas entradas y consultar el [estado del cuaderno](ESTADO.md). El punto de partida para la investigación de la [Nota 26](tex/capitulos/26-levantamientos-locales-filas-y-control-uniforme.tex) es la entrada 3.
+La edición de referencia es [H9.80](https://github.com/lachenmann/riemann-notas/tree/1a51942527d6c1a0ee5627a8585fb9bd3bc640a0). El manuscrito se mantiene sin cambios. Al retomar el trabajo, leer estas entradas y consultar el [estado del cuaderno](ESTADO.md). El punto de partida para la investigación de la [Nota 26](tex/capitulos/26-levantamientos-locales-filas-y-control-uniforme.tex) es la entrada 4.
 
 ## 1. Rubinstein · Teorema C y determinante de Gram
 
@@ -50,4 +50,10 @@ $$
 
 **Resultado.** La nota [Uniformidad en (26.32)](Uniformidad-26-32.md) muestra por qué las once constantes de la proposición 26.13 no pueden fijarse simultáneamente en la escala creciente del espejo. Para los índices torcidos del rango estudiado se deducen cotas dependientes de la escala. En el caso dividido se obtiene además un criterio para los menores a partir del exponente que anula los invariantes. La deducción conserva las hipótesis de la fuente.
 
-**Para retomar.** Empezar por el §3 de la nota y reconstruir la anulación de los invariantes a partir de la ausencia de salto cero y la comparación de Wach. La rama inerte mantiene un coste de filas separado. Los primos excluidos y la suma ponderada global quedan fuera de esta estimación. H9.80 se conserva como edición de referencia.
+**Continuación.** La entrada 4 desarrolla la anulación que se utiliza en el §3. La rama inerte mantiene un coste de filas separado. Los primos excluidos y la suma ponderada global quedan fuera de esta estimación. H9.80 se conserva como edición de referencia.
+
+## 4. Wach y la ausencia de salto cero · 12 de diciembre de 2026
+
+**Resultado.** [Qué potencia de ℓ anula los invariantes](Wach-salto-cero.md) reconstruye el paso desde una clase fija módulo el retículo hasta un vector fijo en la componente de un encaje. En el caso dividido, con las hipótesis y elecciones canónicas de la entrada 3, se deduce $B_0\le r C_\ell\le 2r+2r^2L$. La fila dual admite la misma cota para su longitud de invariantes tras repetir el argumento con su propio retículo. El cotejo fue estático.
+
+**Para retomar.** Leer el §7 de esta nota y el §4.1 de [Uniformidad en (26.32)](Uniformidad-26-32.md). Rastrear la comparación de la fila conjugada antes de que aparezca $r c_0(u)$ y determinar si allí se puede introducir $r C_\ell$ sin modificar las otras condiciones del levantamiento. Conservar por separado el coste de la ventana y el de los invariantes. H9.80 permanece como edición de referencia.

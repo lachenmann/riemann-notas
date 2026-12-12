@@ -86568,5 +86568,192 @@
       "casos_smith": 25706,
       "alcance": "Sustitución de los máximos y comprobación de los coeficientes con enteros. Ensayos de la implicación de exponente a longitud sobre listas de Smith. No generan datos automorfos."
     }
+  },
+  "investigacion_wach_salto_cero_20261212": {
+    "fecha": "2026-12-12",
+    "documento": "Wach-salto-cero.md",
+    "edicion_de_referencia": "H9.80",
+    "manuscrito_modificado": false,
+    "fuente": "CocoSgt/riemann-hypothesis-lean",
+    "revision": "7cbf7a0c32fca1badf05931879a37c3f8a2b03b4",
+    "alcance": "Reconstrucción local de H0at y de la comparación con la cota canónica. La estimación B_0 ≤ 2r + 2r²L se deduce en la nota para la rama dividida. Cotejo estático de los pasajes enlazados, sin ejecutar Lean ni verificar la clausura de importaciones.",
+    "archivos": {
+      "src/Formalism/SharpRestriction/LevelLetterCocycles/AdmissibleParameterJ.lean": {
+        "sha256": "3f4df0c6830f659e760c1279708617b1ee9c4354e78dde8d129d7e842a931cc4",
+        "rangos": [
+          "18-49",
+          "131-137",
+          "149-163"
+        ]
+      },
+      "src/Formalism/LocalRingCardinality/Params.lean": {
+        "sha256": "1de4e5a1230e9d93b5ace3e4f7e112f65e3d5264d75db227476986d179881e17",
+        "rangos": [
+          "50-69"
+        ]
+      },
+      "src/Development/AbelianVarietyTheory/Proofs/InertiaEigenvalues/DecompositionLocalAbove.lean": {
+        "sha256": "0153d5fc60e51a0a6c91a5b8eef25ddea4e7b6a074f091fcd4e3d0baa7c53801",
+        "rangos": [
+          "93-119",
+          "78-87"
+        ]
+      },
+      "src/Formalism/LocalRingCardinality/DataParams₂.lean": {
+        "sha256": "39d84d7e7db5196715f955ac44f45e61a23fcf4ebd5065ca41444f836efd3099",
+        "rangos": [
+          "19-31"
+        ]
+      },
+      "src/Development/AutomorphicArithmetic/ResidueCharacters/TwistedPlaces.lean": {
+        "sha256": "439691fcc175a0014f490085272a463a1b0a987a855bff85b9d4421d2fb52436",
+        "rangos": [
+          "16-22"
+        ]
+      },
+      "src/Formalism/SharpRestriction/LevelLetterCocycles/DataNLoc.lean": {
+        "sha256": "e3da12dbd7d966d34bc82414a8dd4729405167f203f8374bb0eb52d04fa2ca97",
+        "rangos": [
+          "465-482"
+        ]
+      },
+      "src/Development/AbelianVarietyTheory/Proofs/InertiaEigenvalues/JointCondH0WallOfCanon.lean": {
+        "sha256": "160e550c30f7bc6c12d249c48d813dc34e68b60ae7023ede0a1f064dce3dd3a5",
+        "rangos": [
+          "17-41",
+          "42-69"
+        ]
+      },
+      "src/Formalism/SharpRestriction/LevelLetterCocycles/LocalSituation.lean": {
+        "sha256": "983b489158bad143ab156502d997586c72c2751a840213c3229dc068c6609404",
+        "rangos": [
+          "13-23",
+          "122-153",
+          "193-199"
+        ]
+      },
+      "src/Development/AbelianVarietyTheory/Proofs/InertiaEigenvalues/JointConditionAdm5.lean": {
+        "sha256": "1ba9012d488aa69f019aaf0596f3734aeba422552dc1af0ce4ec035dc12051af",
+        "rangos": [
+          "36-43",
+          "20-51"
+        ]
+      },
+      "src/Development/AbelianVarietyTheory/Proofs/InertiaEigenvalues/InvariantsVanishAtPrimeOfAdmissible.lean": {
+        "sha256": "e7d88998454c9a429c3bb9d439918a1aaa454d5eb476af0944abdb08ab4cbb6a",
+        "rangos": [
+          "156-220",
+          "180-187"
+        ]
+      },
+      "src/Development/AbelianVarietyTheory/Proofs/InertiaEigenvalues/ExistsDecompletionFrameOfLattice.lean": {
+        "sha256": "fbca4e6499deea3997bc9c04044b3de8adf7774c5dea3ab5bb76034daedffa7c",
+        "rangos": [
+          "329-346",
+          "366-383",
+          "165-184",
+          "427-470",
+          "200-234"
+        ]
+      },
+      "src/Development/AbelianVarietyTheory/Definitions/NonGaloisDescent/ExpStar.lean": {
+        "sha256": "b0ea00d2d0be947c59c0257acdd3e2e92218d51c6505de8d9f39f1a6deb15595",
+        "rangos": [
+          "33-38"
+        ]
+      },
+      "src/Development/AbelianVarietyTheory/Proofs/InertiaEigenvalues/ExistsTauComponentFrameOfLattice.lean": {
+        "sha256": "e7083f274901710eb779b0e82c12655af49f035b1be4fcec0d582d6b873d6add",
+        "rangos": [
+          "171-190",
+          "199-233",
+          "235-251",
+          "253-260"
+        ]
+      },
+      "src/Development/AbelianVarietyTheory/Proofs/InertiaEigenvalues/ExistsIntegralFactorOfIdempotentSubfield.lean": {
+        "sha256": "9d0c2af3733f4f90ed04f6d12bedf49324fb0affdf6c2ba0cba997634bd48e56",
+        "rangos": [
+          "97-103"
+        ]
+      },
+      "src/Development/AbelianVarietyTheory/Proofs/InertiaEigenvalues/ExistsSubBasis.lean": {
+        "sha256": "1194d519e99a2abdcc4c3f29f6e088526ced39c79464102a973b2934610cad3c",
+        "rangos": [
+          "85-102"
+        ]
+      },
+      "src/Development/AbelianVarietyTheory/Definitions/Foundations/HTBasis.lean": {
+        "sha256": "6763654749616d2ccfe1197ad51943ea2d0f5df8f26721a41da3a61f016750a3",
+        "rangos": [
+          "51-77",
+          "23-40"
+        ]
+      },
+      "src/Development/AbelianVarietyTheory/Proofs/InertiaEigenvalues/PrimePowSmulMemOfTwistedInvariantModLattice.lean": {
+        "sha256": "846ecc62860ad8791d4d3e253414712f81e8a1f6e53a378310a807356a3f050a",
+        "rangos": [
+          "274-300",
+          "212-247"
+        ]
+      },
+      "src/Development/AbelianVarietyTheory/Proofs/InertiaEigenvalues/CocycleTwistCoboundaryOnBall.lean": {
+        "sha256": "5907dbbd9aec7f00450fc4564c17dcae0b8d3206b24029154540d8e2e99cba5d",
+        "rangos": [
+          "247-270",
+          "272-305",
+          "307-344"
+        ]
+      },
+      "src/Development/AbelianVarietyTheory/Proofs/InertiaEigenvalues/TorsionCoinvariantsTwistedCyclotomicGenerator.lean": {
+        "sha256": "5e7b5499c68bdc0fb7efc5d9f8e797a112eea6897bd85b0e35b6295762315150",
+        "rangos": [
+          "175-217",
+          "218-260"
+        ]
+      },
+      "src/Development/AbelianVarietyTheory/Definitions/NonGaloisDescent/DecompositionInvariantsCondition.lean": {
+        "sha256": "c787071881578bbe72aea39a34f665b35c27f307bfaeeadd2f04fd69402a5c5f",
+        "rangos": [
+          "78-81",
+          "94-104",
+          "31-46",
+          "111-128"
+        ]
+      },
+      "src/Development/AbelianVarietyTheory/Proofs/InertiaEigenvalues/TorsionExponentKillsInvariantsNoJumpZero.lean": {
+        "sha256": "276d51bb51266ce0195c1b8bfd495595a18c15c87765c578dedbbaed1c6b324f",
+        "rangos": [
+          "12-47",
+          "53-71"
+        ]
+      },
+      "src/Development/AbelianVarietyTheory/Proofs/InertiaEigenvalues/LenUnitInvariantsTwistedLatticeLeOfKillingExpone.lean": {
+        "sha256": "325a72dcf5a2d2b9c01ad4c7a450f3420eb8be313f2582560527c9bf44871352",
+        "rangos": [
+          "92-104",
+          "122-137"
+        ]
+      },
+      "src/Development/AbelianVarietyTheory/Proofs/InertiaEigenvalues/JointCondH0allCanon.lean": {
+        "sha256": "d62e5cbd6e98f30426843cc4127f620f24ed1e799aca5e47716fe7b572fbd5f5",
+        "rangos": [
+          "30-49"
+        ]
+      },
+      "src/Development/AbelianVarietyTheory/Proofs/InertiaEigenvalues/AdmH0Setup.lean": {
+        "sha256": "80f1e719801f2f021806c978b9377ece406968babe5a66c295b4f9d386d1712a",
+        "rangos": [
+          "32-56"
+        ]
+      }
+    },
+    "pruebas_aritmeticas": {
+      "separacion_por_orientacion": 28080,
+      "valoraciones_ciclotomicas": 45504,
+      "cotas_de_nivel_y_escala": 24408,
+      "ejemplo_exponente": 20,
+      "alcance": "Ejemplos de parámetros entrelazados, valoraciones para 1+p^M por exponenciación modular y controles del nivel y la cota, incluidos umbrales enteros. Muestreo numérico para la escala exponencial. No se construyeron representaciones automorfas."
+    }
   }
 }
