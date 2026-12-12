@@ -72119,5 +72119,109 @@
       "sha256": "cf7a53c1b47d247c7194d8fcb4087abba080b11e836cb1059a971c626c41b213",
       "sha256_anterior": "ce5d40a4bbc184a83cb8dae1c3d7af91a70b83213af7ecc717fa41ff6680c429"
     }
+  },
+  "h9_15_reduccion_grh_20261211": {
+    "fecha": "2026-12-11",
+    "base": "84f8d3555a0be79804a2139df3cb71df17590033",
+    "manuscrito": {
+      "archivo": "tex/capitulos/00-reduccion-grh.tex",
+      "ubicacion": "§0.17, pp. 29–31, ecuaciones (0.16)–(0.20)",
+      "alcance": "Reducción condicional. Prueba de la cota (0.19), selección del primo, descripción polar y lema de Landau recibidos. Para M=1 se calcula xR = G₁ − Gκ frente a Hκ = G₁ + Gκ/7. El ejemplo q=1 de la construcción tiene M=18480 y d=9239."
+    },
+    "cotejo": {
+      "repositorio": "https://github.com/lsernau/grh-lean",
+      "revision": "72fead102f663d5c7a407964a13dc0cf9d977207",
+      "directorio": "grh-compact/src",
+      "lean_ejecutado_en_esta_etapa": false,
+      "lecturas_selectivas": [
+        {
+          "archivo": "Statements.lean",
+          "lineas": "6–8",
+          "alcance": "Toda χ de módulo q positivo y Re ρ > 1/2, salvo el par de carácter principal y ρ = 1.",
+          "sha256": "79ef7ca776e42abe1f46caee13ea09bd19f1e2d0b1620d8d5d200258f33b47bf"
+        },
+        {
+          "archivo": "New/Main.lean",
+          "lineas": "147–190",
+          "alcance": "La cota eventual para parámetros admisibles requiere 0 < ε/6 y ε < 1/100. New.grh usa ε = (min(Re ρ,1) − 1/2)/51, β = 1/2 + 8ε y el módulo 18480q. La prueba de la cota queda para el siguiente bloque.",
+          "sha256": "b6b285737cc0c306f380442eae279fd3127693c1074e7978d80f8ffd14f4078e"
+        },
+        {
+          "archivo": "New/Data/Different.lean",
+          "lineas": "21–61, 74–75",
+          "alcance": "Parameters exige 18480 ∣ M, d primo, M ∣ 2(d+1) y M ∤ d+1. La clase es una unidad y d ≡ 7 módulo 8. La exposición demuestra directamente la coprimalidad y el cálculo del símbolo para p ∣ M. El código obtiene la coprimalidad desde el nivel N₁(0).",
+          "sha256": "0c42bf4cf5ddb40bffdd0831519a0334a7c9ac1926abfeb446774cebb4179480"
+        },
+        {
+          "archivo": "Lib/General/NumberTheory/QuadField.lean",
+          "lineas": "18–31",
+          "alcance": "Símbolo de Legendre, carácter torcido de módulo Md y función entireL con el polo del principal eliminado.",
+          "sha256": "887033d385afdfdcc1a7bfd5d554289f97cae230d1398ddbd991b544cf29f34a"
+        },
+        {
+          "archivo": "New/Endgame/PrimeError.lean",
+          "lineas": "21–43, 50–54, 66–87",
+          "alcance": "λ usa n ≡ 1 módulo M. logDerivMean resta 1 una vez dentro del cociente. Para d primo, d ≡ 7 módulo 8 y coprimo con M, isPolar_primeError da la descripción polar y la diferencia de órdenes.",
+          "sha256": "2c82bf09ecc6ab9810f456a8e6ab15c79460c19d31c33abec2612d8667240ec5"
+        },
+        {
+          "archivo": "New/Endgame/OneSidedCriterion.lean",
+          "lineas": "23–36",
+          "alcance": "Para β > 1/2 y a unidad, cada primo d de la clase debe ser 7 módulo 8, coprimo con M y satisfacer eventualmente la cota superior x^(β−1). Se excluyen los ceros de toda función entireL de módulo M con parte real estrictamente mayor que β.",
+          "sha256": "a36c9c112b0455f6e4d16a3b2c115cd33e2860b9bba5543082b91c0364ccb502"
+        },
+        {
+          "archivo": "Lib/Analytic/QuadraticTwist/ZeroFreeTwist.lean",
+          "lineas": "189–196",
+          "alcance": "La selección usa β > 1/2 y las hipótesis de la clase. Produce un mismo primo para todos los torcidos en Re s ≥ β y |Im s| ≤ |Im ρ|. Se cita el resultado.",
+          "sha256": "6813c98ba4f2072b5fe66a0e6dc206f040cd091ea8932707aa9eed1ce2dff91b"
+        },
+        {
+          "archivo": "Lib/Analytic/Landau/PolarLandau.lean",
+          "lineas": "18–36, 52–67, 84–89",
+          "alcance": "Se toma IsPolar.landau con β positivo, residuos de parte real no negativa en el eje real por encima de β y cota unilateral eventual para E(v). Da residuo nulo en todo el semiplano abierto. Se cita el lema.",
+          "sha256": "e35bde1b697d2574c802a39830eef54e6bddc34d44ecd644aebc0cc99d83107e"
+        }
+      ],
+      "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+      "mathlib": {
+        "Mathlib/NumberTheory/DirichletCharacter/Basic.lean": "88–90. changeLevel_eq_one_iff.",
+        "Mathlib/NumberTheory/LSeries/DirichletContinuation.lean": "145–156, 334–347. Identidad de cambio de módulo fuera del polo y prolongación de la función principal corregida."
+      }
+    },
+    "pdf": {
+      "ruta": "pdf/notas-hipotesis-riemann.pdf",
+      "compilacion_sin_advertencias_ni_desbordamientos": true,
+      "inspeccion_visual": "Lectura de pp. 29–31 y hojas de contacto del índice. Se verificaron los folios 2–340 y se compararon a 96 ppp las pp. 32–340 con las antiguas pp. 29–337 sin los folios.",
+      "paginas": 340,
+      "etiquetas_con_numeracion_conservada": 1096,
+      "etiquetas_nuevas": [
+        "eq:guia-grh-cota",
+        "eq:guia-grh-error",
+        "eq:guia-grh-exponente",
+        "eq:guia-grh-inducido",
+        "eq:guia-grh-residuo",
+        "subsec:guia-grh"
+      ],
+      "etiquetas_anteriores_que_avanzan_tres_paginas": 1072,
+      "marcadores": 430,
+      "enlaces_internos_con_destino_valido": 1872,
+      "fuera_de_las_paginas_29_a_31_cambian_a_96_ppp_sin_folios": [
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13
+      ],
+      "sha256": "44dc13a9d4d0c2919e60464b53cbcd4cc38e21d605760beaab7099d6126c7f62",
+      "sha256_anterior": "cf7a53c1b47d247c7194d8fcb4087abba080b11e836cb1059a971c626c41b213"
+    }
   }
 }

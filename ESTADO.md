@@ -1,12 +1,20 @@
 # Estado del cuaderno
 
+## H9.15 — De un supuesto cero a una cota sobre sumas de primos, 11 de diciembre de 2026
+
+El [§0.17](tex/capitulos/00-reduccion-grh.tex), pp. 29–31, reconstruye la reducción de [`New.grh`](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Main.lean#L169-L190). Se justifica la elección de ε, el paso al módulo 18480q, la conservación del cero en `entireL` y la construcción de `Parameters`. La cota (0.19) se toma como entrada para cada primo auxiliar, con umbral propio. La comparación en módulo 1 explica el signo de los términos torcidos. La contradicción usa la selección del primo, la descripción de los residuos y el lema de Landau, citados con sus hipótesis. El cotejo fue textual sobre la revisión formal de H9.12. No se volvió a ejecutar Lean.
+
+El PDF tiene 340 páginas. Las 1096 etiquetas anteriores conservan sus números y se añaden seis. Se verificaron 1872 destinos de enlaces internos. Las 26 notas y las fuentes avanzan tres páginas sin cambios en la composición del cuerpo.
+
+**Para continuar**, reconstruir [`eventually_primeError_le_rpow`](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Main.lean#L147-L167). Explicar la elección de la segunda escala en la ventana logarítmica, la identidad de los dos errores, la aplicación de `star_inequality` y la absorción que da (0.19). Distinguir los resultados recibidos de la deducción final.
+
 ## H9.14 — La hipótesis de Riemann sin presuponer la franja, 11 de diciembre de 2026
 
 El §0.4, pp. 17–18, reconstruye [`New.zeta_zeros_on_line`](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Main.lean#L198-L204). De la no anulación a la derecha de la recta crítica para el módulo 1 se deducen las dos desigualdades para la parte real del cero. Se calcula el valor en cero, se explica el caso de −2 y se distingue la convención de Mathlib en los polos de gamma de la identidad meromorfa. La prueba toma como hipótesis la especialización de `New.grh`. Se cotejaron los textos de H9.12 sin volver a ejecutar Lean.
 
 La edición tiene 337 páginas. Las 1096 etiquetas conservan su numeración y los 1861 enlaces internos tienen destino válido. Las antiguas pp. 18–336 pasan a las pp. 19–337 sin cambios de composición salvo los folios. El desarrollo de H9.13 pasa a la p. 21.
 
-**Para continuar**, reconstruir el comienzo de `New.grh`. Partir de un presunto cero a la derecha de la recta crítica, justificar la elección de ε, el cambio al módulo 18480q y el paso de la función L a `entireL`. Identificar con precisión la cota unilateral que se necesita después.
+**Objetivo de H9.14 cumplido en H9.15.** Reconstruir el comienzo de `New.grh`. Partir de un presunto cero a la derecha de la recta crítica, justificar la elección de ε, el cambio al módulo 18480q y el paso de la función L a `entireL`. Identificar con precisión la cota unilateral que se necesita después.
 
 ## H9.13 — La simetría de los ceros, 11 de diciembre de 2026
 

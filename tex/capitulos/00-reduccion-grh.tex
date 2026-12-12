@@ -1,0 +1,227 @@
+\subsection{De un supuesto cero a una cota sobre sumas de primos}
+\label{subsec:guia-grh}
+
+\fuente{Edición compacta de \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Main.lean\#L147-L190}{\texttt{grh-lean}, revisión \texttt{72fead1}, \texttt{New/Main.lean}, líneas 147--190}. Reconstruimos la reducción de \texttt{New.grh}. La estimación aritmética y los resultados analíticos que se citan a continuación se toman como entradas.}
+
+Supongamos que conocemos un cero $\rho$ de una función $L$ a la derecha
+de la recta crítica. ¿Con qué precisión habría que estimar una suma sobre
+primos para llegar a una contradicción? La respuesta depende de la
+distancia de $\rho$ a la recta. Cuanto más cerca esté el cero, menor será
+el margen que podremos conceder al exponente de la cota.
+
+Fijemos un entero $q\ge1$, un carácter de Dirichlet $\chi$ módulo $q$,
+sin exigir que sea primitivo, y un número $\rho$ tales que
+\[
+ \sigma=\Ree\rho>\tfrac12,\qquad
+ \chi\ne\chi_{0,q}\ \text{o bien}\ \rho\ne1,\qquad L(\rho,\chi)=0.
+\]
+La disyunción excluye únicamente el polo del carácter principal.
+
+\paragraph{La elección del exponente.}
+El criterio analítico que usaremos excluye ceros en $\Ree s>\beta$.
+Por tanto, necesitamos situar $\beta$ estrictamente entre $1/2$ y $\sigma$.
+La estimación disponible da $\beta=1/2+8\varepsilon$ y exige
+$0<\varepsilon/6$ y $\varepsilon<1/100$. Pongamos, como en el código,
+\begin{equation}
+ \delta=\min(\sigma,1)-\tfrac12,\qquad
+ \varepsilon=\frac{\delta}{51},\qquad
+ \beta=\tfrac12+8\varepsilon.
+ \label{eq:guia-grh-exponente}
+\end{equation}
+Como $0<\delta\le1/2$, se tiene $0<\varepsilon\le1/102<1/100$. Además,
+\[
+ \tfrac12<\beta=\tfrac12+\tfrac8{51}\delta
+ <\tfrac12+\delta=\min(\sigma,1)\le\sigma.
+\]
+Se entiende así el papel del $51$. Si dividiéramos por $50$, al llegar
+a $\sigma=1$ obtendríamos precisamente el extremo prohibido $1/100$.
+Basta una elección de $\varepsilon$ para el cero considerado.
+
+\paragraph{El cambio de módulo.}
+Fijamos $M=N_0=18480q$ y denotamos por $\chi_M$ el carácter inducido
+por $\chi$ módulo $M$. Comparamos los productos de Euler en $\Ree s>1$ y
+prolongamos meromórficamente la identidad, como en
+\eqref{eq:intro-inducido}. La
+\href{https://github.com/leanprover-community/mathlib4/blob/56a005855ea17e0b0958f73ec801ae140b0a1679/Mathlib/NumberTheory/LSeries/DirichletContinuation.lean\#L145-L152}{fórmula de cambio de módulo}
+da en el punto considerado
+\[
+ L(\rho,\chi_M)=L(\rho,\chi)
+ \prod_{p\mid M}(1-\chi(p)p^{-\rho})=0.
+\]
+Si $p\mid q$, el factor vale $1$. Aquí solo transportamos el cero al
+módulo mayor, de modo que basta la finitud de los factores.
+
+Para un carácter $\eta$ módulo $m$ usaremos la función entera
+\href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/Lib/General/NumberTheory/QuadField.lean\#L24-L31}{\texttt{entireL}},
+que escribiremos $\widetilde L_\eta$. Si $\eta$ no es principal, es
+$L(s,\eta)$. Para el principal es la prolongación de $(s-1)L(s,\eta)$,
+con valor $\varphi(m)/m$ en $1$.
+
+¿Por qué sigue siendo válida la excepción del polo? Las unidades
+módulo $M$ se proyectan sobre todas las unidades módulo $q$. En efecto,
+dado $u$ coprimo con $q$, elegimos un entero congruente con $u$ módulo
+$q$ y con $1$ módulo cada primo que divide a $M$ y no a $q$. El teorema
+chino del resto garantiza su existencia. Así, $\chi_M$ es principal
+si y solo si lo es $\chi$. En ese caso $\rho\ne1$ y el factor $\rho-1$
+es finito y no nulo. Concluimos en ambos casos que
+\begin{equation}
+ \widetilde L_{\chi_M}(\rho)=0.
+ \label{eq:guia-grh-inducido}
+\end{equation}
+
+\clearpage
+\paragraph{Dos clases de congruencia.}
+El múltiplo $18480=2^4\cdot3\cdot5\cdot7\cdot11$ permite utilizar los
+\href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Data/Different.lean\#L21-L37}{parámetros aritméticos}
+de la edición compacta. Escribamos $t=M/2=9240q$ y $a=t-1$. Como $t$ es par,
+\[
+ a^2-1=t(t-2)=M(t/2-1).
+\]
+La clase de $a$ es su propia inversa módulo $M$. Si $d$ es un primo de
+esa clase, $\gcd(d,M)=1$ y, puesto que $8\mid t$, $d\equiv7\pmod 8$.
+La condición exacta sobre $d$ admite tres expresiones equivalentes.
+\[
+ d\equiv a\pmod M
+ \quad\Longleftrightarrow\quad \exists k\in\Z,\ d+1=(2k+1)t
+ \quad\Longleftrightarrow\quad (M\mid2(d+1)\ \land\ M\nmid d+1).
+\]
+En efecto, la última condición dice que $t$ divide a $d+1$ y que el
+cociente es impar. Junto con $18480\mid M$ y la primalidad de $d$,
+estas condiciones determinan los datos de \texttt{Parameters}.
+
+Escribamos $(n/d)$ para el símbolo de Legendre. La elección de $18480$ tiene otra consecuencia útil en la
+\href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Data/Different.lean\#L46-L61}{construcción aritmética}.
+Si $p$ es un primo impar que divide a $M$, entonces $p\mid t$ y
+$-d\equiv1\pmod p$. Como $d\equiv3\pmod4$, la reciprocidad cuadrática
+da $(p/d)=(-d/p)=1$. También $(2/d)=1$ porque $d\equiv7\pmod8$.
+En particular, esto vale para $2,3,5,7$ y $11$.
+
+Fijado el primo $d$ de la clase $a$, sea $\kappa_d(n)=(n/d)$ el
+carácter cuadrático. Su valor es $0$ si $d\mid n$ y, en otro caso, $1$ o
+$-1$ según que $n$ sea o no un cuadrado módulo $d$. El peso de la suma es
+\[
+ \lambda_{d,M}(n)=\mathbf1_{n\equiv1\ (\mathrm{mod}\ M)}
+                   \Lambda(n)(1-\kappa_d(n)).
+\]
+Así, la clase $a$ selecciona a $d$, mientras que la clase $1$ selecciona
+los enteros $n$ de la suma. Por ejemplo, si $q=1$, se puede tomar
+$d=9239$, que es primo. Como $d\not\equiv1\pmod M$, se tiene
+$\lambda_{d,M}(d)=0$. En cambio, $d^2\equiv1\pmod M$ y
+$\kappa_d(d^2)=0$, de modo que $\lambda_{d,M}(d^2)=\log d$.
+La distinción entre un primo y sus potencias ya se ve en este ejemplo.
+
+\paragraph{El error que hay que acotar.}
+Para cada carácter $\xi$ módulo $M$, el producto $\xi\kappa_d$ se toma
+módulo $Md$. Pongamos
+\[
+ B_\eta(s)=\frac{\widetilde L_\eta'(s)}{\widetilde L_\eta(s)},\qquad
+ C_{d,M}=\frac{1}{\varphi(M)}
+ \left(\sum_{\xi\bmod M}\Ree\bigl(B_{\xi\kappa_d}(1)-B_\xi(1)\bigr)-1\right).
+\]
+Los cocientes están definidos por la no anulación clásica en $1$ y la
+corrección del polo. El $-1$ se resta una sola vez. Para $x\ge1$,
+\href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Endgame/PrimeError.lean\#L21-L39}{\texttt{primeError}}
+es exactamente
+\begin{equation}
+ R_{d,M}(x)=
+ \sum_{1\le n\le x}\lambda_{d,M}(n)
+ \left(\frac1n-\frac1x\right)-\frac{\log x}{\varphi(M)}-C_{d,M}.
+ \label{eq:guia-grh-error}
+\end{equation}
+Al multiplicar por $x$ se recupera el peso de la Nota~\ref{sec:sumas}.
+\[
+ xR_{d,M}(x)=
+ \sum_{1\le n\le x}\lambda_{d,M}(n)\left(\frac{x}{n}-1\right)
+ -\frac{x\log x}{\varphi(M)}-xC_{d,M}.
+\]
+Por eso una cota $x^\beta$ para esta expresión pasa a tener exponente
+$\beta-1$ para $R_{d,M}$. La \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Main.lean\#L147-L167}{estimación aritmética} que se utiliza es
+\begin{equation}
+ \forall\,d\text{ primo},\quad d\equiv a\pmod M
+ \ \Longrightarrow\ \exists X_d\ge1\ \ \forall x\ge X_d,\quad
+ R_{d,M}(x)\le x^{\beta-1}=x^{8\varepsilon-1/2}.
+ \label{eq:guia-grh-cota}
+\end{equation}
+El umbral puede depender de $d$, $M$ y $\varepsilon$. Se pide una cota
+superior para todo $x$ real a partir de ese umbral. No se toma valor absoluto. En \eqref{eq:ventana}, en cambio, se estima otra función,
+$H_\psi$, en intervalos arbitrariamente lejanos. Conviene distinguir
+tanto las sumas como los cuantificadores.
+
+\clearpage
+\paragraph{Por qué se necesita toda la clase de primos.}
+Para entender el signo que interviene en el
+\href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Endgame/OneSidedCriterion.lean\#L23-L36}{criterio unilateral},
+apliquemos \eqref{eq:intro-ortogonalidad} a la clase $1$. Obtenemos
+\[
+ \lambda_{d,M}(n)=\frac{\Lambda(n)}{\varphi(M)}
+   \sum_{\xi\bmod M}\bigl(\xi(n)-(\xi\kappa_d)(n)\bigr).
+\]
+Cada carácter aparece acompañado de un carácter torcido con signo
+opuesto. Un cero compartido podría desaparecer de la diferencia.
+
+El caso auxiliar $M=1$ permite comparar esta suma con
+\eqref{eq:hpsi}. Para $d\equiv7\pmod8$ primo, $\kappa_d$ es primitivo
+de orden dos. Como $\widetilde L_1(s)=(s-1)\zeta(s)$ cerca de $1$,
+$B_1(1)=\gamma_E$ por la expansión de Laurent.
+El carácter $\kappa_d$ es real y $B_{\kappa_d}(1)$ también lo es. Así,
+$C_{d,1}=B_{\kappa_d}(1)-\gamma_E-1$. La expresión anterior se convierte en
+\[
+ xR_{d,1}(x)=
+ \underbrace{S_1(x)-x\log x+(1+\gamma_E)x}_{G_1(x)}
+ -\underbrace{\bigl(S_{\kappa_d}(x)+xB_{\kappa_d}(1)\bigr)}_{G_{\kappa_d}(x)}.
+\]
+En la notación de la Nota~\ref{sec:sumas} tenemos, pues,
+\[
+ xR_{d,1}(x)=G_1(x)-G_{\kappa_d}(x),\qquad
+ H_{\kappa_d}(x)=G_1(x)+\tfrac17G_{\kappa_d}(x).
+\]
+El módulo $1$ sirve aquí para comparar las sumas. En la reducción de
+\texttt{New.grh} se mantiene $M=18480q$, incluso cuando $q=1$.
+
+\paragraph{La contradicción.}
+Volvamos a $\rho$. Por la no anulación clásica de $\widetilde L_{\chi_M}$
+en $\Ree s\ge1$ basta considerar $\beta<\sigma<1$.
+El \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/Lib/Analytic/QuadraticTwist/ZeroFreeTwist.lean\#L189-L196}{lema de selección}
+proporciona un primo $d\equiv a\pmod M$ tal que, simultáneamente para
+todos los caracteres $\xi$ módulo $M$,
+\[
+ \widetilde L_{\xi\kappa_d}(s)\ne0
+ \qquad\bigl(\Ree s\ge\beta,\quad |\operatorname{Im}s|\le|\operatorname{Im}\rho|\bigr).
+\]
+Ahora usamos \eqref{eq:guia-grh-cota} para ese $d$. La elección depende
+de la altura del cero. Por eso es útil disponer de la estimación para
+cada primo de la clase, aun con umbrales distintos.
+
+Sea $E(v)=R_{d,M}(e^v)$ y denotemos por $m_\eta(s)$ la multiplicidad
+de $s$ como cero de $\widetilde L_\eta$, igual a cero si allí no se anula.
+El \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Endgame/PrimeError.lean\#L66-L76}{resultado sobre la transformada}
+garantiza que $E$ es medible, que $E(v)=O(e^v)$ para $v\ge0$ y que
+\[
+ \Phi(s)=\int_0^\infty E(v)e^{(1-s)v}\dd v,\qquad \Ree s>2,
+\]
+admite continuación meromorfa, sin polos en $\Ree s\ge1$. En $\Ree s>0$
+los polos son a lo sumo simples. Para $s\ne1$ en este semiplano, su
+residuo, entendido como cero en los puntos regulares, es
+\begin{equation}
+ r(s)=\frac{\displaystyle\sum_{\xi\bmod M}
+       \bigl(m_\xi(s)-m_{\xi\kappa_d}(s)\bigr)}
+       {\varphi(M)s(1-s)}.
+ \label{eq:guia-grh-residuo}
+\end{equation}
+Para $\beta<u<1$ real,
+los términos sustraídos son cero y $u(1-u)>0$, luego $r(u)\ge0$.
+Para $u\ge1$ se tiene $r(u)=0$. Esta es la condición de signo del
+lema de Landau. La otra condición se obtiene poniendo $x=e^v$ en
+\eqref{eq:guia-grh-cota}, de donde $E(v)\le e^{(\beta-1)v}$ para $v$
+suficientemente grande.
+
+El \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/Lib/Analytic/Landau/PolarLandau.lean\#L84-L89}{lema de Landau}
+da $r(\rho)=0$. Pero en $\rho$ también desaparecen todos los términos
+sustraídos y $m_{\chi_M}(\rho)\ge1$ por \eqref{eq:guia-grh-inducido}.
+El numerador es positivo y el denominador no se anula. Por tanto,
+$r(\rho)\ne0$, contradicción. El signo se necesitó en el eje real.
+En el punto complejo $\rho$ solo se necesitó la no anulación.
+
+Queda por reconstruir la prueba de \eqref{eq:guia-grh-cota}. El código
+la obtiene comparando dos escalas, $x$ y $x_1$, y eligiendo la segunda
+en una ventana que depende de la primera.
