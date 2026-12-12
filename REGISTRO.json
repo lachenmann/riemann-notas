@@ -72465,5 +72465,108 @@
       "sha256": "f8df8473bfadd07e5ce02c4e70caa97288c0cf31f65a295ce7020ca0cc8fc63b",
       "sha256_anterior": "34055064755284a09b752a2a051cfd28d1a9818f3383213334c7fdfd780063bf"
     }
+  },
+  "h9_18_altura_fila_20261211": {
+    "fecha": "2026-12-11",
+    "base": "e6e706693715ff2bada6e2b8ee9841f157fc6511",
+    "manuscrito": {
+      "archivo": "tex/capitulos/00-altura-fila.tex",
+      "ubicacion": "§0.20, pp. 39–41, ecuaciones (0.35)–(0.41)",
+      "alcance": "Reconstrucción de heightPerRow_le. La concavidad de log demuestra la cota de Stirling y la monotonía empleada en Lean. Se conserva η = log N − λ hasta (0.41). El cálculo explícito del error da 33TAB ≤ fAB³. La existencia de un primo en la ventana se usa como parte de los datos, y la cota del discriminante raíz se cita."
+    },
+    "cotejo": {
+      "repositorio": "https://github.com/lsernau/grh-lean",
+      "revision": "72fead102f663d5c7a407964a13dc0cf9d977207",
+      "directorio": "grh-compact/src",
+      "lean_ejecutado_en_esta_etapa": false,
+      "lecturas_selectivas": [
+        {
+          "archivo": "New/Endgame/ShortAndEnough.lean",
+          "lineas": "30–70, 134–155",
+          "alcance": "Para todo dato admisible, heightPerRow_le acota h₀ por h_pr − mℛ + 𝓑. Se separa este resultado del uso posterior en short_forms.",
+          "sha256": "eb7eaf3c1a7a7d91978d4c85e4be3e44526250f69aabf5507b8b0281eff7d6d3"
+        },
+        {
+          "archivo": "New/Columns/SizeEstimates.lean",
+          "lineas": "18–25, 81–88",
+          "alcance": "Definición de la altura por fila y de los primos que no se descomponen. El término de nivel −TA log N queda fuera del multiplicador m. La cota de las pérdidas locales se reserva para la continuación.",
+          "sha256": "5c3f09b7e0855541166610c05c070b28adb9ec43e707c28408dbdfce566d3350"
+        },
+        {
+          "archivo": "New/Data/AdmissibleData.lean",
+          "lineas": "22–45, 122–151",
+          "alcance": "Escalas y potencias. Para todo U entre 100B y 2^s existe un primo congruente con 1 módulo Mω² con logaritmo entre U y U + √B. Pesos nominales, término factorial y presupuesto.",
+          "sha256": "2ef88d7adf999522b500ecc860cc41cc7551fe91386e86ad6c0a4ee1f1c294b2"
+        },
+        {
+          "archivo": "New/Data/Different.lean",
+          "lineas": "65–87",
+          "alcance": "Mω = (Md)^(s+6), N₁d divide a Mω. Cuerpo ciclotómico sobre el cuadrático, normalización del período Ω.",
+          "sha256": "0c42bf4cf5ddb40bffdd0831519a0334a7c9ac1926abfeb446774cebb4179480"
+        },
+        {
+          "archivo": "New/Data/Magnitudes.lean",
+          "lineas": "16–22, 151–177",
+          "alcance": "M ≤ c, estimaciones del producto y redondeo. En la exposición se prueba directamente A ≤ 2xb a partir de las condiciones sobre s, M y B.",
+          "sha256": "8734252446cfa1053d5f24b34af1e68540d9fae72c2388d02773d25ecc165977"
+        },
+        {
+          "archivo": "New/Seesaw/IndexTypes.lean",
+          "lineas": "29–33, 131–162",
+          "alcance": "Se recibe el intervalo del discriminante raíz. Se deducen mB ≤ λ ≤ 25mB ≤ 29mB y la inclusión de λ en [100B,2^s]. Se distingue la congruencia de N de la desigualdad λ ≤ log N usada en la cota.",
+          "sha256": "253caeea644439a7de32d2fd95030b82a1d0326034af04e22d486b920eda6b9b"
+        },
+        {
+          "archivo": "New/Columns/LocalStatement.lean",
+          "lineas": "198–203, 281–287",
+          "alcance": "Cota de norma de Weyl de la imagen para el carácter trivial, el dato auxiliar adecuado y un automorfismo fijo. La divisibilidad y el índice se reservan para el siguiente apartado.",
+          "sha256": "b994e882a86b554fdf811d8e2aa213a6eef71a50bc1c8331b04fe396be825b2f"
+        },
+        {
+          "archivo": "New/Main.lean",
+          "lineas": "75–106",
+          "alcance": "Concordancia de las cancelaciones del período y del nivel con las de los apartados anteriores.",
+          "sha256": "b6b285737cc0c306f380442eae279fd3127693c1074e7978d80f8ffd14f4078e"
+        }
+      ]
+    },
+    "control_algebraico": "Seis identidades cotejadas con SymPy. Reagrupación de las sumas, diferencia J(A)−Q, incremento de la sucesión logarítmica de Stirling, dos formas de λ, cancelación de (0.41) y margen de la constante 33. Las desigualdades se justifican en el texto.",
+    "pdf": {
+      "ruta": "pdf/notas-hipotesis-riemann.pdf",
+      "compilacion_sin_advertencias_ni_desbordamientos": true,
+      "inspeccion_visual": "Lectura de pp. 39–41, revisión del índice y de la transición de pp. 38 y 42. Se verificaron los folios 2–350 y se compararon a 96 ppp las pp. 42–350 con las antiguas pp. 39–347 sin los folios.",
+      "paginas": 350,
+      "etiquetas_con_numeracion_conservada": 1118,
+      "etiquetas_nuevas": [
+        "eq:fila-cancelacion",
+        "eq:fila-def",
+        "eq:fila-meta",
+        "eq:fila-objetivo",
+        "eq:fila-separacion",
+        "eq:fila-stirling",
+        "eq:fila-ventana",
+        "subsec:guia-altura-fila"
+      ],
+      "etiquetas_anteriores_que_avanzan_tres_paginas": 1072,
+      "marcadores": 433,
+      "enlaces_internos_con_destino_valido": 1909,
+      "fuera_de_las_paginas_39_a_41_cambian_a_96_ppp_sin_folios": [
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        38
+      ],
+      "sha256": "afde8d4a8ef7d2350512becacc6cdfadfe0cd4aaedadeb83e6916fe28150864a",
+      "sha256_anterior": "f8df8473bfadd07e5ce02c4e70caa97288c0cf31f65a295ce7020ca0cc8fc63b"
+    }
   }
 }

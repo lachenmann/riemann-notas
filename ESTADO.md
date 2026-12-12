@@ -1,12 +1,20 @@
 # Estado del cuaderno
 
+## H9.18 — La altura por fila y la elección del primo de nivel, 11 de diciembre de 2026
+
+El [§0.20](tex/capitulos/00-altura-fila.tex), pp. 39–41, reconstruye [`Data.heightPerRow_le`](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Endgame/ShortAndEnough.lean#L44-L70). La definición da −mℛ al separar el término principal de cada suma. Se cancela ℓ_d en J(A)−Q y se demuestra la cota de Stirling por concavidad. Se comprueba que la ventana del nivel está disponible y se conserva explícito el error η = log N − λ. El extremo inferior basta para obtener (0.35). Se reciben la propiedad de existencia de primos de los datos admisibles y la cota del discriminante raíz. La cota de norma de Weyl se cita para indicar el paso siguiente. Cotejo textual de la revisión de H9.12, sin nueva ejecución de Lean.
+
+El PDF tiene 350 páginas. Las 1118 etiquetas anteriores conservan su numeración y se añaden ocho. Se comprobaron 1909 enlaces internos. Las 26 notas y las fuentes avanzan tres páginas sin cambios en el cuerpo salvo los folios.
+
+**Para continuar**, reconstruir [`Data.short_forms`](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Endgame/ShortAndEnough.lean#L134-L168). Explicar el factor racional común, el redondeo de los exponentes locales, la cancelación de las ganancias en la cota de norma y el control simultáneo del índice. Distinguir los resultados locales y la generación de las columnas que se toman como entradas.
+
 ## H9.17 — El covolumen y la cancelación de la altura principal, 11 de diciembre de 2026
 
 El [§0.19](tex/capitulos/00-covolumen.tex), pp. 36–38, reconstruye [`star_inequality`](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Main.lean#L117-L145). Se obtiene la familia de la cota superior a partir de `short_forms` y `enough_forms`. La cota inferior se deduce de dos estimaciones de altura y de la fórmula del producto, con caracteres auxiliares cuya existencia se toma como entrada. Se explica el factor 2 del índice y se controla la diferencia entre n y D sin suponer positivo el exponente h. La estimación preliminar del resto se cita. El cálculo final da (⋆) para todo dato admisible. Se cotejaron los textos de H9.12 sin volver a ejecutar Lean.
 
 El PDF tiene 347 páginas. Las 1111 etiquetas anteriores conservan su numeración y se añaden siete. Se comprobaron 1893 enlaces internos. Las 26 notas y las fuentes avanzan tres páginas sin cambio de composición salvo los folios.
 
-**Para continuar**, reconstruir [`heightPerRow_le`](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Endgame/ShortAndEnough.lean#L43-L70). Explicar el origen de −mℛ en la altura por fila, la estimación de Stirling y la elección del primo de nivel que permite cancelar el exceso. Distinguir la cota de altura por fila de la cota de norma en `short_forms`.
+**Objetivo de H9.17 cumplido en H9.18.** Reconstruir [`heightPerRow_le`](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Endgame/ShortAndEnough.lean#L43-L70). Explicar el origen de −mℛ en la altura por fila, la estimación de Stirling y la elección del primo de nivel que permite cancelar el exceso. Distinguir la cota de altura por fila de la cota de norma en `short_forms`.
 
 ## H9.16 — Dos escalas para una cota unilateral, 11 de diciembre de 2026
 

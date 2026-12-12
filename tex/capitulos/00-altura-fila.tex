@@ -1,0 +1,229 @@
+\subsection{La altura por fila y la elección del primo de nivel}
+\label{subsec:guia-altura-fila}
+
+\fuente{Edición compacta de \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Endgame/ShortAndEnough.lean\#L44-L70}{\texttt{grh-lean}, revisión \texttt{72fead1}, \texttt{ShortAndEnough.lean}, líneas 44--70}. Reconstruimos \texttt{Data.heightPerRow\_le}. Usaremos la existencia de primos en las ventanas de los datos admisibles y la cota del discriminante del cuerpo de la torre.}
+
+En \eqref{eq:cov-alturas} el exponente de la cota de norma contenía
+$-m\mathcal R$. ¿Cómo llegó hasta allí el resto de una suma sobre primos?
+Volvamos a la cantidad que se estima antes de construir la familia de
+formas cortas. La llamaremos $h_0$, la \emph{altura por fila}.
+Para cualesquiera datos admisibles queremos demostrar
+\begin{equation}
+ h_0\le h_{\rm pr}-m\mathcal R+\mathcal B,\qquad
+ h_{\rm pr}=mk\mathcal U,\qquad \mathcal B=fAB^3,\quad B=\log b .
+ \label{eq:fila-meta}
+\end{equation}
+Recordemos que $m$ cuenta los levantamientos, $k$ es el rango de partida
+y $\mathcal U$ el coste de una dirección. La altura por fila admite un
+error de $\mathcal B$. En la cota para el cuadrado de la norma se reserva
+un margen mayor, $B\mathcal B$, en el exponente.
+
+\paragraph{Dónde se origina el signo.}
+Para cada lugar $\tau$ de la fibra $\mathcal T$ de $1$ escribamos
+$P_\tau$ para la suma \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Data/AdmissibleData.lean\#L133-L139}{\texttt{primeSum}}
+calculada en $A$. El §\ref{subsec:guia-dos-escalas} nos dio
+\[
+ P=\sum_{\tau\in\mathcal T}P_\tau,\qquad
+ T=|\mathcal T|,\qquad \mathcal R=P-TQ,
+\]
+donde $Q$ es el término principal por lugar. En la notación de
+\href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Endgame/ShortAndEnough.lean\#L30-L42}{\texttt{mainAsk}},
+\[
+ Q=A(\log A-1-\ell_d-\overline w),\qquad
+ \overline w=\frac1f\sum_\sigma\log w(\sigma).
+\]
+La media se toma sobre los $f$ lugares infinitos. Solo la suma de los
+$P_\tau$ se restringe a los $T$ lugares de la fibra. Por
+\eqref{eq:dos-resto}, la diferencia que se conserva es precisamente
+\[
+ \mathcal R
+ = A\left[H\bigl(R_M(x)-R_M(x_1)\bigr)+T R_1(x_1)\right].
+\]
+El número $H$ de lugares gruesos interviene al contar las contribuciones
+de las dos escalas. En la cuenta que sigue bastará usar $\mathcal R=P-TQ$.
+
+\paragraph{Un término por lugar.}
+Sea $J(A)=\log(A!)-A\log(\Omega/g)$ el
+\href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Data/AdmissibleData.lean\#L145-L151}{término factorial}
+de la construcción. Si $N$ es el primo de nivel, la
+\href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Columns/SizeEstimates.lean\#L18-L21}{definición de la altura por fila}
+es
+\begin{equation}
+ h_0=m\left[\sum_{\tau\in\mathcal T}
+       \bigl(J(A)-P_\tau\bigr)+k\mathcal U\right]-TA\log N .
+ \label{eq:fila-def}
+\end{equation}
+Sumemos y restemos $Q$ dentro de la suma,
+\[
+ \sum_{\tau\in\mathcal T}(J(A)-P_\tau)
+ =T(J(A)-Q)-\sum_{\tau\in\mathcal T}(P_\tau-Q)=T(J(A)-Q)-\mathcal R.
+\]
+Sustituyendo en \eqref{eq:fila-def} obtenemos la identidad
+\begin{equation}
+ h_0=h_{\rm pr}-m\mathcal R+
+ T\bigl[m(J(A)-Q)-A\log N\bigr].
+ \label{eq:fila-separacion}
+\end{equation}
+Se ve ahora por qué el coeficiente del resto es $-m$. La suma que
+define $\mathcal R$ ya comprende los $T$ lugares. En cambio, $J(A)-Q$
+es el mismo en cada lugar y por eso se repite $T$ veces. El término
+de nivel se descuenta una sola vez por lugar, fuera del factor $m$.
+
+\clearpage
+\paragraph{El exceso de un término factorial.}
+Denotemos por $\operatorname{rd}_E=|\operatorname{disc} E|^{1/[E:\Q]}$
+el discriminante raíz de $E=\Q(\sqrt{-d},\zeta_{N_1})$. Escribamos
+$g=g_0g_1$ para el producto de los dos primos auxiliares. La
+\href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Data/Different.lean\#L77-L87}{normalización del período}
+y la constante que usaremos son
+\[
+ \Omega=e^{\ell_d}\frac{2\pi}{\operatorname{rd}_E},\qquad
+ G=\log\frac{g\operatorname{rd}_E}{2\pi}.
+\]
+Por tanto $\log(\Omega/g)=\ell_d-G$. Sustituyendo en $J(A)-Q$,
+\begin{align*}
+ J(A)-Q
+ &=\log(A!)-A\ell_d+AG-A(\log A-1-\ell_d-\overline w)\\
+ &=A(\overline w+G)+\rho_A,\qquad
+ \rho_A=\log(A!)-A\log A+A .
+\end{align*}
+La misma constante $\ell_d=\gamma_E-\Ree B_{\kappa_d}(1)$ entró en la
+suma sobre primos a través del módulo $1$ y en el término factorial a
+través de $\Omega$. Estas dos contribuciones se cancelan exactamente.
+Para estimar la diferencia basta ahora acotar $\rho_A$.
+
+\paragraph{La precisión necesaria de Stirling.}
+Para todo entero $A\ge1$ basta la cota
+\begin{equation}
+ \rho_A\le 1+\tfrac12\log A .
+ \label{eq:fila-stirling}
+\end{equation}
+Lean usa la monotonía de la sucesión normalizada de Stirling. Podemos
+ver directamente de dónde viene el medio logaritmo. Por concavidad, en
+cada intervalo $[j,j+1]$ la gráfica de $\log t$ queda por encima de la
+cuerda que une sus extremos. Integrando y sumando,
+\[
+ \log(A!)-\tfrac12\log A
+ =\sum_{j=1}^{A-1}\frac{\log j+\log(j+1)}2
+ \le\int_1^A\log t\,\dd t
+ =A\log A-A+1 .
+\]
+Los términos interiores se cuentan dos veces con peso $1/2$. El extremo
+$\log 1$ se anula y $\log A$ entra solo con la mitad de su peso.
+Para $A=1$ la suma es vacía y hay igualdad. La misma cuenta sobre un
+solo intervalo da
+\[
+ \left(\rho_{j+1}-\tfrac12\log(j+1)\right)
+ -\left(\rho_j-\tfrac12\log j\right)
+ =\frac{\log j+\log(j+1)}2-\int_j^{j+1}\log t\,\dd t\le0.
+\]
+Esta es la monotonía que permite comparar el término de índice $A$
+con el primero.
+
+\paragraph{Qué tamaño debe tener el nivel.}
+Ahora el corchete de
+\eqref{eq:fila-separacion} puede escribirse como
+\[
+ m\rho_A+A\bigl[m(\overline w+G)-\log N\bigr].
+\]
+Esto explica por qué se prescribe el tamaño de $\log N$. Un aumento
+de una unidad en $\log N$ reduce el corchete en $A$. Para compensar
+el término $mA(\overline w+G)$ bastaría alcanzar $m(\overline w+G)$
+en la escala logarítmica. La construcción fija un objetivo algo menor,
+\begin{equation}
+ \lambda=m\overline w+(m-1)G-\tfrac{15}{2}B
+        =m(\overline w+G)-\bigl(G+\tfrac{15}{2}B\bigr).
+ \label{eq:fila-objetivo}
+\end{equation}
+El \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Seesaw/IndexTypes.lean\#L131-L158}{primo de nivel}
+se elige de modo que
+\begin{equation}
+ N\equiv1\pmod{M_\omega^2},\qquad
+ \lambda\le\log N\le\lambda+\sqrt B,\qquad
+ M_\omega=(Md)^{s+6}.
+ \label{eq:fila-ventana}
+\end{equation}
+Aquí $N_1=MT$ es el nivel de la torre ciclotómica y $N$ es el nuevo
+primo. Como \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Data/Different.lean\#L65-L72}{$N_1d\mid M_\omega$},
+también $N\equiv1\pmod{N_1d}$. La congruencia se conserva en la
+construcción aunque la estimación de la altura solo use el tamaño de $N$.
+
+\clearpage
+\paragraph{Por qué está disponible la ventana.}
+Los \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Data/AdmissibleData.lean\#L22-L45}{datos admisibles}
+aseguran un primo con las condiciones de \eqref{eq:fila-ventana}
+para cada extremo izquierdo en $[100B,2^s]$. Verifiquemos que
+$\lambda$ pertenece a ese intervalo. Por las condiciones de escala y
+el §\ref{subsec:guia-covolumen},
+\[
+ B\ge38,\qquad B^{100}\le x,\qquad
+ 10^{12}\log x\le B,\qquad \sqrt x\le m\le2\sqrt x,\qquad 2^s=m^{22}.
+\]
+La última identidad proviene de $m=2^{j+1}$ y $s=22(j+1)$ para
+algún entero $j\ge0$.
+Veamos cuánto puede aumentar $xb$ al redondear en \eqref{eq:dos-datos}.
+La \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Data/Magnitudes.lean\#L21-L22}{constante $c$ de los parámetros}
+satisface $M\le c$ y los datos exigen $10^{12}c\le\log B$. Como
+$3^{\lfloor\log_3 s\rfloor+5}\le243s$, $s\le32\log x$ y
+$2^s\le e^s\le x^{32}$, se tiene
+\[
+ N_1\le 7776(\log B)(\log x)x^{32}\le x^{35}\le xb.
+\]
+En efecto, cada uno de los factores $7776$, $\log B$ y $\log x$ es
+menor que $x$, y $b\ge x^{98}$.
+Luego $xb\le A<xb+N_1\le2xb$. Por otra parte, cada primo $g_i$ está
+entre $b^{10}$ y $b^{11}$. Al combinar este dato con la
+\href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Seesaw/IndexTypes.lean\#L29-L33}{cota del discriminante raíz} obtenemos
+\[
+ b^{20}\le g\le b^{22},\qquad x^{10}\le\operatorname{rd}_E\le x^{12}.
+\]
+Se sigue que $19B\le G\le23B$, pues $\log(2\pi)<B$ y $12\log x\le B$.
+Además, $x\le x_1\le b$ y los pesos valen $A/x$ o $A/x_1$.
+Luego $1\le w(\sigma)\le2b$ y $0\le\overline w\le2B$.
+Como $m\ge B^{50}\ge100$, la fórmula \eqref{eq:fila-objetivo} da
+\[
+ mB\le\bigl(19(m-1)-\tfrac{15}{2}\bigr)B
+ \le\lambda\le25mB\le29mB.
+\]
+Aquí hemos conservado el extremo $29mB$ del enunciado formal.
+Así, $100B\le\lambda$ y, como $29B\le m$, también
+$\lambda\le29mB\le m^2\le2^s$. Podemos aplicar la hipótesis de la
+ventana a los pesos definitivos, una vez elegido $x_1$.
+
+\paragraph{La cancelación y el error restante.}
+Pongamos $\eta=\log N-\lambda$. Al sustituir \eqref{eq:fila-objetivo}
+en \eqref{eq:fila-separacion} se obtiene, sin estimar todavía $\eta$,
+\begin{equation}
+ h_0-h_{\rm pr}+m\mathcal R
+ =T\left[m\rho_A+A\bigl(G+\tfrac{15}{2}B-\eta\bigr)\right].
+ \label{eq:fila-cancelacion}
+\end{equation}
+El término $mA(\overline w+G)$ ha desaparecido. Como $0\le\eta\le\sqrt B$
+y su coeficiente es $-TA$, podemos omitir $-TA\eta$ al acotar por arriba.
+Basta, pues, la cota inferior de $\log N$. No precisamos que haya un
+primo exactamente en el extremo de la ventana.
+
+Por otra parte, $\log A\le\log 2+\log x+B\le2B$ y $m\le2\sqrt x\le xb\le A$.
+Por \eqref{eq:fila-stirling}, $m\rho_A\le A(1+B)\le2AB$. En consecuencia,
+\[
+ h_0-h_{\rm pr}+m\mathcal R
+ \le TA\bigl(2+23+\tfrac{15}{2}\bigr)B
+ \le33TAB\le fAB^3=\mathcal B .
+\]
+En el último paso usamos $T\le f$ y $B^2\ge33$. Queda demostrada
+\eqref{eq:fila-meta}.
+
+\paragraph{De la altura a la norma.}
+La estimación de la \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Columns/LocalStatement.lean\#L198-L203}{norma de Weyl}
+muestra qué falta por hacer. Para el carácter trivial y los datos
+auxiliares del lema, si los cuadrados de las normas de la columna están
+acotados por $e^\beta$ en todo punto para un automorfismo fijo, el
+exponente que acota el cuadrado de la norma de su imagen por $B_\mu$ es
+\[
+ \beta+h_0+2\sum_{p\in\mathcal P}\operatorname{gain}(p)\log p+\mathcal B,
+ \qquad \mathcal P=\{p\text{ primo}:p<x_1,\ \kappa_d(p)\ne1\}.
+\]
+La suma recoge las ganancias de divisibilidad locales. Para pasar a la \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Endgame/ShortAndEnough.lean\#L134-L155}{norma de las formas cortas}
+aún hay que elegir el factor racional $q_*$ y controlar las pérdidas
+locales. En ese paso se verá por qué en \eqref{eq:cov-alturas}
+se reservó el margen más amplio $L=B\mathcal B$.
