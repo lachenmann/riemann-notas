@@ -1,0 +1,281 @@
+\subsection{Un mismo factor racional para la norma y el índice}
+\label{subsec:guia-cortas}
+
+\fuente{Edición compacta de \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Endgame/ShortAndEnough.lean\#L114-L168}{\texttt{grh-lean}, revisión \texttt{72fead1}, \texttt{ShortAndEnough.lean}, líneas 114--168}. Reconstruimos \texttt{Data.short\_forms}. Se citan la generación por columnas cortas, la identidad entre las dos cadenas de levantamientos y los resultados sobre normas, divisibilidad y proyección.}
+
+Una forma se hace más corta al dividirla por un entero grande. Pero si la
+dividimos por $p^3$, por ejemplo, corremos el riesgo de perder la
+integridad en $p$. ¿En qué columnas podemos efectuar esa división?
+¿Cuánto cuesta restringirse a ellas? Estas dos preguntas explican por
+qué junto a una cota de norma aparece una cota de índice.
+
+\paragraph{Dos afirmaciones con el mismo racional.}
+Sea $V$ el espacio de todas las columnas, $V_{\rm ram}$ el de las
+ramificadas y $W$ el espacio de filas. Escribamos $C=\dim_\C V$ y
+$D=\dim_\C W$. Sea $\mathcal I$ el conjunto de columnas de $V_{\rm ram}$
+integrales en todos los lugares finitos. Usaremos las
+\href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Endgame/ShortAndEnough.lean\#L114-L126}{aplicaciones}
+$P_g:V_{\rm ram}\to W$ del §\ref{subsec:guia-covolumen}, con $g$ en el
+grupo finito $\mathcal G$ de traslaciones.
+
+Buscamos un solo $q_*\in\Q$, $q_*>0$, tal que $F_g=q_*P_g$ satisfaga
+las dos condiciones siguientes.
+
+\begin{enumerate}[label=\textup{(\roman*)},leftmargin=2em]
+\item Hay un conjunto $S\subseteq\mathcal I$ que genera $V_{\rm ram}$
+sobre $\C$ y para el cual, si $\phi\in S$, $g\in\mathcal G$ y
+$\sigma\in\operatorname{Aut}(\C)$, se tiene
+\begin{equation}
+ \|\Theta_1 F_g\phi\|_\sigma^2
+ \le\exp\bigl(h_{\rm pr}-m\mathcal R+B\mathcal B\bigr).
+ \label{eq:cortas-norma}
+\end{equation}
+\item Para todo $J\subseteq\mathcal G$ y toda familia finita $y$ se tiene
+\begin{equation}
+ \left(\forall i,\ y_i\in\bigcup_{g\in J}F_g(\mathcal I)\right)
+ \quad\Longrightarrow\quad
+ \operatorname{IndexLe}(y,|J|C\mathcal B).
+ \label{eq:cortas-indice}
+\end{equation}
+\end{enumerate}
+
+En (i) interviene el carácter trivial. En (ii) se admiten todas las
+columnas de $\mathcal I$, incluso las que no pertenecen a $S$. Las
+filas pueden repetirse. La condición de índice exige que, en cada lugar
+sobre $p$ y para cada carácter auxiliar admisible de nivel coprimo con
+$p$, podamos recombinarlas de modo que sus levantamientos sean
+integrales. Precisaremos la restricción sobre el determinante al final.
+
+\paragraph{Las ganancias y las pérdidas.}
+Pongamos $\mathcal P=\{p\text{ primo}:p<x_1,\ \kappa_d(p)\ne1\}$.
+Para $p\in\mathcal P$ escribamos $\gamma_p=\operatorname{gain}(p)$ y
+fuera de $\mathcal P$ pongamos $\gamma_p=0$. La
+\href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Curve/LiveSum.lean\#L17-L28}{ganancia}
+es el exponente de divisibilidad que figura en la cuenta de la norma
+del §\ref{subsec:guia-altura-fila}. Denotemos por $E_p$ la pérdida admitida en $p$.
+
+Con $g_n$ y $w$ del §\ref{subsec:guia-dos-escalas}, la contribución local de
+$p$ en el lugar $v$ es
+\[
+ A_p(y,v)=\frac{1-\kappa_d(p)}2
+ \sum_{\substack{j\ge1\\j\ \mathrm{impar}\ \mathrm{o}\ p=d}}
+ \left(\frac{y}{p^j}-w(g_{p^j}v)\right)_+ .
+\]
+Para $p=d$ se incluyen también las potencias pares. La
+\href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Columns/SizeEstimates.lean\#L23-L39}{descomposición en potencias de primos}
+da, para $0\le y\le A$,
+\[
+ \operatorname{primeSum}(y,v)=2\sum_{p\in\mathcal P} A_p(y,v)\log p .
+\]
+Para $p\in\mathcal P$ se pone
+\[
+ \gamma_p=m\left[\sum_{\tau\in\mathcal T} A_p(A,\tau)
+           +k\sum_v A_p(w(v),v)\right].
+\]
+La segunda suma procede del coste $\mathcal U$ de cada dirección.
+
+\clearpage
+\paragraph{Cuánto suman las pérdidas.}
+Para los primos $p\in\mathcal P$ sea $c_p=m$ cuando $p\equiv\pm1\pmod m$
+y $c_p=1$ en los demás casos. El
+\href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Seesaw/IndexTypes.lean\#L154-L162}{primo de nivel}
+satisface $mB\le\log N\le30mB$, de modo que $N>x_1$.
+Las \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Columns/SizeEstimates.lean\#L81-L103}{pérdidas admitidas}
+son no negativas y cumplen
+\[
+ E_p\le 3fAB^2\,\frac{c_p}{p}\quad(p\in\mathcal P),\qquad
+ E_N=4mfb,\qquad E_p=0\quad(p\notin\mathcal P\cup\{N\}).
+\]
+La primera estimación se obtiene de
+$E_p=3\operatorname{loss}(p)$ usando $A/p$ como cota del cociente en la
+\href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Curve/LiveSum.lean\#L34-L39}{definición de la pérdida}.
+Demostraremos que para todo conjunto finito
+$U$ de primos
+\begin{equation}
+ \sum_{p\in U}E_p\log p\le\mathcal B=fAB^3.
+ \label{eq:cortas-perdidas}
+\end{equation}
+
+Sea $v=\log x_1$, $X=\lfloor x_1\rfloor$ y
+$H_X=\sum_{j=1}^X1/j\le1+v$. Para los primos con $c_p=1$,
+la suma de $c_p/p$ es a lo sumo $H_X$. A primera vista las otras dos
+clases introducen un factor $m$ excesivo. Escribamos sus elementos
+como $p=mj+1$ o $p=mj-1$. En ambos casos $1\le j\le X$ y
+\[
+ \frac m p\le\frac2j,
+\]
+pues $mj\le p+1\le2p$. Para cada signo hay a lo sumo un primo por
+cada $j$. Las dos clases juntas contribuyen a lo sumo $4H_X$.
+Por consiguiente,
+\[
+ \sum_{p\in\mathcal P} E_p\log p
+ \le 15fAB^2v(1+v).
+\]
+El primo de nivel contribuye por separado. Como $m\le2\sqrt{x}$ y
+$xb\le A$,
+\[
+ E_N\log N\le120m^2fbB\le480fAB .
+\]
+Dividamos la suma de ambas cotas por $\mathcal B$. Las
+\href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Data/AdmissibleData.lean\#L25-L33}{condiciones de escala}
+dan $v\ge1$, $v^6\le B$ y $B\ge10^6v$. Luego
+\[
+ \frac{15v(1+v)}{B}+\frac{480}{B^2}
+ \le\frac{30}{B^{2/3}}+\frac{480}{B^2}<1 .
+\]
+La no negatividad de los sumandos permite restringir la suma a $U$
+y prueba \eqref{eq:cortas-perdidas}.
+
+\paragraph{Por qué se separaron las dos progresiones.}
+Si hubiéramos usado $c_p\le m$ para todos los primos, habríamos
+obtenido como cota para la primera suma, después de dividir por
+$\mathcal B$,
+\[
+ \frac{3m v(1+v)}{B}.
+\]
+Esta cantidad supera $1$, pues $m\ge B^{50}$ y $v\ge1$. El cambio de
+índice $p=mj\pm1$ aprovecha que los primos con el factor $m$ solo pueden
+aparecer en dos posiciones de cada bloque de $m$ enteros.
+
+\clearpage
+\paragraph{Un redondeo para dos valores absolutos.}
+Sea $\mathcal F=\mathcal P\cup\{N\}$. Definamos
+\begin{equation}
+ a_p=\lfloor E_p-\gamma_p\rfloor,\qquad
+ \beta_p=-a_p=\lceil\gamma_p-E_p\rceil,\qquad
+ q_*=\prod_{p\in\mathcal F}p^{a_p}.
+ \label{eq:cortas-racional}
+\end{equation}
+Los exponentes son enteros y se anulan fuera de $\mathcal F$. El producto
+es \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Endgame/ShortAndEnough.lean\#L19-L26}{un racional positivo}.
+Como $|p|_p=p^{-1}$ y los demás primos son unidades en $p$,
+\[
+ |q_*|_p=p^{-a_p}=p^{\beta_p},\qquad
+ \beta_p<\gamma_p-E_p+1 .
+\]
+Como ejemplo de redondeo, si $\gamma_p-E_p=7/3$, el factor es $p^{-3}$.
+En el valor absoluto real divide por $p^3$. En el $p$-ádico multiplica
+la norma por $p^3$. El mayor entero admitido por el lema local es
+$\beta_p=3$. Si la diferencia fuera el entero $3$, el exponente
+seguiría siendo $3$ porque la desigualdad es estricta.
+
+Por otra parte, sea $\Gamma=\sum_{p\in\mathcal P}\gamma_p\log p$.
+De $a_p+\gamma_p\le E_p$ y \eqref{eq:cortas-perdidas} resulta
+\begin{equation}
+ \log q_*+\Gamma
+ =\sum_{p\in\mathcal F}(a_p+\gamma_p)\log p
+ \le\mathcal B .
+ \label{eq:cortas-ganancias}
+\end{equation}
+
+\paragraph{El cuadrado de la norma.}
+Se toma como entrada que las
+\href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Columns/ChainValuation.lean\#L248-L257}{columnas cortas}
+generan $V_{\rm ram}$. Forman el conjunto $S$ de columnas ramificadas
+integrales cuyas normas de Weyl al cuadrado, en cada punto y para todo
+$\sigma$, son a lo sumo $e^{\mathcal B}$. Como $\sigma$ fija los racionales,
+para $q_*\phi$ el exponente pasa a ser $2\log q_*+\mathcal B$.
+
+La \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Seesaw/SeesawTheorem.lean\#L128-L136}{identidad entre las dos cadenas}
+da una constante $c\in\C^\times$ común a todos los caracteres auxiliares.
+Para cada $\vartheta$ hay un dato bueno $\Psi_\vartheta$ tal que, sobre las
+columnas ramificadas,
+\[
+ \iota_\vartheta\bigl(\Pi(c\phi)\bigr)
+ =B_\mu^{\Psi_\vartheta}\phi .
+\]
+Aquí $\Pi$ es la serie de Poincaré e $\iota_\vartheta$ la cadena de
+levantamientos antes de restringirla a las filas. En efecto, si $e_0$
+es la proyección sobre las filas, la
+\href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Seesaw/BesselGeneric.lean\#L30-L33}{normalización} es
+\[
+ P_g\phi=|\mathcal G|\,e_0\bigl(g\cdot\Pi(c\phi)\bigr).
+\]
+La constante $c$ ya está incluida en la identidad. Apliquémosla a
+$q_*\phi$ con $\vartheta=1$.
+
+La \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Columns/LocalStatement.lean\#L198-L203}{cota puntual}
+añade $h_0+2\Gamma+\mathcal B$ al exponente. El paso a la
+\href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Rows/MonomialCoefficientVector.lean\#L56-L70}{norma por suma de clases}
+tras la proyección y la traslación añade $x^{99}$. Así, para el cuadrado
+de la norma de $\Theta_1 F_g\phi$ basta el exponente
+\begin{align*}
+ x^{99}+h_0+2\mathcal B+2(\log q_*+\Gamma)
+ &\le x^{99}+h_{\rm pr}-m\mathcal R+5\mathcal B\\
+ &\le h_{\rm pr}-m\mathcal R+B\mathcal B .
+\end{align*}
+El $5$ se descompone en dos unidades de $\mathcal B$ ya presentes,
+dos de \eqref{eq:cortas-ganancias} y una de \eqref{eq:fila-meta}.
+Como $x^{99}\le A\le\mathcal B$ y $B\ge38$, esas cinco unidades y el
+coste de la proyección caben en $B\mathcal B$. Esto demuestra
+\eqref{eq:cortas-norma}.
+
+\clearpage
+\paragraph{El índice en un lugar finito.}
+Fijemos un primo $p$, una inmersión $j:\C\to\C_p$ y su anillo de
+valoración $\mathcal O_j=\{z\in\C:|j(z)|_p\le1\}$. Para dos módulos
+$M_1,M_2$ sobre este anillo escribiremos
+$\operatorname{IndexDvd}(M_1,M_2,z)$ si, para toda familia finita $(v_i)$
+de $M_1$, existe una matriz cuadrada $u$ sobre $\mathcal O_j$ tal que
+\[
+ \det u\mid z,\qquad \sum_k u_{ik}v_k\in M_2\quad\text{para todo }i .
+\]
+La \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Core/ModuleIndex.lean\#L17-L25}{definición}
+no exige que $M_2$ esté contenido en $M_1$.
+
+Sea $M_j$ el módulo de las \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Exchange/CrudeModularData.lean\#L88-L91}{columnas integrales en $j$}.
+Con el entero $\beta_p$ de \eqref{eq:cortas-racional}, el
+\href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Columns/LocalStatement.lean\#L280-L288}{teorema local de divisibilidad}
+da un entero $0\le l\le CE_p$ y un módulo $U_j$ de columnas con
+$\operatorname{IndexDvd}(M_j,U_j,p^l)$. Para toda columna ramificada
+$\phi\in U_j$, todo carácter auxiliar admisible $\vartheta$ de nivel
+coprimo con $p$ y todo dato bueno $\Psi$ para ese carácter,
+$p^{-\beta_p}B_\mu^\Psi\phi$ es integral en $j$.
+
+Conviene distinguir $U_j$ de $S$. El primero es un módulo que se
+elige localmente y permite imponer divisibilidad. El segundo genera
+el espacio ramificado sobre $\C$ y proporciona la cota de norma.
+
+El cociente $q_*/p^{-\beta_p}$ es una unidad de $\mathcal O_j$. Podemos
+pues reemplazar $p^{-\beta_p}$ por $q_*$. La identidad entre las cadenas
+y la \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Rows/MonomialCoefficientVector.lean\#L38-L54}{conservación de la integridad al proyectar}
+dan $\Theta_\vartheta F_g\phi$ integral para todo $g$.
+Fijado $\vartheta$, sea $W_j$ el módulo de filas cuyo levantamiento por
+$\Theta_\vartheta$ es integral en $j$. Con $R_j=M_j\cap V_{\rm ram}$,
+\[
+ \operatorname{IndexDvd}\bigl(R_j,F_g^{-1}(W_j),p^l\bigr).
+\]
+En efecto, la matriz que lleva una familia de $R_j$ a $U_j$ conserva
+la ramificación por linealidad. Sus combinaciones pertenecen a
+$U_j\cap V_{\rm ram}$, donde acabamos de probar la integridad.
+
+\paragraph{Una matriz por traslación.}
+Escribamos las filas de \eqref{eq:cortas-indice} como
+$y_i=\sum_{g\in J} F_g\phi_{gi}$ con $\phi_{gi}\in R_j$, usando ceros
+para las demás traslaciones. Para un primer $g$, recombinamos toda la
+familia de modo que esa contribución quede en $W_j$. Las demás siguen
+siendo imágenes de columnas de $R_j$. Al repetir el procedimiento,
+cada matriz conserva las contribuciones que ya están en $W_j$.
+El \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Core/ModuleIndex.lean\#L30-L48}{producto $u$ de las matrices}
+satisface $\det u\mid p^{l|J|}$ y lleva la familia a $W_j$.
+
+Al tomar valores absolutos la divisibilidad da una cota inferior,
+\begin{equation}
+ |j(\det u)|_p\ge p^{-l|J|}\ge e^{-e_p},
+ \qquad e_p=|J|C E_p\log p .
+ \label{eq:cortas-determinante}
+\end{equation}
+En efecto, el cociente de $p^{l|J|}$ por $\det u$ tiene norma a lo sumo
+$1$. Por \eqref{eq:cortas-perdidas}, $\sum_{p\in U}e_p\le |J|C\mathcal B$
+para todo $U$ finito. Esto prueba \eqref{eq:cortas-indice}. La matriz
+puede variar con la familia, el lugar y el carácter. Las cotas
+$e_p$ se fijan con $J$. El racional $q_*$ ya estaba elegido antes de
+escoger las traslaciones.
+
+\paragraph{El coste de dos traslaciones.}
+Si hay cien filas y solo dos traslaciones, la primera matriz actúa
+sobre las cien entradas de la familia. Su determinante divide $p^l$.
+La segunda hace lo propio con la familia ya transformada. El
+determinante del producto divide $p^{2l}$, incluso si las cien filas
+son independientes. Esta es la ventaja de la formulación de
+\texttt{IndexDvd} para familias de longitud arbitraria.

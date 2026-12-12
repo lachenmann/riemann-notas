@@ -1,12 +1,22 @@
 # Estado del cuaderno
 
+## H9.19 y H9.20 — Formas cortas y elección de las traslaciones, 11 de diciembre de 2026
+
+El [§0.21](tex/capitulos/00-formas-cortas.tex), pp. 42–45, reconstruye [`Data.short_forms`](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Endgame/ShortAndEnough.lean#L134-L168). Un mismo racional controla la norma sobre un conjunto generador y el índice para familias de columnas ramificadas integrales. Se acotan las pérdidas de las clases ±1 módulo m y del primo de nivel. La generación, la identidad entre cadenas, las estimaciones locales y las propiedades de la proyección se citan.
+
+El [§0.22](tex/capitulos/00-suficiencia.tex), pp. 46–47, reconstruye [`Data.enough_forms`](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Endgame/ShortAndEnough.lean#L170-L178). A partir de la estimación de momentos y del control de los núcleos centrales se deduce D > 0. El descenso de una función logarítmica limita el número de traslaciones y deja a lo sumo 4D/b² dimensiones por cubrir. La misma familia satisface (0.30) y (0.31). Queda reconstruida la cota superior del §0.19 con las entradas indicadas.
+
+El PDF tiene 356 páginas. Las 1126 etiquetas de H9.18 conservan su numeración y se añaden doce. Se comprobaron 1936 enlaces internos. Las 26 notas y las fuentes avanzan seis páginas sin cambios salvo los folios. Cotejo textual en la revisión de H9.12, sin nueva ejecución de Lean.
+
+**Para continuar**, reconstruir [`Data.heightLe_volume_rows`](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Endgame/LongForms.lean#L36-L58). Explicar cómo completar la base, extender las matrices locales y obtener V + 2δ + Db. Separar la contribución de las filas auxiliares y la del determinante.
+
 ## H9.18 — La altura por fila y la elección del primo de nivel, 11 de diciembre de 2026
 
 El [§0.20](tex/capitulos/00-altura-fila.tex), pp. 39–41, reconstruye [`Data.heightPerRow_le`](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Endgame/ShortAndEnough.lean#L44-L70). La definición da −mℛ al separar el término principal de cada suma. Se cancela ℓ_d en J(A)−Q y se demuestra la cota de Stirling por concavidad. Se comprueba que la ventana del nivel está disponible y se conserva explícito el error η = log N − λ. El extremo inferior basta para obtener (0.35). Se reciben la propiedad de existencia de primos de los datos admisibles y la cota del discriminante raíz. La cota de norma de Weyl se cita para indicar el paso siguiente. Cotejo textual de la revisión de H9.12, sin nueva ejecución de Lean.
 
 El PDF tiene 350 páginas. Las 1118 etiquetas anteriores conservan su numeración y se añaden ocho. Se comprobaron 1909 enlaces internos. Las 26 notas y las fuentes avanzan tres páginas sin cambios en el cuerpo salvo los folios.
 
-**Para continuar**, reconstruir [`Data.short_forms`](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Endgame/ShortAndEnough.lean#L134-L168). Explicar el factor racional común, el redondeo de los exponentes locales, la cancelación de las ganancias en la cota de norma y el control simultáneo del índice. Distinguir los resultados locales y la generación de las columnas que se toman como entradas.
+**Objetivo de H9.18 cumplido en H9.19.** Reconstruir [`Data.short_forms`](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Endgame/ShortAndEnough.lean#L134-L168). Explicar el factor racional común, el redondeo de los exponentes locales, la cancelación de las ganancias en la cota de norma y el control simultáneo del índice. Distinguir los resultados locales y la generación de las columnas que se toman como entradas.
 
 ## H9.17 — El covolumen y la cancelación de la altura principal, 11 de diciembre de 2026
 

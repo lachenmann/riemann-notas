@@ -1,0 +1,135 @@
+\subsection{La elección de las traslaciones y la cota de dimensión}
+\label{subsec:guia-suficiencia}
+
+\fuente{Edición compacta de \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Endgame/ShortAndEnough.lean\#L170-L178}{\texttt{grh-lean}, revisión \texttt{72fead1}, \texttt{ShortAndEnough.lean}, líneas 170--178}. Reconstruimos \texttt{Data.enough\_forms} y el lema de selección de traslaciones. Se citan la estimación de momentos previa a la ramificación y las cotas para los núcleos de los operadores centrales.}
+
+Por \eqref{eq:cortas-indice}, cada traslación que añadimos aumenta en
+$C\mathcal B$ la cota de índice, cualquiera que sea el número de filas
+que aprovechemos de ella. Interesa elegir pocas traslaciones y obtener
+de cada una tantas direcciones nuevas como sea posible. Queremos
+encontrar un conjunto $J\subseteq\mathcal G$ tal que
+\begin{equation}
+ |J|C\le 5D\log(1+b^2),\qquad
+ \dim_\C\sum_{g\in J}\operatorname{im}P_g\ge(1-4/b^2)D .
+ \label{eq:suf-meta}
+\end{equation}
+
+\paragraph{Qué se pierde al ramificar las columnas.}
+Sabemos que $C>0$ por la \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Seesaw/BesselGeneric.lean\#L24-L28}{descripción en coordenadas}
+de las columnas.
+Para $F\subseteq W$ subespacio de las filas escribamos
+$\varphi=\dim F/D$ cuando $D>0$ y $\varphi=0$ cuando $D=0$, por la convención de división de Lean. Antes de restringir el dominio a las columnas
+ramificadas, sea $\widetilde P_g:V\to W$ la serie de Poincaré trasladada y
+proyectada, con el mismo escalar $c\ne0$. Este escalar no cambia la
+preimagen de un subespacio. Usamos la
+\href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Filling/Moments.lean\#L298-L307}{estimación de momentos}
+en la \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Filling/FillingTheorem.lean\#L22-L40}{aplicación a estos datos}.
+Aquí se usan la unitariedad, la fórmula de Petersson para las columnas
+de la base y las cotas para las proyecciones centrales y para la
+\href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Filling/RowDimension.lean\#L13-L22}{dimensión de las filas en términos de la masa}.
+Para cada $F$ existe $g$ tal que
+\[
+ \dim\widetilde P_g^{-1}(F)
+ \le \left(\frac{1+\varphi}{2}+\frac{19}{2b^4}\right)C .
+\]
+La elección de $g$ puede depender de $F$.
+
+Sea $\pi_N$ un \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Seesaw/IndexTypes.lean\#L172-L182}{entero de $E$}
+con $\pi_N\overline{\pi_N}=N$. El
+\href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Columns/ChainValuation.lean\#L191-L202}{operador de ramificación}
+$R=\prod_{w\mid\pi_N}(1-z_w)$ tiene imagen $V_{\rm ram}$.
+Hay \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Columns/ColumnDefs.lean\#L34-L38}{$f$ factores}, y para
+cada traslación central $z_w$ usamos la
+\href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Columns/ChainValuation.lean\#L214-L238}{cota}
+$\dim\ker(1-z_w)\le C/(N-1)$. Como
+$\dim L^{-1}(U)=\dim\ker L+\dim(U\cap\operatorname{im}L)$, al tomar
+las preimágenes sucesivas se añaden a lo sumo $fC/(N-1)$ dimensiones.
+
+Pongamos $L_g=P_g\circ R:V\to W$. Como $P_g$ es la restricción de
+$\widetilde P_g$ a $V_{\rm ram}$, se tiene
+$L_g^{-1}(F)=R^{-1}(\widetilde P_g^{-1}(F))$.
+En este apartado escribiremos $\eta=b^{-2}$. Sabemos que
+$f\le N_1\le xb\le b^2$ y $N\ge b^m$ con $m\ge100$. Por ello
+$N-1\ge b^9$ y, como $b\ge4$,
+\[
+ \frac{19}{2b^4}+\frac{f}{N-1}\le
+ b^{-2}\left(\frac{19}{2b^2}+b^{-5}\right)\le\eta .
+\]
+Para la misma traslación obtenemos
+\begin{equation}
+ \dim L_g^{-1}(F)\le\left(\frac{1+\varphi}{2}+\eta\right)C .
+ \label{eq:suf-dispersion}
+\end{equation}
+El dominio de $L_g$ tiene dimensión $C$. Como $R$ llega a todo
+$V_{\rm ram}$, se cumple $\operatorname{im}L_g=\operatorname{im}P_g$.
+
+Se deduce también la \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Filling/FillingTheorem.lean\#L42-L47}{no anulación del espacio de filas}.
+Si $D=0$, al tomar $F=W$ tendríamos $\varphi=0$ y
+$L_g^{-1}(F)=V$. Resultaría $C\le(1/2+\eta)C$, imposible porque
+$C>0$ y $\eta<1/2$. Por tanto $D>0$.
+
+\clearpage
+\paragraph{La ganancia en una etapa.}
+Comencemos con $F=0$ y $J=\varnothing$. Supongamos que faltan
+$d_F=D-\dim F$ dimensiones. Para medir qué añade una traslación $g$,
+compongamos $L_g$ con el cociente $W\to W/F$. Su núcleo es
+$L_g^{-1}(F)$. Por \eqref{eq:suf-dispersion} podemos elegir $g$ con
+\begin{equation}
+ r=\dim(F+\operatorname{im}L_g)-\dim F
+   = C-\dim L_g^{-1}(F)
+   \ge C\left(\frac{d_F}{2D}-\eta\right).
+ \label{eq:suf-ganancia}
+\end{equation}
+Si $d_F>4D\eta$, se sigue que $r>Cd_F/(4D)>0$. Esta traslación es
+nueva, pues las imágenes de las anteriores ya están en $F$. Agreguemos
+$g$ a $J$ y reemplacemos $F$ por $F+\operatorname{im}L_g$. La
+codimensión baja de $d_F$ a $d_F-r$. Como es un entero no negativo,
+después de un número finito de pasos se cumple $d_F\le4D\eta$.
+
+\paragraph{De dónde salen el logaritmo y el factor cinco.}
+El descenso entero asegura que terminaremos. Para demostrar la primera
+mitad de \eqref{eq:suf-meta} necesitamos además contar las traslaciones.
+Cuando faltan pocas dimensiones, \eqref{eq:suf-ganancia} garantiza una
+ganancia menor. El \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Heights/OneDeterminant.lean\#L88-L111}{lema de selección}
+lo tiene en cuenta mediante la función
+\[
+ \Psi(d)=5D\log\left(1+\frac{d}{D\eta}\right),\qquad 0\le d\le D .
+\]
+Si el paso empieza con $d=d_F>4D\eta$, entonces
+$0<r/(d+D\eta)<1$. Por $-\log(1-u)\ge u$,
+\begin{equation}
+ \Psi(d)-\Psi(d-r)
+ =-5D\log\left(1-\frac{r}{d+D\eta}\right)
+ \ge\frac{5Dr}{d+D\eta}>C .
+ \label{eq:suf-descenso}
+\end{equation}
+En la última desigualdad usamos $r>Cd/(4D)$ y $d+D\eta<5d/4$.
+El factor $5$ hace que cada descenso cubra el coste $C$ de una
+traslación. Sumando y usando $\Psi(d_F)\ge0$ al terminar,
+\[
+ |J|C\le\Psi(D)-\Psi(d_F)\le5D\log(1+\eta^{-1})=5D\log(1+b^2).
+\]
+Esto prueba \eqref{eq:suf-meta}. La formalización elige una suma de
+imágenes maximal bajo la restricción $|J|C+\Psi(d_F)\le\Psi(D)$.
+La misma desigualdad \eqref{eq:suf-descenso} permite ampliarla si aún
+faltan más de $4D\eta$ dimensiones.
+
+\paragraph{Regreso al covolumen.}
+Como $q_*\ne0$ y $S$ genera $V_{\rm ram}$, podemos extraer de
+$\bigcup_{g\in J}F_g(S)$ una base de la suma de imágenes. Sus $n$ filas
+cumplen a la vez \eqref{eq:cortas-norma} y \eqref{eq:cortas-indice}.
+En particular,
+\[
+ D-n\le4D/b^2,\qquad
+ \delta=|J|C\mathcal B\le5D\log(1+b^2)\mathcal B .
+\]
+Recuperamos así \eqref{eq:cov-defecto}. Al aplicar la desigualdad de
+Hadamard a los levantamientos de estas mismas filas, obtenemos
+\[
+ C_\sigma(y)\le
+ \exp\!\bigl(n(h_{\rm pr}-m\mathcal R+B\mathcal B)\bigr)
+ \qquad\text{para todo }\sigma .
+\]
+Esta es la cota superior de \eqref{eq:cov-hadamard}. Para la cota
+inferior habrá que completar la familia hasta una base de $W$.
+La estimación de $D-n$ limita el número de filas que habrá que añadir.

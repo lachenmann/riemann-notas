@@ -6,7 +6,11 @@ Cuaderno de estudio en español, iniciado por Alevi Peña, sobre dos exposicione
 
 El manuscrito editable está en LaTeX. Cada tramo distingue las demostraciones desarrolladas en el cuaderno, los resultados recibidos como entradas externas y las cuestiones pendientes. La preparación utiliza asistencia de IA para los borradores, el cotejo localizado y la edición; el alcance de las comprobaciones queda registrado de forma explícita.
 
-**11 de diciembre de 2026.** La [introducción](tex/capitulos/00-introduccion.tex) reconstruye el paso de la no anulación a la localización de los ceros de zeta (§0.4, pp. 17–18) y de las funciones de Dirichlet (§0.7, pp. 20–21). El [§0.17](tex/capitulos/00-reduccion-grh.tex), pp. 29–31, explica la reducción de `New.grh` a una cota unilateral y el papel de los caracteres torcidos. El [§0.18](tex/capitulos/00-dos-escalas.tex), pp. 32–35, deduce esa cota a partir de la desigualdad (⋆), la existencia de datos admisibles y las propiedades analíticas de los errores. El [§0.19](tex/capitulos/00-covolumen.tex), pp. 36–38, obtiene (⋆) comparando las dos cotas de un mismo covolumen. El [§0.20](tex/capitulos/00-altura-fila.tex), pp. 39–41, explica cómo se elige el primo de nivel para acotar la altura por fila. El [estado del estudio](ESTADO.md) distingue la reproducción formal de H9.12 de las reconstrucciones expositivas de H9.13–18.
+**11 de diciembre de 2026.** La [introducción](tex/capitulos/00-introduccion.tex) reconstruye el paso de la no anulación a la localización de los ceros de zeta (§0.4, pp. 17–18) y de las funciones de Dirichlet (§0.7, pp. 20–21). El [§0.17](tex/capitulos/00-reduccion-grh.tex), pp. 29–31, explica la reducción de `New.grh` a una cota unilateral y el papel de los caracteres torcidos. El [§0.18](tex/capitulos/00-dos-escalas.tex), pp. 32–35, deduce esa cota a partir de la desigualdad (⋆), la existencia de datos admisibles y las propiedades analíticas de los errores.
+
+El [§0.19](tex/capitulos/00-covolumen.tex), pp. 36–38, obtiene (⋆) comparando las dos cotas de un mismo covolumen. El [§0.20](tex/capitulos/00-altura-fila.tex), pp. 39–41, explica cómo se elige el primo de nivel para acotar la altura por fila. El [§0.21](tex/capitulos/00-formas-cortas.tex), pp. 42–45, construye el racional que controla la norma y el índice. El [§0.22](tex/capitulos/00-suficiencia.tex), pp. 46–47, elige las traslaciones y completa la deducción de la cota superior del covolumen a partir de las entradas citadas.
+
+El [estado del estudio](ESTADO.md) distingue la reproducción formal de H9.12 de las reconstrucciones expositivas de H9.13–20.
 
 **Historial, 24 de noviembre de 2026:** edición preparada de **26 notas en 336 páginas**. La Nota 26, «Levantamientos locales, filas y control uniforme», desarrolla los levantamientos exactos de cociclos, la comparación de filas con torsión, los invariantes por menores y los núcleos del cambio de coeficientes y de base aritmética. Contiene trece resultados demostrados y seis ejercicios resueltos. Proporciona cotas explícitas para los caracteres negativos y conserva las hipótesis de periodos y del bloque automorfo. La base publicada es la edición de 25 notas, commit `e9251948cf0e4fb8bd1e87654afecddaaf849d3a`. No se ejecutó Lean ni se auditó su clausura transitiva; el cuaderno no certifica GRH.
 
@@ -50,7 +54,7 @@ El documento principal es `main.tex`. La [introducción y fundamentos](tex/capit
 | [tex/capitulos/26-levantamientos-locales-filas-y-control-uniforme.tex](tex/capitulos/26-levantamientos-locales-filas-y-control-uniforme.tex) | Levantamientos exactos, presentación de filas, torsión, invariantes y Bockstein, restricción aritmética y presupuesto uniforme. |
 | `tex/referencias.tex` | Referencias A/A93/B/B76/C, código consultado, bibliografía clásica —incluidos Ribet, Weibel, Milne y el alcance de las cotas de Soulé— y estado matemático de esta entrega. |
 
-El [PDF integrado](pdf/notas-hipotesis-riemann.pdf) reúne las 26 notas en **350 páginas**. La Nota 26 ocupa las pp. 330–344 y las fuentes y el estado, las pp. 345–350. El §0.20 añade siete ecuaciones numeradas, (0.35)–(0.41).
+El [PDF integrado](pdf/notas-hipotesis-riemann.pdf) reúne las 26 notas en **356 páginas**. La Nota 26 ocupa las pp. 336–350 y las fuentes y el estado, las pp. 351–356. Los §§0.21 y 0.22 añaden diez ecuaciones numeradas, (0.42)–(0.51).
 
 **Historial:** la edición de la Nota 16 contenía 200 páginas.
 
@@ -112,7 +116,7 @@ Las referencias A/A93/B/B76/C utilizan las páginas impresas y los números de s
 
 ## Continuar el trabajo
 
-La lectura de la edición compacta continúa con el factor racional y las cotas de norma e índice de `short_forms`. Véase [ESTADO.md](ESTADO.md).
+La lectura de la edición compacta continúa con la extensión de la familia de filas a una base y la estimación de altura de `heightLe_volume_rows`. Véase [ESTADO.md](ESTADO.md).
 
 El desarrollo aritmético pendiente debe realizar los certificados de la Nota 26 en la familia theta variable: una ventana compatible de saltos y bases locales, los retículos matriciales y las condiciones de periodos de las filas, y menores de valoración controlada en el bloque automorfo. Debe mantener las cotas de separadores, generadores, grados y pérdidas auxiliares al variar la torre. La Nota 26 ya demuestra las consecuencias algebraicas y cohomológicas de esos datos; su realización uniforme sigue siendo el paso especializado pendiente. La cota de capa fija $C_K=111$ conserva su alcance y sus hipótesis.
 

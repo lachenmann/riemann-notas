@@ -72568,5 +72568,180 @@
       "sha256": "afde8d4a8ef7d2350512becacc6cdfadfe0cd4aaedadeb83e6916fe28150864a",
       "sha256_anterior": "f8df8473bfadd07e5ce02c4e70caa97288c0cf31f65a295ce7020ca0cc8fc63b"
     }
+  },
+  "h9_19_20_formas_y_traslaciones_20261211": {
+    "fecha": "2026-12-11",
+    "base": "f205ace6c6a2684560c8d14053e0e36ced981814",
+    "manuscrito": [
+      {
+        "archivo": "tex/capitulos/00-formas-cortas.tex",
+        "ubicacion": "§0.21, pp. 42–45, ecuaciones (0.42)–(0.47)",
+        "alcance": "Data.short_forms. Suma de las pérdidas, racional común, redondeo, cancelación en la norma al cuadrado y producto de matrices por traslación."
+      },
+      {
+        "archivo": "tex/capitulos/00-suficiencia.tex",
+        "ubicacion": "§0.22, pp. 46–47, ecuaciones (0.48)–(0.51)",
+        "alcance": "Data.enough_forms. Preimágenes, positividad de D, descenso logarítmico y aplicación de Hadamard a una misma familia. Se reciben las estimaciones de momentos y de los núcleos centrales."
+      }
+    ],
+    "cotejo": {
+      "repositorio": "https://github.com/lsernau/grh-lean",
+      "revision": "72fead102f663d5c7a407964a13dc0cf9d977207",
+      "directorio": "grh-compact/src",
+      "lean_ejecutado_en_esta_etapa": false,
+      "lecturas_selectivas": [
+        {
+          "archivo": "New/Endgame/ShortAndEnough.lean",
+          "lineas": "19–26, 114–178",
+          "alcance": "Racional positivo y aplicaciones normalizadas. IndexLe admite repeticiones, con cotas uniformes para toda suma finita. Se extiende e por cero fuera de los primos. short_forms usa un generador para la norma y todas las columnas ramificadas integrales para el índice. enough_forms controla cardinal y dimensión.",
+          "sha256": "eb7eaf3c1a7a7d91978d4c85e4be3e44526250f69aabf5507b8b0281eff7d6d3"
+        },
+        {
+          "archivo": "New/Columns/SizeEstimates.lean",
+          "lineas": "23–39, 81–103",
+          "alcance": "Descomposición de primeSum en potencias y suma de pérdidas admisibles. La exposición separa las progresiones y el nivel.",
+          "sha256": "5c3f09b7e0855541166610c05c070b28adb9ec43e707c28408dbdfce566d3350"
+        },
+        {
+          "archivo": "New/Curve/LiveSum.lean",
+          "lineas": "17–39",
+          "alcance": "localAsk, forcedPart, gain y loss. Para p = d se admiten también exponentes pares.",
+          "sha256": "3255b78f09a05c00b117bcac1bda8629ce5053a5eeec418f27ca22a625511abf"
+        },
+        {
+          "archivo": "New/Data/AdmissibleData.lean",
+          "lineas": "25–33",
+          "alcance": "Condiciones de crecimiento para absorber las pérdidas.",
+          "sha256": "2ef88d7adf999522b500ecc860cc41cc7551fe91386e86ad6c0a4ee1f1c294b2"
+        },
+        {
+          "archivo": "New/Seesaw/IndexTypes.lean",
+          "lineas": "154–162, 172–182",
+          "alcance": "Tamaño de N y elección del entero de norma N.",
+          "sha256": "253caeea644439a7de32d2fd95030b82a1d0326034af04e22d486b920eda6b9b"
+        },
+        {
+          "archivo": "New/Columns/ChainValuation.lean",
+          "lineas": "89–92, 191–202, 214–257",
+          "alcance": "Integridad y cota de Weyl. Operador de ramificación, cotas de los núcleos y generación por columnas cortas.",
+          "sha256": "50f6e45aa36678e32706b4f1f27389f88adf7f8c28ff4891d011df82ce536a4b"
+        },
+        {
+          "archivo": "New/Seesaw/SeesawTheorem.lean",
+          "lineas": "128–136",
+          "alcance": "Se usa la identidad en las columnas ramificadas con un escalar no nulo común y un dato bueno por carácter.",
+          "sha256": "5574c72f6384ca8bb542d21f0df79152d1b2320e9ac89693b224a97642b2d97b"
+        },
+        {
+          "archivo": "New/Seesaw/BesselGeneric.lean",
+          "lineas": "24–33",
+          "alcance": "Coordenadas de columnas y normalización de la proyección trasladada.",
+          "sha256": "61b447c3b196b48ebe52fcd65e530e7220feeecc0a60afec06a44cf30ac2d79d"
+        },
+        {
+          "archivo": "New/Columns/LocalStatement.lean",
+          "lineas": "198–203, 280–288",
+          "alcance": "Entradas de norma y divisibilidad. La cota estricta del entero se respeta también cuando la diferencia es entera.",
+          "sha256": "b994e882a86b554fdf811d8e2aa213a6eef71a50bc1c8331b04fe396be825b2f"
+        },
+        {
+          "archivo": "New/Rows/MonomialCoefficientVector.lean",
+          "lineas": "38–70",
+          "alcance": "Preservación de la integridad en la proyección normalizada y coste de la norma.",
+          "sha256": "340113c64f839b09e2f7551f768598110bd27f1a9245bcc1177b0db1629dae9d"
+        },
+        {
+          "archivo": "New/Exchange/CrudeModularData.lean",
+          "lineas": "88–91",
+          "alcance": "Módulo de columnas integrales en un lugar.",
+          "sha256": "53c8bc2142d4aae1849d24977f0e35f0db9ffcbee43adecd0ff851863e6b29c0"
+        },
+        {
+          "archivo": "New/Core/ModuleIndex.lean",
+          "lineas": "17–48",
+          "alcance": "IndexDvd por familias arbitrarias, preimagen y suma de módulos.",
+          "sha256": "dd3174cad977b01f88c1a6cb67b45d08a218cde372d6675d91c558d2889eeb99"
+        },
+        {
+          "archivo": "New/Filling/FillingTheorem.lean",
+          "lineas": "16–47",
+          "alcance": "Paso a las columnas ramificadas, error b⁻² y deducción de D > 0.",
+          "sha256": "03a0afc3fbedd7d4618cf8f4efbc5f0fb27028538ebc7cf2fecb7a91b4c49b5a"
+        },
+        {
+          "archivo": "New/Filling/Moments.lean",
+          "lineas": "298–307",
+          "alcance": "Se cita la estimación previa a la ramificación. Requiere unitariedad, productos internos dados por sumas de amplitud con escalar positivo, proyecciones centrales con parte real del coeficiente de 1 en su complemento a lo sumo b⁻⁸/2 y cota de rango por la masa.",
+          "sha256": "8f270747f723ba07ae66bd21d245dd900c21b6762a60653b1f5be34045fa4925"
+        },
+        {
+          "archivo": "New/Columns/ColumnDefs.lean",
+          "lineas": "34–38",
+          "alcance": "Número de factores del operador de ramificación.",
+          "sha256": "6b5f211b4f484f6114ad13f7c40c076d79d0f54c2217685f1bb29fcacf3b535f"
+        },
+        {
+          "archivo": "New/Heights/OneDeterminant.lean",
+          "lineas": "88–111",
+          "alcance": "Selección de traslaciones por maximalidad. Se desarrolla el argumento equivalente de descenso paso a paso.",
+          "sha256": "f639f87dd549954a36f7723b31c108b4dae9e0106dbd0b7969f0c14c78b386b7"
+        },
+        {
+          "archivo": "New/Filling/RowDimension.lean",
+          "lineas": "13–22",
+          "alcance": "Cota de la dimensión de las filas por el orden del grupo, el grado y la masa.",
+          "sha256": "b74c0f8c32d4959d12d4b8d74440fb8869b9db51f516d732ed483f9f107b0490"
+        },
+        {
+          "archivo": "New/Filling/ColumnCoords.lean",
+          "lineas": "48–53",
+          "alcance": "No trivialidad del espacio de columnas.",
+          "sha256": "59add4f40d9cc2cf00f3b33e27cbb1f3821a4b48a4e90c3b1c7d3f77b2e2bec0"
+        }
+      ]
+    },
+    "control_algebraico": "Comprobación simbólica de la cancelación de las ganancias y del margen del descenso respecto de C. Se ensayó el redondeo exacto en los 20040 pares de numerador entre −250 y 250 y denominador entre 1 y 40. Las demostraciones se dan en el texto.",
+    "pdf": {
+      "ruta": "pdf/notas-hipotesis-riemann.pdf",
+      "compilacion_sin_advertencias_ni_desbordamientos": true,
+      "inspeccion_visual": "Revisión de las pp. 42–47, transiciones de las pp. 36, 41 y 48 e índice. Comprobación de folios 2–356 y comparación a 96 ppp de las pp. 48–356 con las antiguas pp. 42–350 sin folios.",
+      "paginas": 356,
+      "etiquetas_con_numeracion_conservada": 1126,
+      "etiquetas_nuevas": [
+        "eq:cortas-determinante",
+        "eq:cortas-ganancias",
+        "eq:cortas-indice",
+        "eq:cortas-norma",
+        "eq:cortas-perdidas",
+        "eq:cortas-racional",
+        "eq:suf-descenso",
+        "eq:suf-dispersion",
+        "eq:suf-ganancia",
+        "eq:suf-meta",
+        "subsec:guia-cortas",
+        "subsec:guia-suficiencia"
+      ],
+      "etiquetas_anteriores_que_avanzan_seis_paginas": 1072,
+      "marcadores": 435,
+      "enlaces_internos_con_destino_valido": 1936,
+      "fuera_de_las_paginas_42_a_47_cambian_a_96_ppp_sin_folios": [
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        36,
+        41
+      ],
+      "sha256": "dc39ad103d5f2405438a4583f62260f6b804bb895b95fdae4b1de31887f298e0",
+      "sha256_anterior": "afde8d4a8ef7d2350512becacc6cdfadfe0cd4aaedadeb83e6916fe28150864a"
+    }
   }
 }
