@@ -1,0 +1,280 @@
+\subsection{Del descenso nulo a la ortogonalidad de los productos}
+\label{subsec:guia-periodos-productos}
+
+\fuente{Edición compacta de \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Rows/ComparisonForms.lean\#L166-L192}{\texttt{grh-lean}, revisión \texttt{72fead1}, \texttt{ComparisonForms.lean}, líneas 166--192}, y \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Rows/MemberOrthogonality.lean\#L122-L138}{\texttt{MemberOrthogonality.lean}, líneas 122--138}. Seguimos la anulación por filas y su aplicación a \eqref{eq:h51-prueba}.}
+
+Fijemos el torcido $\xi$ y un lugar descompuesto $w$ fuera del
+nivel y de su conjugado. Sean $H_w(X)$ el operador polinómico de
+Hecke en el valor de prueba y $U_\xi=\operatorname{im}u_\xi$.
+Queremos demostrar que
+\begin{equation}
+ Z\in\operatorname{im}e_0\cap\ker H_w(X)\cap U_\xi^\perp
+ \quad\Longrightarrow\quad
+ \Theta^\circ((\Xi_\xi^*Z)_{i,\cdot})(g)=0
+ \quad\text{para todo }i,g .
+ \label{eq:h56-fila}
+\end{equation}
+La dificultad está en el cambio de grupo. La hipótesis sobre
+$U_\xi$ se refiere a una integral sobre el grupo de $V_j$ entero.
+Cada fila exige una suma sobre las clases del bloque $V^\circ$.
+
+\paragraph{Qué anula la ortogonalidad.}
+Sea $L_\xi$ el \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Selmer/FitTwists.lean\#L214-L229}{levantamiento auxiliar}
+desde el espacio de nivel principal. Su restricción al espacio de
+formas buenas es $u_\xi$ y su adjunto es el descenso $\theta_\xi$.
+La acción del idempotente central autoadjunto $e_0$ conmuta con el
+levantamiento y, por adjunción, con el descenso, entendiendo en
+cada lado la acción correspondiente. Como $e_0 Z=Z$, el vector
+$\theta_\xi Z$ es una forma buena. Por tanto
+\[
+ \|\theta_\xi Z\|^2=\langle L_\xi\theta_\xi Z,Z\rangle=0 .
+\]
+Sin la proyección, la ortogonalidad a la imagen de la restricción
+solo daría la anulación de una componente del descenso.
+
+\paragraph{Cómo se amplía la familia de datos.}
+Para un vector $u$ del espacio del peso tomemos el coeficiente
+matricial conjugado $Y_u$ de $Z$ definido por el funcional de Gram
+de $u$. Escribamos $T$ para el complemento de los lugares elegidos
+$M$, los del torcido $Q$ y sus conjugados. La condición
+\href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/Lib/Weil/DualPair/DescentsVanishDef.lean\#L9-L13}{de anulación de los descensos}
+pide que, para todo dato $\phi$ que sea el vacío en $T$,
+\begin{equation}
+ \int_{[U(V_j)]}\theta_{W_j,V_j}^{a,1}[\phi](g,h)\,
+                                      Y_u(h)\,dh=0
+ \qquad\text{para todo }g .
+ \label{eq:h56-descenso}
+\end{equation}
+Aquí $a$ es el carácter del par. Para pasar de $\theta_\xi Z=0$
+a esta familia se usa primero la ciclicidad del vector de peso
+máximo y la identidad de intercambio para el parámetro de borde.
+Así se obtienen todos los polinomios en el infinito con el dato
+auxiliar finito fijo.
+
+En los lugares de $M$, las sumas de reflexiones asociadas a filas
+no nulas anulan a $Z$ por su etiqueta. En cada lugar de $Q$ el
+carácter es no trivial. El \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/SiegelWeil/AuxPairVanishing.lean\#L56-L79}{lema
+de las reflexiones} usa ambas condiciones para pasar a indicadoras
+de clases laterales. Estas generan los datos locales de
+Schwartz--Bruhat. La continuidad del levantamiento completa el paso
+a \eqref{eq:h56-descenso}.
+
+\clearpage
+\paragraph{Añadir planos hiperbólicos.}
+Para $0\le p\le N''$ pongamos $W_p=W_j\oplus\mathbb H^p$, con
+carácter $a\upsilon^p$, y escribamos $d=r+2p$, $n=6r$.
+La \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Rows/MemberOrthogonality.lean\#L29-L53}{afirmación que se necesita}
+es \eqref{eq:h56-descenso} para $W_{N''}$. El caso $p=0$ ya está
+probado. Veamos por qué en cada paso $p\ge1$ basta la información
+de Hecke en un solo lugar.
+
+Sea $D_p$ el descenso para un dato de prueba en $W_p$. Es esférico
+en $w$ por la condición de vacío. Si $q$ es el cardinal residual,
+el \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Rows/StackedDeterminants.lean\#L179-L183}{valor de prueba} y la
+\href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/Lib/Weil/Unramified/UniformiserScalar.lean\#L8-L11}{normalización de Frobenius}
+dan $|X|=q^{1+r/2-n}$. La conjugación al pasar a $Y_u$ conserva
+este módulo. La \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/Lib/Weil/Unramified/SphericalHecke.lean\#L229-L235}{adjunción}
+intercambia $w$ y $\bar w$. Al aplicar la
+\href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/Lib/Weil/Unramified/HeckeTransfer.lean\#L81-L91}{transferencia no ramificada}
+en $\bar w$ se vuelve a $w$ y se obtiene
+\[
+  \prod_{l=0}^{n-d-1}(1-\alpha_l)\ H^{(d)}_w(X')D_p=0,\qquad
+  |\alpha_l|=q^{l+d/2}|X|,\qquad |X'|=q^{(n-d)/2}|X| .
+\]
+Los caracteres unitarios intervienen en las fases. Conservar los
+módulos basta para las dos comparaciones siguientes,
+\begin{equation}
+ \max_l|\alpha_l|=q^{-p}<1,\qquad
+ q^{d+1}|X'|=q^{r+p+2-n/2}\le1 .
+ \label{eq:h56-raices}
+\end{equation}
+La primera permite cancelar el producto. Para la segunda, la
+desigualdad entera $n>2r+2N''+3$ de \eqref{eq:h53-rangos}
+da $n\ge2r+2p+4$. En $p=0$ falla la primera comparación estricta.
+De ahí la necesidad de un argumento inicial independiente.
+
+\paragraph{La cota uniforme que exige la inducción.}
+Para aplicar un principio del máximo a $D_p$ hay que saber que está
+acotado. En el modelo mixto se separa un plano. La
+\href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/SiegelWeil/DescentsVanishPlanes.lean\#L35-L44}{integral del término cero}
+se reduce por la descomposición de Iwasawa a un descenso en
+$W_{p-1}$ con dato que sigue siendo el vacío en $T$. Por inducción
+se anula. Podemos pues restar ese término dentro de la integral.
+
+Para cada punto se elige una recta isótropa corta y se la lleva por
+Witt a la recta del plano separado. La invariancia racional permite
+este cambio. La \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/SiegelWeil/DescentsVanishPlanes.lean\#L80-L109}{estimación
+theta del resto} usa la base corta del espacio definido y la
+sustracción del término cero para dar una cota independiente del
+punto. El coeficiente $Y_u$ está acotado en el cociente compacto
+de $U(V_j)$. Integrando se obtiene la cota buscada para los datos
+polinómicos y finitos que bastan por continuidad.
+
+\clearpage
+\paragraph{Un principio del máximo sin punto de máximo.}
+Sea $S_p=\sup |D_p|$. En el desarrollo del operador de Hecke por
+subespacios residuales, el subespacio cero aporta un trasladado
+de $D_p$ con coeficiente uno. Los demás trasladados tienen el mismo
+supremo. Al aislar el primero y aplicar la
+\href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/Lib/Adelic/Adeles/IdeleHilbert90.lean\#L35-L40}{identidad binomial sobre el cuerpo finito}
+a los módulos de los coeficientes resulta
+\begin{equation}
+ S_p\le \left(\prod_{l=0}^{d-1}(1+q^l|X'|)-1\right)S_p .
+ \label{eq:h56-maximo}
+\end{equation}
+En efecto, un subespacio de dimensión $a$ contribuye con
+$q^{a(a-1)/2}|X'|^a$. Por \eqref{eq:h56-raices},
+\[
+ \sum_{l<d}q^l|X'|\le\frac{1-q^{-d}}{q(q-1)}\le\frac12 .
+\]
+El paréntesis de \eqref{eq:h56-maximo} es a lo sumo
+$\exp(1/2)-1<1$. Como $S_p$ es finito, $D_p=0$.
+Este \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/SiegelWeil/DescentsVanishPlanes.lean\#L14-L28}{principio del máximo}
+cierra el \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/SiegelWeil/DescentsVanishPlanes.lean\#L46-L79}{paso de inducción}.
+
+\paragraph{Por qué se han añadido precisamente $N''$ planos.}
+Fijemos el punto $g$ del núcleo y $h_1$ en el primer bloque.
+Sea $C$ una aplicación antilineal equivariante para el grupo
+infinito del último bloque. Denotemos por $f(h)$ el emparejamiento
+con $Z$ de la forma puntual en $(h_1,h)$, con el transporte de la
+red y vector $C$ aplicado al núcleo en $(g,h)$.
+
+Construimos una \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Rows/MemberOrthogonality.lean\#L56-L110}{función escalar}
+$P$ sobre $[U(V_j)]$. Para cada vector $e_s$ de la base del último
+peso se multiplica el coeficiente $Y_{C(e_s)}$, trasladado según el
+nivel, por una theta de $W_j$ con el dato de $e_s$ en el último
+bloque. En el primero se elige un trasladado real del vacío cuyo
+valor theta $c$ en $(g,h_1)$ sea no nulo. Sumando en $s$, la
+factorización respecto del \emph{espacio de llegada} y la
+equivariancia de $C$ dan
+\[
+                 P(\operatorname{diag}(h_1,h))=c\,\overline{f(h)} .
+\]
+Para descender $P$ a $\mathbb H^{N''}$ se multiplica cada sumando
+por otro núcleo. Ahora la factorización respecto del
+\emph{espacio de partida} reúne los dos núcleos en uno solo sobre
+$W_j\oplus\mathbb H^{N''}$. El producto tensorial conserva el vacío
+en $T$ y el traslado finito se absorbe en los lugares del nivel.
+La integral de cada sumando se anula por la inducción. Hemos
+obtenido la anulación de los descensos de $P$ al espacio hiperbólico
+que corresponde a las $N''$ columnas del primer bloque.
+
+\clearpage
+\paragraph{Cómo recuperar el período a partir de esos descensos.}
+Sea $e$ la inclusión de las primeras $N''$ coordenadas y
+$i(h)=\operatorname{diag}(1,h)$. El estabilizador de $e$ en el
+grupo unitario es precisamente la imagen de $i$. Pongamos
+$b=\operatorname{diag}(h_1,1)$ y
+\begin{equation}
+ B(v)=\int_{[U(V^\circ)]}P(i(h)b v^{-1})\,dh .
+ \label{eq:h56-periodo}
+\end{equation}
+Se busca $B(1)=0$. La función $B$ es continua por compacidad y
+depende solo de $ve$. En efecto, reemplazar $v$ por $v i(h_0)$
+equivale a trasladar la variable de integración por la derecha.
+Esta es la \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/Lib/Shimura/ComplexTheta/PeriodVanishing.lean\#L21-L43}{identificación
+del estabilizador} que determina el grupo del período.
+
+En el descenso hiperbólico tomemos el coeficiente de Fourier
+central correspondiente a la matriz de Gram de $e$. El
+\href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/Lib/Shimura/ComplexTheta/PeriodVanishing.lean\#L89-L105}{desarrollo de ese coeficiente}
+agrupa las inclusiones racionales en la órbita de $e$ y deja una
+integral módulo su estabilizador racional. Los trasladados admisibles
+del vacío introducen caracteres aditivos $\chi_u(ve)$ de las columnas
+en las componentes que se pueden variar. El otro factor es el peso
+$\rho(v)$ dado por el cuadrado del módulo de la función de vacío
+en las columnas reescaladas. Es no negativo y $\rho(1)>0$.
+
+Escribamos $G=U(V_j)(\mathbb A)$ y $I=i(U(V^\circ)(\mathbb A))$.
+Al integrar primero por el estabilizador, el factor que contiene a
+$P$ es $B(v)$. En efecto, si $x$ es la variable original, el cambio
+$v=x^{-1}b$ lleva $i(h)x$ a $v i(h)^{-1}$. La integración por
+etapas da, salvo una constante de normalización positiva,
+\[
+   \int_{G/I} \chi_u(ve)\,\rho(v)\,B(v)\,d\dot v=0
+   \qquad\text{para cada }u .
+\]
+¿Por qué se sigue la anulación en la identidad? Las pruebas solo
+distinguen las coordenadas que pueden variar, y por eso importa
+el nivel de $P$.
+
+\paragraph{Separar la fibra de la identidad.}
+En el soporte del peso, el teorema de Witt integral permite elegir
+representantes con parte finita en el compacto estándar. La parte
+infinita ya es compacta. Si todos los caracteres coinciden con los
+de $e$, la no degeneración del carácter aditivo recupera las
+columnas fuera de los lugares donde se impuso el vacío. En los
+restantes se puede retirar la componente compacta por la invariancia
+de nivel de $P$. En consecuencia $B(v)=B(1)$ en esa fibra.
+
+Supongamos $B(1)\ne0$. En el espacio compacto de valores de los
+caracteres, la imagen del conjunto donde
+$\operatorname{Re}(B(v)/B(1))\le0$ es cerrada y evita la imagen de
+la identidad. Elijamos una función continua no negativa que valga
+uno en esta última y cero en aquel conjunto. Los caracteres contienen
+la constante, se multiplican y se conjugan dentro de la familia y
+separan los puntos de su imagen. Por
+\href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/Lib/Shimura/ComplexTheta/PeriodVanishing.lean\#L51-L88}{Stone--Weierstrass}
+la integral sigue siendo cero al usar la función elegida. Pero al
+dividir por $B(1)$ su parte real es no negativa y estrictamente
+positiva cerca de la identidad. La contradicción prueba $B(1)=0$.
+
+\clearpage
+\paragraph{Del período a las clases.}
+Volvamos a la fila $i$. Para su primer vector $y$ se usa
+$C(\eta)=\operatorname{Cartan}(y,\overline\eta)$. El grupo del
+último bloque deja fijo el primero y la ley del producto de Cartan,
+junto con la unitariedad, da la equivariancia requerida.
+Por \eqref{eq:h56-periodo} la integral de $c\,\overline f$ es
+cero y $c\ne0$. Para escribir la integral de $f$ como suma de clases
+debemos verificar qué nivel la fija.
+
+Escribamos $\varpi=\overline{\pi_G}$. El
+\href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Rows/LineCoordinates.lean\#L23-L27}{ideal del módulo cuadrado}
+es $(\varpi^2)$. Un elemento $k$ del nivel principal correspondiente
+fija el dato reducido del núcleo. Al intercalar el primer bloque
+identidad, hay que comprobar también que el conjugado por la matriz
+$\gamma_L$ de la red sigue fijando las filas. Se usa la identidad
+\[
+ \gamma_L^{-1}\operatorname{diag}(1,k)\gamma_L-1
+ =\gamma_L^{-1}\bigl(\operatorname{diag}(1,k)-1\bigr)\gamma_L .
+\]
+En los lugares elegidos, la divisibilidad por el cuadrado compensa
+el denominador de la red y deja todavía un factor del módulo.
+Para el inverso se usa la traspuesta conjugada y la congruencia de
+$k^{-1}$. Los lugares elegidos y sus conjugados son disjuntos.
+Así el \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Rows/GluedFormTheta.lean\#L169-L191}{conjugado es integral}
+y se reduce a la identidad en los lugares elegidos. En los del
+torcido el transporte de la red es trivial y las filas prescritas
+están en el primer bloque.
+
+Los estabilizadores de las clases pequeñas son triviales a este
+nivel. Denotando por $K^\circ$ el vector del núcleo, queda
+\begin{equation}
+ \sum_c\left\langle
+  \Phi_{L_i,(h_1,\dot c)}
+          \bigl(y,\overline{K^\circ(g,\dot c)}\bigr),Z
+ \right\rangle=0 .
+ \label{eq:h56-clases}
+\end{equation}
+Esto vale para cada $h_1$ antes de efectuar la suma exterior.
+
+\paragraph{Regreso a la tabla.}
+Sea $E_{i,g}$ la tabla con $\overline{K^\circ(g,\dot c)}$ en la
+casilla $(i,c)$ y ceros fuera de la fila $i$. Entonces
+\[
+ \Theta^\circ((\Xi_\xi^* Z)_{i,\cdot})(g)
+ =\langle E_{i,g},\Xi_\xi^* Z\rangle
+ =\langle\Xi_\xi E_{i,g},Z\rangle=0
+\]
+por \eqref{eq:d18-tabla} y \eqref{eq:h56-clases}. Ahora usamos
+\eqref{eq:d18-integral} con la tabla $\Xi_\xi^* Z$ y el
+\emph{carácter trivial} en la fórmula. Cada integral se anula por
+\eqref{eq:h56-fila}. Como $\kappa_1\ne0$,
+$\langle F,A_j\Xi_\xi^*Z\rangle=\langle\Xi_\xi A_j^*F,Z\rangle=0$.
+
+En \eqref{eq:h51-prueba} se emplea el mismo argumento de períodos
+con $r=1$, $N''=20$, $n=2z$ y el funcional de Gram multiplicado por
+$v_\alpha$. Allí la anulación del descenso inicial ya es hipótesis.
+Siguen usándose como entradas la transferencia local, las estimaciones
+theta y las identidades de los modelos de Weil.

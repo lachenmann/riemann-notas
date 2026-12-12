@@ -1,0 +1,201 @@
+\subsection{Dónde buscar una forma buena no nula}
+\label{subsec:guia-punto-grande}
+
+\fuente{Edición compacta de \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Rows/Separation.lean\#L159-L222}{\texttt{grh-lean}, revisión \texttt{72fead1}, \texttt{Separation.lean}, líneas 159--222}. Primera parte de \texttt{Data.eq\_zero\_of\_integral\_fNatural\_tableTheta}. Seguimos la localización del punto de evaluación y la fórmula de reproducción que se utilizará dos veces.}
+
+Volvamos a \eqref{eq:d18-integral}. Si una forma buena $F$ es
+ortogonal a la imagen de $A_j$, podemos probarla con una sola fila
+de la tabla. Para concluir la sobreyectividad hay que justificar
+la implicación
+\begin{equation}
+ \left[\int_{[U(W_j)]}\overline{F(g) F_i^\natural(g)}
+         \,\Theta^\circ(v)(g)\,dg=0\quad\text{para todo }i,v\right]
+ \quad\Longrightarrow\quad F=0 .
+ \label{eq:h53-separa}
+\end{equation}
+Supongamos $F\ne0$. La primera dificultad es localizar un punto
+donde $|F|$ sea grande y el retículo asociado permita separar el
+término central de una serie theta.
+
+\paragraph{Los rangos que intervienen.}
+Fijemos $1\le j\le m$. El espacio $W_j$ tiene rango $r$ y el
+definido $V_j$ tiene rango $r+t=6r$. La
+\href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Rows/LineCoordinates.lean\#L31-L44}{parte $V^\circ$} y la
+\href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Rows/LineCoordinates.lean\#L73-L81}{parte $V''$} del §\ref{subsec:guia-comparacion}
+tienen dimensiones
+\begin{equation}
+ N_\circ=5r-9m-1,\qquad N''=r+9m+1 .
+ \label{eq:h53-rangos}
+\end{equation}
+El dato $r+1=k+m$, con $k>100m+9$, implica $N_\circ>2r$.
+Esta desigualdad permite reproducir en $U(W_j)$ mediante núcleos
+que toman sus datos en $V^\circ$. Más adelante usaremos la
+desigualdad más fuerte $2r+2N''+3<6r$ para anular un período.
+
+\paragraph{Cuál de las dos funciones es holomorfa.}
+Pongamos $H=\overline F$. Sea $L$ el levantamiento auxiliar para
+el carácter trivial en el espacio de formas de nivel principal.
+Su \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Exchange/CharacterLiftNorm.lean\#L145-L151}{inyectividad} hace que
+$L^*L$ sea inyectivo, porque
+$\langle u,L^*Lu\rangle=\|Lu\|^2$. En dimensión finita es también
+sobreyectivo. Podemos escribir $F=L^*(Lu)$ para algún $u$.
+El \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Selmer/FitTwists.lean\#L214-L229}{adjunto} es el descenso theta.
+Su expresión como suma de clases lleva un núcleo conjugado.
+Al conjugar $F$ quedan núcleos asociados a vectores armónicos de
+peso máximo. La \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Rows/Separation.lean\#L204-L212}{propiedad holomorfa}
+de esos vectores da la de $H$.
+
+\paragraph{Los dos pesos.}
+Denotemos por $\Lambda$ el peso de $H$ y por $\mu$ el del núcleo
+de letras negativas sobre $V^\circ$ antes de conjugarlo. La
+\href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Exchange/GridModuli.lean\#L67-L87}{identidad de pesos} deja
+$\Lambda-\mu$ para las funciones $F_i^\natural$. En efecto, la
+fórmula de la recta del §\ref{subsec:guia-comparacion} las escribe
+como sumas de núcleos de letras positivas. La descripción por
+vectores de peso máximo da holomorfía en este peso. Además
+\href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Rows/Separation.lean\#L163-L182}{$F F_i^\natural$ es de decrecimiento
+rápido} al nivel $\overline{\pi_G}^{\,2}$. El factor de
+decrecimiento proviene de la forma cuspidal $F$.
+
+Escribamos $G_\infty$ para el producto de los grupos en los lugares
+infinitos y $xh$ para $x(h,1)$ si $h\in G_\infty$. La holomorfía de
+peso $\lambda$ se pide a $h\mapsto H(xh)$ para cada $x$. En la
+\href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/Lib/DiscreteSeries/FlenstedJensen/RepresentationDefs.lean\#L151-L183}{convención
+del código} se prolonga analíticamente a matrices $hb$ con $b$
+triangular según el orden $o$. El valor allí se multiplica por
+el carácter diagonal de peso $\lambda$. Esto explica por qué
+los pesos se suman al multiplicar funciones.
+
+\clearpage
+Sea $f$ el número de lugares infinitos, $\nu=2ft^3$ y $B=5b$.
+El orden coloca primero los signos positivos. En cada lugar
+$\Lambda$ y $\mu$ son dominantes, es decir, decrecen en sentido
+amplio dentro de cada signo. Para ambos pesos se tiene
+\begin{equation}
+ \lambda_a+300\nu\le\lambda_b
+ \quad\text{si }a\text{ es positivo y }b\text{ negativo},
+ \qquad |\Lambda_a|\le B .
+ \label{eq:h53-gap}
+\end{equation}
+Las \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Exchange/GridModuli.lean\#L32-L42}{escalas de los datos} dan
+$2fr^3\le\nu\le B$ y $B\ge10^{13}$.
+
+\paragraph{Un punto y toda su órbita.}
+Sea $\lambda_1(x)$ el \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/Lib/Adelic/Reduction/MinkowskiSecond.lean\#L66-L81}{primer
+mínimo} del retículo de $W_j$ en $x$, truncado superiormente en uno.
+El \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/Lib/DiscreteSeries/Holomorphic/NearMaximum.lean\#L22-L38}{lema del punto
+próximo al supremo} da un $z$ con
+\begin{equation}
+ H(z)\ne0,\qquad \sup_x |H(x)|\le 2|H(z)|,\qquad
+ |H(x)|\ge |H(z)|\ \Longrightarrow\
+       \lambda_1(x)\ge(5b^{24})^{-1/2}.
+ \label{eq:h53-punto}
+\end{equation}
+Se usa un nivel puramente imaginario, múltiplo de $\overline{\pi_G}$,
+con partes imaginarias positivas acotadas por $b^{23}$.
+La cota del lema es $(B b^{23})^{-1/2}$. Lo importante es que
+vale en todos los puntos del conjunto de la derecha. Al rotar $z$
+por el toro diagonal se conserva $|H(z)|$. Cada uno de esos puntos
+admitirá su propia aproximación.
+
+\paragraph{Por qué se excluyen las cúspides.}
+He aquí el argumento del lema para un nivel $\delta$ con
+$0<\operatorname{Im}\tau(\delta)\le c$. Escojamos $z$ con
+$|H(z)|>M/2$, donde $M=\sup|H|$ es finito y positivo. Si en un
+punto $x$ de módulo al menos igual hubiese un vector del retículo
+de longitud menor que $(Bc)^{-1/2}$, sería isótropo. En efecto,
+la integridad de su valor hermitiano y la cota estricta de longitud
+fuerzan la anulación de ese valor por la norma del cuerpo.
+
+Sean $v_\tau$ las coordenadas del vector en $x$ y $J$ la matriz de
+signos. Pongamos $a_\tau=\operatorname{Im}\tau(\delta)\|v_\tau\|^2$.
+Así $B\sum a_\tau<1$. Con $\zeta$ en el semiplano superior se usan
+las matrices
+\[
+ X_\tau(\zeta)=1-\tau(\delta)(\zeta-\mathrm i)\,v_\tau v_\tau^*J .
+\]
+El cuadrado de $v_\tau v_\tau^*J$ es cero. De ahí que
+$X_\tau(\zeta+1)=X_\tau(1+\mathrm i)X_\tau(\zeta)$. La parte
+racional de la traslación y el nivel en los lugares finitos dan
+período uno a la restricción holomorfa $P(\zeta)$, con
+$P(\mathrm i)=H(x)$.
+
+La \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/Lib/DiscreteSeries/Holomorphic/NearMaximum.lean\#L53-L79}{factorización
+triangular} de estas matrices y la separación de los pesos dan
+\[
+ |P(\zeta)|\le M\prod_\tau
+   \frac{\exp(2B a_\tau)}{\sqrt{1+a_\tau\operatorname{Im}\zeta}} .
+\]
+Usamos aquí el \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/Lib/DiscreteSeries/Holomorphic/NearMaximum.lean\#L80-L118}{cálculo
+de los factores diagonales}. El lado derecho es menor que $e^2M$
+y tiende a cero al subir en el semiplano. En la variable
+$q=\exp(2\pi\mathrm i\zeta)$ resulta una función holomorfa en el
+disco, nula en el origen. El lema de Schwarz da
+\[
+ |H(x)|\le e^{2-2\pi}M<M/2,
+\]
+contradicción. Así se obtiene el control simultáneo de
+\eqref{eq:h53-punto} sin suponer que se alcanza el supremo.
+
+\clearpage
+\paragraph{La evaluación que se va a reproducir.}
+Para un peso dominante $u$ denotemos por $m_u$ el producto sobre los
+lugares de los cocientes de menores principales
+\texttt{holMinorsPi}, normalizado por $m_u(1)=1$. Si es integrable,
+la expresión que interesa es la convolución
+\begin{equation}
+ \mathcal R_{u,x}(P)=\int_{G_\infty}P(xh)m_u(h)\,dh .
+ \label{eq:h53-conv}
+\end{equation}
+Aquí $P$ puede ser cualquier función automorfa de decrecimiento
+rápido al nivel indicado. No se exige que $P$ sea holomorfa.
+
+\paragraph{Una familia finita de integrales basta.}
+Consideremos ahora una fuente de rango $a$ y un espacio definido
+de rango $a'>2a$. El módulo principal $\mathfrak m$ es propio,
+no nulo, y los dos caracteres tienen parte moderada trivial.
+Fijemos una inclusión de coordenadas $e$ y la indicadora de su
+matriz módulo $\mathfrak m$. En el infinito tomemos un polinomio
+no nulo $Q_0$ cuyo vector de Fock sea holomorfo de peso dominante
+$u$. Para cada clase $c$ del grupo definido al nivel principal,
+elijamos polinomios $Q_{c,d}$ cuyos vectores generen un espacio
+que contenga los trasladados de ese vector por el grupo compacto.
+
+La \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/Lib/Weil/Fock/ReproducingFormula.lean\#L94-L107}{fórmula de reproducción}
+afirma que, si $m_u$ es integrable, existen escalares
+$A_{c,d}(x)$ independientes de $P$ tales que
+\begin{equation}
+ \mathcal R_{u,x}(P)=
+ \sum_{c,d}A_{c,d}(x)
+ \int_{[U]}\!P(g)\,\theta[\mathbf1_e,Q_{c,d}](g,\dot c)\,dg .
+ \label{eq:h53-reproduce}
+\end{equation}
+El dominio $[U]$ es el cociente automorfo de la fuente. La integral
+de la izquierda solo mueve la componente infinita de $x$.
+
+Para entender la \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/Lib/Weil/Fock/ReproducingFormula.lean\#L108-L129}{demostración},
+supongamos que se anulan todas las integrales de la derecha.
+La descomposición en clases reduce cualquier punto del grupo de
+llegada a un representante finito, un elemento del nivel y un
+elemento del grupo compacto en el infinito. La invariancia del dato
+finito elimina el nivel. La hipótesis de generación permite tratar
+la componente compacta por linealidad. Luego se anula el levantamiento
+entero correspondiente a $Q_0$.
+
+La indicadora tiene en su soporte una inversa izquierda fija,
+la traspuesta de la inclusión. Junto con la condición de nivel,
+esto da el \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/Lib/SiegelWeil/RallisInner/SharpData.lean\#L448-L456}{dato exigido}
+por el \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/Lib/Weil/CompactLift/RallisFormula.lean\#L230-L244}{teorema de Rallis
+en rango estable}. Usamos aquí su consecuencia para la convolución.
+Al anularse el levantamiento, se anula la convolución con el
+coeficiente matricial del vector de Fock. Por holomorfía ese
+coeficiente es $m_u$ multiplicado por la norma cuadrada del vector,
+que es positiva. Así $\mathcal R_{u,x}(P)=0$.
+
+Por último, enviemos $P$ al vector de las integrales de la derecha.
+Acabamos de ver que su núcleo está contenido en el de
+$\mathcal R_{u,x}$. Este funcional desciende a la imagen y se extiende
+linealmente al espacio finito de coordenadas. Sus coordenadas son
+los $A_{c,d}(x)$. La primera aplicación de esta fórmula construirá
+una aproximación en un grupo auxiliar. La segunda la pondrá a
+prueba en $U(W_j)$.

@@ -1,0 +1,204 @@
+\subsection{Cómo se aproxima un coeficiente matricial con la familia fija}
+\label{subsec:guia-aproximacion-theta}
+
+\fuente{Edición compacta de \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Rows/NaturalFormNear.lean\#L62-L78}{\texttt{grh-lean}, revisión \texttt{72fead1}, \texttt{NaturalFormNear.lean}, líneas 62--78}. Reconstruimos \texttt{Data.exists\_fNatural\_approx} mediante una suma theta cuyos términos están muy separados.}
+
+Para $h$ en el grupo del infinito escribamos $R(h)$ para la mayor
+de las normas de operador de sus componentes. Vale $R(h)\ge1$.
+Con $\nu=2ft^3$ y $B=5b$, queremos una función acotada $K_0$ y
+un $\varepsilon>0$ tales que
+\begin{equation}
+ (4B^{7\nu}+1)\varepsilon<|K_0(1)| .
+ \label{eq:h54-margen}
+\end{equation}
+Para todo $g$ con $\lambda_1(g)\ge(5b^{24})^{-1/2}$ deben existir
+coeficientes $c_i(g)$ con
+\begin{equation}
+ \left|\sum_i c_i(g)F_i^\natural(gh)-K_0(h)\right|
+        \le\varepsilon R(h)^{6\nu}\qquad\text{para todo }h .
+ \label{eq:h54-aprox}
+\end{equation}
+Los coeficientes se eligen después de conocer $g$ y antes de variar
+$h$. El factor $R(h)^{6\nu}$ permite que el error crezca hacia el
+infinito. Allí lo compensarán los menores del peso $\mu$.
+
+\paragraph{Un segundo grupo de integración.}
+Introduzcamos el espacio $S$ de signatura $(2m,m)$, el espacio
+$T=W_j\oplus I_j^-\oplus I_{3m-j}$ y el definido $I^\flat=I_{6m+1}$.
+La \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Rows/NaturalFormNear.lean\#L18-L50}{forma auxiliar} $A$ en $U(S)$
+es el levantamiento de la constante uno desde $U(0,m)$. Para $m$
+positivo y par es de decrecimiento rápido, de peso holomorfo
+$(0,3m)$ en los dos bloques y de cualquier nivel principal. Su
+no anulación se obtiene de la fórmula de producto interno aplicada
+al grupo compacto de partida. Elegimos un punto $x$ con
+\[
+ 0<|A(x)|,\qquad \sup|A|\le2|A(x)|,\qquad
+ \lambda_1(x)\ge(Bx_1)^{-1/2}.
+\]
+Se aplica el lema anterior con cota $x_1$ para el nivel auxiliar.
+El punto $x$ queda fijo para todos los $g$ de \eqref{eq:h54-aprox}.
+
+El \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Rows/LineCoordinates.lean\#L96-L108}{polinomio $Q$} de la recta
+es un producto de menores positivos y negativos. En cada lugar
+el menor negativo tiene exponente
+$|\operatorname{DetIndex}_\tau|+N''+m$ y los positivos llevan
+las multiplicidades de las columnas de $k^+$. Las filas de cada
+menor son distintas y tienen el signo requerido. Por ello $Q$ es
+homogéneo y no nulo. Sea $d_Q$ su grado y $v$ su vector de Fock.
+
+\paragraph{El término que se desea conservar.}
+En el infinito pongamos
+\[
+ C(u,y)=\langle v,\Omega(u,y)v\rangle,\quad
+ C_0=C(1,1)=\|v\|^2>0,
+ \qquad u\in U(S)_\infty,\quad y\in U(T)_\infty .
+\]
+La representación es unitaria, luego $|C(u,y)|\le C_0$. Si
+$\iota h$ actúa por $h$ en $W_j$ y por la identidad en los bloques
+añadidos, el candidato es
+\begin{equation}
+ K_0(h)=\int_{U(S)_\infty} A(xu)\,C(u,\iota h)\,m_\delta(u)\,du,
+ \qquad \delta=(-h',6m+1),
+ \label{eq:h54-modelo}
+\end{equation}
+donde $h'=r^8-\lfloor(t+1)/2\rfloor$. La integrabilidad de
+$m_\delta$ da una cota independiente de $h$.
+
+\clearpage
+\paragraph{El valor en la identidad.}
+La \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/Lib/Weil/Fock/ReproducingFormula.lean\#L36-L52}{fórmula del coeficiente
+matricial} en $y=1$ escribe
+$C(u,1)=C_0\,m_\gamma(u)\overline{m_\kappa(u)}$.
+En esta fórmula $\gamma,\kappa$ son pesos del grupo auxiliar.
+La sustitución en cada determinante extrae el menor principal
+del signo correspondiente. Al contar sus potencias se obtiene
+$(0,3m)+\delta+\gamma=\kappa$.
+En particular, la función $A(xu)m_\delta(u)m_\gamma(u)$ es
+holomorfa de peso $\kappa$. La
+\href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/Lib/DiscreteSeries/Holomorphic/HolomorphicMinor.lean\#L53-L62}{reproducción
+en el infinito} da
+\begin{equation}
+ K_0(1)=A(x)\,C_0 J_\kappa,\qquad
+ J_\kappa=\int |m_\kappa(u)|^2\,du>0 .
+ \label{eq:h54-central}
+\end{equation}
+Es en este punto donde se utiliza la no anulación de $A$.
+
+\paragraph{Una combinación de caracteres de traza.}
+Escribamos $\mathfrak m=(\overline{\pi_G}^{\,2})$ y
+$\tilde g=(g,1,1)$ en $U(T)$. Para una matriz residual $s$ sea
+$\Psi_s(Y)=\psi_{\mathfrak m}(\operatorname{tr}(Ys))$, con el
+carácter aditivo primitivo del módulo. Sea $\theta_s$ el núcleo
+del par $(S,T)$ con dato $\Psi_s$ y polinomio $Q$. Para aproximar
+$C$ se elige el dato finito
+\begin{equation}
+ \Psi=\frac1{\#\{s\}}\sum_s
+            \overline{\theta_s(x,\tilde g)}\,\Psi_s .
+ \label{eq:h54-dato}
+\end{equation}
+En la expansión del producto de los dos valores theta, el promedio
+de caracteres vale uno si la diferencia residual es cero y vale
+cero en otro caso. Para una diferencia no nula basta trasladar
+$s$ por una matriz en la que el carácter de esa diferencia no
+valga uno. La suma quedaría multiplicada por un escalar distinto
+de uno sin cambiar de valor.
+
+\paragraph{Cuánto suman los términos restantes.}
+La \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Rows/SparseThetaSum.lean\#L114-L128}{identidad de los datos de traza}
+y la expansión del producto dejan en la traslación cero precisamente
+$C(u,\iota h)$. Para las demás traslaciones, el soporte residual
+impone que al multiplicar el vector por
+$c=N_1/\overline{\pi_G}^{\,2}$ se obtenga un vector del retículo
+de $\operatorname{Hom}(S_x,T_{\tilde g})$. Aquí se emplea la
+integridad del producto de $N_1$ por el factor adélico del modelo.
+
+Si $a=3m$, $a'=r+3m$ y $D_0$ es el conductor ciclotómico, el
+\href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Rows/SparseThetaSum.lean\#L96-L112}{primer mínimo del espacio de aplicaciones}
+satisface
+\[
+ \lambda_1(\operatorname{Hom}(S_x,T_{\tilde g}))
+ \ge\frac{\lambda_1(x)\lambda_1(\tilde g)}
+          {6D_0(fa)^2a'a}.
+\]
+En efecto, una aplicación no nula es no nula en algún vector de
+una base corta de la fuente. La imagen tiene longitud al menos
+$\lambda_1(\tilde g)$, mientras que su longitud se acota por la
+norma de la aplicación multiplicada por la del vector elegido.
+Se usa que $D_0$ pertenece a la diferente. Los bloques definidos
+añadidos tienen mínimo uno. Como $|\tau(c)|=N_1/(g_0g_1)$, el
+\href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Rows/NaturalFormNear.lean\#L132-L141}{cálculo de las escalas} da distancia
+al menos $L=b^7x_{\rm par}$ en las coordenadas reales del modelo,
+donde $x_{\rm par}$ es el parámetro $x$ de los datos. Esta cota
+vale frente a cero y entre dos traslaciones distintas, por resta.
+
+\clearpage
+\paragraph{La suma de los errores.}
+Tomemos $q=2\nu>faa'$. En dimensión real $2faa'$ la
+\href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/Lib/Adelic/QuotientMeasure/Packing.lean\#L139-L146}{cota para puntos separados}
+da $\sum_{y\ne0}\|y\|^{-2q}\le(5/L)^{2q}$.
+Por el \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Weil/FockCoeffDecay.lean\#L10-L18}{lema de caída en el espacio de Fock}, cada sumando admite el factor
+$C_0[4(d_Q+2q)]^q\|y\|^{-2q}$ y una potencia de la norma de la
+acción de exponente $faa'+2q\le3q$. Así resulta la
+\href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Rows/SparseThetaSum.lean\#L130-L170}{estimación}
+\begin{equation}
+ \begin{aligned}
+ &|\theta[\Psi,Q](xu,\tilde g\,\iota h)-C(u,\iota h)|\\
+ &\hspace{1cm}\le C_0
+ \left(\frac{100(d_Q+2q)}{L^2}\right)^q
+ R(u)^{3q}R(h)^{3q}.
+ \end{aligned}
+ \label{eq:h54-error}
+\end{equation}
+El $100$ procede de $4\cdot5^2$. La cota de los grados y las
+\href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Rows/NaturalFormNear.lean\#L124-L131}{desigualdades de los parámetros}
+dan $100(d_Q+2q)/L^2\le b^{-12}$.
+
+\paragraph{Cómo se paga el error de integración.}
+Usaremos de nuevo la siguiente
+\href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Rows/SparseThetaSum.lean\#L26-L56}{estimación de los menores}.
+Para pesos dominantes $u_1,u_2$ con las separaciones de
+\eqref{eq:h53-gap}, $|u_2|\le B$ coordenada a coordenada, y
+$2f\,(\operatorname{rango})^3\le\nu$, si $P$ es continua y
+$|P(u)|\le C' R(u)^{6\nu}$, entonces $P m_{u_1}$ es integrable y
+\begin{equation}
+ \left|\int P(u)m_{u_1}(u)\,du\right|
+ \le C' B^{7\nu} J_{u_2},\qquad J_{u_2}=\int|m_{u_2}|^2>0.
+ \label{eq:h54-integral}
+\end{equation}
+Conservamos aquí $\nu\le B$ y $B\ge10^{13}$. La estimación se deduce de la caída de los coeficientes de la
+serie discreta y la cota del grado formal. En el grupo auxiliar
+los pesos son $\delta,\kappa$, con las
+\href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Rows/NaturalFormNear.lean\#L79-L109}{cotas requeridas}.
+
+Reemplacemos $C$ en \eqref{eq:h54-modelo} por el núcleo de
+\eqref{eq:h54-error}. Puesto que $3q=6\nu$ y
+$|A(xu)|\le2|A(x)|$, la diferencia de las integrales tiene módulo
+a lo sumo $\varepsilon R(h)^{6\nu}$, donde podemos tomar
+\begin{equation}
+ \varepsilon=2|K_0(1)|\,B^{7\nu}b^{-24\nu}.
+ \label{eq:h54-epsilon}
+\end{equation}
+La identidad \eqref{eq:h54-central} ha absorbido $C_0$ y $J_\kappa$.
+Para comprobar \eqref{eq:h54-margen} se divide por $|K_0(1)|$.
+El cociente queda acotado por $10(5^{14}/b^{10})^\nu<1$,
+ya que $5b\ge10^{13}$ y $\nu\ge1$.
+
+\paragraph{Por qué la integral nueva pertenece a la familia.}
+Apliquemos \eqref{eq:h53-reproduce} en $U(S)$, de rango $3m$, con
+espacio definido $I^\flat$, de rango $6m+1$. El vector inicial es
+el producto de potencias $h'$ de los menores de las $2m$ columnas
+positivas. Tiene peso $\delta$. Por
+\href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/Lib/Weil/Fock/ReproducingFormula.lean\#L54-L75}{multilinealidad de los
+determinantes}, sus trasladados se expresan eligiendo las filas de
+la matriz invertible de cada clase. Son las elecciones de
+\href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Rows/LineCoordinates.lean\#L51-L61}{\texttt{LineChoice}}.
+
+Los coeficientes de reproducción se fijan en $x$. Multipliquemos
+los núcleos resultantes por el de \eqref{eq:h54-error}. El dato
+finito conjunto es $\Psi(Y_1)\mathbf1_e(Y_2)$. Su expansión de
+Fourier en todas las entradas usa los caracteres de traza de
+matrices con $3m$ filas y $N''$ columnas. Cada integral es ahora
+una de las \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Rows/LineCoordinates.lean\#L124-L135}{$F_i^\natural(gh)$}.
+Solo los coeficientes de Fourier varían con $g$. Por
+\href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Rows/NaturalFormNear.lean\#L110-L123}{linealidad} se obtiene la
+combinación de \eqref{eq:h54-aprox}.

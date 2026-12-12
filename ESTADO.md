@@ -1,5 +1,17 @@
 # Estado del cuaderno
 
+## H9.53–56 — Separación y ortogonalidad de D18, 12 de diciembre de 2026
+
+**La separación.** El [§0.56](tex/capitulos/00-punto-grande.tex), pp. 151–153, localiza un punto cerca del supremo y deduce la fórmula de reproducción a partir de Rallis. El [§0.57](tex/capitulos/00-aproximacion-theta.tex), pp. 154–156, construye la aproximación con el margen estricto de (0.232). El [§0.58](tex/capitulos/00-aislamiento.tex), pp. 157–159, fija un aproximante al aplicar Fubini y compara después cada rotación por separado. La contradicción en (0.244) prueba la sobreyectividad del §0.45.
+
+**La ortogonalidad.** El [§0.59](tex/capitulos/00-periodos-productos.tex), pp. 160–164, añade planos hiperbólicos, transfiere el polinomio de Hecke y deduce la anulación por filas mediante un período sobre el estabilizador. La misma deducción explica el período del §0.54. Se corrigió en el §0.45 la potencia del generador del ideal del módulo cuadrado.
+
+**Alcance.** Se usan la fórmula de Rallis, las estimaciones de Fock y de la serie discreta, el lema de las reflexiones, la transferencia no ramificada, las cotas theta y las identidades de Weil. Se cotejaron las fuentes en la revisión `72fead1` y se comprobaron ejemplos finitos. No se volvió a ejecutar Lean.
+
+**Control.** La edición de 473 páginas añade 25 ecuaciones, conserva la numeración de las 1345 etiquetas anteriores y tiene 2462 enlaces internos con destino válido. Las 26 notas y las fuentes conservan su texto y composición salvo los folios.
+
+**Para continuar.** El [inventario](tex/capitulos/00-inventario.tex) conserva las veinte deducciones directas. La siguiente lectura reúne D16 y D17 para cotejar la convergencia y la no anulación de las series de Rallis con la normalización de los levantamientos.
+
 ## H9.49–52 — El jet indicador y la forma de prueba de D19, 12 de diciembre de 2026
 
 **La escala común.** El [§0.52](tex/capitulos/00-seis-copias.tex), pp. 139–141, explica la dirección de la cota y por qué bastan seis copias para controlar una derivada. El [§0.53](tex/capitulos/00-jet-indicador.tex), pp. 142–144, reúne doce copias y recupera una indicadora para cada inclusión. La escala de (0.212) sirve para todos los primos.
@@ -10,7 +22,7 @@
 
 **Control.** La edición de 459 páginas añade 25 ecuaciones, conserva la numeración de las 1316 etiquetas anteriores y tiene 2407 enlaces internos con destino válido. Las 26 notas y las fuentes conservan su texto y composición salvo los folios.
 
-**Para continuar.** El [inventario](tex/capitulos/00-inventario.tex) mantiene las veinte deducciones directas. La siguiente lectura de D18 debe explicar la separación de las formas buenas por aproximación y reproducción, así como la ortogonalidad de los productos y su relación con el período del §0.54.
+**Situación al término de H9.52.** Quedaban por reconstruir la separación de D18 y el argumento de períodos utilizado en el §0.54.
 
 ## H9.45–48 — Torsión anticiclotómica y operadores de Ribet, 12 de diciembre de 2026
 

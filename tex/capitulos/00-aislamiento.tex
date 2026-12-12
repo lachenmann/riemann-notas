@@ -1,0 +1,153 @@
+\subsection{La separación por rotaciones}
+\label{subsec:guia-aislamiento}
+
+\fuente{Edición compacta de \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Rows/Separation.lean\#L188-L236}{\texttt{grh-lean}, revisión \texttt{72fead1}, \texttt{Separation.lean}, líneas 188--236}, y \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Rows/SparseThetaSum.lean\#L58-L84}{\texttt{SparseThetaSum.lean}, líneas 58--84}. Completamos la demostración de \eqref{eq:h53-separa}.}
+
+Conservemos $H=\overline F$, de peso $\Lambda$, y supongamos
+que todas las integrales de \eqref{eq:h53-separa} se anulan.
+El objetivo inmediato es demostrar que para cada punto $x$ con
+$|H(x)|\ge|H(z)|$ hay una función $K_x$ de peso $\Lambda-\mu$
+que cumple simultáneamente
+\begin{equation}
+ \begin{aligned}
+ |K_x(h)-K_0(h)|&\le\varepsilon R(h)^{6\nu},\\
+ \int_{G_\infty}\overline{H(xh)}\,K_x(h)m_\mu(h)\,dh&=0 .
+ \end{aligned}
+ \label{eq:h55-dos}
+\end{equation}
+La primera condición se obtiene de \eqref{eq:h53-punto} y
+\eqref{eq:h54-aprox}. Para la segunda hay que regresar del grupo
+auxiliar al grupo de la forma $F$.
+
+\paragraph{Cómo usar una sola casilla de la tabla.}
+Fijemos $i$ y una clase $c$ de $U(V^\circ)$ al nivel
+$\overline{\pi_G}^{\,2}$. El polinomio de letras negativas asociado
+a un vector de la base de Schur se obtiene de un vector de
+coordenadas $v$ mediante la aplicación al espacio de polinomios.
+Tomemos una fila con $\overline v$ en $c$ y cero en las otras
+clases. La \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Rows/Separation.lean\#L188-L201}{definición de $\Theta^\circ$}
+conjuga el vector y luego el valor del núcleo. Por eso al conjugar
+la integral de \eqref{eq:h53-separa} queda
+\[
+ \int_{[U(W_j)]} F(g) F_i^\natural(g)\,
+     \theta[\mathbf1_e,Q_{c,d}](g,\dot c)\,dg=0 .
+\]
+Aquí $e$ es la inclusión de las primeras $r$ coordenadas en
+$V^\circ$ y $d$ recorre la base. Esta elección explica la
+conjugación en el enunciado inicial.
+
+\paragraph{La segunda reproducción.}
+Se cumple $N_\circ>2r$ y los pesos satisfacen \eqref{eq:h53-gap}.
+La integrabilidad de $m_\mu$ resulta de \eqref{eq:h54-integral}
+con función constante. El \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/Lib/Weil/Fock/ReproducingFormula.lean\#L79-L92}{vector
+de peso máximo} en las letras negativas es holomorfo, no nulo,
+y sus trasladados quedan en el espacio generado por la base
+anterior. Podemos aplicar \eqref{eq:h53-reproduce} a cada
+$P=F F_i^\natural$, que tiene el nivel y el decrecimiento requeridos.
+Obtenemos $\mathcal R_{\mu,x}(F F_i^\natural)=0$.
+Multiplicando por $c_i(x)$ y sumando sobre $i$ se obtiene la
+\href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Rows/Separation.lean\#L220-L236}{segunda igualdad} de \eqref{eq:h55-dos}
+con $K_x(h)=\sum_i c_i(x)F_i^\natural(xh)$.
+
+\clearpage
+\paragraph{Una media que recupera el valor central.}
+Si $K_x$ fuese la misma función en toda la órbita del punto $z$,
+podríamos sacarla de la media respecto del ángulo. El hecho de que
+todas las $K_x$ aproximen a $K_0$ permite hacer este cálculo con
+un error controlado.
+
+Para $\theta\in\R/\Z$ pongamos $s=\exp(2\pi\mathrm i\theta)$.
+Sea $d_\theta$ la matriz diagonal con entradas $s^{o(a)}$ en cada
+lugar infinito y sea
+$\chi_\Lambda(\theta)=\prod_{\tau,a}s^{o(a)\Lambda_{\tau a}}$.
+La ley de peso implica
+$H(zd_\theta)=\chi_\Lambda(\theta)H(z)$. En particular
+$|H(zd_\theta)|=|H(z)|$. Para
+\[
+ W_\theta(h)=\chi_\Lambda(\theta)\overline{H(zd_\theta h)}
+\]
+la \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/Lib/DiscreteSeries/Holomorphic/HolomorphicMinor.lean\#L42-L51}{media circular}
+de las funciones holomorfas de peso $\Lambda$ da
+\begin{equation}
+ \int_{\R/\Z}W_\theta(h)\,d\theta
+     =\overline{H(z)}\,\overline{m_\Lambda(h)} .
+ \label{eq:h55-media}
+\end{equation}
+La medida del círculo tiene masa uno. La fase cancela el carácter
+de la función conjugada.
+
+\paragraph{Fijar primero un aproximante.}
+Escribamos $K_*=K_z$, distinto en su definición del modelo $K_0$.
+Consideremos
+\[
+ I(\theta)=\int_{G_\infty} W_\theta(h)\,K_*(h)m_\mu(h)\,dh .
+\]
+Como $K_0$ está acotada y $R(h)\ge1$, se tiene
+$|K_*(h)|\le(\sup|K_0|+\varepsilon)R(h)^{6\nu}$.
+Por \eqref{eq:h54-integral} aplicada a $K_*$, el producto $K_*m_\mu$ es integrable. Además
+$|W_\theta(h)|\le2|H(z)|$. Así podemos permutar las integrales
+y aplicar \eqref{eq:h55-media}. El producto $K_*m_\mu$ tiene peso
+$\Lambda$ y $m_\mu(1)=1$. La reproducción en el infinito resulta en
+\begin{equation}
+ \begin{aligned}
+ \int_{\R/\Z} I(\theta)\,d\theta
+ &=\overline{H(z)}\int K_*(h)m_\mu(h)\overline{m_\Lambda(h)}\,dh\\
+ &=\overline{H(z)}\,J_\Lambda K_*(1).
+ \end{aligned}
+ \label{eq:h55-eval}
+\end{equation}
+El integrando al que se aplica Fubini contiene un único aproximante
+fijo. Así se evita exigir que la elección de los coeficientes
+$c_i(zd_\theta)$ sea medible respecto de $\theta$.
+
+\clearpage
+\paragraph{Dónde se origina el factor cuatro.}
+Para cada $\theta$ por separado, la segunda condición de
+\eqref{eq:h55-dos} con $x=zd_\theta$ permite restar una integral
+nula. Resulta
+\[
+ I(\theta)=\int W_\theta(h)
+       \bigl(K_*(h)-K_{zd_\theta}(h)\bigr)m_\mu(h)\,dh .
+\]
+El módulo de $W_\theta$ se acota por $2|H(z)|$. Al restar los dos
+aproximantes, la distancia de cada uno al mismo $K_0$ cuesta
+$\varepsilon R(h)^{6\nu}$. Estos son los dos factores de dos.
+Por \eqref{eq:h54-integral} con pesos $\mu,\Lambda$ se tiene
+\begin{equation}
+ |I(\theta)|\le4|H(z)|\,\varepsilon B^{7\nu}J_\Lambda .
+ \label{eq:h55-error}
+\end{equation}
+La estimación es uniforme. Nótese que aquí se integra contra
+$m_\mu$, mientras que la constante de comparación es $J_\Lambda$.
+Si usáramos $J_\mu$ en su lugar, todavía habría que estimar el
+cociente de los dos grados formales. Integremos en el círculo y usemos
+\eqref{eq:h55-eval}. Puesto que $H(z)\ne0$ y $J_\Lambda>0$,
+podemos cancelar ambos factores. Queda
+$|K_*(1)|\le4\varepsilon B^{7\nu}$. En la identidad $R(1)=1$,
+luego
+\begin{equation}
+ |K_0(1)|\le |K_*(1)|+\varepsilon
+            \le (4 B^{7\nu}+1)\varepsilon .
+ \label{eq:h55-contradiccion}
+\end{equation}
+Esto contradice \eqref{eq:h54-margen} y prueba \eqref{eq:h53-separa}.
+La estricta desigualdad de la aproximación era esencial. Con una
+igualdad en el umbral, este argumento terminaría sin contradicción.
+
+\paragraph{De la detección a la sobreyectividad.}
+Hemos demostrado que para $F\ne0$ hay algún índice y algún
+vector de una sola casilla que lo detectan. En particular, como
+existen formas buenas no nulas, las $F_i^\natural$ no pueden
+anularse todas. En la identidad de la recta
+$F_i^\natural=\kappa_\xi\,\operatorname{cosetKernelSum}_{\xi,i}$
+esto fuerza $\kappa_\xi\ne0$ para cada $\xi$.
+
+Sea ahora $F$ ortogonal a la imagen de $A_j=u_1^*\Xi_1$.
+Al colocar una tabla en una sola fila de \eqref{eq:d18-integral}
+se obtiene $I_i(F,v)=0$, ya que el escalar de Weil de la fila y
+la escala común son no nulos. Por separación $F=0$. La imagen
+de $A_j$ es por tanto el espacio entero de formas buenas.
+En el §\ref{subsec:guia-comparacion} se necesitaba además probar
+que $\Xi_\xi A_j^* F$ satisface una condición de Hecke y
+ortogonalidad. Ese paso utiliza el mismo espacio de tablas en la
+dirección opuesta.
