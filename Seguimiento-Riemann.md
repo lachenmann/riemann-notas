@@ -2,7 +2,7 @@
 
 **12 de diciembre de 2026 · Punto de partida para retomar el proyecto**
 
-La edición de referencia es [H9.80](https://github.com/lachenmann/riemann-notas/tree/1a51942527d6c1a0ee5627a8585fb9bd3bc640a0). El manuscrito se mantiene sin cambios. Al retomar el trabajo, leer estas entradas y consultar el [estado del cuaderno](ESTADO.md). El punto de partida para la investigación de la [Nota 26](tex/capitulos/26-levantamientos-locales-filas-y-control-uniforme.tex) es la entrada 4.
+La edición de referencia es [H9.80](https://github.com/lachenmann/riemann-notas/tree/1a51942527d6c1a0ee5627a8585fb9bd3bc640a0). El manuscrito se mantiene sin cambios. Al retomar el trabajo, leer estas entradas y consultar el [estado del cuaderno](ESTADO.md). El punto de partida para la investigación de la [Nota 26](tex/capitulos/26-levantamientos-locales-filas-y-control-uniforme.tex) es la entrada 5.
 
 ## 1. Rubinstein · Teorema C y determinante de Gram
 
@@ -56,4 +56,10 @@ $$
 
 **Resultado.** [Qué potencia de ℓ anula los invariantes](Wach-salto-cero.md) reconstruye el paso desde una clase fija módulo el retículo hasta un vector fijo en la componente de un encaje. En el caso dividido, con las hipótesis y elecciones canónicas de la entrada 3, se deduce $B_0\le r C_\ell\le 2r+2r^2L$. La fila dual admite la misma cota para su longitud de invariantes tras repetir el argumento con su propio retículo. El cotejo fue estático.
 
-**Para retomar.** Leer el §7 de esta nota y el §4.1 de [Uniformidad en (26.32)](Uniformidad-26-32.md). Rastrear la comparación de la fila conjugada antes de que aparezca $r c_0(u)$ y determinar si allí se puede introducir $r C_\ell$ sin modificar las otras condiciones del levantamiento. Conservar por separado el coste de la ventana y el de los invariantes. H9.80 permanece como edición de referencia.
+**Continuación.** La entrada 5 recoge la comparación de filas y la suma por parejas.
+
+## 5. La fila conjugada y el paso j · 12 de diciembre de 2026
+
+**Resultado.** En [La fila conjugada y el coste del paso j](Fila-conjugada.md) se deduce, para la rama dividida canónica, el rango $(m-j)d_u$ en la columna y en su fila conjugada. La colongitud normalizada de la fila admite la cota $(m-j)d_uE_\ell+r\min(E_\ell,C_\ell)$. Al volver al teorema del índice, el coeficiente explícito de $E_\ell$ baja de $N+2mf$ a $N+2(m-j)f$. El §5 separa la diferencia exacta entre mayorantes del redondeo numérico. El cotejo fue estático y H9.80 sigue intacto.
+
+**Para retomar.** Pasar a la rama inerte. Leer el §4.2 de [Uniformidad en (26.32)](Uniformidad-26-32.md) y el §6 de la nueva nota. Identificar qué hipótesis seleccionan B, C o D, reconstruir sus costes de fila y sumarlos por grados. Mantener aparte los primos excluidos y la suma ponderada global.

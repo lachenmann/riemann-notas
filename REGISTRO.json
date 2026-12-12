@@ -86755,5 +86755,247 @@
       "ejemplo_exponente": 20,
       "alcance": "Ejemplos de parámetros entrelazados, valoraciones para 1+p^M por exponenciación modular y controles del nivel y la cota, incluidos umbrales enteros. Muestreo numérico para la escala exponencial. No se construyeron representaciones automorfas."
     }
+  },
+  "investigacion_fila_conjugada_20261212": {
+    "fecha": "2026-12-12",
+    "documento": "Fila-conjugada.md",
+    "edicion_de_referencia": "H9.80",
+    "manuscrito_modificado": false,
+    "fuente": "CocoSgt/riemann-hypothesis-lean",
+    "revision": "7cbf7a0c32fca1badf05931879a37c3f8a2b03b4",
+    "alcance": "Rama dividida con datos canónicos. El rango por paso, la cota del núcleo con el mínimo y la nueva suma se deducen en la nota. Cotejo estático de los pasajes enlazados, sin ejecutar Lean ni comprobar la clausura de importaciones.",
+    "archivos": {
+      "src/Formalism/SharpRestriction/LevelLetterCocycles/JointConditionsZpowers/LocalErrorBoundPlaces.lean": {
+        "sha256": "22f0960872a3248d8dbca88fccf81695da50e228f93f2745d8ca21e30c81171a",
+        "rangos": [
+          "18-21",
+          "40-45"
+        ]
+      },
+      "src/Development/AbelianVarietyTheory/Proofs/InertiaEigenvalues/UnramifiedPlacesDeclared.lean": {
+        "sha256": "5e4cea58783e712e4e15a62ac74eb1b376628f5cf387913dba5a9363c0abe071",
+        "rangos": [
+          "30-62"
+        ]
+      },
+      "src/Formalism/SharpRestriction/LevelLetterCocycles/DataN.lean": {
+        "sha256": "aeb3839d2468c0e89fbf509a1b971bf983a09ccc1e3ccf99d89dc8ee78a9edc8",
+        "rangos": [
+          "69-74"
+        ]
+      },
+      "src/Formalism/SharpRestriction/LevelLetterCocycles/EmbeddingTypes.lean": {
+        "sha256": "b061cca6fedda02a54a0a7bd7c6a811f83bd85ea303e7c66cf816bcb523012f9",
+        "rangos": [
+          "111-120",
+          "173-178",
+          "205-235",
+          "45-55",
+          "93-95",
+          "270-278",
+          "180-192",
+          "284-313"
+        ]
+      },
+      "src/Formalism/SharpRestriction/LevelLetterCocycles/JumpAndLengthOfAdmitted.lean": {
+        "sha256": "a361ff86d8d6ba6513d68bed1b03f35154f7a24bab733f89e31eede85c3cefc5",
+        "rangos": [
+          "615-619",
+          "23-39",
+          "934-957",
+          "967-988",
+          "95-117",
+          "244-277",
+          "226-243",
+          "142-149",
+          "961-993"
+        ]
+      },
+      "src/Formalism/SharpRestriction/LevelLetterCocycles/QuotientHomNonvanishingBound.lean": {
+        "sha256": "7f4b7e2b8a8a1cbddd28bc3afd3ccfee7529c865ea2455741fe536022c396374",
+        "rangos": [
+          "766-767",
+          "124-151",
+          "403-406",
+          "847-855"
+        ]
+      },
+      "src/Development/AbelianVarietyTheory/Proofs/InertiaEigenvalues/AdmG2TwistSetup.lean": {
+        "sha256": "f74e6d6c8cff744ba65a0c4e9a458470cadd58f52bd6ea3f58782e13fe7f6733",
+        "rangos": [
+          "32-83",
+          "108-145"
+        ]
+      },
+      "src/Formalism/SharpRestriction/LevelLetterCocycles/AdmissibleParameterJ.lean": {
+        "sha256": "3f4df0c6830f659e760c1279708617b1ee9c4354e78dde8d129d7e842a931cc4",
+        "rangos": [
+          "94-119",
+          "141-163"
+        ]
+      },
+      "src/Development/AbelianVarietyTheory/Proofs/InertiaEigenvalues/DecompositionLocalAbove.lean": {
+        "sha256": "0153d5fc60e51a0a6c91a5b8eef25ddea4e7b6a074f091fcd4e3d0baa7c53801",
+        "rangos": [
+          "25-28"
+        ]
+      },
+      "src/Formalism/WeaklyAdmissibleFiltrations/Statement.lean": {
+        "sha256": "87d8f3d71691aa180c0dd4938a66dde7c4adb794e682ff2a6db008793b22741c",
+        "rangos": [
+          "258-266",
+          "544-545"
+        ]
+      },
+      "src/Development/AbelianVarietyTheory/Proofs/SatakeParameters/PeriodDataCrystallineAdmissible.lean": {
+        "sha256": "f9b6934f097f7e3c4b88d9603039dc4d07624ac85be08c4cb868bcd3aae7f03c",
+        "rangos": [
+          "11-51"
+        ]
+      },
+      "src/Development/AbelianVarietyTheory/Proofs/SatakeParameters/AmbientH1fOfLocalFiniteness.lean": {
+        "sha256": "7830b2506f2f6e333024fa81c94e285491b9ca1c4bc8711b83b8d1a9d996da3f",
+        "rangos": [
+          "13-24"
+        ]
+      },
+      "src/Development/AbelianVarietyTheory/Proofs/SatakeParameters/LengthQuotientSmulLeFinrankOfEmbedding.lean": {
+        "sha256": "071e949b2329a1c7a5c45043f01a2af82738317074d0651321375473c2df2df9",
+        "rangos": [
+          "8-69"
+        ]
+      },
+      "src/Development/AbelianVarietyTheory/Proofs/InertiaEigenvalues/JointCondH0allCanon.lean": {
+        "sha256": "d62e5cbd6e98f30426843cc4127f620f24ed1e799aca5e47716fe7b572fbd5f5",
+        "rangos": [
+          "35-49"
+        ]
+      },
+      "src/Development/AbelianVarietyTheory/Proofs/InertiaEigenvalues/AdmH0Setup.lean": {
+        "sha256": "80f1e719801f2f021806c978b9377ece406968babe5a66c295b4f9d386d1712a",
+        "rangos": [
+          "39-56"
+        ]
+      },
+      "src/Formalism/SharpRestriction/LevelLetterCocycles/LocalSituation.lean": {
+        "sha256": "983b489158bad143ab156502d997586c72c2751a840213c3229dc068c6609404",
+        "rangos": [
+          "193-199"
+        ]
+      },
+      "src/Development/AbelianVarietyTheory/Proofs/SatakeParameters/LengthIntegralCocyclesRationalCoboundariesLe.lean": {
+        "sha256": "ea5aa77975bfcf9389259790948d37a284420664a9125b22064a992ab9f6f814",
+        "rangos": [
+          "35-55"
+        ]
+      },
+      "src/Development/AbelianVarietyTheory/Proofs/InertiaEigenvalues/SelmerLengthBoundAtPoint.lean": {
+        "sha256": "b428882e4941c22715eba0bca8b4bd56c5fec77bda2b2d76b200b3cc4d3bf26c",
+        "rangos": [
+          "23-28"
+        ]
+      },
+      "src/Formalism/SharpRestriction/LevelLetterCocycles/DecompositionData.lean": {
+        "sha256": "24b52343e42a4af981e3de380819cecf1dce4a28d26c80641dc15e440bfdea23",
+        "rangos": [
+          "251-261",
+          "95-99",
+          "177-179",
+          "323-335"
+        ]
+      },
+      "src/Development/AbelianVarietyTheory/Proofs/InertiaEigenvalues/SplitCaseBoundAtPointOfAdmittedItems.lean": {
+        "sha256": "4abb4bd4399c5e430d4b0077ff8f944d6bbc3ea88167183546d8cc31b88a278c",
+        "rangos": [
+          "14-32"
+        ]
+      },
+      "src/Development/AbelianVarietyTheory/Proofs/InertiaEigenvalues/LocalDegreeSum.lean": {
+        "sha256": "4fe695f80dc9cb439d86c46870599b4c5355df969f90f85117b00eaa0620a292",
+        "rangos": [
+          "11-20"
+        ]
+      },
+      "src/Development/AbelianVarietyTheory/Proofs/InertiaEigenvalues/StarInequalityRowsADOfGlobalTheorems.lean": {
+        "sha256": "2f7fe828e4eee2c9821fc96e47df03624c44732038b4a6c5032aa4f00ec2968c",
+        "rangos": [
+          "20-56",
+          "61-85"
+        ]
+      },
+      "src/Formalism/SharpRestriction/LevelLetterCocycles/JointConditionsZpowers/CommutingEndomorphismCondition.lean": {
+        "sha256": "589c4390cd907a641bb4c3ee59376e10f009282790ad4fa79f5852b2a9db6018",
+        "rangos": [
+          "45-51",
+          "174-177",
+          "165-168",
+          "184-187"
+        ]
+      },
+      "src/Development/AbelianVarietyTheory/Definitions/NonGaloisDescent/DecompositionInvariantsCondition.lean": {
+        "sha256": "c787071881578bbe72aea39a34f665b35c27f307bfaeeadd2f04fd69402a5c5f",
+        "rangos": [
+          "28-46"
+        ]
+      },
+      "src/Development/AbelianVarietyTheory/Definitions/NonGaloisDescent/FinrankMaxUnramifiedSubfieldPadicFinExtPos.lean": {
+        "sha256": "b909646a9cdc07187b764165131aed889f73c1bbede11d4fac52ef0cb157a17a",
+        "rangos": [
+          "376-381"
+        ]
+      },
+      "src/Formalism/LocalRingCardinality/Params.lean": {
+        "sha256": "1de4e5a1230e9d93b5ace3e4f7e112f65e3d5264d75db227476986d179881e17",
+        "rangos": [
+          "6-34"
+        ]
+      }
+    },
+    "pruebas_aritmeticas": {
+      "estimacion_previa_al_recuento": {
+        "casos_mayorantes_divididos": 75600,
+        "casos_con_mu_distinto_de_lambda": 1800,
+        "ejemplo": {
+          "L": 8,
+          "ell": 5,
+          "H": 5962,
+          "lambda": 5,
+          "mu": 5,
+          "m": 2,
+          "n": 2,
+          "f": 4,
+          "k": 6,
+          "t": 13,
+          "r": 7,
+          "nV": 20,
+          "N": 2,
+          "D": 14,
+          "coef_D": 252,
+          "coef_E": 18,
+          "cB": 29222,
+          "c0": 2250,
+          "C": 100,
+          "U": 38400,
+          "coste_previo_ambos_c0": 63000,
+          "coste_afinado_ambos_C": 2800,
+          "diferencia_fila": 30100,
+          "diferencia_ambos": 60200,
+          "resto_mayorado": 3045468,
+          "cota_25": 5408000
+        }
+      },
+      "recuento_y_suma": {
+        "conteos_j_por_signo": 6048,
+        "comparaciones_parejas": 59280,
+        "E_menor": 23712,
+        "E_igual": 11856,
+        "E_mayor": 23712,
+        "ultimo_paso": 8160
+      },
+      "cocientes": {
+        "reducciones_diagonales": 156
+      },
+      "alcance": "Controles aritméticos con datos sintéticos. Ventana variable, incluidos ambos órdenes de E y C y la igualdad. El ejemplo de la primera serie retiene m y permite contrastar el cálculo antes de usar m−j. Las reducciones diagonales ilustran la cota del núcleo sobre módulos de rango uno y dos. No se construyeron representaciones automorfas."
+    }
   }
 }

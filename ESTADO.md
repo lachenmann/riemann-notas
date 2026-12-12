@@ -2,9 +2,9 @@
 
 ## Investigación posterior a H9.80 · 12 de diciembre de 2026
 
-En [Qué potencia de ℓ anula los invariantes](Wach-salto-cero.md) se reconstruye la comparación de Wach y se obtiene, bajo las hipótesis del caso dividido, $B_0\le 2r+2r^2L$ al conservar el exponente de un encaje. La estimación dual se deduce por separado. Falta determinar cómo se propaga esta mejora al coste de la fila conjugada.
+En [La fila conjugada y el coste del paso j](Fila-conjugada.md) se deduce para la rama dividida el mayorante local $[N+2(m-j)f]E_\ell+25fn\,t^2n_VL$, con la contribución auxiliar reservada aparte. El recuento de rangos y la reducción de los cociclos explican la mejora. La cota de invariantes procede de [Wach y la ausencia de salto cero](Wach-salto-cero.md).
 
-La nota [Uniformidad en (26.32)](Uniformidad-26-32.md) distingue el caso de parámetros acotados del crecimiento de la familia theta. Bajo las hipótesis del espejo citado se han localizado las dos ventanas de levantamiento y el control de invariantes, y se han deducido estimaciones por escala. El [seguimiento](Seguimiento-Riemann.md) indica la próxima comprobación. Se conserva el manuscrito H9.80 sin cambios. El cotejo fue estático.
+Se conservan las hipótesis de [Uniformidad en (26.32)](Uniformidad-26-32.md). El [seguimiento](Seguimiento-Riemann.md) remite ahora a las filas de la rama inerte. El cotejo fue estático. El manuscrito H9.80 permanece intacto.
 
 ## H9.77–80 — Cierre editorial provisional, 12 de diciembre de 2026
 
