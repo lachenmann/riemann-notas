@@ -1,0 +1,278 @@
+\subsection{El argumento de Ribet y el coeficiente del producto}
+\label{subsec:guia-ribet}
+
+\fuente{Edición compacta de \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Selmer/RibetElement.lean\#L116-L134}{\texttt{grh-lean}, revisión \texttt{72fead1}, \texttt{RibetElement.lean}, líneas 116--134} y \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Selmer/RibetFirstOrder.lean\#L65-L106}{\texttt{RibetFirstOrder.lean}, líneas 65--106}. Reconstruimos el paso de los cociclos al elemento de Ribet con las entradas locales y de reciprocidad indicadas.}
+
+Fijemos una potencia del carácter ya elegido. Escribamos $\psi$ para
+el carácter de Galois asociado a su inverso. En uno de los espacios
+$Z$ de \eqref{eq:d20-det} escojamos un generador no nulo y un sistema
+propio $\pi$ en que aparece. Buscamos un operador que se pueda aplicar
+a las proyecciones sobre $Z$ con una pérdida de integridad controlada
+y cuyo valor propio en $\pi$ no sea demasiado divisible.
+
+\paragraph{El bloque y la sucesión de caracteres.}
+Sean $n$ el rango de partida, $N$ el de llegada y $t'=N-n>0$.
+La familia finita $Y$ de sistemas al nivel que vamos a utilizar
+contiene una parte $\mathcal X$ procedente de los levantamientos.
+Para $x\in\mathcal X$ la representación normalizada $u_x$ satisface
+\begin{equation}
+ {\rm tr}\,u_x(g)=\psi(g){\rm tr}\,R_x(g)
+           +\sum_{e=0}^{t'-1}\xi_e(g),\qquad \xi_e=\chi_{\rm cyc}^{-e}.
+ \label{eq:h47-traza}
+\end{equation}
+La \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Selmer/RibetElement.lean\#L142-L174}{elección de redes} utiliza la
+no degeneración de las trazas y la generación del álgebra de matrices
+por la fila. Tras ampliar los coeficientes podemos representar estos
+sistemas por $T_x\oplus\bigoplus_e\xi_e$, donde $T_x=\psi R_x$.
+En los demás sistemas solo disponemos de las condiciones sobre las
+columnas etiquetadas. Dos caracteres distintos pueden incluso coincidir
+al reducir módulo $\ell$.
+
+Como $\xi_0=1$, toda combinación de los $u_x(g)-1$ es singular en
+$\mathcal X$. Para aprovechar esta singularidad necesitamos conservar
+los coeficientes de las relaciones que la producen.
+
+\paragraph{Dos precisiones.}
+Conservemos $Q$ para los lugares de ramificación de $\psi$.
+Introducimos ahora lugares de Taylor--Wiles $w_j$ indexados por un
+conjunto ordenado $J$, distintos de los anteriores. Reservamos
+$\ell^M$ de \eqref{eq:d20-precision} para la fila. En $w_j$ exigimos
+norma congruente con $1$ módulo $\ell^\nu$ y podremos aumentar $\nu$
+sin aumentar $|J|$. Sea $\tau_j$ un generador de inercia y $\phi_j$
+un Frobenius en $w_j$.
+
+\paragraph{Una variable por lugar.}
+En el álgebra de familias de polinomios sobre $Y$ trabajamos con
+una subálgebra $\mathcal A$ que contiene las variables $X_j$ y los
+coeficientes de los polinomios característicos de $u_x(g)$.
+El \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Selmer/RibetFirstOrder.lean\#L65-L78}{ideal de trazas} $\mathfrak a$
+contiene para todo $g$ las familias
+\begin{equation}
+ \begin{aligned}
+ &\ell^\nu {\rm tr}\,u_x(g),\\
+ &{\rm tr}\bigl((u_x(\tau_j)-1)u_x(g)\bigr)\\
+ &\qquad-X_j{\rm tr}\bigl((u_x(\phi_j)-1)
+                       E_j(u_x(\phi_j))u_x(g)\bigr).
+ \end{aligned}
+ \label{eq:h47-ideal}
+\end{equation}
+Los polinomios $E_j$ cumplen $E_j(1)=1$. Luego
+$E_j(\xi_e(\phi_j))\equiv1\bmod\ell^\nu$. La
+\href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Selmer/RibetElement.lean\#L52-L73}{autodualidad conjugada} aporta las
+relaciones para los inversos conjugados con la misma variable.
+
+\clearpage
+\paragraph{El normalizador.}
+Sea $\gamma=\gamma_\pi$ el elemento de normalización de Selmer,
+$T_\pi(\gamma)=y\,1$, con $y-1$ unidad y $\xi_e(\gamma)=1$.
+Sea $a$ un elemento que separe los caracteres y sea $C$ divisible
+por cada $\prod_{k\ne e}(\xi_e(a)-\xi_k(a))$. Con $p_0=\ell^M$
+y una familia finita de multiplicidades $\theta_g$, consideremos el
+\href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Selmer/RibetCramer.lean\#L77-L80}{normalizador}
+\begin{equation}
+ \begin{aligned}
+ W_x={}&u_x(\gamma a)-1-y(u_x(a)-1)
+                  +p_0 C\sum_g\theta_g(u_x(g)-1),\\
+ b_x={}&\det W_x .
+ \end{aligned}
+ \label{eq:h47-normal}
+\end{equation}
+En la fila de $\pi$ los dos primeros términos dan $(y-1)1$.
+En el carácter trivial toda la expresión es cero. Para un cociclo
+$u$ de esa fila módulo $p_0$, la misma combinación de valores da
+$u(\gamma a)-yu(a)=u(\gamma)$.
+
+Pongamos $X_I=\prod_{j\in I} X_j$. Queremos $b\in\mathcal A$
+y un $f\in\mathcal A$ tales que
+\begin{equation}
+ bf\in\mathfrak a,\qquad b|_{\mathcal X}=0,\qquad
+ [X_I]f|_{\mathcal X}=0\ (I\subsetneq J),\qquad
+ [X_J]f_\pi=d .
+ \label{eq:h47-ribet}
+\end{equation}
+El control aritmético recaerá sobre $d$. Las anulaciones de coeficientes
+solo se exigen para los divisores propios de $X_J$.
+
+\paragraph{Las relaciones producen cociclos.}
+Elijamos elementos $g_s$ cuyas diferencias $u_x(g_s)-1$ generen
+simultáneamente todas las diferencias al variar $g$. Bastan finitos
+porque el producto de los módulos de matrices es finito sobre
+$\mathcal O$. Escribamos $z(g)$ para unas coordenadas de la diferencia.
+Los \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Selmer/BlocksAndCocycles.lean\#L14-L25}{cociclos considerados} deben
+conservar las relaciones lineales entre las diferencias válidas en
+todos los sistemas. La igualdad
+$u_x(gh)-1=(u_x(g)-1)+u_x(g)(u_x(h)-1)$ da las relaciones
+$z(gh)-z(g)-[g]z(h)$ sobre el álgebra de grupo. Al aplicar una forma
+lineal que anula esas relaciones en un bloque obtenemos la ley de
+cociclo del bloque.
+
+Sea $V$ la aplicación lineal por la izquierda que envía el vector
+básico $s$ a $[g_s]-1$. Tomemos $w$ con $V(w)$ igual al normalizador
+en el álgebra de grupo. La \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Selmer/RibetFirstOrder.lean\#L117-L159}{presentación}
+admite las filas $r$ para las que $V(r)$ es suma de un elemento cuyas
+trazas contra todos los $[g]$ están en $\mathfrak a$ y un múltiplo
+$mV(w)$ con $m$ en el ideal de aumentación, es decir, con suma de coeficientes cero. Se incluyen así las
+relaciones de \eqref{eq:h47-ideal} y $([g]-1)w$.
+
+En la fila de $\pi$, al poner las variables a cero y reducir módulo
+$p_0$, las relaciones de inercia exigen $u(\tau_j)=0$ y lo mismo
+en el lado conjugado. La última familia exige que el valor del
+normalizador sea invariante. Como $\gamma$ actúa por $y$ con $y-1$
+unidad, ese valor es cero. Hemos recuperado $u(\gamma)=0$.
+
+\paragraph{El menor de la fila.}
+Sea $\operatorname{ord}$ la valoración entera local y $b_*$ una cota
+de longitud entera de los cociclos anteriores con
+$b_*<\operatorname{ord}(p_0)$. En ese bloque se pueden escoger filas
+de relaciones que forman una matriz cuadrada $B_*$ de determinante
+de valoración a lo sumo $b_*$ al anular las variables. En efecto, si
+los exponentes elementales son $a_l$, la longitud del núcleo módulo
+$p_0$ es $\sum_l\min(a_l,\operatorname{ord}(p_0))$. La desigualdad
+estricta excluye todo exponente truncado. La generación de todas las
+matrices permite seleccionar filas escalares y reunirlas en bloques.
+
+\clearpage
+\paragraph{Las variables de cada carácter.}
+El \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Selmer/TrianglePrimes.lean\#L18-L31}{teorema de los primos de Taylor--Wiles}
+da $J$ y tipos no decrecientes $0<e_j<t'$ antes de fijar $\nu$.
+Sea $I_e=\{j:e_j=e\}$. Para un \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Selmer/DenominatorBound.lean\#L23-L29}{exponente ciclotómico}
+$h\le v(M_0)$, con $M_0$ como en \eqref{eq:d20-precision}, podemos
+usar $C=\ell^{h_2h}$. El \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Selmer/Corepresentable.lean\#L149-L163}{orden
+de los lugares} permite tratar sucesivamente las clases pares.
+Citamos la construcción de esos primos. La condición de separación
+se entiende ya para la sucesión de longitud dos. Sobre $\Z_5$,
+los valores $1$ y $6$ son distintos pero se confunden módulo $5$.
+El proyector de Lagrange $(6-X)/5$ tiene un denominador. El polinomio
+$6-X$ sigue anulando el segundo valor, a costa de actuar por $5$
+en el primero. El escalar $C$ permite esta operación a la vez en
+todos los caracteres.
+
+En el carácter $\xi_e$, restando las dos relaciones de un mismo lugar
+se obtiene $\Delta_\tau u=X_j\Delta_\phi u$ módulo $\ell^\nu$,
+donde las diferencias se toman entre los dos lados conjugados.
+El \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Selmer/TateTwistSteps.lean\#L25-L41}{control triangular} da
+$C\Delta_\tau u=0$ para $j\in I_e$ una vez satisfechas las condiciones
+locales y anuladas las diferencias anteriores de inercia y las de
+Frobenius del mismo tipo. Resulta $CX_j\Delta_\phi u=0$. Al eliminar
+una fila tras otra se paga un factor $CX_j$ en cada paso.
+
+Más precisamente, el \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Selmer/RibetFirstOrder.lean\#L26-L57}{cálculo del
+ideal de Fitting} da una combinación de menores de la forma
+\begin{equation}
+ G_e X_{I_e},\qquad
+ \operatorname{ord}G_e(0)\le b_e+(|I_e|+|s|)\operatorname{ord}C .
+ \label{eq:h47-bloque}
+\end{equation}
+Aquí $s$ es un conjunto finito de elementos que detectan los cociclos
+restantes y $b_e$ cubre la pérdida local y la longitud de la parte
+impar. Se trabaja módulo los términos que, al multiplicarlos por
+las variables de tipos anteriores, contendrían algún $X_j^2$.
+Es legítimo para calcular los coeficientes de \eqref{eq:h47-ribet}.
+
+Por ejemplo, si los tipos son $1,1,2$, el bloque de tipo uno aporta
+$G_1X_1X_2$. En el siguiente se puede calcular módulo $(X_1,X_2)$
+además de los cuadrados. Un término con $X_1$ produciría $X_1^2$ al
+multiplicar. El carácter trivial corresponde a $I_0=\varnothing$
+y aporta el factor constante $G_0(0)$.
+
+\paragraph{Cómo reunir los bloques.}
+El \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Selmer/RibetFirstOrder.lean\#L107-L121}{primer separador} es el producto
+de los $(y_x-[\gamma_x])/(y_x-1)$ para $x\in\mathcal X$. Actúa por
+cero en las filas distinguidas y por uno en los caracteres. Para
+separar a su vez los caracteres usamos
+\[
+ q_e=\frac{C}{\prod_{k\ne e}(\xi_e(a)-\xi_k(a))}
+              \prod_{k\ne e}([a]-\xi_k(a)).
+\]
+Actúa por $C$ en $\xi_e$ y por cero en los demás. El cociente
+es integral por la elección de $C$. Estos elementos permiten formar
+matrices que se leen como $B_*$ en la fila y como los menores
+seleccionados en los caracteres, con sus factores de escala.
+
+\paragraph{La identidad de Cramer.}
+Sea $B$ una matriz de filas admitidas y escribamos, en notación de
+columnas, $Bv=r+mW$, donde $v_s=[g_s]-1$, $W=w^{\rm t}v$ y las
+componentes de $r$ tienen las trazas requeridas en $\mathfrak a$.
+Tras evaluar las representaciones, tomamos la adjunta clásica de la
+matriz ampliada por bloques. Multiplicando a la izquierda por
+$w^{\rm t}{\rm adj}(B)$ obtenemos
+\[
+ (\det B\,1-w^{\rm t}{\rm adj}(B)m)W
+                   =w^{\rm t}{\rm adj}(B)r .
+\]
+Aquí $\det B$ es el determinante de la matriz ampliada.
+Multipliquemos por $\operatorname{adj}(W)$ y por un selector $H$ y tomemos
+trazas. Aparece $b=\det W$ por la izquierda. La
+\href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Selmer/RibetCramer.lean\#L37-L76}{identidad en el álgebra de grupo}
+usa Cayley--Hamilton y la fórmula de Amitsur para levantar las
+adjuntas con coeficientes en $\mathcal A$. Por ciclicidad, el otro
+miembro pertenece a $\mathfrak a$.
+
+\clearpage
+En $\mathcal X$ tomamos para $H$ el primer separador multiplicado
+por $q_0$. Su imagen está en el carácter trivial. El ideal de
+aumentación lo anula, luego $mH=0$. El coeficiente que multiplica
+a $b$ se reduce allí a $\det B\,{\rm tr}(H)$, con
+$\operatorname{tr}(H)=C$. Sumando con los coeficientes de las combinaciones
+de menores de \eqref{eq:h47-bloque}, se obtiene $f$.
+Como los $I_e$ particionan $J$, en el cociente por los cuadrados
+solo queda un múltiplo de $X_J$. Esto demuestra las anulaciones de
+\eqref{eq:h47-ribet}.
+
+\paragraph{El precio del coeficiente.}
+En las inercias adicionales se usan polinomios $o_v$ con
+$(u_x(\delta_v)-1)o_v(u_x(\delta_v))=0$. En cada carácter aportan
+$o_v(1)$. El \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Selmer/RibetFirstOrder.lean\#L203-L245}{cálculo por bloques}
+da en $\pi$, salvo las identificaciones de bases,
+\[
+ d=\det B_*(0)\,C\left(C^{|s|}\prod_v o_v(1)\right)^{t'}
+                       \prod_{e<t'}G_e(0).
+\]
+
+Al sumar \eqref{eq:h47-bloque} y usar $\sum_e|I_e|=|J|$, resulta
+\begin{equation}
+ \begin{aligned}
+ \operatorname{ord}d\le{}& b_*+\sum_{e<t'}b_e+(|J|+1)\operatorname{ord}C\\
+ &+t'\left(\sum_v\operatorname{ord}o_v(1)+2|s|\operatorname{ord}C\right).
+ \end{aligned}
+ \label{eq:h47-precio}
+\end{equation}
+La aparición de $2|s|$ cuenta una vez la estimación de cada menor y
+otra la separación de los caracteres.
+
+\paragraph{De la longitud al presupuesto por unidad de rango.}
+Pasemos a valoraciones normalizadas. Para el bloque distinguido,
+la anulación en las inercias nuevas retira esos lugares del nivel.
+Al imponer las relaciones cristalinas queda un submódulo del acotado
+en \eqref{eq:h46-meta}. La pérdida al imponerlas se carga al bloque.
+Para cada carácter, la parte impar cuesta a lo sumo $v(X)$ por la
+cota usada en \eqref{eq:d20-precision}. La
+\href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Selmer/RibetElement.lean\#L74-L95}{suma de las pérdidas cristalinas}
+es a lo sumo $4nfL_\ell$. Esta cota conjunta admite precisiones
+distintas para la fila y los caracteres.
+
+En $Q$ se usa $o_v(X)=\psi(\delta_v)-X$
+y sobre el nivel elegido fuera de $\ell$ se usa
+$1+X+\cdots+X^{M_0-1}$. Las evaluaciones en uno quedan controladas
+por la última cota de \eqref{eq:h46-meta} y por $v(M_0)$,
+respectivamente, contando ambos lados conjugados.
+
+El conjunto de detectores se amplía con los dos generadores por
+cada lugar nuevo. Si $s_0$ era el conjunto inicial,
+$(|J|+|s_0|)h_2h\le h_2^{22}h$ y $|s|\le |s_0|+2|J|$.
+Así, la \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Selmer/RibetElement.lean\#L207-L223}{suma de los costes},
+incluidos $3v(M_0)$, se acota por
+\[
+ \bigl(4+t(2+10f+6h_2^{22})+h_2^{22}+h_2\bigr)c_\ell
+      +t\,v(X)+4nfL_\ell\le n b_\ell .
+\]
+Aquí $t'\le t$ y se usan las cotas de tamaño de los datos. En particular,
+la cota previa para $b_*$ normalizado es menor que $M$, pues $n\le r$
+y $rb_\ell<M$. Esto justifica la precisión empleada al escoger $B_*$.
+Obtenemos
+\begin{equation}
+ v(M_0^3d)\le n b_\ell .
+ \label{eq:h47-coste}
+\end{equation}
+Falta convertir el coeficiente $d$ en un valor propio sin perder
+esta desigualdad.

@@ -1,0 +1,224 @@
+\subsection{Un carácter anticiclotómico y sus primeras potencias}
+\label{subsec:guia-torsion-simultanea}
+
+\fuente{Edición compacta de \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Selmer/TwistTheorem.lean\#L98-L195}{\texttt{grh-lean}, revisión \texttt{72fead1}, \texttt{TwistTheorem.lean}, líneas 98--195}. Reconstruimos \texttt{exists\_anticyclotomic\_twist} y el argumento de las raíces de la unidad.}
+
+Escribamos $v(\ell)=1$, $v(0)=+\infty$ y $|x|=\ell^{-v(x)}$.
+Usaremos longitudes normalizadas, que denotaremos por $\lambda_*$.
+Para evitar confundir el elemento de inercia $z$ con un Frobenius,
+precisemos qué se pide de su entorno. La representación $\rho_i$
+módulo $\ell^M$ ha de tomar en $\phi_{v_0}$ y $\phi_{v_0}^\dagger$
+los mismos valores que en $z$ y $z^\dagger$. Además se pide
+$v(1-\mu_{ka}(\phi_{v_0}))\le c$ para la lista finita de caracteres
+$\mu_{ka}$ de las familias de valores. Las condiciones valen en $z$ y
+persisten en un entorno por continuidad y la desigualdad ultramétrica.
+
+\paragraph{Las dos estimaciones buscadas.}
+Sea $\mathcal V_k(I,\chi)$ una de las
+\href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Selmer/Corepresentable.lean\#L57-L72}{familias de valores}. Para cada
+conjunto auxiliar $I$ es una combinación lineal integral finita de
+los $\chi(g)$, y $\mathcal V_k(\varnothing,1)\ne0$. Añadir $v$ al
+módulo sin cambiar $\chi$ aumenta la valoración a lo sumo en $8b$
+si $v(1-\mu_{ka}(\phi_v)\chi(\phi_v)^{\pm1})\le b$ para todo $a$
+y ambos signos. Es una hipótesis sobre la familia interpolada.
+
+Sea $B_i$ una cota finita para
+\[
+ \frac{\beta_i}{v_\pi(\ell)}+
+ v\det(\rho_i(z)-1)+v\det(\rho_i(z^\dagger)-1).
+\]
+Escribamos $\mathcal S_i(J,\chi)$ para el módulo de cociclos de
+$\chi\rho_i$ módulo $\ell^M$ con las relaciones $L_i$ extendidas,
+anulación en $\gamma_i$ y ramificación permitida en
+$S\cup J\cup\overline J$. Hemos retirado las relaciones
+\eqref{eq:h45-vinculo}. Dado $\eta>0$, buscamos un mismo $J,\psi$
+tal que para $1\le d\le m$ se cumpla
+\begin{equation}
+ \begin{aligned}
+ \lambda_*\mathcal S_i(J,\psi^d)&\le B_i+\eta,\\
+ v\mathcal V_k(J,\psi^d)&\le v\mathcal V_k(\varnothing,1)+8c+\eta,\\
+ \sum_{v\in J}v(\psi^d(\tau_v)-1)&\le\eta .
+ \end{aligned}
+ \label{eq:h46-meta}
+\end{equation}
+La primera desigualdad deberá valer en todo anillo de coeficientes
+suficientemente grande. La última garantiza que ninguna de las
+potencias pierda un lugar del nivel.
+
+\paragraph{El coste de quitar una relación.}
+Para una tupla de raíces $y_w^{\ell^N}=1$ pongamos
+$\chi_y(g)=\prod_w y_w^{h_w(g)}$. Por \eqref{eq:h45-caracter},
+$\chi_y(\tau_v)=y_v$ y $\chi_y(\phi_v)=y_{v_0}$ si $v\ne v_0$.
+Los mismos valores corresponden a los
+\href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Selmer/TiltingLemma.lean\#L37-L45}{inversos conjugados}. Para la fila
+$i$ ensayemos primero los puntos de la recta
+\begin{equation}
+ y_{v_0}=u,\qquad y_v=1+t_{vi}(u-1)\quad(v\ne v_0),
+ \qquad u^{\ell^K}=1 .
+ \label{eq:h46-recta}
+\end{equation}
+Las coordenadas de esta recta pueden no ser raíces de la unidad en
+característica cero. Módulo $\ell$ se tiene $(u-1)^{\ell^K}=0$.
+Por Frobenius y elevación sucesiva a $\ell$ se obtiene
+\href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Selmer/LinePointPowers.lean\#L88-L95}{la congruencia} $y_v^{\ell^{K+M}}\equiv1\bmod\ell^M$.
+Tomaremos $N\ge K+2M$. Esta precisión permite definir la acción módulo
+$\ell^M$ y asegura la conmutación de las acciones afines de Frobenius e inercia.
+En efecto, la parte lineal de la inercia elevada a $\ell^{K+M}$
+es trivial. La traslación restante muere al elevar a $\ell^M$.
+La relación moderada eleva la inercia a la norma de $v$, congruente
+con $1$ módulo $\ell^N$.
+
+\clearpage
+Sea $b$ un cociclo para esta acción y $v\ne v_0$. Evaluando la
+conmutación afín en el origen resulta
+\[
+ (u\rho_i(\phi_v)-1)b(\tau_v)=(y_v-1)b(\phi_v).
+\]
+Si $t_{vi}=0$ se anula el segundo miembro. Si $t_{vi}\ne0$,
+$\rho_i(\phi_v)=1$ en el cociente. En ambos casos el defecto
+$b(\tau_v)-t_{vi}b(\phi_v)$ pertenece al núcleo de
+$u\rho_i(\phi_v)-1$. Al imponer la relación se anula ese defecto.
+Por divisores elementales, la longitud normalizada de su imagen
+es a lo sumo $v\det(u\rho_i(\phi_v)-1)$. Lo mismo vale al conjugar.
+Al \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Selmer/TiltingLemma.lean\#L47-L87}{suprimir varias relaciones}
+se suman estas cotas, pues la imagen conjunta se inyecta en el
+producto de los núcleos.
+
+Para quitar las dos relaciones en $v_0$ tomamos primero $u=1$.
+En ese punto la acción es la original y la pendiente en $v_0$
+sigue siendo la de \eqref{eq:h45-vinculo}. Los dos determinantes
+de $z,z^\dagger$ acotan la pérdida. Por \eqref{eq:h45-orden} la
+longitud con las relaciones restantes es ya a lo sumo $B_i$.
+
+\paragraph{Cómo elegir raíces sin perder el control de los valores.}
+Necesitaremos dos veces el siguiente
+\href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Selmer/RootsOfUnityPoints.lean\#L66-L105}{principio de elección}. Fijados
+$\delta>0$, $m$, un máximo de $q$ variables y un entero $a>0$,
+fijemos también la lista finita de cotas $b_i$. Supongamos que cada polinomio integral $F_{i,d}$ con $1\le d\le m$
+tiene en algún punto propio $y$ valoración a lo sumo $b_i$, con
+$\ell\mid(y_j-1)^a$ para toda coordenada. Para $N$ suficientemente
+grande hay, tras ampliar los coeficientes, una tupla común $\zeta$
+de raíces de orden divisor de $\ell^N$ tal que
+\begin{equation}
+ v(F_{i,d}(\zeta^d))\le b_i+\delta,\qquad
+ v(D_\alpha(\zeta_j))\le\delta .
+ \label{eq:h46-raices}
+\end{equation}
+Los $D_\alpha$ son polinomios mónicos de una variable de grado total
+sumado acotado. El umbral admite grados arbitrarios para los $F_{i,d}$.
+
+Veamos por qué. En \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Selmer/RootsOfUnityPoints.lean\#L18-L64}{una variable},
+tomemos $0<R<1$ con $|\ell|<R^{\ell-1}$. Sean $F_i$ integrales de
+norma de Gauss $\|F_i\|_R=\max_j|a_{ij}|R^j\ge y_i>0$.
+Queremos $|F_i(\zeta-1)|\ge R y_i$ simultáneamente.
+Pongamos $r_j=R^{1/\ell^j}$, $F=\prod_i F_i$ y
+$G_j=\|F\|_{r_j}$. Si fallan todas las raíces de orden divisor de
+$\ell^N$, para cada $j<N$ consideremos $P=(1+X)^{\ell^{j+1}}-1$.
+Sus raíces $x$ tienen $|x|<r_j$. En cada una escojamos un factor
+que falle y sea $F_x$ el producto en que solo ese factor se sustituye
+por su valor en $x$. Con $A$ entero tal que $R^A<|\ell|$ y $b=A(j+1)$,
+\[
+ P\ \bigm|\ P'F^b-\sum_{P(x)=0}\frac{P}{X-x}F_x^b .
+\]
+Basta evaluar en las raíces simples. A radio $r=r_j,r_{j+1}$ cada
+sumando tiene norma a lo sumo
+$r^{\deg P-1}R^b\|F\|_r^b<|\ell|^{j+1}\|F\|_r^b$.
+Por tanto el cociente tiene norma
+$|\ell|^{j+1}\|F\|_r^b/r^{\deg P}$. Su monotonía da
+\[
+ \log G_{j+1}-\log G_j\ge
+ \frac{(\ell-1)\log(1/R)}{A(j+1)} .
+\]
+Esto contradice $\prod_i y_i\le G_0\le G_N\le1$ al sumar para
+$N$ grande. El umbral depende de las cotas, sin usar los grados.
+
+\paragraph{Una coordenada cada vez.}
+Para deducir \eqref{eq:h46-raices}, elijamos $R$ tan próximo a uno
+que $R^{ma}>|\ell|$ y $R^{\ell-1}>|\ell|$ y las pérdidas de hasta $q$ factores $R$, o de
+$R^{1+\sum\deg D_\alpha}$, quepan en $\delta$ al tomar valoraciones.
+En la coordenada que se reemplaza, para cada punto inicial elijamos
+$w^d=y_j$. Alguna raíz cumple $|w-1|\le R$. En efecto, el producto
+de las distancias a $1$, elevado a $a$, es $|1-y_j|^a\le|\ell|$.
+El polinomio obtenido sustituyendo la coordenada por $(1+X)^d$ tiene
+norma de Gauss al menos igual al valor absoluto anterior, por evaluación
+en $w-1$. Añadamos $\prod_\alpha D_\alpha(1+X)$, cuya norma es al menos
+$R^{\sum\deg D_\alpha}$ por ser mónico. El resultado de una variable
+permite reemplazar la coordenada en todos los puntos a la vez.
+La integridad acota cada factor mónico por uno, de modo que la cota
+inferior del producto vale para cada factor. Repetimos hasta agotar
+las coordenadas.
+
+\clearpage
+\paragraph{Cómo representar la longitud por un polinomio.}
+Las \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Selmer/LinePointPowers.lean\#L61-L86}{relaciones de los cociclos}
+se presentan en un número finito de coordenadas con parámetros $y_v$.
+En esta presentación los exponentes de $h_v$ se leen mediante
+representantes enteros fijos. Se añaden las relaciones de módulo
+$\ell^M$. En un punto dado, sobre un anillo de valoración discreta,
+se elige un menor de orden máximo de valoración mínima. Su determinante
+$G$ antes de especializar satisface
+\begin{equation}
+ \lambda_*(\text{módulo en }y)\le v(G(y)),
+ \quad\text{con igualdad en el punto elegido}.
+ \label{eq:h46-fitting}
+\end{equation}
+En efecto, los divisores elementales calculan la longitud en el
+punto elegido. En otro punto, conservar solo las relaciones del menor
+puede aumentar la longitud. La cota sigue siendo válida si ese menor
+se anula, con segundo miembro infinito. El mismo menor sirve tras
+ampliar los coeficientes. Este argumento usa la presentación finita
+del módulo de relaciones, que citamos.
+
+\paragraph{Primera elección.}
+Fijemos $\delta>0$ con $(8J_0+2)\delta<\eta$. Para cada fila
+tomemos el polinomio de \eqref{eq:h46-fitting} en $y=1$ después
+de quitar las relaciones de $v_0$. Restringido a \eqref{eq:h46-recta}
+tiene valoración inicial a lo sumo $B_i$. Para cada familia de
+valores usemos la recta con todas las pendientes fuera de $v_0$
+iguales a cero. Por inserción de $v_0$ en el nivel vacío, el valor
+inicial cuesta a lo sumo $b_k'=v\mathcal V_k(\varnothing,1)+8c$.
+
+\paragraph{De las rectas al punto común.}
+En la \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Selmer/TwistTheorem.lean\#L139-L159}{primera aplicación}
+de \eqref{eq:h46-raices} hay una sola variable y solo se pide la
+primera potencia. Añadamos a la lista de mónicos los polinomios
+característicos de $\rho_i(g)^{-1}$ para $g=\phi_v,\phi_v^\dagger$
+y los factores lineales con raíces $\mu_{ka}(\phi_v)^{\pm1}$.
+Sus grados sumados están acotados antes de elegir $J$ por
+\eqref{eq:h45-orden}. Obtenemos $u^{\ell^K}=1$. El exponente $K$
+se escoge primero por el umbral uniforme del lema. Luego se fija
+$N\ge K+2M$ suficientemente grande para la segunda aplicación y
+se eligen los lugares para ese $N$. Solo entonces se especializan
+los polinomios y se elige $u$.
+
+En la recta de cada fila la valoración es a lo sumo $B_i+\delta$.
+Como $\det\rho_i(g)$ es unidad, los polinomios característicos
+acotan por $\delta$ cada pérdida al retirar una relación. En la
+recta de los valores se tiene $\chi_y(\phi_v)=u$ fuera de $v_0$.
+Los factores lineales acotan por $\delta$ las dos valoraciones
+de inserción. Para llegar al nivel $J$ se añade cada lugar restante
+con el carácter fijo. El coste por lugar es a lo sumo $8\delta$.
+Así obtenemos puntos propios con cotas
+\[
+ B_i+\delta+2J_0\delta,\qquad b_k'+\delta+8J_0\delta .
+\]
+
+Tomemos ahora en cada punto de fila un nuevo menor, sin relaciones
+de pendiente. Para los valores usemos el polinomio de interpolación
+en $J$. Todos los puntos cumplen $\ell\mid(y_v-1)^{\ell^K}$. La
+\href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Selmer/TwistTheorem.lean\#L161-L195}{segunda aplicación} usa todas las
+potencias $1\le d\le m$ y los mónicos $X^d-1$. Cuesta otra $\delta$
+y da una sola tupla $\zeta$. El carácter
+\[
+ \psi(g)=\prod_{v\in J}\zeta_v^{h_v(g)}
+\]
+procede de $U(1)$ por la \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/Lib/ClassField/Places/SelmerDefs.lean\#L54-L60}{descripción
+idélica} de los $h_v$. Además $\psi^d=\chi_{\zeta^d}$ y la suma de
+las valoraciones de inercia es a lo sumo $J_0\delta$. Quedan probadas
+las tres desigualdades de \eqref{eq:h46-meta}.
+
+En la \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Selmer/TwistForRows.lean\#L15-L44}{aplicación a las filas} se toma
+$B_i=10fn_i c_\ell$ y $c=\eta=c_\ell$. Se obtienen exactamente
+$(10fn_i+1)c_\ell$ y $9c_\ell$ del §\ref{subsec:guia-familia}.
+La primera cota mide la longitud con anulación en $\gamma_i$.
+Ahora veremos cómo interviene esa condición en un determinante.

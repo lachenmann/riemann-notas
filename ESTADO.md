@@ -1,5 +1,17 @@
 # Estado del cuaderno
 
+## H9.45–48 — Torsión anticiclotómica y operadores de Ribet, 12 de diciembre de 2026
+
+**El carácter común de D20.** El [§0.48](tex/capitulos/00-pendientes-locales.tex), pp. 126–128, explica cómo acortar los módulos de Selmer y acotar el número de lugares antes de elegir la precisión. El [§0.49](tex/capitulos/00-torsion-simultanea.tex), pp. 129–131, pasa de una elección por fila a un carácter cuyas primeras potencias sirven para todas las estimaciones.
+
+**El denominador de D20.** El [§0.50](tex/capitulos/00-ribet.tex), pp. 132–135, utiliza la longitud de los cociclos normalizados para acotar la valoración de un coeficiente. El [§0.51](tex/capitulos/00-operador-ribet.tex), pp. 136–138, lo convierte en un valor propio de Hecke y explica los tres factores del orden del grupo en la proyección de (0.177).
+
+**Alcance.** Se citan, entre otras entradas, el equilibrio de las filas, la detección por reciprocidad, la construcción de los primos de Taylor–Wiles, el cálculo de Fitting por bloques, las cotas cristalinas y los operadores locales. Se cotejaron las referencias con la revisión `72fead1` y se comprobaron identidades algebraicas en ejemplos finitos. No se volvió a ejecutar Lean.
+
+**Control.** La edición de 447 páginas añade 22 ecuaciones, conserva la numeración de las 1290 etiquetas anteriores y tiene 2354 enlaces internos con destino válido. Las 26 notas y las fuentes conservan el texto y la composición salvo los folios.
+
+**Para continuar.** El [inventario](tex/capitulos/00-inventario.tex) mantiene las veinte tareas directas desarrolladas. En D19 corresponde reconstruir el jet indicador y la forma de prueba de cuatro bloques del §0.46. Habrá que seguir la escala común y las potencias del número de clases.
+
 ## H9.41–44 — Comparación de volúmenes y elección de los caracteres, 12 de diciembre de 2026
 
 **D17 y D18.** El [§0.44](tex/capitulos/00-volumen-cadena.tex), pp. 114–115, identifica los operadores de Hecke comunes y calcula el escalar de (0.60). El [§0.45](tex/capitulos/00-comparacion.tex), pp. 116–117, construye las formas de comparación y obtiene la sobreyección a partir del lema de separación.
@@ -8,7 +20,7 @@
 
 **Control.** La edición de 434 páginas añade 17 ecuaciones, conserva la numeración de las 1269 etiquetas anteriores y tiene 2297 enlaces internos con destino válido. Se cotejaron las 38 referencias del inventario en la revisión `72fead1`. Las 26 notas y las fuentes conservan el texto y la composición salvo los folios. Se comprobaron identidades algebraicas en ejemplos finitos. No se volvió a ejecutar Lean.
 
-**Para continuar.** El [inventario](tex/capitulos/00-inventario.tex) registra las veinte deducciones directas y distingue las entradas que aún se citan. Conviene abrir primero la torsión simultánea de D20. Hay que explicar cómo se obtiene una sola familia que controle los cociclos y los valores interpolados para las primeras m potencias. Después corresponde reconstruir los operadores de Ribet usados en (0.177).
+**Situación al término de H9.44.** Se completaron las veinte tareas directas. Quedaban por desarrollar la torsión simultánea y los operadores de Ribet de D20.
 
 ## H9.38–40 — Filas auxiliares, emparejamiento e inyectividad, 11 de diciembre de 2026
 

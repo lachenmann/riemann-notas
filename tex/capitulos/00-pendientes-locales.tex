@@ -1,0 +1,193 @@
+\subsection{Las condiciones locales que acortan los módulos de Selmer}
+\label{subsec:guia-pendientes-locales}
+
+\fuente{Edición compacta de \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Selmer/TwistTheorem.lean\#L26-L94}{\texttt{grh-lean}, revisión \texttt{72fead1}, \texttt{TwistTheorem.lean}, líneas 26--94}. Reconstruimos \texttt{exists\_isPencil}. Usamos el lema de reciprocidad para detectar una clase y explicamos cómo se elige la pendiente.}
+
+Queremos torcer varias representaciones a la vez. Antes de buscar el
+carácter, impongamos a los cociclos unas relaciones que podamos variar
+por separado en cada representación. La dificultad es que, al permitir
+ramificación en un lugar nuevo para imponer allí una relación, también
+admitimos cociclos nuevos. ¿Cómo asegurar que el saldo sea favorable?
+
+\paragraph{La longitud que se quiere disminuir.}
+Sean $\mathcal O$ un anillo de enteros locales sobre $\Z_\ell$,
+$\pi$ un uniformizador y $a\mid\ell^M$, con $M$ como en
+\eqref{eq:d20-precision}. Escribamos $R_a=\mathcal O/(a)$ y
+$\lambda$ para la longitud sobre $\mathcal O$. Para comparar anillos
+de coeficientes dividiremos la longitud por $v_\pi(\ell)$. En este
+apartado usamos la longitud entera, de modo que una disminución
+estricta ahorra al menos una unidad.
+
+Fijemos los conjuntos finitos $S\subseteq S_0$ de lugares y la lista
+finita de representaciones $\rho_i$ de rango $n_i$ del
+§\ref{subsec:guia-familia}. En la fila $i$ consideramos cociclos
+continuos $u$ con valores en $R_a^{n_i}$ que cumplen
+\[
+ u(gh)=u(g)+\rho_i(g)u(h),\qquad u(\gamma_i)=0
+\]
+y las relaciones locales $L_i$. Aquí $\gamma_i$ es el elemento de
+normalización de la fila. Como $\rho_i(\gamma_i)=s_i\,1$ con
+$s_i-1$ unidad, un coborde $g\mapsto(\rho_i(g)-1)b$ que se anule
+en $\gamma_i$ tiene $b=0$. Esto explica la normalización.
+
+Para cada nuevo lugar $v$ tomamos un generador de inercia moderada
+$\tau_v$ y un Frobenius aritmético $\phi_v$. Escribamos
+$g^\dagger=(cgc^{-1})^{-1}$, donde $c$ es la conjugación compleja.
+Si $J$ es el conjunto de lugares añadidos, se admite ramificación
+en $S\cup J\cup\overline J$ y se imponen las
+\href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Selmer/Corepresentable.lean\#L240-L256}{dos relaciones}
+\begin{equation}
+ \begin{aligned}
+ u(\tau_v)&=t_{vi}u(\phi_v),&
+ u(\tau_v^\dagger)&=t_{vi}u(\phi_v^\dagger)
+ \qquad(v\in J).
+ \end{aligned}
+ \label{eq:h45-vinculo}
+\end{equation}
+Denotemos el módulo resultante por $X_i(J,a)$, sobreentendiendo las
+pendientes $t_{vi}$. Si la pendiente es cero, la relación exige
+anulación en las dos inercias. La detección por generadores moderados
+recupera entonces la condición de no ramificación anterior.
+
+\paragraph{Los lugares que se pueden añadir.}
+En el cuerpo CM de los datos se eligen lugares de norma prima,
+fuera de $S_0$ y de sus conjugados, sin tomar las dos mitades de un
+par. Se reserva un lugar $v_0\in J$ cuyo Frobenius pertenece a un
+entorno prescrito de un elemento de inercia $z$ de $S_0$ fuera de
+$\ell$. Para un entero $N$ exigimos norma congruente con $1$ módulo
+$\ell^N$ y \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Selmer/Corepresentable.lean\#L36-L55}{caracteres locales y globales}
+$h_w$ con valores aditivos en $\Z/\ell^N$ procedentes de $U(1)$,
+triviales sobre los grupos de descomposición en $\ell$ y con ramificación permitida en $w,\bar w$, tales que
+\begin{equation}
+ h_w(\tau_v)=\mathbf1_{w=v},\qquad
+ h_w(\phi_v)=\mathbf1_{w=v_0}\quad(v\ne v_0).
+ \label{eq:h45-caracter}
+\end{equation}
+Cuando $t_{vi}\ne0$, exigimos además que $\rho_i$ sea trivial
+módulo $\ell^M$ en $\phi_v$ y $\phi_v^\dagger$. Las condiciones de
+Frobenius para distintas filas pueden diferir.
+
+\clearpage
+\paragraph{El criterio de disminución.}
+Fijemos una fila de rango $n$ y un lugar admisible $P$ que permita
+cualquier pendiente en ella y pendiente cero en las demás. Sea $Y$
+el módulo que permite ramificación en $P,\overline P$ y conserva
+todas las relaciones antiguas. Definamos $A,B\colon Y\to R_a^{2n}$
+por evaluación en los pares de inercias y de Frobenius, respectivamente.
+Entonces $\ker A=X_i(J,a)$. Sea
+\[
+ E=\ker A\cap B^{-1}(AY).
+\]
+Si algún cociclo antiguo tiene un par de valores de Frobenius que
+ningún cociclo de $Y$ realiza en las inercias, $E$ es un submódulo
+propio del antiguo. El \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Selmer/TiltingLemma.lean\#L204-L224}{lema de cambio
+de pendiente} da, salvo a lo sumo $2n$ residuos de $s$,
+\begin{equation}
+ \lambda\ker(sA-B)\le\lambda E .
+ \label{eq:h45-giro}
+\end{equation}
+
+He aquí la razón. Sea $Z$ la suma de los núcleos $\ker(sA-B)$ para
+todos los $s$. Entonces $BZ\subseteq AZ$. Tomemos una cubierta libre
+$q\colon\mathcal O^d\to AZ$ con $d\le2n$, posible por el teorema de
+divisores elementales. Levantemos $q$ a $p\colon\mathcal O^d\to Z$
+con $Ap=q$ y luego $Bp$ a un endomorfismo $D$ con $qD=Bp$.
+Si el residuo de $s$ no es raíz del polinomio característico reducido
+de $D$, la aplicación $(sA-B)p=q(s-D)$ cubre $AZ$. Por tanto
+$\lambda\ker(sA-B)=\lambda Z-\lambda AZ$ al restringir a $Z$,
+que ya contiene el núcleo entero. El lado derecho es
+$\lambda(Z\cap\ker A)\le\lambda E$.
+
+\paragraph{Dónde interviene la reciprocidad.}
+Necesitamos saber que existe un $P$ que permita disminuir la longitud.
+La \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Selmer/Corepresentable.lean\#L222-L238}{hipótesis de equilibrio} incluye
+continuidad módulo $\ell^M$, ausencia de ramificación fuera de $S$,
+generación del álgebra de matrices y la admisión de los cobordes por
+$L_i$. Se pide que $\gamma_i$ sea de inercia en $S$ fuera de $\ell$ y que $\gamma_i$ y $\gamma_i^\dagger$ actúen por el
+mismo escalar con $s_i\pm1$ unidades. Además de una condición sobre
+el cuerpo residual se impone una cota local. Si $f$ es el número de
+lugares infinitos, esta cota tiene la forma
+\[
+ \sum_{v\in S}\lambda_v+
+ n v_\pi\bigl(\alpha-\chi_{\rm cyc}(cgc^{-1})\alpha'\bigr)
+ \le (|S|+f)\lambda(R_a^n)+\beta_i .
+\]
+Aquí $\lambda_v$ es la menor longitud local sobre las prolongaciones
+de $v$, y $\alpha,\alpha'$ son las acciones escalares de un par
+$g,g^\dagger$ dado por el equilibrio.
+
+Citamos el \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Selmer/TiltingLemma.lean\#L89-L100}{lema de detección por
+reciprocidad}. Si algún cociclo de $X_i(J,a)$ tiene una coordenada
+unidad y $BX_i(J,a)\subseteq AY$ para toda ampliación admisible de
+la clase descrita, entonces $\lambda X_i(J,a)\le\beta_i$. En la
+prueba, la reciprocidad impone una simetría a los emparejamientos
+con las clases duales. La \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Selmer/LinePointPowers.lean\#L14-L30}{cota de
+torsión} limita las clases que conservan esa simetría mediante la
+diferencia de escalares de la fórmula anterior. Así se explica por
+qué esa diferencia figura en la hipótesis de equilibrio.
+
+\clearpage
+\paragraph{Una sola elección para dos precisiones.}
+Probemos por inducción sobre los factores de $a$ que se puede tener
+$\lambda X_i(J,a)\le\beta_i$ para toda fila con $|J|\le J_0$
+independiente de $N$. Para $a$ unidad basta el lugar reservado, cuya
+\href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Selmer/Corepresentable.lean\#L74-L86}{existencia} usamos aquí con pendiente
+cero. Pasemos de $a$ a $\pi a\mid\ell^M$. Si todos los valores de
+una fila en la precisión nueva son divisibles por $\pi$, se pueden
+dividir por $\pi$ y leer módulo $a$. En efecto,
+$R_a\to R_{\pi a}$, $x\mapsto\pi x$, es inyectiva y las relaciones
+son lineales. La longitud ya está acotada por la anterior.
+
+Si una fila excede su cota, contiene por tanto una coordenada unidad.
+Por contraposición del lema citado hay un $P$ con $E$ propio a la
+precisión nueva. Apliquemos \eqref{eq:h45-giro} en ambas precisiones.
+Excluimos a lo sumo $4n$ residuos y también el cero. El equilibrio
+exige más de $4n+2$ residuos. Tomamos $s$ admisible y ponemos
+$t_{Pi}=s^{-1}$. La longitud de esta fila disminuye a la precisión
+nueva y no aumenta en la antigua. Las demás conservan la condición
+de no ramificación por tener pendiente cero.
+
+\paragraph{Cuántos lugares pueden hacer falta.}
+El argumento anterior termina porque la suma de las longitudes es
+entera y disminuye. Hace falta algo más para elegir después las raíces
+de la unidad. Si aumentamos $N$ para disponer de más raíces, ¿crecerá
+también el número de variables del problema?
+
+Escribamos $J_1$ para la cota del paso inductivo anterior. Antes de
+añadir el primer lugar de este paso, evaluemos cada cociclo en los
+$2|J|$ generadores de inercia. El núcleo se inyecta en el módulo sin
+lugares nuevos, incluso si olvidamos todas las relaciones adicionales.
+Sea $D_i$ la longitud del módulo de cociclos de la fila $i$ módulo
+$\pi a$, no ramificados fuera de $S$ y sin esas relaciones. Es finita
+por la \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Selmer/Corepresentable.lean\#L264-L279}{descripción por un número
+finito de coordenadas}. Se obtiene
+\begin{equation}
+ \lambda X_i(J,\pi a)\le D_i+
+        2n_iJ_1\,\lambda(R_{\pi a}).
+ \label{eq:h45-uniforme}
+\end{equation}
+El término de la derecha es independiente tanto de los lugares
+concretos como de la precisión $\ell^N$ de los caracteres $h_w$.
+Por cada lugar añadido, $|J|$ aumenta en uno y la suma de las
+longitudes disminuye al menos en uno. Podemos tomar, por ejemplo,
+\[
+ J_0=J_1+\sum_i\bigl(D_i+2n_iJ_1\lambda(R_{\pi a})\bigr).
+\]
+Esta es la cantidad que se mantiene acotada en el
+\href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Selmer/TwistTheorem.lean\#L52-L94}{argumento de mínimo} de la prueba
+formal. Al llegar a $a=\ell^M$ hemos probado
+\begin{equation}
+ \exists J_0\ \ \forall N\ \ \exists (v_0,J,h,t)
+ \quad |J|\le J_0,\qquad
+ \lambda X_i(J,\ell^M)\le\beta_i\quad\text{para todo }i .
+ \label{eq:h45-orden}
+\end{equation}
+
+\paragraph{Una distinción que será decisiva.}
+Por ahora los módulos son pequeños con relaciones impuestas a mano.
+Una fila podría necesitar $t_{vi}=0$ y otra $t_{vi'}$ unidad en el
+mismo lugar. A cada fila le corresponderá primero un punto distinto
+en el espacio de los caracteres. En el apartado siguiente reemplazaremos
+todos esos puntos por las potencias de un único carácter. La cota
+\eqref{eq:h45-orden} permitirá escoger de antemano una pérdida tolerable
+por coordenada.

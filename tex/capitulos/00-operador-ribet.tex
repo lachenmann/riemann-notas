@@ -1,0 +1,225 @@
+\subsection{Del coeficiente de Ribet al denominador de la proyección}
+\label{subsec:guia-operador-ribet}
+
+\fuente{Edición compacta de \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Patching/OnePrimeTie.lean\#L185-L201}{\texttt{grh-lean}, revisión \texttt{72fead1}, \texttt{OnePrimeTie.lean}, líneas 185--201} y \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Selmer/DenominatorBound.lean\#L42-L57}{\texttt{DenominatorBound.lean}, líneas 42--57}. Reconstruimos la extracción del operador diagonal y la aplicación de \texttt{denominatorLe\_rowBudget}.}
+
+En \eqref{eq:h47-ribet} aparece una dificultad. Sobre los sistemas
+que nos interesan, $b_x=0$. La igualdad $bf\in\mathfrak a$ evaluada
+por separado en ellos daría solo $0\in\mathfrak a$. Vamos a usar la
+igualdad antes de restringirla, en un módulo de formas donde todavía
+se pueden comparar sistemas congruentes.
+
+\paragraph{Qué sistemas se conservan.}
+Sea $e_c$ el proyector de la tupla del generador escogido en $Z$.
+El \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Selmer/BaseLevelOfLabel.lean\#L18-L31}{nivel de partida} contiene
+su imagen y $M_0e_c$ conserva la integridad. Las representaciones
+normalizadas al añadir los lugares de Taylor--Wiles satisfacen las
+condiciones de las columnas, incluida, en la inercia sobre
+$Q\cup\overline Q$, la identidad
+$(u_x(g)-\psi(g)1)(u_x(g)-1)=0$. Es la condición que justificaba
+el polinomio $o_v$ de aquella inercia.
+
+Entre los sistemas del nivel de partida llamemos débiles a aquellos
+para los que $1$ es valor propio de $u_x(g)$ para todo $g$. Todo
+$x\in\mathcal X$ del nivel inicial es débil por \eqref{eq:h47-traza}.
+Para cada sistema que no lo sea hay un $g$ con $u_x(g)-1$ invertible.
+Al variar $\theta_g$ en \eqref{eq:h47-normal} el determinante es
+entonces un polinomio de coeficiente principal no nulo. Podemos
+escoger sucesivamente multiplicidades naturales que eviten el cero
+y conserven todas las no anulaciones ya conseguidas, pues en cada
+paso solo se excluyen finitos valores.
+
+Elegimos un \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Selmer/DenominatorBound.lean\#L77-L95}{polinomio integral}
+$p$ que anule los $b_x$ de esos sistemas y tenga $p(0)\ne0$.
+Basta tomar el producto de los factores lineales correspondientes,
+eliminando denominadores si hace falta. Por tanto
+\begin{equation}
+ x\in\mathcal X\Longrightarrow p(b_x)=p(0),\qquad
+ p(b_x)\ne0\Longrightarrow x\ \text{débil}
+ \label{eq:h48-corte}
+\end{equation}
+en el nivel de partida. No se afirma que todo sistema débil pertenezca
+a $\mathcal X$.
+
+\paragraph{Los lugares y las sucesiones de raíces.}
+Para cada sistema del nivel ampliado que pueda separarse de $\pi$
+mediante un operador integral de Hecke nulo en él y de valor unidad
+en $\pi$, escojamos un operador con esa propiedad. Sea $A$ el producto
+de los elegidos. Así $A(\pi)$ es unidad. Pongamos
+\[
+ k=|J|+1,\qquad T=A\,p(b),\qquad P=M_0^2 T,\qquad \kappa=2\cdot N! .
+\]
+En los sistemas iniciales donde $T$ no se anula hay congruencia con
+$\pi$ en los coeficientes característicos. En efecto, si una
+diferencia fuese unidad, restar el valor en el sistema considerado
+daría un operador separador. Además esos sistemas son débiles.
+
+La \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Selmer/DenominatorBound.lean\#L96-L127}{elección de los Frobenius}
+permite aplicar el \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Selmer/HeckeString.lean\#L63-L76}{lema de la sucesión
+de raíces}. Tras el cambio de escala local $X\mapsto d_jX$, el
+polinomio de Hecke en $w_j$ tiene la forma
+\[
+ H_{x,j}(d_j X)=\prod_{a=0}^{t'-1}(X-q_j^a)\,S_{x,j}(X),
+ \qquad S_{x,j}\mid E_j,\qquad E_j(1)=1 ,
+\]
+donde $q_j$ es la norma del lugar. La escala $d_j$ procede del carácter
+normalizador y se usa la \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/Lib/LocalGL/Tadic/ChainLemma.lean\#L65-L66}{misma
+convención} en todos los sistemas. El producto de los polinomios
+auxiliares individuales sirve de $E_j$. Esta es una entrada de la
+teoría local. La elección del conjunto ordenado de índices precede a
+la de los lugares concretos. Por ello podemos exigir
+\begin{equation}
+ \kappa\,(p(0)M_0^2)^k\mid \ell^\nu .
+ \label{eq:h48-precision}
+\end{equation}
+El exponente $k$ y el divisor ya se conocen al fijar $\nu$.
+
+\clearpage
+\paragraph{Dos operadores por lugar.}
+Sea $N_j$ la suma de las acciones del grupo residual en $w_j$.
+Escribamos $r_j(g)$ y $s_j(g)$ para las dos trazas de la segunda
+relación de \eqref{eq:h47-ideal}, sin el factor $X_j$.
+Citamos el \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Patching/OnePrimeTie.lean\#L91-L104}{lema local} que da un
+operador $F_j$ tal que en el módulo auxiliar anulado por $\ell^\nu$
+\begin{equation}
+ N_jr_j(g)=0,\qquad
+ \kappa F_jr_j(g)=\kappa N_js_j(g).
+ \label{eq:h48-relacion}
+\end{equation}
+Los operadores de lugares distintos conmutan entre sí, y conmutan
+con la acción de Hecke empleada en los coeficientes.
+
+\paragraph{Cómo extraer el coeficiente.}
+Para $I\subseteq J$ escribamos
+\[
+ \Theta_I=\prod_{j\in I}N_j\prod_{j\notin I}F_j,\qquad
+ \mathcal L(G)=\sum_{I\subseteq J}\Theta_I[X_I]G .
+\]
+Identificamos cada coeficiente con su acción de Hecke. Esta aplicación
+es lineal. Para ver qué hace a un múltiplo de $r_j-X_js_j$ basta
+considerar un monomio. Si contiene un cuadrado, ambos términos se
+descartan. Si es $X_I$ y $j\in I$, el segundo término se descarta y
+el primero contiene $N_jr_j=0$. Si $j\notin I$, se cancelan tras
+multiplicar por $\kappa$, por \eqref{eq:h48-relacion}. Los generadores
+múltiplos de $\ell^\nu$ ya son nulos. Por ello
+$\kappa\mathcal L(G)=0$ para todo $G$ del ideal generado por
+\eqref{eq:h47-ideal}.
+
+Tomemos una forma $l$ del nivel inicial y otra $y$ soportada en
+$\mathcal X$ que coincida con $l$ donde $p(b)\ne0$. Supongamos
+que $D_0 l$ es integral. Para seguir la divisibilidad se trabaja
+en el \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Patching/OnePrimeTie.lean\#L213-L238}{módulo generado por $l$}
+bajo los operadores integrales del nivel ampliado, reducido módulo
+$\ell^\nu$. Denotemos la clase de $l$ por $z$.
+La suma $\Theta_J$ es la suma sobre todo el grupo residual.
+La \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/Lib/LocalGL/TaylorWiles/AuxPlaceOperators.lean\#L101-L102}{identidad de Higman}, que usamos como entrada, proporciona un
+operador $\Psi$ con $\sum_g g\Psi g^{-1}=M_0\,1$. Como $z$ es
+invariante, para $z_0=\Psi z$ tenemos
+$\Theta_J z_0=M_0z$. En particular, para $T\mid u$,
+\[
+ u\Theta_J z_0=0\quad\Longleftrightarrow\quad
+ M_0u y=\ell^\nu V l\quad
+ \text{para algún operador integral }V .
+\]
+Aquí se usa que $u$ anula la diferencia entre $l$ e $y$.
+
+Necesitamos además la \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Patching/OnePrimeTie.lean\#L261-L283}{implicación}
+\begin{equation}
+ \Theta_J Tz'=0\quad\Longrightarrow\quad
+ P^a\Theta_I z'=0\qquad(|I|+a\ge k).
+ \label{eq:h48-nucleo}
+\end{equation}
+Extendamos $\Theta$ por cero a monomios con cuadrados. El caso $a=0$
+es inmediato. Para el paso inductivo, el lema local escribe
+$M_0 F_j(g-1)=N_j Z_j$ para la acción residual en $j$, con
+$T\Theta_J Z_j=0$. Si la posición ya lleva $N_j$, la diferencia
+se anula por invariancia de la suma. En otro caso pasa a llevar
+$N_j$ y se aplica la inducción con una posición más. Así
+$M_0 P^{a-1}\Theta_I$ es invariante a la derecha. La identidad de
+Higman permite sustituir el otro $M_0$ por la suma total precedida
+del operador auxiliar. Se anula entonces $\Theta_J Tz'$.
+
+\paragraph{La cancelación en característica cero.}
+En el álgebra de Hecke del nivel ampliado se toma el ideal generado
+por \eqref{eq:h47-ideal}. El apartado anterior proporciona $f$ con
+$bf$ en ese ideal. Como $P=M_0^2A p(b)$, existe $v$ tal que
+\[
+ P^k-(M_0^2p(0))^k A^k=bv .
+\]
+Escribamos $\ell^\nu=w\kappa(M_0^2p(0))^k$ por
+\eqref{eq:h48-precision}. Apliquemos $w\kappa\mathcal L$ a $vbf$
+y evaluemos en $z_0$. El resultado es cero. En la expresión de la
+izquierda el término con $A^k$ desaparece módulo $\ell^\nu$.
+Queda $w\kappa P^k\mathcal L(f)z_0=0$.
+
+\clearpage
+Para cada $I\subsetneq J$, el coeficiente $[X_I]f$ anula $y$
+por \eqref{eq:h47-ribet}. Así $\Theta_J T[X_I]f z_0=0$ y
+\eqref{eq:h48-nucleo} elimina su contribución. Solo queda el término
+de $X_J$. El \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Patching/OnePrimeTie.lean\#L284-L304}{retorno al nivel inicial}
+da un operador integral $V$ con
+\[
+ \ell^\nu V l=M_0 w\kappa P^k[X_J]f\,y
+              =\ell^\nu M_0 A^k[X_J]f\,y .
+\]
+La segunda igualdad usa $b\,y=0$. Ahora las formas tienen coeficientes
+en característica cero. Cancelamos $\ell^\nu$ y ponemos
+\begin{equation}
+ s=A^k[X_J]f,\qquad D_0M_0s\,y\ \text{integral},\qquad
+ v(M_0^3s(\pi))=v(M_0^3d)\le n b_\ell .
+ \label{eq:h48-operador}
+\end{equation}
+La igualdad de valoraciones se debe a que $A(\pi)$ es unidad.
+
+\paragraph{Por qué se puede usar la forma proyectada.}
+Sea $y'_b$ una de las formas de prueba de \eqref{eq:d20-det}.
+Tomemos $l=e_c y'_b$ e $y=e_cP_Zy'_b$. El proyector conserva $Z$
+porque en cada generador actúa por cero o por la identidad. La
+primera forma cumple la hipótesis con $D_0=M_0$. La segunda está
+soportada en $\mathcal X$. Falta justificar la coincidencia en
+\eqref{eq:h48-corte}. Aquí es indispensable la condición de prueba.
+
+\paragraph{La diferencia en un sistema débil.}
+Sea $H$ el polinomio de Hecke en el valor de prueba de un lugar
+descompuesto permitido. La diferencia $l-y$ pertenece a
+$\operatorname{im}e_c\cap Z^\perp$ y es ortogonal a
+\[
+ \operatorname{im}e_c\cap Z^\perp\cap\ker H .
+\]
+En efecto, el proyector de la tupla es autoadjunto, su imagen está
+en la del proyector exigido y $P_Zy'_b$ es ortogonal a $Z^\perp$.
+Al emparejar con un vector de la intersección solo queda el producto
+interno con $y'_b$, nulo por la condición de prueba.
+
+Los espacios utilizados son estables por los polinomios de Hecke
+fuera del nivel. Podemos, por tanto, aplicar la
+\href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Selmer/HeckeStableSubspaces.lean\#L112-L123}{reducción a componentes
+isotípicas}. Para una componente débil, la
+\href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Selmer/DenominatorBound.lean\#L139-L166}{compatibilidad del polinomio
+local} hace que el valor de prueba sea raíz en un lugar permitido.
+Una componente de la diferencia en ese sistema pertenecería a la
+intersección anterior y a su ortogonal. Debe ser cero. Por
+\eqref{eq:h48-corte}, esto basta para que $l$ e $y$ coincidan en
+todos los sistemas donde $p(b)$ no se anula.
+
+\paragraph{Los tres factores del orden del grupo.}
+La elección $D_0=M_0$ y \eqref{eq:h48-operador} dan integridad de
+$M_0^2s e_c P_Zy'_b$ en el nivel de partida. El primer factor procede
+del proyector de la tupla y el segundo de la suma sobre el grupo
+residual. Al emparejar con $y_a$ integral en todas las inmersiones,
+los órdenes de los estabilizadores dividen $M_0$. Este tercer factor
+elimina los denominadores de la suma de clases. Para el generador
+de sistema $\pi$ obtenemos el operador $G=M_0^3s e_c$ con
+\begin{equation}
+ |\iota\langle y_a,G P_Z y'_b\rangle|_\ell\le1,\qquad
+ |\iota\lambda_\pi(G)|_\ell\ge e^{-n b_\ell\log\ell}.
+ \label{eq:h48-fin}
+\end{equation}
+Identificamos los valores propios mediante $\iota$.
+El operador es diagonal en los generadores. Se repite la construcción
+para cada vector de la base elegida entre ellos. La combinación por
+evitación de hiperplanos del §\ref{subsec:guia-familia} y la
+multiplicatividad del determinante dan \eqref{eq:d20-det} con
+$\beta_\ell=b_\ell\log\ell$. En particular, el paso de una fila al
+determinante multiplica el exponente por la dimensión de $Z$ una
+sola vez.
