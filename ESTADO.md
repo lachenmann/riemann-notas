@@ -1,5 +1,15 @@
 # Estado del cuaderno
 
+## H9.73–76 — Auditoría transversal, 12 de diciembre de 2026
+
+**Recorrido.** El [§0.76](tex/capitulos/00-auditoria-escalas.tex), pp. 214–215, calcula el desplazamiento de la ventana de nivel. El [§0.77](tex/capitulos/00-auditoria-filas.tex), pp. 216–217, sigue el racional y las filas desde las columnas hasta el índice y la cota de norma. El [§0.78](tex/capitulos/00-auditoria-gram.tex), pp. 218–219, distingue los determinantes y sus dimensiones. El [§0.79](tex/capitulos/00-auditoria-producto.tex), pp. 220–221, verifica las potencias del carácter, el signo del término de las dimensiones que faltan y la vuelta al criterio unilateral.
+
+**Precisiones en el argumento principal.** Los §§0.19–0.20 delimitan el bloque de las filas iniciales y el caso sin lugares gruesos. El §0.24 justifica la no anulación antes de la división ordinaria. El §0.25 distingue la cota de los emparejamientos sobre la imagen y sobre la recta de rango uno.
+
+**Control y alcance.** La edición de 530 páginas conserva la numeración de las 1472 etiquetas anteriores. Se comprobaron los 2722 enlaces internos, las 38 referencias directas y la coincidencia de los 17 enlaces de la auditoría con el inventario. Se ensayaron el redondeo, los determinantes y los exponentes con aritmética exacta. Se cotejó la revisión `72fead1` sin volver a ejecutar Lean.
+
+**Para continuar.** H9.77–80, cierre editorial provisional. Unificar las remisiones y las convenciones de lectura. Distinguir la reproducción formal de H9.12, las deducciones del cuaderno y las entradas que se siguen citando. En el recorrido de la Nota 26 sigue abierta la realización uniforme de los certificados.
+
 ## H9.69–72 — Revisión de las entradas especializadas, 12 de diciembre de 2026
 
 **Cobertura.** Los 20 grupos de deducciones directas se revisan en 28 entradas. El [§0.72](tex/capitulos/00-entradas-analisis.tex), pp. 203–204, distingue la elección del torcido a altura fija de la uniformidad de las ventanas. El [§0.73](tex/capitulos/00-entradas-columnas.tex), pp. 205–207, precisa para qué columnas y qué torcidos sirven las cotas y la estimación de los momentos.
@@ -10,7 +20,7 @@
 
 **Control.** La edición de 522 páginas conserva la numeración de las 1468 etiquetas anteriores. Se verificaron los 2681 enlaces internos, las 38 referencias directas y la coincidencia de los 75 enlaces de los cuatro apartados con los del inventario. Esos 75 pasajes pertenecen a 60 archivos Lean.
 
-**Para continuar.** H9.73–76 abordará la auditoría transversal. Rastrear hasta los §§0.17–0.26 las escalas y ventanas, la identidad de las familias de columnas y filas, las dimensiones y normalizaciones de Gram y la compatibilidad de las potencias en la fórmula del producto. H9.77–80 queda para el cierre editorial provisional.
+**Situación al término de H9.72.** Quedaba por seguir las dependencias de D01–D20 hasta sus aplicaciones en los §§0.17–0.26.
 
 ## H9.65–68 — Descensos y leyes de intercambio, 12 de diciembre de 2026
 

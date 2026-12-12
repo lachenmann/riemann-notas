@@ -1,0 +1,118 @@
+\subsection{De las columnas integrales a una familia fija de filas}
+\label{subsec:guia-auditoria-filas}
+
+Fijemos los datos después del cambio de escala. La cota superior
+del §\ref{subsec:guia-covolumen} y la inferior del §\ref{subsec:guia-formas-largas} han de referirse a las mismas filas.
+¿Qué elecciones pueden variar entre una y otra?
+
+\paragraph{Un solo racional para dos dominios (D07--D11).}
+Escribamos $C=\dim V$ y $D=\dim W$ para las dimensiones de todas las
+columnas y de todas las filas. D07 da un conjunto $S$ de generadores
+de $V_{\rm ram}$ contenido en el conjunto $\mathcal I$ de columnas
+ramificadas integrales. D08 fija un escalar común en las aplicaciones
+$P_g$. El dato auxiliar de la identidad entre cadenas puede depender del
+carácter, pero sirve para todas las columnas.
+
+En la \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Endgame/ShortAndEnough.lean\#L134-L155}{construcción de las formas cortas} se toma
+$q_*=\prod_p p^{a_p}$, con $a_p=\lfloor E_p-\gamma_p\rfloor$ y
+$\gamma_p=0$ fuera del conjunto de ganancias. Solo hay un número
+finito de factores distintos de uno. Las dos caras del redondeo son
+\begin{equation}
+ a_p+\gamma_p\le E_p,\qquad
+ \log_p|q_*|_p=-a_p<\gamma_p-E_p+1 .
+ \label{eq:auditoria-redondeo}
+\end{equation}
+La primera desigualdad permite sumar, con pesos $\log p$, hasta
+$\log q_*+\Gamma\le\mathcal B$, donde $\Gamma=\sum_p\gamma_p\log p$.
+La segunda es estricta incluso si $E_p-\gamma_p$ es entero.
+
+Para $\phi\in S$ usamos el carácter trivial. D09 estima la norma
+puntual al cuadrado y D11 permite proyectar y sumar sobre las clases.
+Por \eqref{eq:fila-meta}, el exponente para $\Theta_1F_g\phi$, con
+$F_g=q_*P_g$, satisface para todo $g$ y todo $\sigma$
+\[
+ x^{99}+h_0+2\mathcal B+2(\log q_*+\Gamma)
+ \le x^{99}+h_{\rm pr}-m\mathcal R+5\mathcal B
+ \le h_{\rm pr}-m\mathcal R+L=:h ,
+\]
+pues $L=B\mathcal B$, $B\ge38$ y $x^{99}\le\mathcal B$.
+
+Para el \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Endgame/ShortAndEnough.lean\#L123-L132}{índice} sirven todas las columnas de
+$\mathcal I$. D10 da $l\le CE_p$. Para una familia finita en la unión
+de los $F_g(\mathcal I)$, $g\in J$, el determinante de la matriz local
+divide a $p^{l|J|}$. Se paga una vez por traslación utilizada, aunque
+aparezcan muchas filas con la misma traslación. El carácter puede variar
+si su nivel es primo con $p$. Se conserva $e_p=|J|CE_p\log p$.
+
+\paragraph{Por qué el redondeo está determinado.}
+Si se busca un factor $p^a$ con exponente entero que permita las
+dos estimaciones término a término, las condiciones se reducen a
+\[
+ E_p-\gamma_p-1<a\le E_p-\gamma_p .
+\]
+El intervalo contiene exactamente un entero. Para $E_p-\gamma_p=-2$,
+tomar $a=-3$ mejoraría la estimación en el infinito, pero daría
+$-a=3$ justo en el extremo excluido de la hipótesis local.
+Tomar $a=-1$ preservaría la desigualdad local y perdería una unidad
+en la estimación del infinito. En el caso $E_p=\gamma_p=0$ se obtiene
+$a=0$. Así se comprueba también por qué se pueden omitir los primos
+ajenos a los dos soportes.
+
+\clearpage
+\paragraph{Qué se sabe antes de dividir por $D$ (D12, D13 y D16).}
+La comparación de trazas de D16 da una igualdad de dimensiones aun si
+ambas fueran cero. En el último paso permite usar la estimación de masa
+del §\ref{subsec:guia-momentos}. Para $F\subseteq W$ subespacio, pongamos
+$\varphi=\dim F/D$ si $D>0$ y $\varphi=0$ si $D=0$.
+
+D13 proporciona una traslación que acota la dimensión de la preimagen
+de $F$ antes de ramificar. D12 permite anteponer el operador $R$ de
+ramificación. Para esa misma traslación queda
+\[
+ \dim(P_gR)^{-1}(F)
+ \le C\left(\frac{1+\varphi}{2}+\frac{19}{2b^4}+\frac f{N-1}\right)
+ \le C\left(\frac{1+\varphi}{2}+b^{-2}\right).
+\]
+El §\ref{subsec:guia-suficiencia} usa aquí $f\le b^2$, $N-1\ge b^9$ y $b\ge4$.
+Si $D=0$, al tomar $F=W$ la preimagen sería todo $V$ y la cota
+sería estrictamente menor que $C$, pues $C>0$. Así se obtiene
+$D>0$ antes de las divisiones que siguen.
+
+\paragraph{De una traslación a varias.}
+Sea $d_F=D-\dim F$. Si $d_F>4D/b^2$, la nueva imagen aporta
+$s\ge C(d_F/(2D)-b^{-2})>Cd_F/(4D)$ dimensiones módulo $F$.
+Por tanto $\Psi(d)=5D\log(1+db^2/D)$ disminuye en al menos
+$5Ds/(d_F+D/b^2)>C$. Sumando desde $F=0$ se recupera la
+\href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Endgame/ShortAndEnough.lean\#L170-L178}{elección de $J$} con $|J|C\le5D\log(1+b^2)$.
+
+Como $S$ genera y $q_*\ne0$, la suma de imágenes admite una base
+extraída de los $F_g(S)$ con $g\in J$. Estas filas $y_1,\ldots,y_n$
+cumplen a la vez las dos cotas de la página anterior. La desigualdad
+de Hadamard y la suma de los $e_p$ dan
+\begin{equation}
+ C_\sigma(y)\le e^{nh},\qquad
+ \delta=|J|C\mathcal B\le5D\log(1+b^2)\mathcal B,\qquad
+ 0\le\nu=D-n\le4D/b^2 .
+ \label{eq:auditoria-familia}
+\end{equation}
+
+\paragraph{La extensión de la base (D14 y D15).}
+Se escogen ahora $\nu$ filas auxiliares entre las de D14.
+D15 se aplica a los levantamientos integrales tras los cambios locales.
+Las filas iniciales siguen fijas. Si $\nu=0$, el bloque auxiliar es vacío
+y su determinante vale uno. En particular, la cota $nh$ corresponde
+siempre a las filas extraídas, incluso cuando se completa la base.
+
+\paragraph{Por qué la base se extrae de la unión.}
+Al pasar de una familia generadora a una base arbitraria del espacio
+generado, los coeficientes de cambio podrían introducir denominadores
+o aumentar las normas. Por ejemplo, en una recta generada por $v\ne0$,
+también $pv$ y $p^{-1}v$ son bases. La primera multiplica por $p^2$ la
+norma al cuadrado. La segunda multiplica por $p$ la norma local en $p$.
+La dimensión de la recta no detecta ninguno de los dos cambios.
+
+Aquí basta ir tomando elementos de la unión que queden fuera del
+subespacio ya generado. La dimensión aumenta en cada elección hasta
+alcanzar $n$. Cada elemento conserva su procedencia y, con ella,
+la cota uniforme en $\sigma$. La propiedad de índice se aplica a
+la lista entera sin que haga falta estimar coeficientes de cambio.

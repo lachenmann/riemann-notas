@@ -38,7 +38,9 @@ El [§0.68](tex/capitulos/00-descensos.tex), pp. 190–192, elige los descensos.
 
 Los §§0.72–0.75 revisan las hipótesis y los puntos de aplicación de los resultados citados en las veinte deducciones. El [§0.72](tex/capitulos/00-entradas-analisis.tex), pp. 203–204, trata el análisis y la elección de los datos. El [§0.73](tex/capitulos/00-entradas-columnas.tex), pp. 205–207, sigue las columnas hasta la selección de las traslaciones. El [§0.74](tex/capitulos/00-entradas-levantamientos.tex), pp. 208–210, distingue la igualdad de dimensiones de su positividad. El [§0.75](tex/capitulos/00-entradas-caracteres.tex), pp. 211–213, explica qué debe controlar una misma familia de caracteres.
 
-El [estado del estudio](ESTADO.md) distingue la reproducción formal de H9.12 de las reconstrucciones expositivas de H9.13–72.
+Los §§0.76–0.79 vuelven desde las veinte deducciones al argumento de los §§0.17–0.26. El [§0.76](tex/capitulos/00-auditoria-escalas.tex) explica qué se conserva al mover la escala y cuándo se elige el nivel. El [§0.77](tex/capitulos/00-auditoria-filas.tex) sigue una misma familia de filas. El [§0.78](tex/capitulos/00-auditoria-gram.tex) distingue los determinantes y el [§0.79](tex/capitulos/00-auditoria-producto.tex) recupera la cota unilateral a partir de las dos alturas.
+
+El [estado del estudio](ESTADO.md) distingue la reproducción formal de H9.12 de las reconstrucciones expositivas de H9.13–76.
 
 **Historial, 24 de noviembre de 2026:** edición preparada de **26 notas en 336 páginas**. La Nota 26, «Levantamientos locales, filas y control uniforme», desarrolla los levantamientos exactos de cociclos, la comparación de filas con torsión, los invariantes por menores y los núcleos del cambio de coeficientes y de base aritmética. Contiene trece resultados demostrados y seis ejercicios resueltos. Proporciona cotas explícitas para los caracteres negativos y conserva las hipótesis de periodos y del bloque automorfo. La base publicada es la edición de 25 notas, commit `e9251948cf0e4fb8bd1e87654afecddaaf849d3a`. No se ejecutó Lean ni se auditó su clausura transitiva; el cuaderno no certifica GRH.
 
@@ -82,7 +84,7 @@ El documento principal es `main.tex`. La [introducción y fundamentos](tex/capit
 | [tex/capitulos/26-levantamientos-locales-filas-y-control-uniforme.tex](tex/capitulos/26-levantamientos-locales-filas-y-control-uniforme.tex) | Levantamientos exactos, presentación de filas, torsión, invariantes y Bockstein, restricción aritmética y presupuesto uniforme. |
 | `tex/referencias.tex` | Referencias A/A93/B/B76/C, código consultado, bibliografía clásica —incluidos Ribet, Weibel, Milne y el alcance de las cotas de Soulé— y estado matemático de esta entrega. |
 
-El [PDF integrado](pdf/notas-hipotesis-riemann.pdf) reúne las 26 notas en **522 páginas**. La Nota 26 ocupa las pp. 502–516 y las fuentes y el estado, las pp. 517–522. Los §§0.72–0.75 reúnen 28 entradas de lectura sobre D01–D20.
+El [PDF integrado](pdf/notas-hipotesis-riemann.pdf) reúne las 26 notas en **530 páginas**. La Nota 26 ocupa las pp. 510–524 y las fuentes y el estado, las pp. 525–530. La auditoría ocupa las pp. 214–221. Los §§0.72–0.75 reúnen 28 entradas de lectura sobre D01–D20.
 
 **Historial:** la edición de la Nota 16 contenía 200 páginas.
 
@@ -146,7 +148,7 @@ Las referencias A/A93/B/B76/C utilizan las páginas impresas y los números de s
 
 ## Continuar el trabajo
 
-La siguiente fase, H9.73–76, auditará las dependencias entre los §§0.17–0.26 y las reconstrucciones de D01–D20, con atención a las escalas, las familias, las dimensiones y los factores de normalización. Véase [ESTADO.md](ESTADO.md).
+La siguiente fase, H9.77–80, corresponde al cierre editorial provisional. Se revisarán las remisiones, las convenciones y el alcance de los dos recorridos. Véase [ESTADO.md](ESTADO.md).
 
 El desarrollo aritmético pendiente debe realizar los certificados de la Nota 26 en la familia theta variable: una ventana compatible de saltos y bases locales, los retículos matriciales y las condiciones de periodos de las filas, y menores de valoración controlada en el bloque automorfo. Debe mantener las cotas de separadores, generadores, grados y pérdidas auxiliares al variar la torre. La Nota 26 ya demuestra las consecuencias algebraicas y cohomológicas de esos datos; su realización uniforme sigue siendo el paso especializado pendiente. La cota de capa fija $C_K=111$ conserva su alcance y sus hipótesis.
 

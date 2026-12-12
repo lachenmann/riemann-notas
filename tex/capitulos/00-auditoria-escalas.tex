@@ -1,0 +1,114 @@
+\subsection{Qué se conserva al mover la segunda escala}
+\label{subsec:guia-auditoria-escalas}
+
+Volvamos al supuesto cero del §\ref{subsec:guia-grh}. Para que el argumento de los
+§§\ref{subsec:guia-grh}--\ref{subsec:guia-cierre} funcione, las elecciones que allí se hacen por separado
+han de poder realizarse en un mismo orden. Seguiremos ese orden en
+cuatro comprobaciones. Los enlaces remiten a la revisión
+\texttt{72fead1} de la edición compacta. Las hipótesis de los resultados
+citados se recogen en los §§\ref{subsec:guia-entradas-analisis}--\ref{subsec:guia-entradas-caracteres}.
+
+\paragraph{Del cero al primo (D01--D03).}
+Sea $\rho$ un cero de $L(s,\chi)$, con $\chi$ módulo $q\ge1$,
+$\sigma=\Ree\rho>1/2$ y excluido el polo principal. Fijemos
+\[
+ M=18480q,\qquad \varepsilon=\frac{\min(\sigma,1)-1/2}{51},
+ \qquad \beta=\tfrac12+8\varepsilon,\qquad Y=|\operatorname{Im}\rho|.
+\]
+Así $0<\varepsilon\le1/102$ y $\beta<\min(\sigma,1)$. Al inducir
+$\chi$ a $M$ se conserva el cero. Corregido el polo, la no anulación
+clásica permite suponer $\sigma<1$.
+
+La congruencia $d\equiv M/2-1\pmod M$ asegura que el primo $d$ es
+coprimo con $M$ y vale siete módulo ocho. Por ejemplo, para $q=1$
+el primo $9239$ cumple ambas condiciones. ¿Serviría con ello para
+nuestro cero? Queda por excluir, para \emph{todos} los caracteres
+$\xi$ módulo $M$, los ceros de $L(s,\xi\kappa_d)$ en
+$\Ree s\ge\beta$, $|\operatorname{Im}s|\le Y$. D03 da una
+\href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/Lib/Analytic/QuadraticTwist/ZeroFreeTwist.lean\#L189-L198}{elección con esta propiedad} una vez fijada la altura $Y$.
+
+Se entiende ahora por qué el rectángulo debe alcanzar el eje real.
+En \eqref{eq:guia-grh-residuo} desaparecen los términos sustraídos
+tanto en $\rho$ como en cada $u\in(\beta,1)$. En el eje real,
+$u(1-u)>0$ da el signo exigido por D02. En $\rho$, la multiplicidad
+del carácter inducido ya aporta al menos una unidad al numerador.
+Los otros sumandos son enteros no negativos.
+
+\paragraph{Qué umbral se necesita.}
+El \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Endgame/OneSidedCriterion.lean\#L23-L36}{criterio unilateral} requiere
+$R_{d,M}(e^v)\le e^{(\beta-1)v}$ para todo $v$ suficientemente grande.
+Una sucesión de puntos favorables no bastaría. En adelante $M,d$ y
+$\varepsilon$ permanecen fijos. Se permite que el umbral dependa de
+ellos. Vamos a preservar la libertad de elegir $x=e^v$.
+
+\paragraph{El orden de los cuantificadores.}
+En la \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Main.lean\#L173-L190}{aplicación del criterio} se prueba algo útil para
+separar los dos trabajos. Si $\mathcal D$ es el conjunto de primos
+de la clase anterior, la hipótesis aritmética tiene la forma
+\[
+ \forall d\in\mathcal D\quad\exists x_0(d)\quad\forall x\ge x_0(d)
+ \qquad R_{d,M}(x)\le x^{\beta-1}.
+\]
+D03 permite usar esta afirmación en un elemento particular de
+$\mathcal D$. No hay que acotar el supremo de los $x_0(d)$. En cambio,
+si solo supiéramos elegir para cada $x$ algún $d_x$ que diera la cota,
+la función de $v$ que integraríamos podría ir cambiando de torcido.
+D01 y D02 se refieren a una sola transformada.
+
+\clearpage
+\paragraph{Dos ventanas con funciones distintas (D04--D06).}
+Para cada $x$ suficientemente grande, la \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Data/DataExist.lean\#L47-L55}{existencia de datos}
+da $B=\log b=x^\varepsilon$, $u_0=\log x_{1,0}=x^{\varepsilon/6}$
+y $H\ge T/B$, donde $T$ cuenta los lugares de la fibra de $1$ y $H$
+los gruesos. Escribamos $\tau=10^6\log x$. Como $\tau^2\le u_0$
+para $x$ grande y $0<T/H\le B\le e^\tau$, podemos
+\href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Main.lean\#L147-L162}{elegir $u$} con
+\[
+ \tau\le u\le\tau^2,\qquad
+ R_M(e^u)-(T/H)R_1(e^u)\le e^{-\tau}.
+\]
+Aquí $R_j=R_{d,j}$. El umbral del lema de la ventana es uniforme
+en el coeficiente, aunque $T/H$ pueda cambiar al cambiar $x$.
+Tomamos $x_1=e^u$. En las \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Data/AdmissibleData.lean\#L19-L45}{condiciones de escala},
+la cota inferior para $u$ se cumple por la elección de $\tau$.
+Las dos cotas superiores se conservan porque $u\le u_0$.
+
+¿Podemos conservar también el primo de nivel del §\ref{subsec:guia-altura-fila}? Se mantienen
+$A=N_1\lceil xb/N_1\rceil$, $f=T\varphi(M)$, $G$, $m$ y los lugares
+gruesos. Pero para los otros $f-H$ lugares el peso nominal pasa de
+$Ae^{-u_0}$ a $Ae^{-u}$. Al promediar los logaritmos y sustituir en
+$\lambda=m\overline w+(m-1)G-15B/2$ se obtiene
+\begin{equation}
+ \lambda(u)-\lambda(u_0)=m\left(1-\frac Hf\right)(u_0-u)\ge0 .
+ \label{eq:auditoria-ventana}
+\end{equation}
+La ventana de nivel puede haberse desplazado. La hipótesis de primos
+vale para \emph{cada} origen en $[100B,2^s]$. El §\ref{subsec:guia-altura-fila} sitúa allí
+$\lambda(u)$ para los datos modificados. Se elige entonces $N$ con
+$0\le\eta=\log N-\lambda(u)\le\sqrt B$ y la congruencia prescrita.
+
+\paragraph{Una comprobación del signo.}
+Para estos mismos datos la \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Endgame/ShortAndEnough.lean\#L44-L57}{altura por fila} satisface
+\[
+ h_0-h_{\rm pr}+m\mathcal R
+ =T\bigl[m\rho_A+A(G+15B/2-\eta)\bigr].
+\]
+El desplazamiento de la media ya se ha cancelado. Queda $-TA\eta$,
+que se puede omitir al acotar por arriba. El cálculo sigue siendo
+válido para un dato admisible con $H=0$. En ese caso
+$\mathcal R=AT R_1(x_1)$ y se pierde la posibilidad de despejar
+$R_M(x)$. Reservamos esa división para los datos de existencia.
+
+\paragraph{Por qué la segunda ventana sigue disponible.}
+En el §\ref{subsec:guia-datos}, D05 aplica D04 con $W=x^{\varepsilon/6}$ y
+$M_\omega=(Md)^{s+6}$. La base $Md$ queda fija. La potencia
+$M_\omega^2$ puede crecer con $x$, pero queda por debajo de $W^n$
+para un exponente $n$ fijo suficientemente grande. Para cada origen
+$U\in[100B,2^s]$ hay un primo congruente con uno módulo $M_\omega^2$
+con logaritmo en $[U,U+W]$. Basta porque $W^3=\sqrt B$ y $W\ge1$.
+
+Aunque $W=u_0$ numéricamente, aquí $W$ se calcula a partir de $x$.
+Sustituirlo por $u$ obligaría a justificar otra vez la cota del módulo.
+Tampoco cambia el cuerpo $E$ de D06. Permanecen sus $f$ lugares y
+el discriminante raíz que interviene en $G$. Por eso la variación de
+\eqref{eq:auditoria-ventana} se reduce a los pesos.

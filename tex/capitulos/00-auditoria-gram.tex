@@ -1,0 +1,116 @@
+\subsection{Qué dimensión cuenta en cada determinante}
+\label{subsec:guia-auditoria-gram}
+
+Sea $X=(y,z)$ la base completa del §\ref{subsec:guia-altura-base}. Escribiremos $H_X=\det G_1(X)$
+para distinguir este determinante del número de lugares gruesos.
+Por la inyectividad de D16, $H_X\ne0$. En la razón de determinantes
+se cancela el factor de cambio de base. Así, para el carácter auxiliar
+$\theta_\iota$,
+\[
+ \det G_{\theta_\iota}(X)=H_X a_\iota,\qquad
+ a_\iota=Z(\theta_\iota)/Z(1).
+\]
+
+\paragraph{Dos conjugaciones que conviene distinguir.}
+Sea $c$ la conjugación compleja y $\sigma'=c\sigma c$. Como
+$\overline{\sigma'(v)}=\sigma(\bar v)$, al aplicar $\sigma$ al
+determinante resulta un emparejamiento entre dos familias. La
+desigualdad de Cauchy y Schwarz en la potencia exterior da
+\[
+ |\sigma H_X|^2\le C_{\sigma'}(X)C_\sigma(X)
+ \le e^{2(V+\nu\beta_0)},\qquad
+ V=nh,\quad\beta_0=x^{99}+x_1^2 b^2 .
+\]
+Esta es la razón para haber exigido una misma familia para todos
+los automorfismos. Al tomar la raíz se recupera $V+\nu\beta_0$.
+
+En el lugar finito sea $j$ la inmersión de $\iota$ seguida de la
+inclusión en el cuerpo completado. Las matrices $u_+$ y $u_-$ del
+índice corresponden a $j$ y $j\circ c$. En las dos se mantiene
+$\theta_\iota$. Con $\rho_\iota=\gamma(\theta_\iota)/\gamma(1)$
+de D14, los \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Endgame/LongForms.lean\#L36-L55}{cambios de base locales} son
+$M_\pm=\operatorname{diag}(u_\pm,\rho_\iota I_\nu)$.
+Al tomar el determinante de
+$\overline{M_-}G_{\theta_\iota}(X)M_+^{\mathsf T}$ se obtiene
+\[
+ \overline{\det u_-}\,\det u_+\,
+ (\overline{\rho_\iota}\rho_\iota)^\nu H_X a_\iota .
+\]
+D15 acota su valor absoluto local por uno. Los dos determinantes del
+índice dan juntos una cota inferior $e^{-2e_\ell}$ para el valor
+absoluto de su producto conjugado. La potencia de $|\rho_\iota|^2$
+se forma en $\C$ antes de aplicar $j$.
+
+El coste de retirarla es $\nu\cdot4m^2tx^{999}$, con $t=5r$.
+Por el §\ref{subsec:guia-altura-base}, $\beta_0+4m^2tx^{999}\le b^3/4$. Al multiplicar
+por $\nu\le4D/b^2$, la extensión completa cuesta a lo sumo $Db$.
+
+\paragraph{Una comprobación con tres filas.}
+Si $n=2$ y $D=3$, el determinante de cada cambio es
+$\rho_\iota\det u_\pm$. Aunque las tres filas intervienen en el
+determinante de Gram, en el producto de cambios solo aparece una vez
+$\overline{\rho_\iota}\rho_\iota$. Si se hubiera escalado toda la base,
+aparecería el cubo de ese número. Se perdería precisamente el ahorro
+que proporciona la pequeña proporción de filas añadidas.
+
+La conjugación también se ve en este ejemplo. De
+$|(j\circ c)(\det u_-)|_\ell\ge e^{-e_\ell}$ se deduce la cota para
+$|j(\overline{\det u_-})|_\ell$. Usar solo la estimación en $j$ para
+las dos matrices exigiría una invariancia del valor absoluto bajo la
+conjugación compleja que las hipótesis no proporcionan.
+
+\clearpage
+\paragraph{Proyectar y tomar determinantes (D16--D19).}
+Fijemos ahora el paso $j$ de la cadena. Para $\xi=1$ o
+$\xi=\theta_\iota^j$, el levantamiento inyectivo $u_\xi$ identifica
+su dominio con $U_\xi=\operatorname{im}u_\xi$ de dimensión $D$.
+Si $P_\xi$ es la proyección sobre $U_\xi$, D18 da
+$u_\xi^*\Xi_\xi=\gamma_\xi A_j$ con $A_j$ sobreyectiva y común
+a ambos caracteres. En particular, $u_\xi^*$ anula cualquier parte
+de $\Xi_\xi$ que tome valores en $U_\xi^\perp$.
+
+El operador cuyo determinante se toma en el §\ref{subsec:guia-razon-volumen} es
+$K_\xi=h_jP_\xi\Xi_\xi\Xi_\xi^*|_{U_\xi}$. Una proyección en el
+espacio ambiente tendría determinante cero en cuanto la imagen fuese
+propia. En cambio, de $u_\xi^*K_\xi u_\xi=h_j|\gamma_\xi|^2A_jA_j^*$
+se deduce, con $\Delta_\xi=\det K_\xi$,
+\begin{equation}
+ \underbrace{\det(u_\xi^*u_\xi)}_{\lambda_j(\xi)}
+ \Delta_\xi=h_j^D|\gamma_\xi|^{2D}\det(A_jA_j^*)>0 .
+ \label{eq:auditoria-compresion}
+\end{equation}
+La positividad se debe a la inyectividad de $A_j^*$, a $h_j>0$ y a
+$\gamma_\xi\ne0$. El escalar $\gamma_\xi$ de comparación cumple una
+función distinta de la normalización $\gamma(\vartheta)$ de las filas.
+
+\paragraph{La cuenta local.}
+Para un subespacio $Z$ de dimensión $d'$ y un grupo de partida de
+rango $r_0$, la \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Selmer/FitTwists.lean\#L47-L53}{condición de denominadores} acota
+\[
+ \left|\iota\det\bigl(\langle y_a,\operatorname{pr}_Z y'_b\rangle
+                \bigr)_{a,b=1}^{d'}\right|_\ell
+ \le \exp(d'r_0\gamma_{j,\ell}).
+\]
+Se exige integridad de la primera familia en todas las inmersiones
+sobre $\ell$ y de la segunda en la elegida, junto con la condición
+de prueba del §\ref{subsec:guia-entradas-caracteres}. Para la imagen, $(d',r_0)=(D,r)$.
+Para la \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Selmer/RankOneDenominator.lean\#L40-L51}{recta que viene de $U(1)$},
+$(d',r_0)=(1,1)$ y se conserva el factor del número de clases.
+
+Por \eqref{eq:auditoria-compresion}, al dividir la identidad para $1$
+por la de $\xi$ se cancelan $h_j^D$ y $\det(A_jA_j^*)$. Queda
+$\lambda_j(1)/\lambda_j(\xi)=(\Delta_\xi/\Delta_1)
+(\Gamma_j(1)/\Gamma_j(\xi))^D$. El testigo del primer cociente es
+$\Delta_1$. El segundo exige la razón \emph{inversa} de Hecke.
+
+\paragraph{Un ejemplo de compresión.}
+En bases ortonormales, tomemos $h_j=1$ y
+\[
+ u=\begin{pmatrix}2&0\\0&3\\0&0\end{pmatrix},\qquad
+ \Xi=\begin{pmatrix}1/2&0&0\\0&1/3&0\\a&b&c\end{pmatrix}.
+\]
+Entonces $u^*\Xi=(I_2\ \ 0)$ cualquiera que sea la última fila.
+En la imagen de $u$ la compresión tiene matriz diagonal con entradas
+$1/4$ y $1/9$. Por tanto $\lambda\Delta=36\cdot(1/36)=1$, como exige
+\eqref{eq:auditoria-compresion}. En el espacio ambiente, en cambio,
+$\det(\Xi\Xi^*)=|c|^2/36$ puede incluso anularse.

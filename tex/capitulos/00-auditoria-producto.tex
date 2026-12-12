@@ -1,0 +1,111 @@
+\subsection{De las potencias de un carácter a la cota unilateral}
+\label{subsec:guia-auditoria-producto}
+
+\paragraph{El orden de las elecciones (D20).}
+Para cada identificación $\iota$ sobre un primo $\ell$ se elige un
+carácter $\theta_\iota$ de nivel primo con $\ell$. En un mismo paso
+$j$, con $1\le j\le m$, las dos proyecciones del apartado anterior y
+los cocientes ramificados usan $\theta_\iota^j$. La
+\href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Selmer/FitTwists.lean\#L252-L263}{condición simultánea} contiene una precisión adicional.
+Para cada $j$ hay una familia de cotas $\gamma_{j,\ell}$ que sirve para
+todas las identificaciones y satisface
+\[
+ \sum_{\ell\in T}\gamma_{j,\ell}\le B_0=\frac{\mathcal B}{mk}
+ \qquad(T\text{ conjunto finito de primos}).
+\]
+Se puede cambiar de carácter al cambiar de identificación sobre $\ell$.
+Pero si se eligiera libremente un carácter en cada paso, ¿qué haría
+del producto de los determinantes el volumen de una sola cadena?
+
+\paragraph{Comprobación de las potencias.}
+Por D17 y \eqref{eq:razon-cadena}, para
+$a_\iota=Z(\theta_\iota)/Z(1)$ se tiene
+\begin{equation}
+ P_\iota=\prod_{j=1}^m\frac{\lambda_j(1)}{\lambda_j(\theta_\iota^j)},
+ \qquad q_\iota=\left|\frac{c(\theta_\iota)}{c(1)}\right|^{-2},
+ \qquad a_\iota^{-2}=P_\iota^2 q_\iota^D .
+ \label{eq:auditoria-potencias}
+\end{equation}
+El exponente $D$ de la normalización proviene de la dimensión total.
+El exponente $2$ de $P_\iota$ permite usar la cota disponible para
+$q_\iota$, que ya contiene la razón inversa al cuadrado.
+
+En el §\ref{subsec:guia-razon-volumen}, D19 aporta por paso $3DrB_0$ para el determinante
+comprimido y $D[10mx^{999}+k(6B_0-\mathcal U)]$ para el factor de
+Hecke. Como $r\le2k$ y $10mx^{999}\le kB_0$, la parte positiva
+presupuestada no excede $13DkB_0\le DBkB_0$. Al sumar sobre $j$,
+$mkB_0=\mathcal B$ y $mk\mathcal U=h_{\rm pr}$ dan para $P$ la
+cota $D(L-h_{\rm pr})$. La de $q$ es $2m^2tx^{999}\le2L$.
+Por tanto la \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Endgame/LongForms.lean\#L16-L32}{altura del producto} de
+\eqref{eq:auditoria-potencias} se acota por
+\[
+ 2D(L-h_{\rm pr})+2DL=2D(2L-h_{\rm pr}).
+\]
+
+\paragraph{Un control de la orientación del cociente.}
+Consideremos solo la identidad multiplicativa, con dos pasos y
+dimensión $D=2$. Supongamos que los cocientes
+$\lambda_j(\theta_\iota^j)/\lambda_j(1)$ son $3$ y $5$, y que
+$|c(\theta_\iota)/c(1)|=2$. La razón de volúmenes es $a_\iota=60$.
+En la cuenta de alturas entran $P_\iota=1/15$ y $q_\iota=1/4$.
+De ahí $P_\iota^2q_\iota^2=1/3600$, justo lo necesario para cancelar
+$a_\iota^2$. Este ejemplo comprueba el sentido de la división.
+Los números elegidos ilustran la identidad algebraica y prescinden
+de las restricciones de tamaño de los datos admisibles.
+
+\clearpage
+\paragraph{Qué se cancela antes de usar la fórmula del producto.}
+Sean $H_1,H_2$ testigos de las cotas de altura para $a$ y $a^{-2}$.
+En cada identificación se cumple $a_\iota^2a_\iota^{-2}=1$.
+Si la segunda construcción empleara otro carácter $\theta'_\iota$,
+quedaría $Z(\theta_\iota)^2/Z(\theta'_\iota)^2$. La elección común
+permite aplicar el §\ref{subsec:guia-formas-largas} al testigo $H_1^2H_2$ de la unidad, sin
+suponer algebraico cada $a_\iota$. De las \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Endgame/LongForms.lean\#L60-L71}{dos alturas} resulta
+\[
+ 0\le2(V+2\delta+Db)+2D(2L-h_{\rm pr}),
+ \qquad D(h_{\rm pr}-3L)\le V+2\delta ,
+\]
+pues $b\le L$. Hemos llegado a la cota inferior para las mismas filas
+de \eqref{eq:auditoria-familia}.
+
+\paragraph{El signo al reponer las dimensiones que faltan.}
+Usar $nh\le Dh$ supondría $h\ge0$ si $n<D$. En cambio,
+$nh=Dh+(D-n)(-h)$ y \eqref{eq:cierre-cruda} acota $-h$ por
+$b^2x^{99}$ directamente desde las definiciones. Al sustituir
+$V=nh$ y $0\le D-n\le4D/b^2$, dividir por $D>0$ y cancelar
+$h_{\rm pr}$, se obtiene la \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Main.lean\#L117-L145}{desigualdad para datos admisibles}
+\begin{align*}
+ m\mathcal R
+ &\le4L+4x^{99}+10\log(1+b^2)\mathcal B\\
+ &\le(34B+4)\mathcal B\le B^2\mathcal B .
+\end{align*}
+Aquí $\log(1+b^2)\le\log 2+2B\le3B$, $x^{99}\le\mathcal B$
+y $B\ge38$. Hasta esta línea no se ha dividido por $H$.
+
+\paragraph{Volver al argumento libre $x$.}
+Para los datos elegidos en el §\ref{subsec:guia-auditoria-escalas},
+$H\ge T/B>0$. Por \eqref{eq:dos-resto}, al dividir por $mAH$ y
+usar la ventana en $u$ se llega a
+\[
+ R_M(x)\le\frac{f B^5}{mH}+e^{-\tau}
+ \le\varphi(M)x^{6\varepsilon-1/2}+x^{-10^6}
+ \le x^{8\varepsilon-1/2}
+\]
+para todo $x$ suficientemente grande. En efecto, tras dividir por la
+última potencia ambos sumandos tienden a cero. La cota unilateral vale
+con el mismo $d$ que excluía los ceros torcidos. D02 anula el residuo
+en $\rho$, en contradicción con D01 y D03. Se recupera, bajo las
+entradas citadas, \eqref{eq:cierre-semiplano} con su excepción principal.
+
+\paragraph{Alcance de la comprobación.}
+La conclusión que llega al §\ref{subsec:guia-cierre} es la no anulación en el semiplano,
+con la excepción indicada. Para localizar los ceros en la franja se
+usa además la reflexión del §0.7. Para la formulación sobre $\zeta$
+se requieren las comprobaciones del §0.4 fuera de la franja. La
+separación de estos pasos permite volver a los cinco enunciados de
+la edición compacta sin atribuirlos todos al argumento de Landau.
+
+Hemos seguido las hipótesis de las veinte deducciones hasta sus
+aplicaciones. Permanecen las entradas especializadas de los
+§§\ref{subsec:guia-entradas-analisis}--\ref{subsec:guia-entradas-caracteres}. En el recorrido de las notas, la realización uniforme
+de los certificados de la Nota 26 sigue siendo una cuestión aparte.

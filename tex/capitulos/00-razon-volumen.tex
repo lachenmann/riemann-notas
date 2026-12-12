@@ -49,9 +49,9 @@ y un escalar $\gamma_\xi\ne0$ con
        =\frac{\Gamma_j(\xi)}{\Gamma_j(1)} .
 \]
 Aquí $\Gamma_j$ es el \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Rows/Separation.lean\#L61-L65}{producto de valores de Hecke}
-asociado a los tres pares del paso $j$. Los dos productos de Hecke
-que figuran en el cociente son no nulos. En efecto, para $\xi=1$ el
-cociente vale $1$ y para cualquier $\xi$ el lado izquierdo es positivo.
+asociado a los tres pares del paso $j$. En Lean, dividir por cero da
+cero. Como $\gamma_\xi,\gamma_1\ne0$, el miembro izquierdo es positivo.
+Luego $\Gamma_j(1),\Gamma_j(\xi)\ne0$ y la división ordinaria es lícita.
 La ventaja de la primera
 identidad es que podemos comparar dos levantamientos con espacios de
 llegada distintos usando el mismo $A_j$.
