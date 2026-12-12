@@ -432,6 +432,20 @@ es primitivo. Su parte real es mayor que $1/2$. Para conductor $1$ se
 aplica $\xi(s)=\xi(1-s)$. Esto contradice la exclusión supuesta.
 \end{proof}
 
+\begin{observacion}[Alcance de la verificación formal]
+La \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/Main.lean}{edición compacta verificada en Lean}
+establece que $L(s,\chi)\ne0$ para $\Ree s>1/2$ y todo carácter de
+Dirichlet de módulo $N\ge1$. Se exceptúa solo $s=1$ para el carácter
+principal, pues allí hay un polo. De esta no anulación se deduce que
+todo cero de la franja abierta tiene parte real $1/2$, también para
+caracteres imprimitivos. La definición \eqref{eq:intro-grh} recoge el
+caso primitivo, suficiente por \eqref{eq:intro-inducido}. El carácter
+del módulo $1$ recupera $\zeta$. Los enunciados de Lean para zeta
+excluyen expresamente el polo y los enteros negativos pares. Por la
+localización clásica de los ceros, esa formulación equivale a
+\eqref{eq:intro-rh}.
+\end{observacion}
+
 Para un carácter complejo, la conjugación relaciona dos funciones:
 $L(\overline s,\overline\chi)=\overline{L(s,\chi)}$.
 Por eso se conserva $\overline\chi$ en la ecuación funcional. No se

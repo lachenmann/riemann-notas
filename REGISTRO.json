@@ -71876,6 +71876,90 @@
     "clausura_auditada": false,
     "certificacion_grh": false,
     "publicacion_nota26_realizada": false
+  },
+  "h9_12_verificacion_y_nota_de_alcance_20261211": {
+    "fecha": "2026-12-11",
+    "fuente": {
+      "repositorio": "https://github.com/lsernau/grh-lean",
+      "subdirectorio": "grh-compact",
+      "revision": "72fead102f663d5c7a407964a13dc0cf9d977207",
+      "archivos_cotejados": 807,
+      "manifiesto_sha256": "f11fb663e258cbdabd6f979eb16fa804eb64c84f3abc42511bd770c36adba3b6",
+      "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+    },
+    "reproduccion_formal": {
+      "entorno": "Ubuntu 24.04 sobre WSL 2, Linux x86-64",
+      "lean": "4.35.0",
+      "lean_revision": "eb6cafb7290e8bd5f2937522d8d804f58f02bafc",
+      "destino": "Main",
+      "trabajos_lake": 9840,
+      "modulos_reutilizados_del_corte_h9_ax": 79,
+      "modulos_construidos_despues_del_corte": 715,
+      "modulos_propios_resultantes": 794,
+      "modulos_reproducidos_con_leanchecker": 794,
+      "axiomas_por_exportacion": {
+        "riemannHypothesis": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "riemannZeta_eq_zero_re": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "LFunction_ne_zero_of_half_lt_re": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "LFunction_eq_zero_re": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "LFunction_eq_zero_re_of_isPrimitive": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "main_olean_sha256_segun_recibo": "d760206c26b86d657b8012d5aa742a829217c19861933338db27d8ff23761b2e",
+      "evidencia": {
+        "archivo": "H9-12-evidencia.tar.gz",
+        "sha256": "b8efbeaaaecdbed05b5c1f46165eca85d0bef3a143597b7b7804f221cc475fe3"
+      },
+      "recibo": {
+        "archivo": "H9-12-verification.json",
+        "sha256": "a79bc76a67795b5af0437dbc4226e8864061e446654444bc709d5a0e95aa6d2b"
+      },
+      "lean_ejecutado_de_nuevo_para_la_revision_editorial": false
+    },
+    "manuscrito": {
+      "base": "3151ebf3fa6e57c3996d4d01eb3c6aa78a1f6eb9",
+      "fuente_tex": "tex/capitulos/00-introduccion.tex",
+      "ubicacion": "§0.7, después de la demostración de la proposición 0.7",
+      "observacion": "Alcance de la verificación formal",
+      "ecuaciones_conservadas": [
+        "(0.5)",
+        "(0.10)"
+      ],
+      "registro_historico_de_nota_26_modificado": false
+    },
+    "pdf": {
+      "ruta": "pdf/notas-hipotesis-riemann.pdf",
+      "motor": "pdfTeX-1.40.26",
+      "paginas": 336,
+      "etiquetas_cotejadas_sin_cambios": 1096,
+      "paginas_con_cambios_visuales": [
+        2,
+        19,
+        20
+      ],
+      "cambio_de_indice": "§0.8 comienza en la página 20, antes en la 19",
+      "advertencias_en_la_compilacion_final": false,
+      "sha256": "87253fd69a5afad69067b7f67259fb162647b05e2ca75a5250140e96eae73451",
+      "pdf_anterior_sha256": "67f0bcd58e3e3b48bf14c890ee659142c8a60a156d105f75de941aab1c472045"
+    }
   }
-
 }

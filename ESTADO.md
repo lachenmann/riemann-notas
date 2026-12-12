@@ -1,5 +1,13 @@
 # Estado del cuaderno
 
+## H9.12 — Cierre de la verificación formal, 11 de diciembre de 2026
+
+La [edición compacta de `lsernau/grh-lean`](https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact), en la revisión `72fead102f663d5c7a407964a13dc0cf9d977207`, compiló y pasó una reproducción independiente con `leanchecker` en Ubuntu 24.04 sobre WSL 2 (Linux x86-64). Lake reutilizó los 79 módulos del corte H9-AX y compiló los 715 restantes. Entre el manifiesto, el recibo y el registro de reproducción coincidieron los 794 módulos propios. La auditoría de las cinco exportaciones de `Main` registró, en cada caso, solo `propext`, `Classical.choice` y `Quot.sound`. Se cotejaron los registros de `H9-12-evidencia.tar.gz` con el recibo `H9-12-verification.json`. Las revisiones y las huellas de la evidencia constan en `REGISTRO.json`.
+
+La introducción añade una observación después de la proposición 0.7. Distingue la no anulación en el semiplano derecho y su excepción puntual de la localización de ceros en la franja abierta. Precisa la relación entre el enunciado para todos los caracteres y la formulación para primitivos de (0.10). Se conservan (0.5) y (0.10). Esta reproducción formal es posterior a los cotejos de la Nota 26 y no modifica su registro histórico. Verifica la interfaz de la edición compacta fijada, no las reconstrucciones del cuaderno ni otras revisiones del código.
+
+Para continuar la exposición, estudiar cómo `New.zeros_on_line` aplica la ecuación funcional al carácter conjugado y cómo el paso por el carácter primitivo preserva los ceros dentro de la franja.
+
 ## Nota 26 preparada, 24 de noviembre de 2026
 
 La publicación de la Nota 25 quedó confirmada en `e9251948cf0e4fb8bd1e87654afecddaaf849d3a`, con PDF de 320 páginas y SHA-256 `0af324b4216daff844da03401039064865e9216f14e27a29689679cb70baf807`. Se verificaron los 39 archivos de esa base. Esta entrega incorpora la **Nota 26, «Levantamientos locales, filas y control uniforme»**, con 18 apartados, 13 resultados demostrados, 33 ecuaciones numeradas y seis ejercicios resueltos.
