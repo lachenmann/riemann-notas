@@ -71961,5 +71961,98 @@
       "sha256": "87253fd69a5afad69067b7f67259fb162647b05e2ca75a5250140e96eae73451",
       "pdf_anterior_sha256": "67f0bcd58e3e3b48bf14c890ee659142c8a60a156d105f75de941aab1c472045"
     }
+  },
+  "h9_13_simetria_de_los_ceros_20261211": {
+    "fecha": "2026-12-11",
+    "base": "47b15436bbfcdee02b3c446b897775e11d0d1ff9",
+    "manuscrito": {
+      "archivo": "tex/capitulos/00-introduccion.tex",
+      "ubicacion": "§0.7, p. 20, ¿En qué función aparece el otro cero?",
+      "ejemplo": "Carácter primitivo módulo 5 determinado por ψ(2) = i e inducido a módulo 15. Factores en 3 para el carácter y su conjugado."
+    },
+    "cotejo": {
+      "repositorio": "https://github.com/lsernau/grh-lean",
+      "revision": "72fead102f663d5c7a407964a13dc0cf9d977207",
+      "directorio": "grh-compact/src",
+      "lean_ejecutado_en_esta_etapa": false,
+      "declaraciones": [
+        {
+          "archivo": "Statements.lean",
+          "lineas": "6–16",
+          "alcance": "No anulación para Re s > 1/2 salvo el par principal y s = 1. Localización para todo módulo positivo en 0 < Re s < 1."
+        },
+        {
+          "archivo": "Main.lean",
+          "lineas": "8–13",
+          "alcance": "La exportación para todos los caracteres aplica New.zeros_on_line a New.grh. El caso primitivo se obtiene por especialización."
+        },
+        {
+          "archivo": "New/Main.lean",
+          "lineas": "192–196",
+          "alcance": "New.zeros_on_line toma DirichletLNonvanishingRightOfHalf como hipótesis y concluye DirichletLZerosOnLine. El código usa el inverso en el módulo inicial."
+        },
+        {
+          "archivo": "Lib/General/NumberTheory/ZeroSymmetry.lean",
+          "lineas": "1–33",
+          "alcance": "LFunction_one_sub_eq_zero requiere Re s ≠ 0, s ≠ 1 y L(s,χ) = 0. Concluye que gammaFactor χ s = 0 o que L(1−s,χ⁻¹) = 0. La primera alternativa queda excluida en la franja. La no anulación del producto de Euler para el descenso requiere solo Re s ≠ 0."
+        }
+      ],
+      "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+      "mathlib": {
+        "Mathlib/NumberTheory/LSeries/DirichletContinuation.lean": "145–161, 200–215, 258–263 y 283–288. Cambio de módulo fuera del polo, paridad, cociente de la completada y ecuación funcional primitiva. En la franja, la completada de (0.8) incluye además el factor de conductor q^((s+aχ)/2) respecto de completedLFunction.",
+        "Mathlib/Analysis/SpecialFunctions/Gamma/Deligne.lean": "46, 69 y 76. Definición de Gammaℝ, no anulación en parte real positiva y valores asignados en los polos."
+      }
+    },
+    "pdf": {
+      "ruta": "pdf/notas-hipotesis-riemann.pdf",
+      "paginas": 336,
+      "compilacion_sin_advertencias_ni_desbordamientos": true,
+      "inspeccion_visual": "Hoja de contacto de las seis páginas modificadas y lectura ampliada de la página 20.",
+      "sha256_anterior": "87253fd69a5afad69067b7f67259fb162647b05e2ca75a5250140e96eae73451",
+      "etiquetas_con_numeracion_conservada": 1096,
+      "cambios_de_pagina": {
+        "eq:intro-error-rh": [
+          "20",
+          "21"
+        ],
+        "eq:intro-ventanas": [
+          "21",
+          "22"
+        ],
+        "ej:intro-mangoldt": [
+          "23",
+          "24"
+        ],
+        "ej:intro-euler": [
+          "23",
+          "24"
+        ],
+        "ej:intro-conductor": [
+          "23",
+          "24"
+        ],
+        "ej:intro-polo": [
+          "23",
+          "24"
+        ],
+        "ej:intro-ortogonalidad": [
+          "23",
+          "24"
+        ],
+        "ej:intro-reticulo": [
+          "23",
+          "24"
+        ]
+      },
+      "paginas_con_cambios_rgb_a_96_ppp": [
+        2,
+        20,
+        21,
+        22,
+        23,
+        24
+      ],
+      "sha256": "ce5d40a4bbc184a83cb8dae1c3d7af91a70b83213af7ecc717fa41ff6680c429"
+    }
   }
 }

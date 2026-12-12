@@ -452,6 +452,48 @@ Por eso se conserva $\overline\chi$ en la ecuación funcional. No se
 presupone simetría respecto del eje real para los ceros de un carácter
 complejo fijo.
 
+\paragraph{¿En qué función aparece el otro cero?}
+Sea $\chi$ un carácter cualquiera módulo $N$ y sea $\psi$ el carácter
+primitivo de conductor $f$ que lo induce. Para $\rho=\beta+it$ con
+$0<\beta<1$ se tiene
+\[
+ L(\rho,\chi)=0
+ \quad\Longleftrightarrow\quad L(\rho,\psi)=0
+ \quad\Longrightarrow\quad L(1-\rho,\overline\psi)=0
+ \quad\Longleftrightarrow\quad L(1-\rho,\overline\chi)=0.
+\]
+Las dos equivalencias proceden de \eqref{eq:intro-inducido}. En efecto,
+si $p\mid N$ y $p\nmid f$, entonces
+$|\psi(p)p^{-\rho}|=p^{-\beta}<1$ y
+$|\overline{\psi(p)}p^{-(1-\rho)}|=p^{-(1-\beta)}<1$.
+Ninguno de los factores de Euler se anula. Para la implicación central
+aplicamos \eqref{eq:intro-fe-l} a $\psi$ y, si $f=1$, usamos en su
+lugar la ecuación funcional de $\zeta$.
+
+Por ejemplo, como $2$ genera las unidades módulo $5$, basta fijar
+$\psi(2)=i$ para definir un carácter. Es primitivo, pues $5$ es primo y
+$\psi$ no es principal. Sea $\chi$ el carácter que induce módulo $15$.
+De $3\equiv2^3\pmod 5$ se sigue que $\psi(3)=-i$. Por tanto,
+\[
+ L(s,\chi)=(1+i\,3^{-s})L(s,\psi),\qquad
+ L(s,\overline\chi)=(1-i\,3^{-s})L(s,\overline\psi).
+\]
+Si $L(\beta+it,\chi)=0$, la ecuación funcional nos da un cero en
+$1-\beta-it$ para $\overline\chi$. Al conjugar el punto y el carácter volvemos
+a $\chi$ y obtenemos el cero $1-\beta+it$. Este último es el reflejo de
+$\rho$ respecto de la recta crítica, a la misma altura que $\rho$.
+
+Para concluir basta el cero de $\overline\chi$. En
+\href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Main.lean\#L192-L196}{\texttt{New.zeros\_on\_line}}
+se aplica la no anulación a todos los caracteres del mismo módulo.
+El \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/Lib/General/NumberTheory/ZeroSymmetry.lean\#L25-L33}{lema de simetría}
+usa $\chi^{-1}=\overline\chi$ y admite una excepción en los polos del
+factor gamma, donde Lean le asigna el valor cero. En la franja, tanto
+$\rho/2$ como $(\rho+1)/2$ tienen parte real positiva. Así se descarta
+la excepción para ambas paridades. Como ni $\rho$ ni $1-\rho$ pueden
+ser el polo $1$, el primer cero obliga a que $\beta\le1/2$ y el segundo
+a que $1-\beta\le1/2$. Luego $\beta=1/2$.
+
 \subsection{Ortogonalidad y primos en progresiones}
 
 Los caracteres permiten extraer una clase de congruencia mediante una

@@ -1,12 +1,20 @@
 # Estado del cuaderno
 
+## H9.13 — La simetría de los ceros, 11 de diciembre de 2026
+
+El §0.7, p. 20, desarrolla [`New.zeros_on_line`](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Main.lean#L192-L196). La ecuación funcional cambia el carácter y el signo de la altura. La conjugación permite volver a la altura inicial y al carácter de partida. El ejemplo de conductor 5 y módulo 15 muestra qué sucede con el factor de Euler en 3. El argumento toma la no anulación en el semiplano como hipótesis. El cotejo se hizo sobre la revisión de H9.12, sin volver a ejecutar Lean.
+
+El PDF conserva 336 páginas y la numeración de las 1096 etiquetas. Cambiaron el índice de la p. 2 y las pp. 20–24. La guía y las 26 notas conservan su composición.
+
+**Para continuar**, desarrollar `New.zeta_zeros_on_line` en el §0.4. Explicar por qué la especialización al módulo 1 resuelve la franja abierta y qué hace falta para tratar el enunciado sin hipótesis de franja. Separar el valor en cero, los enteros negativos pares y el polo.
+
 ## H9.12 — Cierre de la verificación formal, 11 de diciembre de 2026
 
 La [edición compacta de `lsernau/grh-lean`](https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact), en la revisión `72fead102f663d5c7a407964a13dc0cf9d977207`, compiló y pasó una reproducción independiente con `leanchecker` en Ubuntu 24.04 sobre WSL 2 (Linux x86-64). Lake reutilizó los 79 módulos del corte H9-AX y compiló los 715 restantes. Entre el manifiesto, el recibo y el registro de reproducción coincidieron los 794 módulos propios. La auditoría de las cinco exportaciones de `Main` registró, en cada caso, solo `propext`, `Classical.choice` y `Quot.sound`. Se cotejaron los registros de `H9-12-evidencia.tar.gz` con el recibo `H9-12-verification.json`. Las revisiones y las huellas de la evidencia constan en `REGISTRO.json`.
 
 La introducción añade una observación después de la proposición 0.7. Distingue la no anulación en el semiplano derecho y su excepción puntual de la localización de ceros en la franja abierta. Precisa la relación entre el enunciado para todos los caracteres y la formulación para primitivos de (0.10). Se conservan (0.5) y (0.10). Esta reproducción formal es posterior a los cotejos de la Nota 26 y no modifica su registro histórico. Verifica la interfaz de la edición compacta fijada, no las reconstrucciones del cuaderno ni otras revisiones del código.
 
-Para continuar la exposición, estudiar cómo `New.zeros_on_line` aplica la ecuación funcional al carácter conjugado y cómo el paso por el carácter primitivo preserva los ceros dentro de la franja.
+Punto de reanudación de H9.12, desarrollado en H9.13. Estudiar cómo `New.zeros_on_line` aplica la ecuación funcional al carácter conjugado y cómo el paso por el carácter primitivo preserva los ceros dentro de la franja.
 
 ## Nota 26 preparada, 24 de noviembre de 2026
 
