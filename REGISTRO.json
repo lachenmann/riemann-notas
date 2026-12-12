@@ -72223,5 +72223,121 @@
       "sha256": "44dc13a9d4d0c2919e60464b53cbcd4cc38e21d605760beaab7099d6126c7f62",
       "sha256_anterior": "cf7a53c1b47d247c7194d8fcb4087abba080b11e836cb1059a971c626c41b213"
     }
+  },
+  "h9_16_dos_escalas_20261211": {
+    "fecha": "2026-12-11",
+    "base": "dd623be1b2243f5cc779adba0a92e2bbe7edcc63",
+    "manuscrito": {
+      "archivo": "tex/capitulos/00-dos-escalas.tex",
+      "ubicacion": "§0.18, pp. 32–35, ecuaciones (0.21)–(0.28)",
+      "alcance": "Reconstrucción condicional de (0.19). Se reciben exists_data, las propiedades de isPolar_primeError y star_inequality. Se desarrolla el lema de la ventana, la identidad de los errores y el paso de φ(M)x^(6ε−1/2) + x^(−10⁶) a x^(8ε−1/2)."
+    },
+    "cotejo": {
+      "repositorio": "https://github.com/lsernau/grh-lean",
+      "revision": "72fead102f663d5c7a407964a13dc0cf9d977207",
+      "directorio": "grh-compact/src",
+      "lean_ejecutado_en_esta_etapa": false,
+      "lecturas_selectivas": [
+        {
+          "archivo": "New/Main.lean",
+          "lineas": "88–121, 141–167",
+          "alcance": "Para Parameters y 0 < ε/6, ε < 1/100. Uso de star_inequality con los datos modificados. El cálculo al final de eventually_primeError_le_rpow se desarrolla con una cota intermedia y un umbral explícito para la absorción.",
+          "sha256": "b6b285737cc0c306f380442eae279fd3127693c1074e7978d80f8ffd14f4078e"
+        },
+        {
+          "archivo": "New/Data/DataExist.lean",
+          "lineas": "47–51",
+          "alcance": "exists_data para cada x suficientemente grande con parámetros y ε fijos. Da t² ≤ log x₁, log log b = ε log x y T/log b ≤ H. Se cita.",
+          "sha256": "2bec9ae60fca331a0f6de1181a3d0f8bd2910cda0d8bad79a70dad3eaf02fc1f"
+        },
+        {
+          "archivo": "New/Data/AdmissibleData.lean",
+          "lineas": "19–45, 51–72, 87–109, 126–143",
+          "alcance": "Condiciones de escala, m, nivel, lugares, A, pesos nominales, primeSum y budget. Solo se modifica logX₁ y se comprueban las tres restricciones correspondientes.",
+          "sha256": "2ef88d7adf999522b500ecc860cc41cc7551fe91386e86ad6c0a4ee1f1c294b2"
+        },
+        {
+          "archivo": "New/Data/Different.lean",
+          "lineas": "39–44, 129–139, 166–176, 199–201, 217–220",
+          "alcance": "Grado de torre, lugares y clases. La clase de un entero no invertible se define como la identidad. Se cuenta la fibra de la clase 1.",
+          "sha256": "0c42bf4cf5ddb40bffdd0831519a0334a7c9ac1926abfeb446774cebb4179480"
+        },
+        {
+          "archivo": "New/Data/Magnitudes.lean",
+          "lineas": "34–35, 113–121",
+          "alcance": "Los lugares gruesos se reducen a −1. Se explicita la estimación que en el paso final usa le_of_hasLogBound.",
+          "sha256": "8734252446cfa1053d5f24b34af1e68540d9fae72c2388d02773d25ecc165977"
+        },
+        {
+          "archivo": "New/Endgame/PrimeError.lean",
+          "lineas": "23–39, 50–76",
+          "alcance": "Definición de primeError, constante del módulo 1 y suma con parte positiva. isPolar_primeError se recibe para d primo congruente con 7 módulo 8 y coprimo con cada módulo.",
+          "sha256": "2c82bf09ecc6ab9810f456a8e6ab15c79460c19d31c33abec2612d8667240ec5"
+        },
+        {
+          "archivo": "New/Endgame/ShortAndEnough.lean",
+          "lineas": "34–42, 84–112",
+          "alcance": "mainAsk, remainder y remainder_eq. Se desarrolla la suma sobre las fibras y la cancelación de los términos principales.",
+          "sha256": "eb7eaf3c1a7a7d91978d4c85e4be3e44526250f69aabf5507b8b0281eff7d6d3"
+        },
+        {
+          "archivo": "New/Endgame/OneSidedCriterion.lean",
+          "lineas": "38–99",
+          "alcance": "IsPolar.eventually_moment_le y exists_window_sub_mul_le. Se usa la estimación de Cauchy con una constante común y se comparan tres límites uniformes en 0 ≤ X ≤ exp(t).",
+          "sha256": "a36c9c112b0455f6e4d16a3b2c115cd33e2860b9bba5543082b91c0364ccb502"
+        },
+        {
+          "archivo": "Lib/Analytic/Landau/PolarLandau.lean",
+          "lineas": "31–36",
+          "alcance": "IsPolar proporciona medibilidad, crecimiento y continuación. En 1 se divide una función holomorfa que se anula en 1 por z − 1.",
+          "sha256": "e35bde1b697d2574c802a39830eef54e6bddc34d44ecd644aebc0cc99d83107e"
+        },
+        {
+          "archivo": "Lib/General/NumberTheory/QuadField.lean",
+          "lineas": "28–35",
+          "alcance": "Corrección del polo en entireL y definición de chowlaSelbergConst.",
+          "sha256": "887033d385afdfdcc1a7bfd5d554289f97cae230d1398ddbd991b544cf29f34a"
+        }
+      ]
+    },
+    "control_finito": "Solo para el conteo en (0.26). Se recorrieron todas las clases para (M,N₁)=(8,16),(24,144),(18480,110880), con lugares gruesos M−1,3M−1,… menores que N₁. Se comprobó la suma con aritmética racional, A=N₁, x=2A/3, x₁=7A/8 y coeficientes de ensayo (n²+3n+1) mod 13. Estos ejemplos no presuponen la admisibilidad de la torre.",
+    "pdf": {
+      "ruta": "pdf/notas-hipotesis-riemann.pdf",
+      "compilacion_sin_advertencias_ni_desbordamientos": true,
+      "inspeccion_visual": "Lectura de pp. 32–35 y hojas de contacto del índice y de pp. 31–36. Se verificaron los folios 2–344 y se compararon a 96 ppp las pp. 36–344 con las antiguas pp. 32–340 sin los folios.",
+      "paginas": 344,
+      "etiquetas_con_numeracion_conservada": 1102,
+      "etiquetas_nuevas": [
+        "eq:dos-antes-absorcion",
+        "eq:dos-datos",
+        "eq:dos-despeje",
+        "eq:dos-eleccion",
+        "eq:dos-inicial",
+        "eq:dos-resto",
+        "eq:dos-suma",
+        "eq:dos-ventana",
+        "subsec:guia-dos-escalas"
+      ],
+      "etiquetas_anteriores_que_avanzan_cuatro_paginas": 1072,
+      "marcadores": 431,
+      "enlaces_internos_con_destino_valido": 1883,
+      "fuera_de_las_paginas_32_a_35_cambian_a_96_ppp_sin_folios": [
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        31
+      ],
+      "sha256": "34055064755284a09b752a2a051cfd28d1a9818f3383213334c7fdfd780063bf",
+      "sha256_anterior": "44dc13a9d4d0c2919e60464b53cbcd4cc38e21d605760beaab7099d6126c7f62"
+    }
   }
 }

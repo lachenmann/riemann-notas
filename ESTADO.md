@@ -1,12 +1,20 @@
 # Estado del cuaderno
 
+## H9.16 — Dos escalas para una cota unilateral, 11 de diciembre de 2026
+
+El [§0.18](tex/capitulos/00-dos-escalas.tex), pp. 32–35, reconstruye [`eventually_primeError_le_rpow`](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Main.lean#L147-L167). Para cada x grande se fija el cociente T/H antes de elegir la segunda escala. Se demuestra el lema de la ventana por momentos, se cuentan las fibras y se deduce la identidad del resto. El factor 1/m da la raíz cuadrada. La absorción de (0.28) da (0.19) con M, d y ε fijos. Se utilizan la existencia de datos admisibles, las propiedades analíticas de los errores y la desigualdad (⋆) como resultados previos. Cotejo textual sobre la revisión de H9.12, sin nueva ejecución de Lean.
+
+El PDF tiene 344 páginas. Las 1102 etiquetas anteriores conservan su numeración y se añaden nueve. Se comprobaron 1883 enlaces internos. Las 26 notas y las fuentes avanzan cuatro páginas sin cambio de composición salvo los folios.
+
+**Para continuar**, reconstruir [`star_inequality`](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Main.lean#L117-L145). Comparar las cotas del covolumen, justificar el coste de las dimensiones que faltan y del índice, cancelar la altura principal y acotar los términos restantes. Separar lo que aportan `exists_family_covolumeSq_le` e `integral_forms_long`.
+
 ## H9.15 — De un supuesto cero a una cota sobre sumas de primos, 11 de diciembre de 2026
 
 El [§0.17](tex/capitulos/00-reduccion-grh.tex), pp. 29–31, reconstruye la reducción de [`New.grh`](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Main.lean#L169-L190). Se justifica la elección de ε, el paso al módulo 18480q, la conservación del cero en `entireL` y la construcción de `Parameters`. La cota (0.19) se toma como entrada para cada primo auxiliar, con umbral propio. La comparación en módulo 1 explica el signo de los términos torcidos. La contradicción usa la selección del primo, la descripción de los residuos y el lema de Landau, citados con sus hipótesis. El cotejo fue textual sobre la revisión formal de H9.12. No se volvió a ejecutar Lean.
 
 El PDF tiene 340 páginas. Las 1096 etiquetas anteriores conservan sus números y se añaden seis. Se verificaron 1872 destinos de enlaces internos. Las 26 notas y las fuentes avanzan tres páginas sin cambios en la composición del cuerpo.
 
-**Para continuar**, reconstruir [`eventually_primeError_le_rpow`](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Main.lean#L147-L167). Explicar la elección de la segunda escala en la ventana logarítmica, la identidad de los dos errores, la aplicación de `star_inequality` y la absorción que da (0.19). Distinguir los resultados recibidos de la deducción final.
+**Objetivo de H9.15 cumplido en H9.16.** Reconstruir [`eventually_primeError_le_rpow`](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Main.lean#L147-L167). Explicar la elección de la segunda escala en la ventana logarítmica, la identidad de los dos errores, la aplicación de `star_inequality` y la absorción que da (0.19). Distinguir los resultados recibidos de la deducción final.
 
 ## H9.14 — La hipótesis de Riemann sin presuponer la franja, 11 de diciembre de 2026
 

@@ -1,0 +1,273 @@
+\subsection{Dos escalas para una cota unilateral}
+\label{subsec:guia-dos-escalas}
+
+\fuente{Edición compacta de \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Main.lean\#L147-L167}{\texttt{grh-lean}, revisión \texttt{72fead1}, \texttt{New/Main.lean}, líneas 147--167}. Reconstruimos la prueba de \texttt{eventually\_primeError\_le\_rpow}. Tomamos como entradas la existencia de datos admisibles, las propiedades analíticas de las transformadas y la desigualdad aritmética $(\star)$.}
+
+Fijemos $M=18480q$ y un primo $d\equiv M/2-1\pmod M$, como en el
+§\ref{subsec:guia-grh}. Abreviaremos $R_j(z)=R_{d,j}(z)$ para $j=M,1$.
+El mismo primo interviene en ambos errores. Para cada
+$0<\varepsilon<1/100$ queremos probar que, a partir de cierto umbral,
+\[
+ R_M(x)\le x^{8\varepsilon-1/2}.
+\]
+Elijamos un $x$ grande cualquiera. La estimación aritmética compara
+$R_M(x)$ con una combinación de errores en una segunda escala $x_1$.
+La libertad de escoger $x_1$ es lo que nos permitirá conservar el $x$
+dado. Adelantemos la identidad que demostraremos.
+\begin{equation}
+ R_M(x)=
+ \frac{\mathcal R}{A H}
+ +\left(R_M(x_1)-\frac{T}{H}R_1(x_1)\right).
+ \label{eq:dos-despeje}
+\end{equation}
+El resto $\mathcal R$ depende de ambas escalas. La desigualdad
+$(\star)$ controla el primer término para cualquier elección admisible.
+La segunda escala se elige de modo que el paréntesis sea pequeño por
+arriba. Si es muy negativo, tanto mejor.
+
+\paragraph{Qué datos se fijan antes de buscar la segunda escala.}
+El \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Data/DataExist.lean\#L47-L51}{teorema de existencia}
+proporciona, para cada $x$ suficientemente grande, datos admisibles con
+una escala auxiliar inicial $x_{1,0}$. En lo que sigue $t$ designa el
+comienzo de la ventana logarítmica. Usaremos las relaciones
+\begin{equation}
+ B=\log b=x^\varepsilon,\qquad
+ u_0=\log x_{1,0}=x^{\varepsilon/6},\qquad
+ t=10^6\log x,\qquad t^2\le u_0.
+ \label{eq:dos-inicial}
+\end{equation}
+La última desigualdad es posible porque, para $\varepsilon$ fijo y
+positivo, $x^{\varepsilon/6}$ acaba dominando a $(10^6\log x)^2$.
+
+El nivel de la torre es $N_1=MT$, donde
+$T=3^{\lfloor\log_3 s\rfloor+5}2^s$ para un entero $s\ge1$.
+La \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Data/Different.lean\#L129-L176}{descripción de los lugares infinitos} los identifica con las unidades
+módulo $N_1$. Como los factores primos de $T$ ya dividen a $M$, hay
+$f=\varphi(N_1)=T\varphi(M)$ lugares. Cada unidad módulo $M$ tiene
+exactamente $T$ levantamientos, pues todos sus representantes módulo
+$N_1$ son unidades.
+
+Sea $\mathcal T$ la fibra de $1$ y sea $\mathcal H$ el conjunto de
+lugares gruesos de los datos, contenido en la fibra de $-1$. Así,
+$|\mathcal T|=T$. Escribimos $H=|\mathcal H|$. Los datos satisfacen
+\begin{equation}
+ H\ge T/B,\qquad \sqrt{x}\le m\le2\sqrt{x},\qquad
+ A=N_1\left\lceil\frac{xb}{N_1}\right\rceil .
+ \label{eq:dos-datos}
+\end{equation}
+Aquí $m$ cuenta los levantamientos de formas y $A$ es el entero
+\texttt{Data.a}, distinto de la clase $a$ del apartado anterior.
+En particular, $H>0$ y el coeficiente $T/H$ ya está determinado.
+
+La distinción entre $x_{1,0}$ y $x_1$ es decisiva. La elección inicial
+garantiza que disponemos de toda la ventana $[t,t^2]$ en la variable
+logarítmica. En cambio, la comparación de los errores podría fallar
+en el propio extremo $u_0$. Necesitamos libertad para retroceder.
+
+\clearpage
+\paragraph{Un punto favorable en cada ventana.}
+Definamos $E_j(v)=R_j(e^v)$ para $j=M,1$. Usamos de
+\href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Endgame/PrimeError.lean\#L66-L76}{\texttt{isPolar\_primeError}}
+que $E_j$ es medible, que $|E_j(v)|\le C e^v$ para $v\ge0$ y que
+\[
+ \Phi_j(z)=\int_0^\infty E_j(v)e^{(1-z)v}\dd v
+ \qquad(\Ree z>2)
+\]
+se prolonga holomórficamente a un entorno de cada punto de
+$\Ree z\ge1$. Estas propiedades valen en ambos módulos porque
+$d\equiv7\pmod8$ y $d$ es coprimo con $M$ y con $1$. En $z=1$
+hay un detalle. La \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/Lib/Analytic/Landau/PolarLandau.lean\#L31-L36}{condición \texttt{IsPolar}} asegura que
+$(z-1)\Phi_j(z)$ es holomorfa allí y vale cero. Al dividir por $z-1$
+se obtiene, pues, una singularidad removible.
+
+El \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Endgame/OneSidedCriterion.lean\#L38-L99}{lema de la ventana}
+afirma que para todo $t$ suficientemente grande se cumple
+\begin{equation}
+ \forall X\in[0,e^t]\quad\exists u\in[t,t^2],\qquad
+ E_M(u)-X E_1(u)\le e^{-t}.
+ \label{eq:dos-ventana}
+\end{equation}
+El umbral de $t$ se fija antes de elegir $X$. El punto $u$ puede variar
+con $X$.
+
+La idea es pesar la diferencia con $v^k e^{-3v}$. Para $k>0$ este
+peso alcanza su máximo en $v=k/3$. Al tomar $k=\lceil t^2/9\rceil$,
+el máximo queda dentro de la ventana para $t$ grande. Veremos que, con esta elección,
+la contribución de los dos extremos resulta despreciable.
+
+\begin{proof}
+El disco cerrado de centro $4$ y radio $3$ está contenido en
+$\Ree z\ge1$. Por compacidad, ambas prolongaciones son holomorfas en
+un entorno de un disco concéntrico de radio $r$ con $3<r<4$.
+Derivando bajo el signo integral en $4$ y aplicando la estimación de
+Cauchy, para todo entero $k\ge0$ obtenemos
+\[
+ \left|\int_0^\infty v^k e^{-3v}E_j(v)\dd v\right|
+ =|\Phi_j^{(k)}(4)|\le C_0 k!r^{-k}.
+\]
+En $|z-4|\le1/2$ la derivada del integrando se domina, en orden $k$,
+por $C v^k e^{-3v/2}$. Podemos tomar $C_0$ común a ambas funciones.
+
+Sea $F=E_M-XE_1$. Para $t$ grande y $0\le X\le e^t$ tenemos
+$|F(v)-e^{-t}|\le e^{2t+v}$. Si $F(v)>e^{-t}$ en toda la ventana,
+la expresión siguiente sería no negativa para todo $v\ge0$.
+\[
+ e^{7t-rv}+e^{2t-t^2-v}+e^{-3v}\bigl(F(v)-e^{-t}\bigr).
+\]
+En efecto, fuera de la ventana basta dominar $e^{2t-2v}$.
+Para $v<t$ lo hace el primer término, pues $(r-2)v<5t$.
+Para $v>t^2$ lo hace el segundo.
+
+Multipliquemos por $v^k$ e integremos. Por la estimación anterior y
+$\int_0^\infty v^k e^{-cv}\dd v=k!/c^{k+1}$ para $c>0$, al dividir por
+$e^{-t}k!/3^{k+1}$ queda
+\[
+ 1\le e^{8t}(3/r)^{k+1}
+    + e^{3t-t^2}3^{k+1}
+    +3C_0 e^t(1+e^t)(3/r)^k .
+\]
+Con $k=\lceil t^2/9\rceil$, el primer y el tercer término tienden a
+cero porque $\log(r/3)>0$. El logaritmo del segundo es
+$-(1-\log(3)/9)t^2+3t+O(1)$, que tiende a $-\infty$.
+La contradicción es uniforme en $X$ y demuestra \eqref{eq:dos-ventana}.
+\end{proof}
+
+\clearpage
+\paragraph{De la ventana a los datos definitivos.}
+En \eqref{eq:dos-ventana} tomamos $X=T/H$. En efecto,
+$0<T/H\le B=x^\varepsilon\le x^{10^6}=e^t$. Fijado el punto $u$
+que proporciona el lema, ponemos $x_1=e^u$. Así,
+\begin{equation}
+ t\le u\le t^2\le u_0,\qquad
+ R_M(x_1)-\frac{T}{H}R_1(x_1)\le x^{-10^6}.
+ \label{eq:dos-eleccion}
+\end{equation}
+Al sustituir $u_0$ por $u$, las tres
+\href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Data/AdmissibleData.lean\#L19-L45}{condiciones de escala}
+que afectan a $\log x_1$ siguen siendo válidas.
+\[
+ 10^6\log x\le u,\qquad
+ 10^6u\le10^6u_0\le B,\qquad
+ 6\log u\le6\log u_0=\log B.
+\]
+Se conservan $m,A,\mathcal T,\mathcal H$ y $b$. Los pesos que dependen
+de la escala auxiliar se calculan ahora con el nuevo $x_1$.
+
+\paragraph{Por qué aparecen dos módulos.}
+Para abreviar, sea $\lambda_j(n)=\lambda_{d,j}(n)$ y escribamos
+$y_+=\max(y,0)$. Si $1\le z\le A$, la identidad
+\[
+ U_j(z):=\sum_{n=1}^A\lambda_j(n)
+ \left(\frac A n-\frac A z\right)_+
+ = A\left(R_j(z)+\frac{\log z}{\varphi(j)}+C_{d,j}\right)
+\]
+se deduce de \eqref{eq:guia-grh-error}, pues solo contribuyen $n<z$.
+Podemos tomar $z=x$ o $z=x_1$, ya que $x\le x_1\le b\le A$.
+
+Definamos $w(\sigma)=A/x$ para $\sigma\in\mathcal H$ y
+$w(\sigma)=A/x_1$ para los demás lugares. Denotemos por $g_n$ la clase
+de $-n$ en el grupo de unidades módulo $N_1$ si es invertible y la
+identidad en otro caso. La suma de \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Data/AdmissibleData.lean\#L126-L143}{\texttt{primeSum}}
+sobre los lugares de $\mathcal T$ es
+\[
+ P=\sum_{\tau\in\mathcal T}\sum_{n=1}^A
+ \lambda_1(n)\left(\frac A n-w(g_n\tau)\right)_+.
+\]
+Si se usara $A/x_1$ en todos los lugares, el resultado sería $T U_1(x_1)$.
+Para calcular la corrección, fijemos $n$. La multiplicación por $g_n$
+lleva biyectivamente $\mathcal T$ a la fibra de $g_n$ módulo $M$.
+Esa fibra contiene los $H$ lugares gruesos si $n\equiv1\pmod M$ y
+ninguno en otro caso. En efecto, $M$ y $N_1$ tienen los mismos divisores
+primos, y para $n$ no invertible la fibra elegida es la de $1$, distinta
+de la de $-1$.
+
+Un ejemplo reducido permite ver el conteo. Tomemos solo para este
+cálculo $M=8$, $N_1=16$ y $\mathcal H=\{7\}$. La fibra
+$\mathcal T=\{1,9\}$ se transforma para $n=1$ en $\{15,7\}$ y
+para $n=3$ en $\{13,5\}$. En el primer caso cambia un peso y en el
+segundo ninguno. Para $n$ par se conserva $\{1,9\}$. Aquí contamos
+solo los pesos que se sustituyen. El sumando correspondiente a $n=1$,
+por ejemplo, se anula porque $\Lambda(1)=0$.
+
+En cada uno de los $H$ términos afectados reemplazamos el peso de
+$x_1$ por el de $x$. La restricción $n\equiv1\pmod M$ transforma
+$\lambda_1(n)$ en $\lambda_M(n)$. Resulta la igualdad exacta
+\begin{equation}
+ P=T U_1(x_1)+H\bigl(U_M(x)-U_M(x_1)\bigr).
+ \label{eq:dos-suma}
+\end{equation}
+
+\clearpage
+\paragraph{La cancelación de los términos principales.}
+La constante $C_{d,M}$ desaparece en la diferencia de
+\eqref{eq:dos-suma}. La del módulo $1$ permanece. En la notación de
+\href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Endgame/ShortAndEnough.lean\#L34-L42}{\texttt{mainAsk}},
+escribimos $\ell_d=\gamma_E-\Ree B_{\kappa_d}(1)$. Como
+$\widetilde L_{\chi_{0,1}}(z)=(z-1)\zeta(z)=1+\gamma_E(z-1)+O((z-1)^2)$
+cerca de $1$, su derivada logarítmica vale $\gamma_E$ en ese punto.
+La definición de $C_{d,1}$ da entonces
+\href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Endgame/PrimeError.lean\#L50-L54}{$C_{d,1}=-1-\ell_d$}.
+
+La media de los logaritmos de los pesos es
+\[
+ \overline w=\frac1f\sum_\sigma\log w(\sigma)
+ =\log A-\log x_1-\frac Hf(\log x-\log x_1).
+\]
+El término que se descuenta por cada lugar de $\mathcal T$ es
+$Q=A(\log A-1-\ell_d-\overline w)$. Puesto que $f=T\varphi(M)$,
+\[
+ TQ=A\left[T(\log x_1+C_{d,1})+
+          \frac{H}{\varphi(M)}(\log x-\log x_1)\right].
+\]
+Son precisamente los términos que acompañan a los errores en la
+expansión de $P$. Al restarlos obtenemos la
+\href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Endgame/ShortAndEnough.lean\#L84-L112}{identidad del resto}
+\begin{equation}
+ \mathcal R=P-TQ
+ =A\left[H\bigl(R_M(x)-R_M(x_1)\bigr)+T R_1(x_1)\right].
+ \label{eq:dos-resto}
+\end{equation}
+Dividir por $AH>0$ y despejar $R_M(x)$ da \eqref{eq:dos-despeje}.
+El signo menos que necesita el lema de la ventana aparece al pasar
+$T R_1(x_1)/H$ al otro miembro.
+
+\paragraph{De dónde sale el exponente.}
+Para los datos ya modificados recibimos la
+\href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Main.lean\#L117-L145}{desigualdad aritmética}
+\[
+ m\mathcal R\le B^2\mathcal B,\qquad \mathcal B=f A B^3.
+ \tag{$\star$}
+\]
+No se requiere que $\mathcal R$ sea positivo. Dividiendo por $mAH$ y
+usando \eqref{eq:dos-datos}, obtenemos
+\[
+ \frac{\mathcal R}{AH}
+ \le\frac{f B^5}{mH}
+ =\varphi(M)\frac TH\frac{B^5}{m}
+ \le\varphi(M)\frac{B^6}{\sqrt x}.
+\]
+Así, el factor $1/m$ proporciona la raíz cuadrada y el cociente $T/H$
+cuesta a lo sumo una potencia más de $B$. Por \eqref{eq:dos-eleccion},
+\begin{equation}
+ R_M(x)\le\varphi(M)x^{6\varepsilon-1/2}+x^{-10^6}.
+ \label{eq:dos-antes-absorcion}
+\end{equation}
+Al dividir el miembro derecho por $x^{8\varepsilon-1/2}$ queda
+\[
+ \varphi(M)x^{-2\varepsilon}
+       +x^{-10^6+1/2-8\varepsilon}\longrightarrow0.
+\]
+Por ejemplo, para $x\ge2$ el segundo sumando es menor que $1/2$.
+Para que el primero sea a lo sumo $1/2$ basta exigir
+$x^{2\varepsilon}\ge2\varphi(M)$. Es aquí donde usamos el margen
+de $2\varepsilon$ que separa los exponentes $6\varepsilon-1/2$ y
+$8\varepsilon-1/2$.
+
+Queda probada \eqref{eq:guia-grh-cota} bajo las entradas declaradas.
+La elección de $u$ se repite para cada $x$ suficientemente grande.
+El umbral puede depender de $M,d,\varepsilon$, pero ningún $x$ posterior
+al umbral queda excluido.
+
+¿De dónde se obtiene $(\star)$? Para responder tendremos que comparar
+dos estimaciones del covolumen de una misma familia de formas. Al
+hacerlo se cancelará la altura principal y quedará a la vista $m\mathcal R$.
