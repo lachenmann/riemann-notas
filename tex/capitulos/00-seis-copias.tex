@@ -1,0 +1,171 @@
+\subsection{La divisibilidad de un coeficiente elegido}
+\label{subsec:guia-seis-copias}
+
+\fuente{Edición compacta de \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Rows/GluedFormTheta.lean\#L27-L81}{\texttt{grh-lean}, revisión \texttt{72fead1}, \texttt{GluedFormTheta.lean}, líneas 27--81}. Primera parte de \texttt{Data.depth\_indicator\_jet}. Usamos la existencia del marco, la fórmula del logaritmo de theta y la cota de Katz para una derivada.}
+
+En el §\ref{subsec:guia-divisibilidad} convenía que todos los
+coeficientes fueran divisibles. Ahora vamos a dividir por un valor de
+Hecke. Si cada coeficiente que permitiera medirlo contuviese una
+potencia adicional de $\ell$, esa potencia se perdería al despejarlo.
+Buscamos, pues, un solo coeficiente cuya valoración podamos acotar
+\emph{por arriba}. Primero fijaremos cuánto se admite perder.
+
+\paragraph{La desigualdad que hay que obtener.}
+Volvamos a un par $p=(\nu,z)$ de rango uno del
+§\ref{subsec:guia-determinantes}. Reservamos $\ell$ para el primo
+racional. Escribamos $w_\tau$ para el peso nominal, $n_\tau=c_\tau-z$
+para los grados, $D=\sum_\tau n_\tau$ y $n!=\prod_\tau n_\tau!$.
+La \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Rows/HeckeValueHeight.lean\#L154-L164}{comparación de pesos} da
+$w_\tau\le n_\tau\le w_\tau+x^{42}$. El lema admite cualquier
+vector entero en este intervalo. El exponente de referencia es
+\href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Curve/LiveSum.lean\#L17-L24}{el mismo que en las columnas},
+\begin{equation}
+ F_\ell=\frac{1-\chi_K(\ell)}2
+ \sum_\tau\sum_{\substack{e\ge1\\ e\ {\rm impar}\ \mathrm{o}\ \ell=d}}
+ \left(\frac{w_\tau}{\ell^e}-w_{(-\ell^e)\tau}\right)^+ .
+ \label{eq:h49-forzada}
+\end{equation}
+Aquí $u^+=\max(u,0)$ y el subíndice indica la acción sobre los
+lugares. Se usan los pesos nominales aun cuando $n_\tau>w_\tau$.
+
+Sea $A=\overline{\pi_G}\,\operatorname{jetScale}$ y sea $\delta_{x_0}$
+la indicadora de una matriz de doce filas y una columna módulo
+$\mathfrak m=(\overline{\pi_G})$. Denotemos por $a_{\alpha,x_0}$ el
+coeficiente de índice $\alpha$ en la serie de Taylor a escala $A$
+del dato finito que aplica esa indicadora al vacío. Queremos un
+$t_*\ne0$, con $|\sigma t_*|\le\exp(fmb/k)$ para todo automorfismo
+complejo, tal que para cada presentación del módulo, cada $\ell$ y
+cada $\phi\colon\C\to\C_\ell$ haya $\alpha,x_0$ con
+\begin{equation}
+ \sum_{b=1}^{12}\alpha_{\tau b}=n_\tau,\qquad
+ \left|\phi\left(\frac{\kappa_0^{12} n!\,a_{\alpha,x_0}}{t_*}\right)
+ \right|_\ell\ge\ell^{-F_\ell}.
+ \label{eq:h49-meta}
+\end{equation}
+La escala $t_*$ puede depender de $n$. De haberla elegido después
+de fijar $\phi$, no podríamos reunir estas desigualdades en una
+estimación de altura. Para entender el número doce, comencemos
+con series en una sola copia de las variables $(Z_\tau)_\tau$.
+
+\paragraph{Qué significa la dirección de la cota.}
+Extendamos la valoración a través de $\phi$, con $v_\ell(\ell)=1$.
+La segunda condición equivale a
+\[
+ v_\ell(\kappa_0^{12}n!\,a_{\alpha,x_0})
+       \le F_\ell+v_\ell(t_*).
+\]
+Si $F_\ell=0$ y $t_*$ es una unidad, obliga al coeficiente
+normalizado a tener valoración a lo sumo cero. Cuando además se
+sabe que es integral, se obtiene una unidad. La desigualdad por
+sí sola no presupone esa integridad.
+
+\clearpage
+\paragraph{El máximo en una copia.}
+Pongamos $g=g_0g_1=\pi_G\overline{\pi_G}$ y $S=\operatorname{periodFactor}$.
+Para la inclusión $\phi$ dada se toma un
+\href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Curve/TightFrameExists.lean\#L86-L93}{marco ajustado} de longitud $g$.
+La desigualdad $(dN_1)^6(3D+1)\le g$ de los parámetros permite
+exigir multiplicidades $c_i\ge3D$. Sus vectores $v_i$ satisfacen
+\[
+ \sum_i c_i\,\tau(v_i)\overline{\sigma(v_i)}
+       =g\,\mathbf1_{\tau=\sigma}.
+\]
+Para algún $i_0$, todos los coeficientes de $L_{i_0}$ son unidades,
+donde $L_i=\sum_\tau\phi(S\overline{\tau(v_i)})Z_\tau$.
+Sean $\theta$ la serie theta de la curva, con $\theta(0)=1$, y
+$u$ la serie de la derivada trasladada de Weierstrass, con $u(0)=0$.
+Leemos sus coeficientes mediante $\phi$. Definamos
+\begin{equation}
+ \Theta=\prod_i\theta(L_i)^{c_i},\qquad
+ M(\lambda)=\max_{|e|\le|\lambda|}
+ \left|[Z^\lambda]\Theta\prod_i u(L_i)^{e_i}\right|_\ell .
+ \label{eq:h49-max}
+\end{equation}
+Sea $\mathcal R$ el anillo de series obtenidas al sustituir los
+$u(L_i)$ en series de coeficientes enteros $\ell$-ádicos.
+Para $H\in\mathcal R$ el coeficiente de $\Theta H$ tiene norma
+a lo sumo $M(\lambda)$. En efecto, los monomios de grado mayor
+que $|\lambda|$ desaparecen al extraerlo. Para los demás basta la
+desigualdad ultramétrica. Es el
+\href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/Lib/General/Algebra/DepthBounds.lean\#L33-L46}{argumento de truncación}.
+
+\paragraph{Cómo contar las copias.}
+Diremos que $k'$ copias bastan para una serie $B$ si para cada
+$\lambda$ hay una descomposición $\lambda=\lambda_1+\cdots+\lambda_{k'}$
+tal que
+\begin{equation}
+ |[Z^\lambda]B|_\ell\le\prod_{b=1}^{k'}M(\lambda_b).
+ \label{eq:h49-copias}
+\end{equation}
+El número de copias se suma al multiplicar series. En la convolución
+del coeficiente de un producto, escojamos un sumando de norma máxima.
+Las dos descomposiciones, una para cada factor de ese sumando,
+se concatenan. Esta es la regla que formalizan
+\href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/Lib/General/Algebra/DepthBounds.lean\#L15-L31}{\texttt{HasLargeSplit.mul} y
+\texttt{IsCarriedBy.mul}}.
+
+Por ejemplo, en dos variables el coeficiente de $Z_1Z_2$ en $BC$
+es la suma de cuatro términos. Si el de mayor norma es
+$[Z_1]B\,[Z_2]C$, las copias que corresponden a $B$ se reparten
+el grado $(1,0)$ y las de $C$ el grado $(0,1)$. El mismo argumento
+funciona si el máximo se alcanza en varios términos. Las posibles
+cancelaciones solo reducen la norma de la suma.
+
+En particular, basta una copia para $\Theta H$. También basta una
+para $\Theta(aZ)$ si $a\in\Z_\ell$, pues cada coeficiente se multiplica
+por $a^{|\lambda|}$. Para conseguir una estimación de $H$ solo, vamos
+a fabricar el inverso de $\Theta$ con cinco copias.
+
+\clearpage
+\paragraph{Por qué cinco copias dan el inverso.}
+Escribamos $\theta=\exp(-L)$ con $L(0)=0$. La
+\href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/Lib/CM/KroneckerLimit/LogTheta.lean\#L141-L149}{fórmula del logaritmo de theta}
+afirma, en particular, que para $a\in\Z_\ell$
+\[
+ U_a(T)=\exp\bigl(a^2L(T)-L(aT)\bigr)
+\]
+es una serie integral en $u(T)$. Se aplica la fórmula al límite de
+pares $(h,h^2)$ para enteros $h$ que tienden a $a$. El término
+constante es uno, luego $U_a^{-1}$ también es integral en $u$.
+
+Elijamos $a_1,\ldots,a_4\in\Z_\ell$ con $\sum a_j^2=-2$.
+Para ello se eligen naturales que convergen a $-2$, se escribe cada uno como
+suma de cuatro cuadrados y se usa la compacidad de $\Z_\ell^4$.
+Esto vale también para $\ell=2$. Al multiplicar las cuatro fórmulas
+para cada $L_i$ se obtiene
+\[
+ \prod_{j=1}^4\Theta(a_jZ)
+ =\Theta^{-2}\prod_{i,j}U_{a_j}(L_i)^{c_i}.
+\]
+Por tanto, si $H_0=\prod_{i,j}U_{a_j}(L_i)^{-c_i}\in\mathcal R$,
+\begin{equation}
+ \Theta^{-1}=(\Theta H_0)\prod_{j=1}^4\Theta(a_jZ).
+ \label{eq:h49-inverso}
+\end{equation}
+El primer factor consume una copia y los restantes cuatro.
+Al multiplicar por $\Theta H$ vemos que seis copias bastan para
+cualquier $H\in\mathcal R$.
+
+\paragraph{De una derivada a los grados prescritos.}
+Sea $\rho_\ell$ el \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/Lib/General/NumberTheory/QuadFieldSplitting.lean\#L63-L67}{peso local},
+igual a $1/(\ell-1)$ en el caso descompuesto, a $1/(\ell^2-1)$
+en el inerte y a $1/(2(\ell-1))$ en el ramificado.
+Para cada $h$ el \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Curve/KatzDivisibility.lean\#L11-L17}{lema de Katz}
+proporciona una serie $B$ integral en $u$ tal que
+$|h![T^h]B|_\ell\ge\ell^{(\rho_\ell-1/(\ell-1))h}$.
+Tomemos $h=|\lambda|$ y sustituyamos $T=L_{i_0}$. Solo contribuye
+el grado $h$. Sus coeficientes multinomiales son $h!/\lambda!$
+y los factores procedentes de $L_{i_0}$ son unidades. Con seis
+copias obtenemos así una descomposición de $\lambda$ con
+\begin{equation}
+ \log_\ell\prod_{b=1}^6 M(\lambda_b)
+ \ge v_\ell(\lambda!)-\bigl(1/(\ell-1)-\rho_\ell\bigr)|\lambda|.
+ \label{eq:h49-katz}
+\end{equation}
+Si $\ell$ se descompone, el paréntesis y $F_\ell$ se anulan.
+En los otros casos tendremos que aprovechar la distribución de
+los grados entre los lugares. En efecto, con un solo lugar
+de grado $\ell$ y $\ell$ inerte, $v_\ell(\ell!)=1$, mientras que
+$\ell(1/(\ell-1)-\rho_\ell)=\ell^2/(\ell^2-1)>1$.
+En ese ejemplo la cota de seis copias, usada aisladamente, ni
+siquiera garantiza un producto de norma uno.

@@ -1,0 +1,196 @@
+\subsection{El promedio torcido y las potencias del número de clases}
+\label{subsec:guia-numero-clases}
+
+\fuente{Edición compacta de \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Rows/HeckeValueHeight.lean\#L149-L216}{\texttt{grh-lean}, revisión \texttt{72fead1}, \texttt{HeckeValueHeight.lean}, líneas 149--216}, y \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Selmer/RankOneDenominator.lean\#L39-L56}{\texttt{RankOneDenominator.lean}, líneas 39--56}. Estudiamos el testigo de altura que se emplea en \texttt{heightLe\_inv\_ratio} a partir de los tres apartados anteriores.}
+
+Poseemos una cota para $s_b(1)$. La fórmula
+\eqref{eq:h51-cuatro} exige sumar sobre las clases de $U(1)$ para
+que aparezca el levantamiento $T_\xi$. Esa suma podría ser cero.
+La libertad de elegir los dos últimos pares planos permite impedir
+la cancelación sin modificar la escala global.
+
+\paragraph{Una raíz elegida antes de conocer el primo.}
+Sea $G$ el grupo finito de caracteres moderados de peso cero en
+los lugares elegidos. Para cada $\eta\in G$ fijemos pares planos
+$q_3(\eta)$ y $q_1(\eta)$ de rangos $4$ y $2z-20$. Escribamos
+$I_i(\eta)=I_{q_i(\eta)}(1)$ para $i=1,3$. Con el $t_*$ de
+\eqref{eq:h50-escala}, elijamos cualquiera de las raíces
+\begin{equation}
+ V^{|G|}=\prod_{\eta\in G}I_3(\eta)I_1(\eta)\,t_* I_{q_2}(1).
+ \label{eq:h52-raiz}
+\end{equation}
+Los levantamientos son no nulos. La
+\href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Rows/MonomialCoefficientVector.lean\#L18-L34}{cota de los pares planos}
+es $\exp(x^{34})$ para cada conjugado de cada parte algebraica.
+Aplicando un automorfismo $\sigma$, tomando módulos y extrayendo
+la raíz positiva se obtiene
+$|\sigma V|\le\exp(3x^{34}+fmb/k)\le\exp B_0$.
+
+\paragraph{Qué queda libre después de fijar $V$.}
+Dado $\psi\in G$, sustituyamos en el producto $I_3(\eta)$ por
+$I_3(\psi/\eta)$. Los factores se permutan. Para cualquier inclusión
+$\phi$ sobre $\ell$ podemos elegir $\eta_1$ y
+$\eta_3=\psi/\eta_1$ con
+\begin{equation}
+ |\phi V|_\ell\le
+ |\phi(I_3(\eta_3)I_1(\eta_1)t_* I_{q_2}(1))|_\ell .
+ \label{eq:h52-eleccion}
+\end{equation}
+En efecto, si todos los módulos fueran menores, al multiplicarlos
+contradiríamos \eqref{eq:h52-raiz}. Es el
+\href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Rows/HeckeValueHeight.lean\#L49-L56}{lema de factorización}.
+En particular podemos esperar a conocer $\psi$ antes de escoger
+los dos pares. No se toma una raíz nueva en cada lugar.
+
+\paragraph{Cómo escoger el carácter del promedio.}
+Fijemos $\iota$ sobre $\ell$ y $\xi=\theta_\iota^j$.
+Mantendremos fijo $\xi$ mientras varía $\phi$ sobre $\ell$.
+Sea $b_0=b_p(\xi)/b_{q_2}(\xi)$. Elijamos $\alpha,x_0$ por
+\eqref{eq:h49-meta} para $\phi$. La
+\href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/Lib/Weil/Construction/DataProduct.lean\#L30-L36}{definición de la serie}
+da, al evaluar en la identidad,
+\begin{equation}
+ a_{\alpha,x_0}=\frac{A^D}{\alpha!}\,s_{b_0}(1).
+ \label{eq:h52-taylor}
+\end{equation}
+El carácter $b_0$ toma allí el valor uno.
+
+Denotemos por $\mathcal C$ el grupo abeliano de las $N$ clases
+de $U(1)$ al nivel principal elegido. Tomemos representantes $g_c$
+y pongamos $u=g_1^{-1}$. Los caracteres de $\mathcal C$ se realizan
+en $G$ mediante el determinante. Para cada uno de ellos formemos
+\[
+ S_\psi=\frac1N\sum_{c\in\mathcal C}
+              \psi(\det(g_cu))\,s_{b_0}(g_cu).
+\]
+Al sumar sobre el dual de $\mathcal C$, la identidad de
+\href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Rows/HeckeValueHeight.lean\#L24-L45}{ortogonalidad de caracteres}
+da $\sum_\psi S_\psi=s_{b_0}(1)$. La traslación importa porque
+$s_{b_0}$ se evalúa en representantes y el de la clase neutra
+debe ser exactamente la identidad. Por la desigualdad ultramétrica
+hay un $\psi$ con $|\phi S_\psi|_\ell\ge|\phi s_{b_0}(1)|_\ell$.
+
+\clearpage
+Por ejemplo, si hay dos clases y los dos valores son $a,-a$, el
+promedio ordinario es cero y el promedio con signo es $a$.
+Incluso para $\ell=2$ esto es una igualdad en el cuerpo. En general
+no se ha estimado $|1/N|_\ell$ por uno. Se ha usado una identidad
+exacta que ya contiene la división.
+
+\paragraph{El signo del carácter.}
+Para este $\psi$ tomemos la pareja de \eqref{eq:h52-eleccion}.
+Como $\eta_3\eta_1=\psi$, la igualdad \eqref{eq:h51-caracter}
+exige $b=b_0/\psi$. El segundo carácter interviene por su inverso
+en la \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/Lib/Weil/DualPair/TwoLineTerms.lean\#L60-L63}{acción de Weil}.
+Por eso $s_b(g)=\psi(\det g)s_{b_0}(g)$ y
+$\sum_c s_b(g_cu)=N S_\psi$. El carácter encontrado por inversión
+de Fourier es precisamente el que realizan los dos bloques planos.
+
+\paragraph{Del cubo al cuadrado.}
+Sea $X_\phi$ la forma de prueba que acabamos de construir.
+El \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Exchange/AlgebraicPartDefs.lean\#L204-L214}{levantamiento por suma
+de clases} puede calcularse con los representantes $g_cu$. Con la
+\href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Exchange/AlgebraicPartDefs.lean\#L245-L255}{normalización de rango uno},
+\[
+ T_\xi=\kappa_0^{2z}A^D\sum_{c\in\mathcal C}K_p(g_cu).
+\]
+Sumemos \eqref{eq:h51-cuatro}. Dividir por $\rho_{q_2}(\xi)$ cambia
+$I_{q_2}(\xi)$ en $I_{q_2}(1)$. La suma del núcleo de doce filas
+aporta $N S_\psi$. Cancelando un $N$ resulta
+\begin{equation}
+ \frac{N^2\langle X_\phi,T_\xi\rangle}{\rho_{q_2}(\xi)}
+ = I_1(\eta_1) I_3(\eta_3) I_{q_2}(1)
+    \,\kappa_0^{12}\frac{n!}{\alpha!} A^D S_\psi .
+ \label{eq:h52-cuadrado}
+\end{equation}
+La potencia $12$ es la diferencia $2z-(2z-12)$. La fracción
+multinomial y la escala $A^D$ restituyen, por \eqref{eq:h52-taylor},
+el factor $n!$ del jet. Usando sucesivamente la elección del promedio,
+\eqref{eq:h49-meta} y \eqref{eq:h52-eleccion} se obtiene
+\begin{equation}
+ \left|\phi\left(\frac{N^2\langle X_\phi,T_\xi\rangle}
+ {\rho_{q_2}(\xi)}\right)\right|_\ell
+ \ge |\phi V|_\ell\,\ell^{-F_\ell}.
+ \label{eq:h52-local}
+\end{equation}
+
+\paragraph{Del núcleo de theta al complemento de la recta.}
+Sea $P$ la proyección ortogonal sobre $\C T_\xi$. La hipótesis de
+denominadores exige que la segunda forma esté probada contra la
+intersección de $\operatorname{im}e_0$ y $\ker H_w$ con
+$(\C T_\xi)^\perp$. En \eqref{eq:h51-prueba} figuraba $\ker\theta$.
+Para pasar de una condición a otra se usan de nuevo las $N$ clases.
+
+Escribamos $R_z$ para los operadores centrales torcidos y elijamos
+representantes $s_c$ integrales sobre $\ell$. Sea
+$B=\sum_c R_{s_c}^{-1}$, de adjunto $B^*=\sum_c R_{s_c}$.
+Los sumandos conservan la integridad en la inclusión elegida y
+conmutan con los operadores de Hecke y de las etiquetas. Para
+$Y\perp T_\xi$ se tiene
+\[
+ \langle K_p(g),B^*Y\rangle
+ =\left\langle\sum_c K_p(gs_c),Y\right\rangle=0,
+\]
+pues la suma da el levantamiento sin escalar. Así $B^*Y$ pertenece
+al núcleo del descenso. Por \eqref{eq:h51-prueba}, $BX_\phi$ cumple
+la condición requerida. Sobre la recta cada $R_z$ es la identidad,
+luego $PB=NP$.
+
+\clearpage
+\paragraph{Por qué reaparece el cubo.}
+Apliquemos \eqref{eq:h52-local} a $\phi=\iota$ y a
+$\phi=\iota\circ{\rm conj}$. Denotemos las formas por $X$ y $X'$.
+En ambos casos se conserva el mismo levantamiento $T_\xi$.
+Como $\rho=\rho_{q_2}(\xi)$ es real, la multiplicación de las
+desigualdades da, con $H_\xi=\|T_\xi\|^2$,
+\begin{equation}
+ \frac{N^4\langle X,T_\xi\rangle\langle T_\xi,X'\rangle}{\rho^2}
+ =\langle X,PBX'\rangle\,\frac{N^3H_\xi}{\rho^2}.
+ \label{eq:h52-cubo}
+\end{equation}
+Se ha usado $PX'=T_\xi\langle T_\xi,X'\rangle/H_\xi$.
+El primer factor tiene norma en $\iota$ a lo sumo $e^{\beta_\ell}$
+por la \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Selmer/FitTwists.lean\#L256-L263}{hipótesis de la familia}
+en dimensión uno. De aquí
+\[
+ \left|\iota\left(V\overline V
+        \frac{\rho^2}{N^3 H_\xi}\right)\right|_\ell
+ \le \exp(\beta_\ell+2F_\ell\log\ell).
+\]
+Es \eqref{eq:d19-testigo}. La elección de representantes integrales
+y la comprobación de que $B$ conserva la integridad se usan en la
+\href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Selmer/RankOneDenominator.lean\#L48-L66}{cota de la recta}.
+
+\paragraph{Comprobación de los exponentes.}
+El exponente de $N$ se puede leer en cada operación.
+\[
+ \begin{array}{l|c}
+ \text{operación}&\text{exponente}\\ \hline
+ \text{tres contracciones de bloques planos}&3\\
+ \text{suma sobre clases escrita como }N S_\psi&3-1=2\\
+ \text{producto en las dos inclusiones}&2+2=4\\
+ \text{factor incluido en }PB=NP&4-1=3
+ \end{array}
+\]
+Las dos restas tienen motivos diferentes. La primera usa la
+normalización de Fourier. La segunda permite aplicar la cota de
+denominadores. Si $\ell\mid N$, omitir cualquiera de ellas altera
+la valoración.
+
+Por ejemplo, si $N=6$ y $\ell=3$, el factor $N^3$ que acompaña
+al emparejamiento en \eqref{eq:h51-cuatro} tiene valoración tres.
+En \eqref{eq:h52-cuadrado} esa valoración baja a dos, y al
+multiplicar las dos estimaciones locales sube a cuatro. La
+proyección absorbe una unidad de valoración. Las tres restantes
+pertenecen al factor que se despeja. En cambio, sobre $\ell=5$
+las cuatro etapas serían indistinguibles si solo mirásemos
+las valoraciones de las potencias de $N$.
+
+\paragraph{Regreso a la altura.}
+Al despejar el inverso de $\rho_p(\xi)$ en el
+§\ref{subsec:guia-determinantes}, el entero $N^3$ vuelve al
+numerador y tiene norma finita a lo sumo uno. El coste dependiente
+del jet es $\sum_\ell 2F_\ell\log\ell$, mientras que la comparación
+en el infinito aporta $-J$. La diferencia es $-\mathcal U$ por
+dirección. Así se identifica la contribución del coeficiente elegido
+a la cota inferior del cociente de volúmenes.

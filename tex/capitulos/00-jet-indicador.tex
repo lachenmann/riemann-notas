@@ -1,0 +1,179 @@
+\subsection{De doce copias a una indicadora y una escala común}
+\label{subsec:guia-jet-indicador}
+
+\fuente{Edición compacta de \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Rows/GluedFormTheta.lean\#L82-L143}{\texttt{grh-lean}, revisión \texttt{72fead1}, \texttt{GluedFormTheta.lean}, líneas 82--143}. Completamos \texttt{Data.depth\_indicator\_jet}. Se usan los dos lemas de \texttt{DepthPairs.lean} sobre acoplamientos y el teorema que realiza las secciones mediante un dato finito.}
+
+\paragraph{La parte de los factoriales que se reserva.}
+Sea $C=\lceil60b/k\rceil$. Antes de fijar $\ell$ apartemos los
+enteros positivos
+\begin{equation}
+ L(n)=\left(\prod_{i=1}^{C}(\max(n-C,0)+i)\right)^2,\qquad
+ L_*=\prod_\tau L(n_\tau).
+ \label{eq:h50-perdida}
+\end{equation}
+Si $n\ge C$ se usan los últimos $C$ factores de $n!$ dos veces.
+Si $n<C$ se usa $(C!)^2$. No es necesario conocer de antemano qué
+primos dividen esos enteros. Pongamos
+$B_\ell=F_\ell+v_\ell(L_*)$, $a_\ell=1/(\ell-1)$.
+Probaremos que hay una distribución de $n$ entre doce copias con
+\begin{equation}
+ \sum_{b=1}^{12}\log_\ell M(\alpha_b)\ge v_\ell(n!)-B_\ell .
+ \label{eq:h50-doce}
+\end{equation}
+En el caso descompuesto usamos \eqref{eq:h49-katz} con $n$ y con
+$0$. Para los otros dos casos necesitamos la siguiente entrada
+aritmética.
+
+\paragraph{Cuántos grados se pueden emparejar.}
+Para cada $\tau$ se eligen un exponente $i_\tau$ y una cantidad
+$y_\tau$ de pares. Cada par consume $\ell^{i_\tau}$ grados en
+$\tau$ y uno en $\tau^*=(-\ell^{i_\tau})\tau$. Por tanto
+\[
+ \ell^{i_\tau}y_\tau+\sum_{\sigma^*=\tau}y_\sigma\le n_\tau.
+\]
+Solo se permiten pares no vacíos en el caso inerte, con exponente
+impar. Ningún lugar activo puede llegar al mismo destino con un
+exponente impar menor que el de la pareja considerada. Esta
+restricción sirve para distinguir el primer término al reducir
+las series de Frobenius.
+
+Sea $Y=\sum_\tau y_\tau$. El \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Curve/DepthPairs.lean\#L11-L38}{lema de
+elección de pares} da una distribución admisible con una de estas
+dos garantías, donde $b_2$ es el parámetro que acota los errores
+en las valoraciones de factoriales.
+\begin{equation}
+ \begin{aligned}
+ &\text{I.}\quad \ell\text{ inerte},\quad i_\tau=1,\quad
+                       v_\ell(n!)-Y\le B_\ell,\\
+ &\text{II.}\quad (a_\ell-\rho_\ell)D+4fb_2-Y\le B_\ell .
+ \end{aligned}
+ \label{eq:h50-casos}
+\end{equation}
+Para $\ell>k$ se usa
+$y_\tau=\min(n_{(-\ell)\tau},\lfloor(n_\tau-C)^+/\ell\rfloor)$.
+Para $\ell\le k$ intervienen las coincidencias entre lugares gruesos
+de la torre. Citamos la \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Curve/DepthPairs.lean\#L44-L92}{estimación numérica}
+que asegura las dos alternativas.
+
+\clearpage
+\paragraph{Las seis primeras copias.}
+El \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Curve/DepthPairs.lean\#L95-L126}{lema de acoplamiento de Frobenius}
+para $\Theta$ y $\Theta^{-1}$ da multiíndices $\beta,\lambda\le n$
+con $|\beta|=\sum_\tau y_\tau(\ell^{i_\tau}+1)$ y $|\lambda|=Y$.
+En seis copias de grado total $\beta$ asegura
+\begin{equation}
+ \sum_{b=1}^{6}\log_\ell M(\alpha_b)
+ \ge (1-a_\ell)Y+\rho_\ell|\beta|+v_\ell(\lambda!).
+ \label{eq:h50-pares}
+\end{equation}
+Aquí se emplean una copia para $\Theta$ y las cinco de
+\eqref{eq:h49-inverso} para su inversa. El término
+$v_\ell(\lambda!)$ procede de derivar en los lugares de destino.
+
+\paragraph{Los grados que faltan.}
+Queda $\mu=n-\beta$. En el caso I,
+$\rho_\ell(\ell+1)=a_\ell$, de modo que \eqref{eq:h50-pares}
+aporta por lo menos $Y$. Basta que las seis copias restantes den
+un producto de norma al menos uno. Para verlo, combinemos los
+$u(L_i)$ con coeficientes $c_i\phi(\overline S\,\tau(v_i))$.
+La \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/Lib/CM/Sigma/CurveTheta.lean\#L337-L338}{normalización} $u'(0)=1$ y la identidad del marco dan como
+parte lineal $\phi(\overline S Sg)Z_\tau$. Los coeficientes de
+la combinación son enteros locales y $\phi(\overline S Sg)$ es
+unidad, pues $\ell$ no se descompone y los primos de $g$ sí.
+Al multiplicar estas series con exponentes $\mu_\tau$ resulta
+una serie de $\mathcal R$ cuyo término inicial es una unidad por
+$Z^\mu$. Aplicamos \eqref{eq:h49-copias} y la primera desigualdad
+de \eqref{eq:h50-casos}.
+
+En el caso II apliquemos \eqref{eq:h49-katz} a $\mu$. Para cada
+$0\le h\le n_\tau$ la fórmula de Legendre y $n_\tau<\ell^{2b_2}$
+dan $a_\ell h-2b_2\le v_\ell(h!)\le a_\ell h$. Así
+\[
+ \begin{aligned}
+ v_\ell(\lambda!)&\ge a_\ell Y-2fb_2,\\
+ v_\ell(\mu!)&\ge v_\ell(n!)-a_\ell|\beta|-2fb_2.
+ \end{aligned}
+\]
+Sumemos los aportes. El término $\rho_\ell|\beta|$ compensa parte del
+coste de los factoriales y el resultado es al menos
+\[
+ v_\ell(n!)+Y-(a_\ell-\rho_\ell)D-4fb_2 .
+\]
+Por la segunda desigualdad de \eqref{eq:h50-casos} queda probado
+\eqref{eq:h50-doce}. En particular, en el caso ramificado vale
+el argumento con $Y=0$.
+
+\paragraph{Un ejemplo del reparto.}
+Un solo par de exponente uno para $\ell=13$ consume catorce
+grados. Aporta $1-1/12+14/168=1$ al exponente de la norma, antes
+de contar el factorial. Si los trece grados de origen y el grado
+de destino están en lugares distintos, esa unidad compensa
+exactamente $v_{13}(13!\,1!)$.
+
+\clearpage
+\paragraph{La realización de los doce coeficientes.}
+En cada copia tomemos exponentes $e_{ib}$ que alcancen el máximo
+en \eqref{eq:h49-max}. Como $3e_{ib}\le3D\le c_i$, se puede usar
+la \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/Lib/CM/Sigma/PadicSeriesDefs.lean\#L17-L32}{sección de grado $c_i$}
+\[
+ \theta^{c_i-3e_{ib}}(u\theta^3)^{e_{ib}}.
+\]
+Esto explica el margen $3D$ pedido al marco. Por el
+\href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Curve/FrameSections.lean\#L84-L101}{teorema de realización} el producto
+de estas secciones corresponde a un dato finito $F$ integral en
+todos los lugares. A escala $A$, la sustitución en la copia $b$
+tiene por formas lineales los $L_i$ de esa copia. Los doce grupos
+de variables son disjuntos, de modo que el coeficiente de índice
+$\alpha=(\alpha_1,\ldots,\alpha_{12})$ es un producto, sin factor
+multinomial. Si $\Lambda$ extrae ese coeficiente de la serie a
+escala $A$, hemos obtenido
+\[
+ |\phi(\Lambda F)|_\ell\ge
+       \ell^{v_\ell(n!)-F_\ell-v_\ell(L_*)}.
+\]
+
+\paragraph{Cómo sustituir $F$ por una indicadora.}
+Sea $v_0$ el vacío y $R(x)$ la traslación de Heisenberg. Elijamos
+de una vez un punto finito $y$ con
+$u_0=\kappa_0^{12}v_0(y)\ne0$, cuya
+\href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Curve/IntegralVacuum.lean\#L77-L98}{existencia y cota} usamos aquí.
+La \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/Lib/Weil/Construction/ConjugateJetDefs.lean\#L27-L37}{expansión del vacío}
+da $g^{24f}$ desplazamientos, con $\pi_Gx_j$ integral, y un entero
+natural $h$ tales que
+\begin{equation}
+ \sum_j h\,\Lambda(R(x_j)v_0)\,R(-x_j)F
+             =g^{24f}\Lambda(F)v_0 .
+ \label{eq:h50-vacio}
+\end{equation}
+Evaluemos en $y$. Los valores trasladados de $F$ tienen norma a lo
+sumo uno, pues las fases son raíces de la unidad. Además,
+\href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/Lib/Weil/Lift/Staircase.lean\#L150-L155}{cada $R(x_j)v_0$} es suma de datos
+indicadores módulo $\mathfrak m$ con coeficientes de norma uno.
+La desigualdad ultramétrica da algún $x_0$ con
+\[
+ |\phi(a_{\alpha,x_0})|_\ell\ge
+ |\phi(g^{24f}v_0(y)\Lambda F)|_\ell .
+\]
+Por tanto sirve la elección
+\begin{equation}
+ t_*=g^{24f}L_*u_0 .
+ \label{eq:h50-escala}
+\end{equation}
+Al dividir, $|L_*|_\ell^{-1}$ recupera exactamente la pérdida
+reservada en \eqref{eq:h50-perdida}. Podemos ver las dos
+cancelaciones sin tomar logaritmos,
+\[
+ \left|\phi\left(\frac{\kappa_0^{12} n!\, a_{\alpha,x_0}}{t_*}
+            \right)\right|_\ell
+ \ge \ell^{-v_\ell(n!)+v_\ell(L_*)}
+      \ell^{v_\ell(n!)-F_\ell-v_\ell(L_*)}
+ =\ell^{-F_\ell}.
+\]
+Esto prueba la parte local de \eqref{eq:h49-meta}.
+
+\paragraph{El coste de una sola escala.}
+Para los conjugados, $L(n)\le(n+C)^{2C}$.
+La \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Rows/GluedFormTheta.lean\#L39-L48}{cota de los parámetros} absorbe
+$24f\log g+2C\sum_\tau\log(n_\tau+C)$ y la cota de $\log|\sigma u_0|$
+en $fmb/k$. La elección de $F$ dependía del primo. Ninguno de los
+tres factores de \eqref{eq:h50-escala} depende de él.

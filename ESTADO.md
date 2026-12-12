@@ -1,5 +1,17 @@
 # Estado del cuaderno
 
+## H9.49–52 — El jet indicador y la forma de prueba de D19, 12 de diciembre de 2026
+
+**La escala común.** El [§0.52](tex/capitulos/00-seis-copias.tex), pp. 139–141, explica la dirección de la cota y por qué bastan seis copias para controlar una derivada. El [§0.53](tex/capitulos/00-jet-indicador.tex), pp. 142–144, reúne doce copias y recupera una indicadora para cada inclusión. La escala de (0.212) sirve para todos los primos.
+
+**El número de clases.** El [§0.54](tex/capitulos/00-cuatro-bloques.tex), pp. 145–147, deduce la identidad de los cuatro bloques y comprueba las condiciones de la forma de prueba. El [§0.55](tex/capitulos/00-numero-clases.tex), pp. 148–150, explica el paso del cubo al cuadrado por inversión de Fourier y la aparición del cubo en el testigo (0.174) después de la proyección.
+
+**Alcance.** Se usan, entre otras entradas, la cota de Katz, los lemas de acoplamiento de Frobenius, la realización de las secciones, las fórmulas de norma y la anulación de períodos. Se cotejó el código de la revisión `72fead1` y se comprobaron las identidades en ejemplos finitos. No se volvió a ejecutar Lean.
+
+**Control.** La edición de 459 páginas añade 25 ecuaciones, conserva la numeración de las 1316 etiquetas anteriores y tiene 2407 enlaces internos con destino válido. Las 26 notas y las fuentes conservan su texto y composición salvo los folios.
+
+**Para continuar.** El [inventario](tex/capitulos/00-inventario.tex) mantiene las veinte deducciones directas. La siguiente lectura de D18 debe explicar la separación de las formas buenas por aproximación y reproducción, así como la ortogonalidad de los productos y su relación con el período del §0.54.
+
 ## H9.45–48 — Torsión anticiclotómica y operadores de Ribet, 12 de diciembre de 2026
 
 **El carácter común de D20.** El [§0.48](tex/capitulos/00-pendientes-locales.tex), pp. 126–128, explica cómo acortar los módulos de Selmer y acotar el número de lugares antes de elegir la precisión. El [§0.49](tex/capitulos/00-torsion-simultanea.tex), pp. 129–131, pasa de una elección por fila a un carácter cuyas primeras potencias sirven para todas las estimaciones.
@@ -10,7 +22,7 @@
 
 **Control.** La edición de 447 páginas añade 22 ecuaciones, conserva la numeración de las 1290 etiquetas anteriores y tiene 2354 enlaces internos con destino válido. Las 26 notas y las fuentes conservan el texto y la composición salvo los folios.
 
-**Para continuar.** El [inventario](tex/capitulos/00-inventario.tex) mantiene las veinte tareas directas desarrolladas. En D19 corresponde reconstruir el jet indicador y la forma de prueba de cuatro bloques del §0.46. Habrá que seguir la escala común y las potencias del número de clases.
+**Situación al término de H9.48.** Tras desarrollar la torsión simultánea y los operadores de Ribet de D20, quedaban por reconstruir el jet y la forma de prueba de D19.
 
 ## H9.41–44 — Comparación de volúmenes y elección de los caracteres, 12 de diciembre de 2026
 

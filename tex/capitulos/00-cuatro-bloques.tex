@@ -1,0 +1,212 @@
+\subsection{La forma de prueba de cuatro bloques}
+\label{subsec:guia-cuatro-bloques}
+
+\fuente{Edición compacta de \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Rows/HeckeValueHeight.lean\#L58-L146}{\texttt{grh-lean}, revisión \texttt{72fead1}, \texttt{HeckeValueHeight.lean}, líneas 58--146}. Reconstruimos \texttt{exists\_test\_form\_inner\_kernelForm}. Se utilizan la representación de los monomios, la fórmula theta por bloques y la anulación de períodos.}
+
+Sea $\xi=\theta_\iota^j$ un torcido de la familia del
+§\ref{subsec:guia-familia}, con $\iota$ sobre $\ell$. Su nivel auxiliar
+$Q$ tiene norma prima con $\ell$. Fijemos un par $p$ de rango uno y
+los grados $n_\tau$ del §\ref{subsec:guia-seis-copias}. Tenemos una
+indicadora y un monomio en doce filas. El levantamiento $T_\xi$ que
+queremos medir vive en rango $2z$. ¿Con qué completar las filas que
+faltan sin introducir más derivadas?
+
+\paragraph{Pares de grado cero.}
+En este apartado $r$ designa el rango de un bloque. Un par de rango
+$r=2z'$ es plano si $c_\tau=z'$ para todo $\tau$. Sus grados son cero. Para $4\le r\le t$ par, dado un carácter
+moderado de peso cero $\eta$ en los lugares elegidos, se puede
+\href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Rows/Separation.lean\#L71-L78}{tomar el carácter del par} igual a
+$\eta\upsilon^{-z'}$. El ajuste por el rango lo devuelve a $\eta$.
+Con $r_1=2z-20$, la distribución de las filas es
+\[
+ \begin{array}{c|c|c|c}
+ \text{rango}&\text{dato}&\text{torcido}&\text{polinomio}\\ \hline
+ 12 & x_0 & \text{carácter }b & Z^\alpha\\
+ 4 & q_2 & \xi & 1\\
+ 4 & q_3 & 1 & 1\\
+ r_1 & q_1 & 1 & 1
+ \end{array}
+\]
+Aquí $q_2$ corresponde al carácter fijo $(\chi,\omega)$ de los
+datos. Reservamos la elección de $q_3,q_1$ para el apartado siguiente.
+Si $b_q(\eta)$ designa el segundo carácter del núcleo de un par
+con torcido $\eta$, se exige la igualdad
+\begin{equation}
+ b\, b_{q_2}(\xi)b_{q_3}(1)b_{q_1}(1)=b_p(\xi).
+ \label{eq:h51-caracter}
+\end{equation}
+Esta es la condición que permite multiplicar los cuatro núcleos.
+
+\paragraph{El coeficiente entero del monomio.}
+Sea $\alpha!=\prod_{\tau,i}\alpha_{\tau i}!$. Por cada $\tau$ la
+suma de los exponentes es $n_\tau$. Se obtiene un vector entero
+$v_\alpha$ cuyo polinomio armónico es, con la conjugación de la
+fórmula theta,
+\begin{equation}
+ P_{\overline v_\alpha}=\frac{n!}{\alpha!}\,Z^\alpha.
+ \label{eq:h51-monomio}
+\end{equation}
+El cociente es el producto de los coeficientes multinomiales
+de cada lugar. Para $n_\tau=3$ repartido como $2+1$, la contribución
+es tres. Este factor se conserva hasta recuperar el coeficiente de
+Taylor.
+
+\paragraph{Cómo se coloca el dato en el rango grande.}
+En la \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Rows/MonomialCoefficientVector.lean\#L77-L94}{construcción del
+vector} se extrae el coeficiente del monomio en cada polinomio de
+la base integral. El emparejamiento de Fock sobre ese monomio
+aporta $\alpha!$ y la constante de los ganchos es
+\href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Exchange/AlgebraicPartDefs.lean\#L215-L222}{$n!$}. De ahí
+\eqref{eq:h51-monomio}. Otra propiedad de la construcción será
+indispensable. Toda matriz que fije las doce columnas de la inclusión
+fija el vector. En efecto, la sustitución por la traspuesta deja
+invariables las variables de esas filas y, por dualidad, el funcional
+que extrae el coeficiente.
+
+\clearpage
+Consideremos la forma puntual $F(h_1,h_2,h_3)$ en
+$\operatorname{diag}(1_{12},h_2,h_3,h_1)$ con ese vector. En los
+lugares elegidos se apilan la reducción de $x_0$ y las tres
+inclusiones de los bloques planos. La última inclusión garantiza
+la inyectividad de la columna completa aun cuando $x_0=0$.
+En los lugares de $Q$ se escoge la fila del bloque $q_2$. Es allí
+donde se evalúa la parte moderada del torcido.
+
+Denotemos por $K_p(g)$ la forma núcleo de $p$ con torcido $\xi$,
+por $K_i(g,h_i)$ el núcleo escalar del bloque plano respectivo y
+por $s_b(g)$ el núcleo de las doce filas evaluado en $(g,1)$ con
+la indicadora de $x_0$, el monomio $Z^\alpha$ y caracteres $1,b$.
+El producto hermitiano es lineal en la segunda variable. La
+\href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Rows/MemberKernels.lean\#L186-L199}{fórmula para una forma puntual}
+y la \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/Lib/Weil/DualPair/TwoLineTerms.lean\#L143-L151}{factorización por
+bloques} dan
+\begin{equation}
+ \langle F(h_1,h_2,h_3),K_p(g)\rangle
+ =\frac{n!}{\alpha!}\,s_b(g)\,
+       K_2(g,h_2)K_3(g,h_3)K_1(g,h_1).
+ \label{eq:h51-producto}
+\end{equation}
+Para verificarlo, leamos todos los datos en el módulo común de
+nivel $\mathfrak m^2 Q$, mediante reducción. En los lugares de
+$\mathfrak m$ las igualdades de columnas se verifican bloque a
+bloque. En $Q$ solo interviene el determinante del segundo bloque.
+En el infinito solo el primero aporta un monomio. Los tres restantes
+son precisamente los \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Exchange/AlgebraicPartDefs.lean\#L192-L198}{núcleos
+de grado cero}. Finalmente \eqref{eq:h51-caracter} reúne los
+caracteres. El descenso theta da el emparejamiento con el núcleo en
+la primera posición. Al invertir las posiciones se cancela la
+conjugación de la fórmula puntual.
+
+\paragraph{Dos órdenes distintos.}
+Escribamos $M_0$ para el orden del grupo elegido y $N$ para el
+número de clases de $U(1)$ al nivel principal elegido. El primero
+permitirá sumar formas integrales en los grupos grandes. El segundo
+aparecerá porque un levantamiento de rango uno es la suma de
+$N$ núcleos.
+
+\paragraph{La contracción de un bloque plano.}
+Sea $q$ uno de los tres pares, de rango $r$, con torcido $\eta$,
+$Q_\eta$ la norma de su nivel auxiliar y $d_q={\rm den}_q$.
+Escribamos $U_q$ para el levantamiento sin escalar y
+$T_q=\kappa_0^r U_q$ para el escalado. En grado cero la forma de
+Gram se reduce al producto hermitiano usual de escalares.
+Para una familia de formas $F(h)$ consideramos la
+\href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Rows/HeckeValueHeight.lean\#L58-L69}{suma}
+\begin{equation}
+ \mathcal C_q F=M_0\sum_{[h]}^{*}
+ \frac{d_q}{Q_\eta^{r-1}}\,
+       \langle 1,d_qT_q(h)\rangle\,F(h).
+ \label{eq:h51-suma}
+\end{equation}
+El asterisco divide cada sumando por el orden del estabilizador.
+Este orden divide a $M_0$. El levantamiento $d_qT_q$ es integral
+en las inclusiones sobre $\ell$ por la cota del núcleo puntual.
+Como $Q_\eta$ es unidad local, la suma conserva la integridad.
+
+Supongamos que $\mathcal L$ es antilineal y que
+$\mathcal L(F(h))=B K_q(g,h)$. Entonces
+\[
+ \mathcal L(\mathcal C_q F)
+ = B\frac{M_0d_q^2}{Q_\eta^{r-1}}\langle T_q,K_q(g)\rangle .
+\]
+El \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Selmer/RankOneDenominator.lean\#L23-L36}{operador central torcido}
+traslada $K_q(g)$ a $K_q(gu)$ y fija $U_q$. Por tanto
+$\langle U_q,K_q(g)\rangle$ es constante en $g$.
+Al sumar sobre las $N$ clases de $U(1)$ obtenemos $\|U_q\|^2$,
+pues \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Exchange/AlgebraicPartDefs.lean\#L143-L155}{$U_q$ es la suma de
+los núcleos} y los estabilizadores son triviales. De aquí
+\[
+ N\kappa_0^r\langle T_q,K_q(g)\rangle
+ =\kappa_0^r\overline{\kappa_0^r}\,\|U_q\|^2=\|T_q\|^2.
+\]
+Por \eqref{eq:d19-valor} queda probada la
+\href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Rows/HeckeValueHeight.lean\#L71-L80}{identidad de contracción}
+\begin{equation}
+ N\kappa_0^r\,\mathcal L(\mathcal C_q F)=B I_q(\eta).
+ \label{eq:h51-contraccion}
+\end{equation}
+
+\clearpage
+\paragraph{Tres contracciones.}
+Tomemos $X=\mathcal C_{q_2}(\mathcal C_{q_3}(\mathcal C_{q_1} F))$.
+Aplicando \eqref{eq:h51-contraccion} desde dentro hacia fuera a
+\eqref{eq:h51-producto}, los rangos suman $r_1+4+4=2z-12$.
+Por consiguiente
+\begin{equation}
+ N^3\kappa_0^{2z-12}\langle X,K_p(g)\rangle
+ =\frac{n!}{\alpha!}\, I_{q_1}(1) I_{q_3}(1) I_{q_2}(\xi)\,s_b(g).
+ \label{eq:h51-cuatro}
+\end{equation}
+Cada factor $M_0$ ya está incluido en su $I_q$. El cubo de $N$
+proviene de haber pasado de un núcleo a una norma tres veces.
+
+\paragraph{Por qué $X$ es una forma de prueba.}
+La identidad \eqref{eq:h51-cuatro} serviría de poco si no pudiéramos
+aplicar a $X$ la estimación del denominador de la recta.
+La \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Selmer/FitTwists.lean\#L37-L52}{definición de forma de prueba}
+exige integridad en \emph{todas} las inclusiones sobre $\ell$ y una
+condición de ortogonalidad. El vector de \eqref{eq:h51-monomio}
+tiene coordenadas enteras. La \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/Lib/Adelic/CuspForms/ClassReps.lean\#L107-L114}{cota
+de la forma puntual}, aplicada a los caracteres de nivel de orden
+finito, reduce el control de la norma de Weyl a ese vector.
+El cambio de coordenadas en los tres últimos bloques fija sus
+doce columnas. Así, $F$ es integral y las tres operaciones
+\eqref{eq:h51-suma} conservan la propiedad. Esto vale aunque la
+elección inicial de $\alpha,x_0$ se haya hecho en una sola inclusión.
+
+Fijemos ahora un lugar descompuesto $w$ fuera de los lugares
+elegidos, los del torcido y sus conjugados. Sea $e_0$ el idempotente
+de etiquetas $X-1$ y $H_w$ el polinomio de Hecke evaluado en el
+valor de prueba. Debemos probar que
+\begin{equation}
+ \langle X,Y\rangle=0\quad\text{si}\quad
+ Y\in\operatorname{im}e_0\cap\ker H_w\cap\ker\theta .
+ \label{eq:h51-prueba}
+\end{equation}
+Aquí $\theta$ designa el descenso del par grande. En la etiqueta, $X$ es una indeterminada.
+
+\paragraph{La suma que se anula primero.}
+Fijemos $h_2,h_3$. Desarrollemos $T_{q_1}$ de
+\eqref{eq:h51-suma} como suma de núcleos. Al permutar las dos
+sumas finitas, para cada punto de $U(1)$ queda un período sobre
+el bloque de rango $2z-20$. El
+\href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Rows/MemberOrthogonality.lean\#L55-L70}{teorema de anulación de períodos}
+se aplica a ese período. Verifiquemos las condiciones que podrían
+depender de la partición.
+
+La parte fija tiene rango veinte y la fuente rango uno. Se requiere
+$2\cdot1+2\cdot20+3<2z$, que dan $z>m$ y las cotas de los datos.
+Las reflexiones anulan a $Y$ por su etiqueta en $\operatorname{im}e_0$.
+El carácter es no trivial en los lugares del torcido. El grupo del
+último bloque fija la columna de la inclusión al nivel requerido
+y deja intacta la fila del segundo bloque. En el infinito, el vector
+$v_\alpha$ queda fijo al mover el último bloque. La aplicación que
+multiplica ese vector por el funcional de Gram del último núcleo
+es, por ello, equivariante. Las otras dos anulaciones son precisamente
+las hipótesis sobre $H_w$ y $\theta$.
+
+Esto da cero antes de sumar en $h_3$ y $h_2$, como muestra la
+\href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Rows/HeckeValueHeight.lean\#L123-L146}{verificación del período}.
+Las dos sumas exteriores conservan el cero. Hemos obtenido
+\eqref{eq:h51-prueba} usando el teorema de períodos, cuya demostración
+analítica queda como entrada.
