@@ -2,7 +2,7 @@
 
 **12 de diciembre de 2026 · Punto de partida para retomar el proyecto**
 
-La edición de referencia es [H9.80](https://github.com/lachenmann/riemann-notas/tree/1a51942527d6c1a0ee5627a8585fb9bd3bc640a0). El manuscrito se mantiene sin cambios. Al retomar el trabajo, leer estas entradas y consultar el [estado del cuaderno](ESTADO.md). El punto de partida para la investigación de la [Nota 26](tex/capitulos/26-levantamientos-locales-filas-y-control-uniforme.tex) es la entrada 5.
+La edición de referencia es [H9.80](https://github.com/lachenmann/riemann-notas/tree/1a51942527d6c1a0ee5627a8585fb9bd3bc640a0). El manuscrito se mantiene sin cambios. Al retomar el trabajo, leer estas entradas y consultar el [estado del cuaderno](ESTADO.md). El punto de partida para la investigación de la [Nota 26](tex/capitulos/26-levantamientos-locales-filas-y-control-uniforme.tex) es la entrada 6.
 
 ## 1. Rubinstein · Teorema C y determinante de Gram
 
@@ -62,4 +62,10 @@ $$
 
 **Resultado.** En [La fila conjugada y el coste del paso j](Fila-conjugada.md) se deduce, para la rama dividida canónica, el rango $(m-j)d_u$ en la columna y en su fila conjugada. La colongitud normalizada de la fila admite la cota $(m-j)d_uE_\ell+r\min(E_\ell,C_\ell)$. Al volver al teorema del índice, el coeficiente explícito de $E_\ell$ baja de $N+2mf$ a $N+2(m-j)f$. El §5 separa la diferencia exacta entre mayorantes del redondeo numérico. El cotejo fue estático y H9.80 sigue intacto.
 
-**Para retomar.** Pasar a la rama inerte. Leer el §4.2 de [Uniformidad en (26.32)](Uniformidad-26-32.md) y el §6 de la nueva nota. Identificar qué hipótesis seleccionan B, C o D, reconstruir sus costes de fila y sumarlos por grados. Mantener aparte los primos excluidos y la suma ponderada global.
+**Continuación.** La entrada 6 reúne las tres ramas inertes y distingue el coste canónico de la cota directa para el índice.
+
+## 6. Las filas inertes B, C y D · 12 de diciembre de 2026
+
+**Resultado.** En [Las filas inertes B, C y D y la suma por grados](Filas-inertes.md) se deduce que hay a lo sumo $f$ filas. En B cada una exige $J+1$ letras. En C y D la alternancia fuerza grado par y el coste de la banda depende de la suma de $d_w+1$ sobre los lugares marcados. Con las hipótesis de la nota, el resto común se acota por $33fn n_Vt^2L$, frente al coeficiente 840 del §4.2 de *Uniformidad*. El §6 vuelve al teorema del índice para aprovechar cotas menores sin modificar los racionales de la tabla. El cotejo fue estático y H9.80 sigue intacto.
+
+**Para retomar.** Leer el §7 de la nueva nota y las condiciones de la tabla a partir de `LargePrimeLengthVanishing`. Hacer el inventario de los primos que quedaron fuera del cálculo ordinario. Separar los divisores de $Q_S$ y el 3, los ramificados $q,d$, los dos generadores y los primos por encima de $\ell_\star$. Precisar el papel de la lista excepcional para evitar contar dos veces los primos ya tratados. Dejar después la suma ponderada global.

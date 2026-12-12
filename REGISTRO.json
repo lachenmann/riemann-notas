@@ -86997,5 +86997,222 @@
       },
       "alcance": "Controles aritméticos con datos sintéticos. Ventana variable, incluidos ambos órdenes de E y C y la igualdad. El ejemplo de la primera serie retiene m y permite contrastar el cálculo antes de usar m−j. Las reducciones diagonales ilustran la cota del núcleo sobre módulos de rango uno y dos. No se construyeron representaciones automorfas."
     }
+  },
+  "investigacion_filas_inertes_20261212": {
+    "fecha": "2026-12-12",
+    "documento": "Filas-inertes.md",
+    "edicion_de_referencia": "H9.80",
+    "manuscrito_modificado": false,
+    "fuente": "CocoSgt/riemann-hypothesis-lean",
+    "revision": "7cbf7a0c32fca1badf05931879a37c3f8a2b03b4",
+    "alcance": "Un primo inerte de RangeAD fuera de gset, índice TwLoc y punto bueno, con las hipótesis de los §§1 y 6. La suma por grados, la reducción del resto a 33, las cotas afinadas y la nueva aplicación del teorema del índice se deducen en la nota. Se mantienen los racionales canónicos. Cotejo estático sin ejecutar Lean ni comprobar la clausura de importaciones.",
+    "archivos": {
+      "src/Development/AbelianVarietyTheory/Definitions/NonGaloisDescent/BoundAtTwoAndThreeForFamily.lean": {
+        "sha256": "6b83cc632a3b8fb2e0ae85b8fd8cf84de7ff1d04a7f66062cee41391177fd9d4",
+        "rangos": [
+          "18-29",
+          "41-49",
+          "29-29"
+        ]
+      },
+      "src/Formalism/SharpRestriction/LevelLetterCocycles/JointConditionsZpowers/CommutingEndomorphismCondition.lean": {
+        "sha256": "589c4390cd907a641bb4c3ee59376e10f009282790ad4fa79f5852b2a9db6018",
+        "rangos": [
+          "184-187",
+          "76-77",
+          "153-178",
+          "63-66",
+          "153-165",
+          "45-51"
+        ]
+      },
+      "src/Development/AbelianVarietyTheory/Proofs/InertiaEigenvalues/AdmissibleAtInert.lean": {
+        "sha256": "bebad06010673e6e4d65ed48ef2c2b07a2bbe4aa725d51bebcdadc983cabc847",
+        "rangos": [
+          "27-45",
+          "47-66"
+        ]
+      },
+      "src/Development/AutomorphicArithmetic/ResidueCharacters/TwistedPlaces.lean": {
+        "sha256": "439691fcc175a0014f490085272a463a1b0a987a855bff85b9d4421d2fb52436",
+        "rangos": [
+          "43-53",
+          "167-190",
+          "18-39",
+          "196-222"
+        ]
+      },
+      "src/Formalism/LocalRingCardinality/DataParams.lean": {
+        "sha256": "4fba067ef2b17f6f49e0eb9d74c35d72bce643de01adc2d800962d2f4d6c87a9",
+        "rangos": [
+          "34-40"
+        ]
+      },
+      "src/Development/AbelianVarietyTheory/Proofs/InertiaEigenvalues/LocalBoundTableRowsCDAdmissible.lean": {
+        "sha256": "b4c70a60acf8fb8f3f902b6d0017d9edc2cbce0442e2d38fcc501aca2665202e",
+        "rangos": [
+          "119-135"
+        ]
+      },
+      "src/Development/AbelianVarietyTheory/Proofs/InertiaEigenvalues/LocalDegreeSum.lean": {
+        "sha256": "4fe695f80dc9cb439d86c46870599b4c5355df969f90f85117b00eaa0620a292",
+        "rangos": [
+          "11-20"
+        ]
+      },
+      "src/Development/AbelianVarietyTheory/Proofs/InertiaEigenvalues/StarInequalityRowsADOfGlobalTheorems.lean": {
+        "sha256": "2f7fe828e4eee2c9821fc96e47df03624c44732038b4a6c5032aa4f00ec2968c",
+        "rangos": [
+          "87-109"
+        ]
+      },
+      "src/Formalism/SharpRestriction/LevelLetterCocycles/JointConditionsZpowers/IsTwistedDualOfGaloisRep.lean": {
+        "sha256": "e2ee86a0435f0bb5510bd58e31664aa6e633018e062e6efdc760fe289599c2b5",
+        "rangos": [
+          "36-49",
+          "60-73",
+          "84-104",
+          "108-129",
+          "23-25"
+        ]
+      },
+      "src/Formalism/SharpRestriction/LevelLetterCocycles/QuotientHomNonvanishingBound.lean": {
+        "sha256": "7f4b7e2b8a8a1cbddd28bc3afd3ccfee7529c865ea2455741fe536022c396374",
+        "rangos": [
+          "124-146"
+        ]
+      },
+      "src/Formalism/SharpRestriction/LevelLetterCocycles/CrystallineMapLemmas.lean": {
+        "sha256": "c6845f25a0bc0c0a7d866d9f95ee89c63911a9286251e43091bec86f17224c44",
+        "rangos": [
+          "33-37",
+          "97-101",
+          "68-73",
+          "75-92"
+        ]
+      },
+      "src/Development/AbelianVarietyTheory/Proofs/InertiaEigenvalues/LongOrbitsRowColengthInertLocalisation.lean": {
+        "sha256": "bc0ee9d11e9cff3843693472380a5ad90f20c4118d363764104eeb7cab7b60c6",
+        "rangos": [
+          "80-90",
+          "109-148"
+        ]
+      },
+      "src/Formalism/SharpRestriction/LevelLetterCocycles/EmbeddingTypeJumps.lean": {
+        "sha256": "20c2d7a655f75f11e608060f58ab03d1bbd3b466c613d0f63d2c4cc813293c6e",
+        "rangos": [
+          "260-260"
+        ]
+      },
+      "src/Formalism/SharpRestriction/LevelLetterCocycles/DecompositionData.lean": {
+        "sha256": "24b52343e42a4af981e3de380819cecf1dce4a28d26c80641dc15e440bfdea23",
+        "rangos": [
+          "101-109",
+          "127-132",
+          "161-166",
+          "350-354",
+          "251-261",
+          "316-335"
+        ]
+      },
+      "src/Formalism/SharpRestriction/LevelLetterCocycles/DataNLoc.lean": {
+        "sha256": "e3da12dbd7d966d34bc82414a8dd4729405167f203f8374bb0eb52d04fa2ca97",
+        "rangos": [
+          "472-478"
+        ]
+      },
+      "src/Development/AbelianVarietyTheory/Counterexamples/HeckeCharacterExamples/InertPlacesGoodSet.lean": {
+        "sha256": "a58c0417f9c8e7c3d21e6b2d23f3a777b7f9acdc14fe9210e92a21f10172e611",
+        "rangos": [
+          "35-54"
+        ]
+      },
+      "src/Formalism/SharpRestriction/LevelLetterCocycles/WachCoordinates.lean": {
+        "sha256": "5d33fb3fafd0befba516c26f25fa8e5abac0f59bf17b4225ec009a8631bc4ffc",
+        "rangos": [
+          "143-161"
+        ]
+      },
+      "src/Formalism/SharpRestriction/LevelLetterCocycles/JointConditionsZpowers/TwentyWordsLeB.lean": {
+        "sha256": "af2a014e15c40dc334c5ce9dcae1843237771e6f29c9a16b295d863911cdd41c",
+        "rangos": [
+          "84-104",
+          "36-58",
+          "106-115",
+          "15-32"
+        ]
+      },
+      "src/Development/AbelianVarietyTheory/Proofs/InertiaEigenvalues/LocalBoundTableFromDataBandCondition.lean": {
+        "sha256": "cfbd8f67e6bf7ba4da4515805775da4c5ccbfb9686ab4bcc4df8a48db6be6b7e",
+        "rangos": [
+          "36-41",
+          "75-112"
+        ]
+      },
+      "src/Development/AbelianVarietyTheory/Proofs/InertiaEigenvalues/RowsCDRowConditionLocalBounds.lean": {
+        "sha256": "f56954ca34ef5013ecb88d19dde0c9ce992f7498692ceeb5d0cf87e81be2d509",
+        "rangos": [
+          "62-74"
+        ]
+      },
+      "src/Development/AbelianVarietyTheory/Proofs/InertiaEigenvalues/RowBoundsOfNonThickLetter.lean": {
+        "sha256": "c61ab823844bafddb132fbb53471cc5bb91e4ac814e0740a15d9d9a12d2faaee",
+        "rangos": [
+          "123-141",
+          "99-116",
+          "143-159"
+        ]
+      },
+      "src/Formalism/SharpRestriction/LevelLetterCocycles/RamifiedCoefficientChains.lean": {
+        "sha256": "b954e129e07240094db16fe324113e2df7a6a1f4c979c0c8b7bcf652226bd922",
+        "rangos": [
+          "15-40"
+        ]
+      },
+      "src/Development/AbelianVarietyTheory/Proofs/InertiaEigenvalues/RowBoundsOfAllLettersThick.lean": {
+        "sha256": "9d63d8c093a80a4d0711acdf8901c695babb92d6040f0b6c743090d4828a84cc",
+        "rangos": [
+          "27-37",
+          "180-205",
+          "208-231"
+        ]
+      },
+      "src/Development/AbelianVarietyTheory/Proofs/InertiaEigenvalues/RowBoundAtPlaceOfLatticeColengthBound.lean": {
+        "sha256": "77447e09c639e316623804a9ef59cf25fc753bc6bae24ea69fd4659e81866053",
+        "rangos": [
+          "17-25"
+        ]
+      },
+      "src/Development/AbelianVarietyTheory/Definitions/NonGaloisDescent/DecompositionInvariantsCondition.lean": {
+        "sha256": "c787071881578bbe72aea39a34f665b35c27f307bfaeeadd2f04fd69402a5c5f",
+        "rangos": [
+          "28-46"
+        ]
+      },
+      "src/Development/AbelianVarietyTheory/Definitions/NonGaloisDescent/FinrankMaxUnramifiedSubfieldPadicFinExtPos.lean": {
+        "sha256": "b909646a9cdc07187b764165131aed889f73c1bbede11d4fac52ef0cb157a17a",
+        "rangos": [
+          "376-381"
+        ]
+      },
+      "src/Formalism/LocalRingCardinality/Params.lean": {
+        "sha256": "1de4e5a1230e9d93b5ace3e4f7e112f65e3d5264d75db227476986d179881e17",
+        "rangos": [
+          "6-34"
+        ]
+      }
+    },
+    "pruebas_aritmeticas": {
+      "casos": {
+        "clasificacion_BCD": 54,
+        "resto_con_cB": 4620,
+        "AT": 20160,
+        "NT": 45360,
+        "exclusion_banda": 90,
+        "suma_B": 1203,
+        "suma_CD": 17544
+      },
+      "alcance": "Datos sintéticos. Clasificación a ambos lados de los umbrales y en ellos. Sumas y racionales interiores con fracciones exactas para f par entre 2 y 12, particiones de 2f con grados al menos J+1 en B para J de 2 a 7 y particiones pares con todas las máscaras de banda en C y D. Resto para n de 1 a 10 y R de 1 a f. Pruebas numéricas NT, AT y de exclusión de banda con primos 11, 13, 17, 23, 101 y 1031 y escalas L de 8, 9, 10, 12, 20, 50 y 100. Se repitió el cálculo con 110 cifras decimales tras observar pérdida de precisión en NT para L=50. No se construyeron representaciones ni se certificaron intervalos numéricos."
+    }
   }
 }

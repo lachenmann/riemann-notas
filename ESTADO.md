@@ -2,9 +2,9 @@
 
 ## Investigación posterior a H9.80 · 12 de diciembre de 2026
 
-En [La fila conjugada y el coste del paso j](Fila-conjugada.md) se deduce para la rama dividida el mayorante local $[N+2(m-j)f]E_\ell+25fn\,t^2n_VL$, con la contribución auxiliar reservada aparte. El recuento de rangos y la reducción de los cociclos explican la mejora. La cota de invariantes procede de [Wach y la ausencia de salto cero](Wach-salto-cero.md).
+[Las filas inertes B, C y D y la suma por grados](Filas-inertes.md) completa el cálculo local del §4.2 de [Uniformidad en (26.32)](Uniformidad-26-32.md). Para un primo inerte del rango tratado, el resto común admite la cota $33fn n_Vt^2L$. Las filas se suman por separado. El §6 distingue la tabla canónica de la estimación directa del índice. La rama dividida se estudia en [La fila conjugada](Fila-conjugada.md).
 
-Se conservan las hipótesis de [Uniformidad en (26.32)](Uniformidad-26-32.md). El [seguimiento](Seguimiento-Riemann.md) remite ahora a las filas de la rama inerte. El cotejo fue estático. El manuscrito H9.80 permanece intacto.
+El [seguimiento](Seguimiento-Riemann.md) remite ahora al inventario de los primos excluidos. Quedan pendientes la suma ponderada global y la realización simultánea de (26.32) para la familia variable. El cotejo fue estático. El manuscrito H9.80 permanece intacto.
 
 ## H9.77–80 — Cierre editorial provisional, 12 de diciembre de 2026
 
