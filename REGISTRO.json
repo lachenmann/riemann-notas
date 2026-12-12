@@ -72339,5 +72339,131 @@
       "sha256": "34055064755284a09b752a2a051cfd28d1a9818f3383213334c7fdfd780063bf",
       "sha256_anterior": "44dc13a9d4d0c2919e60464b53cbcd4cc38e21d605760beaab7099d6126c7f62"
     }
+  },
+  "h9_17_covolumen_20261211": {
+    "fecha": "2026-12-11",
+    "base": "607313621126879ca45bf2225e2fc710f504601d",
+    "manuscrito": {
+      "archivo": "tex/capitulos/00-covolumen.tex",
+      "ubicacion": "§0.19, pp. 36–38, ecuaciones (0.29)–(0.34)",
+      "alcance": "Reconstrucción de (⋆) bajo los resultados citados. Comparación del cuadrado del covolumen, estimación del índice y de las dimensiones que faltan, cancelación de la altura principal y cota del error."
+    },
+    "cotejo": {
+      "repositorio": "https://github.com/lsernau/grh-lean",
+      "revision": "72fead102f663d5c7a407964a13dc0cf9d977207",
+      "directorio": "grh-compact/src",
+      "lean_ejecutado_en_esta_etapa": false,
+      "lecturas_selectivas": [
+        {
+          "archivo": "New/Main.lean",
+          "lineas": "27–43, 117–145",
+          "alcance": "star_inequality para cualquier D : Data P. El manuscrito reserva D para la dimensión y usa h_pr para mainHeight. La corrección (D−n)(−h) evita suponer h ≥ 0.",
+          "sha256": "b6b285737cc0c306f380442eae279fd3127693c1074e7978d80f8ffd14f4078e"
+        },
+        {
+          "archivo": "New/Endgame/LongForms.lean",
+          "lineas": "13–92",
+          "alcance": "Se reconstruye exists_family_covolumeSq_le desde short_forms y enough_forms. Se deduce integral_forms_long desde heightLe_volume_rows y heightLe_volume_ratio_sq, con los mismos caracteres, las mismas filas, independencia, dimensión, IndexLe y control para cada automorfismo.",
+          "sha256": "4e40251f0b3ffa1dc4d2f90cbb212d9dc0ed5f6fdf8a0d21d49f157cce04005c"
+        },
+        {
+          "archivo": "New/Endgame/ShortAndEnough.lean",
+          "lineas": "30–33, 43–82, 114–142, 170–178",
+          "alcance": "Se reciben short_forms, enough_forms y abs_mainHeight_add_remainder_le. Se explica IndexLe. El paso heightPerRow_le queda para H9.18.",
+          "sha256": "eb7eaf3c1a7a7d91978d4c85e4be3e44526250f69aabf5507b8b0281eff7d6d3"
+        },
+        {
+          "archivo": "New/Data/AdmissibleData.lean",
+          "lineas": "22–34, 80–88, 100–101, 141–151",
+          "alcance": "22 ≤ s ≤ 32 log x, B ≥ 10¹² log x, A ≥ xb. Estas desigualdades implican B ≥ 38 y x⁹⁹ ≤ A. Definiciones de presupuesto y coste.",
+          "sha256": "2ef88d7adf999522b500ecc860cc41cc7551fe91386e86ad6c0a4ee1f1c294b2"
+        },
+        {
+          "archivo": "New/Data/Magnitudes.lean",
+          "lineas": "117–121, 173–179",
+          "alcance": "En lugar de la automatización le_of_hasLogBound se desarrolla el paso final mediante (34B + 4) ≤ B².",
+          "sha256": "8734252446cfa1053d5f24b34af1e68540d9fae72c2388d02773d25ecc165977"
+        },
+        {
+          "archivo": "Lib/Adelic/CuspForms/LevelForms.lean",
+          "lineas": "184–215, 225–233",
+          "alcance": "Integridad, matriz de Gram de valores transformados por el mismo automorfismo, cuadrado del covolumen e inequación de Hadamard.",
+          "sha256": "370aefe782b51ed2262685d7fde6432ee7c278f2f2525711fb0e260614e6f499"
+        },
+        {
+          "archivo": "New/Heights/Heights.lean",
+          "lineas": "15–23, 47–71",
+          "alcance": "HeightLe, producto, potencia y no negatividad de la cota de altura de la familia constante 1 por la fórmula del producto.",
+          "sha256": "b600aa412f7a1248c083439fe4d0b87428db71896809c4bda87b0b980cf88440"
+        },
+        {
+          "archivo": "New/Heights/OneDeterminant.lean",
+          "lineas": "124–149",
+          "alcance": "Dos matrices locales, para j y para j compuesta con la conjugación. Cada determinante contribuye al coste del índice.",
+          "sha256": "f639f87dd549954a36f7723b31c108b4dae9e0106dbd0b7969f0c14c78b386b7"
+        },
+        {
+          "archivo": "New/Rows/RowVolume.lean",
+          "lineas": "25–38",
+          "alcance": "Composición de levantamientos y volumen sobre el espacio completo de filas. Se cita la no anulación.",
+          "sha256": "430308a571735bfa3e62639ea23cee1ddb667f88bc80e50a606e73f7ec1deecd"
+        },
+        {
+          "archivo": "New/Exchange/LValueRatio.lean",
+          "lineas": "25–44",
+          "alcance": "Las primeras m potencias de un carácter auxiliar y el carácter trivial.",
+          "sha256": "3874dba797f823b1c427d03b093ccc588e38c1bdd563030723d79f67edc4297f"
+        },
+        {
+          "archivo": "New/Selmer/FitTwists.lean",
+          "lineas": "249–263",
+          "alcance": "IsFitFamily exige coprimalidad del nivel, control de denominadores y cotas de altura para los cocientes correspondientes.",
+          "sha256": "2bc85633c57272bf895de64abfb67495e05119d4e3d29a4e5388605307a42b89"
+        },
+        {
+          "archivo": "New/Selmer/FitTwistsExist.lean",
+          "lineas": "20–24",
+          "alcance": "Se recibe la existencia de una familia adecuada indexada por primos e isomorfismos.",
+          "sha256": "8eb6bdec7a061ab94554f1a7522349353611744b4dd1d438eb9b8cc6ea73c79f"
+        }
+      ]
+    },
+    "control_algebraico": "Seis comprobaciones simbólicas en SymPy. Combinación de las cotas de altura, corrección de la dimensión, cancelación de b², balance de (0.34), agrupación de los términos de error y factorización de la diferencia final. Los signos y los resultados previos se justifican por separado.",
+    "pdf": {
+      "ruta": "pdf/notas-hipotesis-riemann.pdf",
+      "compilacion_sin_advertencias_ni_desbordamientos": true,
+      "inspeccion_visual": "Lectura de pp. 36–38 y hojas de contacto del índice y de pp. 35–40. Se verificaron los folios 2–347 y se compararon a 96 ppp las pp. 39–347 con las antiguas pp. 36–344 sin los folios.",
+      "paginas": 347,
+      "etiquetas_con_numeracion_conservada": 1111,
+      "etiquetas_nuevas": [
+        "eq:cov-alturas",
+        "eq:cov-balance",
+        "eq:cov-comparacion",
+        "eq:cov-defecto",
+        "eq:cov-hadamard",
+        "eq:cov-inferior",
+        "subsec:guia-covolumen"
+      ],
+      "etiquetas_anteriores_que_avanzan_tres_paginas": 1072,
+      "marcadores": 432,
+      "enlaces_internos_con_destino_valido": 1893,
+      "fuera_de_las_paginas_36_a_38_cambian_a_96_ppp_sin_folios": [
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        35
+      ],
+      "sha256": "f8df8473bfadd07e5ce02c4e70caa97288c0cf31f65a295ce7020ca0cc8fc63b",
+      "sha256_anterior": "34055064755284a09b752a2a051cfd28d1a9818f3383213334c7fdfd780063bf"
+    }
   }
 }

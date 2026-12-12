@@ -1,0 +1,222 @@
+\subsection{El covolumen y la cancelación de la altura principal}
+\label{subsec:guia-covolumen}
+
+\fuente{Edición compacta de \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Main.lean\#L117-L145}{\texttt{grh-lean}, revisión \texttt{72fead1}, \texttt{New/Main.lean}, líneas 117--145}. Reconstruimos \texttt{star\_inequality} y la deducción de las dos cotas que compara. Tomamos como entradas los teoremas sobre formas cortas y suficientes, las estimaciones de altura y la fórmula del producto.}
+
+¿Por qué una suma sobre primos tiene que satisfacer una desigualdad
+geométrica? En el §\ref{subsec:guia-dos-escalas} separamos de la suma $P$
+su término principal $TQ$. El resto $\mathcal R=P-TQ$ interviene también
+en la cota para la longitud de ciertas formas. Cuanto mayor sea
+$\mathcal R$, más cortas tendrán que ser. Si son suficientemente numerosas
+e independientes, el volumen que encierran impide que todas sean tan
+cortas como se quiera.
+
+Fijemos datos admisibles cualesquiera. Conservamos $B=\log b$ y
+$\mathcal B=fAB^3$. Denotemos por $D$ la dimensión compleja del espacio
+de filas y por $h_{\rm pr}$ la \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Endgame/ShortAndEnough.lean\#L30-L33}{altura principal}.
+Pongamos
+\begin{equation}
+ h_{\rm pr}=mk\mathcal U,\qquad L=B\mathcal B=fAB^4,\qquad
+ h=h_{\rm pr}-m\mathcal R+L.
+ \label{eq:cov-alturas}
+\end{equation}
+Aquí $k$ es el rango de partida y $\mathcal U$ es el
+\href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Data/AdmissibleData.lean\#L145-L151}{coste de una dirección}.
+Bastará reconocer el mismo $h_{\rm pr}$ en dos cálculos distintos.
+
+\paragraph{De las columnas a una familia de filas.}
+Los nombres \emph{columna} y \emph{fila} distinguen el origen y el destino
+de una aplicación. En la \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Main.lean\#L27-L39}{construcción}
+las columnas son formas algebraicas sobre un grupo unitario definido de
+rango $k$. Las filas son formas cuspidales sobre un grupo unitario
+indefinido de rango $r$. A partir de una columna ramificada, la
+\href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Endgame/ShortAndEnough.lean\#L114-L126}{aplicación $P_g$}
+produce una fila mediante una serie de Poincaré, una traslación por $g$
+y una proyección, con una normalización fija.
+
+Sobre las filas actúa $\Theta_\vartheta$, la composición de $m$
+levantamientos theta en la que el \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Exchange/LValueRatio.lean\#L25-L44}{carácter auxiliar} $\vartheta$ interviene
+en el paso $j$ a través de $\vartheta^j$. Empezaremos con el carácter
+trivial. Utilizamos dos resultados, \texttt{short\_forms} y
+\texttt{enough\_forms}.
+
+El \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Endgame/ShortAndEnough.lean\#L134-L141}{teorema de las formas cortas}
+da un racional $q_*>0$ y un conjunto generador $S$ de columnas
+ramificadas integrales. Para $F_g=q_*P_g$ se tiene
+\[
+ \|\Theta_1 F_g\phi\|_\sigma^2\le e^h
+ \qquad(\phi\in S,\ \text{todo }g,\ \sigma\in\operatorname{Aut}(\C)).
+\]
+Para cualquier conjunto finito $J$ de traslaciones, las familias finitas
+extraídas de los $F_g(S)$, $g\in J$, tienen cota de índice
+$\delta=|J|C\mathcal B$, donde $C$ es la dimensión del espacio total
+de columnas.
+
+El \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Endgame/ShortAndEnough.lean\#L170-L178}{teorema de suficiencia}
+da $D>0$ y permite elegir $J$ de modo que
+\[
+ |J|C\le5D\log(1+b^2),\qquad
+ \dim_\C\sum_{g\in J}\operatorname{im}P_g\ge(1-4/b^2)D.
+\]
+Como $S$ genera el dominio y $q_*\ne0$, la unión de los $F_g(S)$ genera
+esa misma suma. Extraigamos de la unión una base $y_1,\ldots,y_n$ de
+la suma. La independencia da $n\le D$. Por tanto,
+\begin{equation}
+ 0\le D-n\le\frac{4D}{b^2},\qquad
+ \delta\le5D\log(1+b^2)\mathcal B.
+ \label{eq:cov-defecto}
+\end{equation}
+
+\clearpage
+\paragraph{Las dos cotas para una misma familia.}
+Escribamos $z_i=\Theta_1 y_i$. Para cada automorfismo $\sigma$ de
+$\C$ consideremos la matriz de Gram de las formas cuyos valores se han
+transformado por $\sigma$. El valor absoluto de su determinante es el
+\href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/Lib/Adelic/CuspForms/LevelForms.lean\#L199-L215}{cuadrado del covolumen}
+$C_\sigma(y)$ de los levantamientos. La desigualdad de
+\href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/Lib/Adelic/CuspForms/LevelForms.lean\#L227-L233}{Hadamard}
+acota el determinante por el producto de las entradas diagonales.
+Así se obtiene la \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Endgame/LongForms.lean\#L75-L92}{cota superior}
+\begin{equation}
+ C_\sigma(y)\le\prod_{i=1}^n\|z_i\|_\sigma^2\le e^{nh}
+ \qquad\text{para todo }\sigma.
+ \label{eq:cov-hadamard}
+\end{equation}
+Así concluye \texttt{exists\_family\_covolumeSq\_le}. El exponente $nh$
+ya corresponde al cuadrado del covolumen, pues partimos de normas al
+cuadrado.
+
+¿Qué significa la \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Endgame/ShortAndEnough.lean\#L128-L132}{cota de índice}?
+Para cada primo $\ell$ se dispone de un número $e_\ell$ con
+$\sum_{\ell\in U}e_\ell\le\delta$ para todo conjunto finito $U$ de primos.
+En cada lugar sobre $\ell$ y para cada carácter auxiliar admisible
+$\vartheta$ de nivel coprimo con $\ell$,
+existe una matriz local integral $u$ con $|\det u|_\ell\ge e^{-e_\ell}$
+tal que cada $\Theta_\vartheta(\sum_j u_{ij}y_j)$ es integral en ese lugar.
+
+En el \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Heights/OneDeterminant.lean\#L124-L149}{cálculo del determinante}
+se combinan ambos argumentos del producto hermitiano. Si $G$ es la
+matriz de Gram de los levantamientos con carácter $\vartheta$, la matriz de
+los emparejamientos después de combinar las filas tiene la forma $\overline{u_-}\,G\,u_+^{\mathsf T}$.
+Se elige $u_+$ para la inmersión local y $u_-$ para esa inmersión
+compuesta con la conjugación compleja. Los dos determinantes aportan
+juntos un factor de valor absoluto local al menos $e^{-2e_\ell}$.
+De ahí que el índice contribuya con $2\delta$.
+
+\paragraph{Cómo interviene la fórmula del producto.}
+Supongamos por ahora que $C_\sigma(y)\le e^V$ para todo $\sigma$.
+Denotemos por $Z(\vartheta)$ el
+\href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Rows/RowVolume.lean\#L25-L38}{determinante de $\Theta_\vartheta^*\Theta_\vartheta$}
+en el espacio entero de filas. Se usa aquí la no anulación de estos
+determinantes. Para cada isomorfismo $\iota:\C\to\overline{\Q}_\ell$
+se \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Selmer/FitTwistsExist.lean\#L20-L24}{elige un carácter}
+$\theta_\iota$ de nivel primo con $\ell$. La familia satisface las
+\href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Selmer/FitTwists.lean\#L249-L263}{cotas de denominadores y alturas}
+requeridas para las $m$ potencias.
+Sea $a_\iota=Z(\theta_\iota)/Z(1)$.
+
+Escribiremos $\operatorname{Alt}(a;c)$ cuando la familia $a=(a_\iota)$
+admita la \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Heights/Heights.lean\#L15-L23}{cota de altura}
+$c$ de la formalización. Esto significa que existen un mismo $H_*\in\C^\times$
+y números reales $\alpha,\eta_\ell$ tales que, para todo $\sigma$ y toda $\iota$,
+\[
+ |\sigma H_*|\le e^\alpha,\qquad
+ |\iota(H_*a_\iota)|_\ell\le e^{\eta_\ell},\qquad
+ \alpha+\sum_{\substack{\ell<N\\\ell\ {\rm primo}}}\eta_\ell\le c
+ \quad(N\text{ suficientemente grande}).
+\]
+Al multiplicar dos familias se multiplican sus testigos $H_*$ y se suman
+las cotas.
+Para la familia constante $1$, la
+\href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Heights/Heights.lean\#L47-L65}{fórmula del producto}
+implica que toda cota es no negativa. Usamos las
+\href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Endgame/LongForms.lean\#L16-L40}{dos estimaciones}
+\[
+ \operatorname{Alt}(a;V+2\delta+Db),\qquad
+ \operatorname{Alt}(a^{-2};2D(2L-h_{\rm pr})).
+\]
+La primera procede de completar las filas hasta una base y controlar
+el índice. La segunda compara los volúmenes de los $m$ levantamientos.
+Elevamos la primera familia al cuadrado y multiplicamos por la segunda.
+Como $a_\iota^2a_\iota^{-2}=1$, resulta
+\[
+ 0\le2(V+2\delta+Db)+2D(2L-h_{\rm pr}).
+\]
+Ahora $b\le L$ porque $A\ge xb$, $f\ge1$ y $x,B\ge1$. Obtenemos la
+\href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Endgame/LongForms.lean\#L60-L71}{cota inferior}
+\begin{equation}
+ D(h_{\rm pr}-3L)\le D(h_{\rm pr}-2L-b)\le V+2\delta .
+ \label{eq:cov-inferior}
+\end{equation}
+
+\clearpage
+\paragraph{Las dimensiones que faltan.}
+Apliquemos \texttt{integral\_forms\_long}, es decir, \eqref{eq:cov-inferior},
+a la familia ya elegida. Podemos tomar $V=nh$ por \eqref{eq:cov-hadamard}. Si $n=D$ y $\delta=0$, bastaría dividir por
+$D$ y cancelar $h_{\rm pr}$ para obtener $m\mathcal R\le4L$. En general
+hay que comparar $nh$ con $Dh$. El signo de $h$ importa. Por ejemplo,
+con $n=D-1$ y $h=-2$ se tiene $nh=Dh+2$. El reemplazo directo por
+$Dh$ rebajaría la cota superior sin justificación.
+
+Conservemos el término de corrección al reescribir la cota.
+\begin{equation}
+ D(h_{\rm pr}-3L)\le nh+2\delta=Dh+(D-n)(-h)+2\delta .
+ \label{eq:cov-comparacion}
+\end{equation}
+Tomamos de \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Endgame/ShortAndEnough.lean\#L72-L82}{una estimación preliminar}
+la última desigualdad de la cadena
+\[
+ -h=-h_{\rm pr}+m\mathcal R-L
+ \le |h_{\rm pr}|+m|\mathcal R|\le b^2x^{99}.
+\]
+La estimación parece demasiado grande. Precisamente aquí interviene
+la proporción de dimensiones que faltan. Como $D-n\ge0$, por
+\eqref{eq:cov-defecto},
+\[
+ (D-n)(-h)\le(D-n)b^2x^{99}
+ \le\frac{4D}{b^2}\,b^2x^{99}=4Dx^{99}.
+\]
+Así se cancela $b^2$ incluso en el caso desfavorable $h<0$.
+
+\paragraph{Cancelación y presupuesto final.}
+Sustituimos esta cota y la de $2\delta$ en \eqref{eq:cov-comparacion}
+y dividimos por $D>0$. Desarrollando $h$ mediante \eqref{eq:cov-alturas},
+\[
+ h_{\rm pr}-3L\le h_{\rm pr}-m\mathcal R+L+4x^{99}
+                +10\log(1+b^2)\mathcal B .
+\]
+Al restar $h_{\rm pr}$ de ambos miembros y reagrupar se obtiene
+\begin{equation}
+ m\mathcal R\le4L+4x^{99}+10\log(1+b^2)\mathcal B .
+ \label{eq:cov-balance}
+\end{equation}
+El $4$ de $4L$ reúne los tres $L$ de la cota inferior y el de la
+superior. El $10$ procede de contar dos veces la cota de índice.
+
+Hagamos explícita la \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Data/AdmissibleData.lean\#L22-L34}{comparación de escalas}.
+El exponente de la torre satisface $22\le s\le32\log x$ y
+$B\ge10^6\log x_1\ge10^{12}\log x$. Por tanto $x>1$, $B\ge38$
+y $b=e^B\ge x^{98}$. En particular,
+\[
+ x^{99}\le xb\le A\le\mathcal B,\qquad
+ \log(1+b^2)\le\log 2+2B\le3B.
+\]
+Como $L=B\mathcal B$ y $34B+4\le38B\le B^2$, de
+\eqref{eq:cov-balance} se sigue
+\[
+ m\mathcal R\le(34B+4)\mathcal B\le B^2\mathcal B .
+\]
+Esta es $(\star)$. Vale para cualquier elección admisible de la segunda
+escala, en particular para la elegida en \eqref{eq:dos-eleccion}.
+
+\paragraph{Dónde reaparece la suma sobre primos.}
+La contribución de $\mathcal U$ es idéntica en las dos estimaciones.
+Podemos eliminarla sin calcularla. El término $-m\mathcal R$ aparece
+solo en la cota superior. Esto explica
+también el sentido de la desigualdad. Un resto negativo permite formas
+más largas y no entra en conflicto con la cota inferior.
+
+Queda por ver cómo interviene el primo de nivel en la construcción de
+las formas cortas. El primer paso será explicar el término
+$-m\mathcal R$ en la \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Endgame/ShortAndEnough.lean\#L43-L70}{altura por fila},
+antes de estimar la norma de los levantamientos.

@@ -1,12 +1,20 @@
 # Estado del cuaderno
 
+## H9.17 — El covolumen y la cancelación de la altura principal, 11 de diciembre de 2026
+
+El [§0.19](tex/capitulos/00-covolumen.tex), pp. 36–38, reconstruye [`star_inequality`](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Main.lean#L117-L145). Se obtiene la familia de la cota superior a partir de `short_forms` y `enough_forms`. La cota inferior se deduce de dos estimaciones de altura y de la fórmula del producto, con caracteres auxiliares cuya existencia se toma como entrada. Se explica el factor 2 del índice y se controla la diferencia entre n y D sin suponer positivo el exponente h. La estimación preliminar del resto se cita. El cálculo final da (⋆) para todo dato admisible. Se cotejaron los textos de H9.12 sin volver a ejecutar Lean.
+
+El PDF tiene 347 páginas. Las 1111 etiquetas anteriores conservan su numeración y se añaden siete. Se comprobaron 1893 enlaces internos. Las 26 notas y las fuentes avanzan tres páginas sin cambio de composición salvo los folios.
+
+**Para continuar**, reconstruir [`heightPerRow_le`](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Endgame/ShortAndEnough.lean#L43-L70). Explicar el origen de −mℛ en la altura por fila, la estimación de Stirling y la elección del primo de nivel que permite cancelar el exceso. Distinguir la cota de altura por fila de la cota de norma en `short_forms`.
+
 ## H9.16 — Dos escalas para una cota unilateral, 11 de diciembre de 2026
 
 El [§0.18](tex/capitulos/00-dos-escalas.tex), pp. 32–35, reconstruye [`eventually_primeError_le_rpow`](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Main.lean#L147-L167). Para cada x grande se fija el cociente T/H antes de elegir la segunda escala. Se demuestra el lema de la ventana por momentos, se cuentan las fibras y se deduce la identidad del resto. El factor 1/m da la raíz cuadrada. La absorción de (0.28) da (0.19) con M, d y ε fijos. Se utilizan la existencia de datos admisibles, las propiedades analíticas de los errores y la desigualdad (⋆) como resultados previos. Cotejo textual sobre la revisión de H9.12, sin nueva ejecución de Lean.
 
 El PDF tiene 344 páginas. Las 1102 etiquetas anteriores conservan su numeración y se añaden nueve. Se comprobaron 1883 enlaces internos. Las 26 notas y las fuentes avanzan cuatro páginas sin cambio de composición salvo los folios.
 
-**Para continuar**, reconstruir [`star_inequality`](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Main.lean#L117-L145). Comparar las cotas del covolumen, justificar el coste de las dimensiones que faltan y del índice, cancelar la altura principal y acotar los términos restantes. Separar lo que aportan `exists_family_covolumeSq_le` e `integral_forms_long`.
+**Objetivo de H9.16 cumplido en H9.17.** Reconstruir [`star_inequality`](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Main.lean#L117-L145). Comparar las cotas del covolumen, justificar el coste de las dimensiones que faltan y del índice, cancelar la altura principal y acotar los términos restantes. Separar lo que aportan `exists_family_covolumeSq_le` e `integral_forms_long`.
 
 ## H9.15 — De un supuesto cero a una cota sobre sumas de primos, 11 de diciembre de 2026
 
