@@ -1,0 +1,202 @@
+\subsection{Completar la base y controlar la altura del determinante}
+\label{subsec:guia-altura-base}
+
+\fuente{Edición compacta de \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Endgame/LongForms.lean\#L36-L58}{\texttt{grh-lean}, revisión \texttt{72fead1}, \texttt{LongForms.lean}, líneas 36--58}. Reconstruimos \texttt{Data.heightLe\_volume\_rows} y el argumento de \texttt{one\_determinant}. Se citan la existencia de filas auxiliares, las propiedades de la proyección, la inyectividad del levantamiento y la integridad del emparejamiento.}
+
+Conocemos una cota para el covolumen de los levantamientos de $n$ filas, pero
+$Z(\vartheta)=\det(\Theta_\vartheta^*\Theta_\vartheta)$ se calcula en
+todo el espacio $W$, de dimensión $D$. ¿Qué precio pagamos por añadir
+las $D-n$ filas que faltan?
+
+Sean $y_1,\ldots,y_n$ independientes en $W$, con
+$n\ge(1-4/b^2)D$, índice a lo sumo $\delta$ y $C_\sigma(y)\le e^V$
+para todo $\sigma\in\operatorname{Aut}(\C)$. Aquí $V$ vuelve a ser el
+exponente real del §\ref{subsec:guia-covolumen}. Fijemos una familia
+$(\theta_\iota)$ que satisfaga
+\href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Selmer/FitTwists.lean\#L252-L263}{\texttt{IsFitFamily}}.
+El subíndice $\iota$ reúne un primo $\ell$ y un isomorfismo de cuerpos
+$\C\simeq\overline{\Q}_\ell$. Las familias se comparan mediante la
+condición de altura del §\ref{subsec:guia-covolumen}. Probaremos
+\begin{equation}
+ a_\iota=\frac{Z(\theta_\iota)}{Z(1)},\qquad
+ \operatorname{Alt}(a;V+2\delta+Db).
+ \label{eq:base-meta}
+\end{equation}
+
+\paragraph{De dónde salen las filas que faltan.}
+El resultado \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Exchange/CrudeRows.lean\#L186-L194}{\texttt{crude\_rows}}
+proporciona escalares $\gamma(\vartheta)\ne0$ y un conjunto generador
+de formas $\psi$ de nivel principal en $Y_0$. Tiene dos propiedades.
+Para el carácter trivial, las normas de Weyl al cuadrado de los valores
+de $\iota_1\psi$, bajo todo automorfismo, son a lo sumo
+$\exp(x_1^2b^2)$. Para cada $\vartheta$,
+$(\gamma(\vartheta)/\gamma(1))\iota_\vartheta\psi$ es integral en todo
+lugar sobre un primo que no divide la norma del nivel de $\vartheta$.
+Aquí $\iota_\vartheta$ es la cadena de levantamientos antes de
+restringirla a $W$. El mismo escalar sirve para todas las $\psi$.
+Por la \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Exchange/CostOfSquares.lean\#L14-L18}{cota de altura de los escalares},
+con $t=5r$,
+\begin{equation}
+ \rho_\iota=\frac{\gamma(\theta_\iota)}{\gamma(1)},\qquad
+ \operatorname{Alt}\bigl((|\rho_\iota|^{-2})_\iota;\kappa_\gamma\bigr),
+ \qquad \kappa_\gamma=4m^2t x^{999}.
+ \label{eq:base-escalar}
+\end{equation}
+
+La \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Seesaw/BesselGeneric.lean\#L30-L33}{aplicación}
+$\psi\mapsto|\mathcal G|e_0\psi$ es sobreyectiva sobre $W$.
+En el cociente por el subespacio generado por las $y_i$, las imágenes
+de estas proyecciones siguen generando. Extraigamos una base del
+cociente y elijamos sus representantes $z_i=|\mathcal G|e_0\psi_i$.
+Así \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Heights/OneDeterminant.lean\#L113-L122}{completamos la base}
+con $\nu=D-n$ filas. Por las
+\href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Rows/MonomialCoefficientVector.lean\#L43-L70}{propiedades de la proyección},
+$\rho_\iota\Theta_{\theta_\iota}z_i$ conserva la integridad en los lugares
+indicados y $\|\Theta_1z_i\|_\sigma^2\le e^\beta$, con
+$\beta=x^{99}+x_1^2b^2$.
+
+\paragraph{Un determinante independiente del lugar.}
+Sea $X=(y_1,\ldots,y_n,z_1,\ldots,z_{\nu})$ y sea $G_\vartheta$ la
+matriz de Gram de $\Theta_\vartheta X$. En coordenadas ortonormales de
+$W$, si $T$ tiene por columnas los vectores de $X$, entonces
+$G_\vartheta=T^*(\Theta_\vartheta^*\Theta_\vartheta)T$. Por tanto
+\begin{equation}
+ \det G_\vartheta=|\det T|^2 Z(\vartheta),\qquad
+ H=\det G_1\ne0,\qquad H a_\iota=\det G_{\theta_\iota}.
+ \label{eq:base-gram}
+\end{equation}
+La \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Exchange/ChainNorms.lean\#L49-L55}{inyectividad de $\Theta_1$}
+garantiza que $H$ no se anula. El cambio de base desaparece del cociente.
+En este apartado $H$ designa el determinante de referencia. El número
+de lugares gruesos del §\ref{subsec:guia-dos-escalas} no interviene en
+esta comparación.
+
+\clearpage
+\paragraph{La cota de los conjugados de $H$.}
+Mantengamos juntas las $n$ filas originales. La desigualdad de Fischer
+para los dos bloques diagonales de una matriz de Gram, seguida de la de
+Hadamard en el segundo, da la
+\href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/Lib/Adelic/CuspForms/LevelForms.lean\#L227-L239}{cota}
+\[
+ C_\sigma(X)\le C_\sigma(y)\,C_\sigma(z)
+ \le e^V\prod_{i=1}^{\nu}\|\Theta_1 z_i\|_\sigma^2
+ \le \exp(V+\nu\beta).
+\]
+Así aprovechamos la información sobre el covolumen conjunto de las
+$y_i$, aunque ignoremos cuánto mide cada una por separado.
+
+Hay una dificultad al pasar de esta desigualdad a $|\sigma H|$.
+En $C_\sigma(X)$ aplicamos $\sigma$ a los valores de las formas
+\emph{antes} de formar los productos hermitianos. En $\sigma H$ el
+automorfismo actúa \emph{después}. Un automorfismo de $\C$ puede no
+conmutar con la conjugación $c$.
+
+Pongamos $\sigma'=c\circ\sigma\circ c$. En cada término de la suma
+por clases se tiene
+$\overline{\sigma'(u)}\,\sigma(v)=\sigma(\overline u\,v)$.
+Como los coeficientes del emparejamiento en las coordenadas de Weyl
+y los pesos de las clases son racionales, la
+\href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/Lib/Adelic/CuspForms/LevelForms.lean\#L199-L223}{matriz de Gram mixta}
+entre los valores transformados por $\sigma'$ y por $\sigma$ es
+$\sigma(G_1)$. Su determinante es el producto hermitiano de los
+dos productos exteriores de las familias transformadas. Por
+Cauchy--Schwarz,
+\begin{equation}
+ |\sigma H|^2\le C_{\sigma'}(X)C_\sigma(X)
+ \le \exp\bigl(2(V+\nu\beta)\bigr).
+ \label{eq:base-arch}
+\end{equation}
+Aquí se usa la hipótesis sobre \emph{todos} los automorfismos, pues
+la cota hace falta también para $\sigma'$.
+
+\paragraph{La extensión de las matrices locales.}
+Fijemos un primo $\ell$ y un isomorfismo
+$\iota:\C\to\overline{\Q}_\ell$. Mantendremos fijo el carácter
+$\theta_\iota$ al variar la inmersión $j:\C\to\C_\ell$.
+La norma del nivel de $\theta_\iota$ es coprima con $\ell$.
+Por la \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Endgame/ShortAndEnough.lean\#L128-L132}{condición de índice}
+existe para cada $j$ una matriz $u_j$ de orden $n$ que recombina los
+levantamientos de las $y_i$ en formas integrales en $j$ y satisface
+$|j(\det u_j)|_\ell\ge e^{-e_\ell}$. Extendámosla a la base completa,
+\begin{equation}
+ M_j=
+ \begin{pmatrix}u_j&0\\0&\rho_\iota I_{\nu}\end{pmatrix},
+ \qquad |j(\det M_j)|_\ell
+ \ge e^{-e_\ell}|j(\rho_\iota)|_\ell^{\nu} .
+ \label{eq:base-bloque}
+\end{equation}
+Todas las entradas de la familia $M_j(\Theta_{\theta_\iota}X)$,
+escrita como columna de formas, son integrales en $j$. En el segundo
+bloque esto se debe a la propiedad de las $z_i$ obtenida al proyectar.
+El escalar $\rho_\iota$ puede tener denominadores. La integridad que
+necesitamos es la de las formas una vez multiplicadas por él.
+
+Por ejemplo, si $\nu=2$ y $|j(\rho_\iota)|_\ell=\ell^{-1}$,
+el bloque añadido tiene determinante de valor absoluto $\ell^{-2}$.
+Por eso conviene conservar el factor $|j(\rho_\iota)|_\ell^\nu$
+hasta combinar las dos inmersiones. Es entonces cuando interviene
+la cota de altura de \eqref{eq:base-escalar}.
+
+\clearpage
+\paragraph{Dos inmersiones para un solo carácter.}
+Tomemos como $j$ la composición de $\iota$ con la inclusión
+$\overline{\Q}_\ell\hookrightarrow\C_\ell$. El
+\href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Heights/OneDeterminant.lean\#L124-L149}{argumento del determinante}
+usa $M_+=M_j$ y $M_-=M_{j\circ c}$. El primer argumento del producto
+hermitiano es antilineal. En la primera entrada usamos las formas que resultan de aplicar
+$M_-$. En la segunda usamos las que resultan de aplicar $M_+$. Obtenemos la matriz
+\[
+ K=\overline{M_-}\,G_{\theta_\iota}\,M_+^{\mathsf T}.
+\]
+Cada entrada es integral en $j$ por la
+\href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/Lib/Adelic/CuspForms/LevelForms.lean\#L175-L195}{integridad del emparejamiento}.
+En general habría que multiplicar por un múltiplo de los órdenes de
+los estabilizadores de las clases. En el nivel utilizado los
+\href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Data/ChosenPlaceLevels.lean\#L65-L70}{estabilizadores son triviales},
+de modo que basta el factor $1$.
+
+Al tomar determinantes, $|j(\det K)|_\ell\le1$. Por
+\eqref{eq:base-bloque}, los dos factores que acompañan al determinante
+de Gram tienen producto de valores absolutos al menos
+\[
+ e^{-2e_\ell}
+ \left|j\bigl(\overline{\rho_\iota}\rho_\iota\bigr)\right|_\ell^{\nu} .
+\]
+Así, por \eqref{eq:base-gram},
+\begin{equation}
+ \left|\iota\!\left(Ha_\iota\,|\rho_\iota|^{2\nu}\right)\right|_\ell
+ \le e^{2e_\ell}.
+ \label{eq:base-local}
+\end{equation}
+El número $|\rho_\iota|^2$ dentro de la inmersión es el producto
+complejo $\overline{\rho_\iota}\rho_\iota$. Cada matriz local aporta
+una vez $e_\ell$, incluso si hay muchas filas en el primer bloque.
+
+\paragraph{El coste de completar la base.}
+Por \eqref{eq:base-arch}, \eqref{eq:base-local} y
+$\sum_{\ell\in U} e_\ell\le\delta$ para todo conjunto finito de primos,
+$H$ sirve de testigo para
+\[
+ \operatorname{Alt}\bigl((a_\iota|\rho_\iota|^{2\nu})_\iota;
+                     V+\nu\beta+2\delta\bigr).
+\]
+Si $H_\gamma$ es el testigo de \eqref{eq:base-escalar}, el producto
+$H H_\gamma^{\nu}$ sirve para $a$. En efecto, al
+\href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Heights/Heights.lean\#L45-L60}{multiplicar las familias}
+se cancelan las potencias de $|\rho_\iota|$ y se suman las cotas.
+Resulta
+\begin{equation}
+ \operatorname{Alt}\bigl(a; V+2\delta+\nu(\beta+\kappa_\gamma)\bigr).
+ \label{eq:base-coste}
+\end{equation}
+
+Las \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Data/AdmissibleData.lean\#L25-L33}{condiciones de escala}
+dan $m\le2\sqrt x$, $t=5r\le15x^5$, $x^{1005}\le b$,
+$x_1^2\le\sqrt b$ y $b\ge100$. Por consiguiente,
+\[
+ \kappa_\gamma\le240x^{1005},\qquad
+ \beta+\kappa_\gamma\le241b+b^{5/2}\le b^3/4,\qquad
+ \nu(\beta+\kappa_\gamma)\le\frac{4D}{b^2}\frac{b^3}{4}=Db .
+\]
+Esto prueba \eqref{eq:base-meta}. Si $n=D$, el segundo bloque está
+vacío y \eqref{eq:base-coste} conserva la cota más precisa $V+2\delta$.

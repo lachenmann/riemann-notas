@@ -72743,5 +72743,876 @@
       "sha256": "dc39ad103d5f2405438a4583f62260f6b804bb895b95fdae4b1de31887f298e0",
       "sha256_anterior": "afde8d4a8ef7d2350512becacc6cdfadfe0cd4aaedadeb83e6916fe28150864a"
     }
+  },
+  "h9_21_24_cota_inferior_cierre_e_inventario_20261211": {
+    "fecha": "2026-12-11",
+    "base": "cc1156c3d34b78429beff6924e887457c7d13f85",
+    "manuscrito": [
+      {
+        "etapa": "H9.21",
+        "archivo": "tex/capitulos/00-altura-base.tex",
+        "apartado": "0.23",
+        "paginas": "48–50",
+        "ecuaciones": "0.52–0.58",
+        "alcance": "Data.heightLe_volume_rows para n filas independientes, n ≥ (1−4/b²)D, IndexLe y cota del covolumen al cuadrado para todo automorfismo. La base se completa con formas auxiliares. Matriz de Gram mixta para σ y cσc. Dos inmersiones locales para un mismo carácter y coste V+2δ+Db."
+      },
+      {
+        "etapa": "H9.22",
+        "archivo": "tex/capitulos/00-razon-volumen.tex",
+        "apartado": "0.24",
+        "paginas": "51–53",
+        "ecuaciones": "0.59–0.62",
+        "alcance": "Data.heightLe_volume_ratio_sq para una familia IsFitFamily. Se desarrolla heightLe_liftVolume_ratio desde la comparación auxiliar y las estimaciones de los determinantes y del producto de Hecke. El producto del paso 1 al m y los escalares dan la altura de la familia inversa al cuadrado."
+      },
+      {
+        "etapa": "H9.23",
+        "archivo": "tex/capitulos/00-formas-largas.tex",
+        "apartado": "0.25",
+        "paginas": "54–56",
+        "ecuaciones": "0.63–0.66",
+        "alcance": "Data.integral_forms_long. Una sola familia de caracteres para ambas cotas. Se desarrolla HeightLe.nonneg mediante la algebraicidad del testigo, prolongación de inmersiones y fórmula del producto para la norma racional. Se obtienen D(h_pr−3L) ≤ V+2δ y la interpretación colectiva de la cota."
+      },
+      {
+        "etapa": "H9.24",
+        "archivo": "tex/capitulos/00-cierre.tex",
+        "apartado": "0.26",
+        "paginas": "57–58",
+        "ecuaciones": "0.67–0.68",
+        "alcance": "Auditoría de la deducción de las cinco exportaciones de Main, incluidos §§0.4, 0.7 y 0.17–0.25. Se prueba abs_mainHeight_add_remainder_le por estimaciones elementales. H ≥ T/B procede de exists_data y no se presupone en star_inequality. Se prolongan los costes locales por cero a los naturales no primos."
+      },
+      {
+        "etapa": "Inventario",
+        "archivo": "tex/capitulos/00-inventario.tex",
+        "apartado": "0.27",
+        "paginas": "59–61",
+        "ecuaciones": null,
+        "alcance": "Veinte grupos de dependencias de la exposición y 38 referencias verificadas en la revisión fijada. Los resultados clásicos se mantienen aparte. No es un recuento transitivo de declaraciones Lean."
+      }
+    ],
+    "cotejo": {
+      "repositorio": "https://github.com/lsernau/grh-lean",
+      "revision": "72fead102f663d5c7a407964a13dc0cf9d977207",
+      "directorio": "grh-compact/src",
+      "lean_ejecutado_en_esta_etapa": false,
+      "lecturas_selectivas": [
+        {
+          "archivo": "Lib/Adelic/CuspForms/LevelForms.lean",
+          "referencias": [
+            "L175-L195",
+            "L192",
+            "L199-L223",
+            "L227-L239"
+          ],
+          "sha256": "370aefe782b51ed2262685d7fde6432ee7c278f2f2525711fb0e260614e6f499"
+        },
+        {
+          "archivo": "Lib/Analytic/Landau/PolarLandau.lean",
+          "referencias": [
+            "L88"
+          ],
+          "sha256": "e35bde1b697d2574c802a39830eef54e6bddc34d44ecd644aebc0cc99d83107e"
+        },
+        {
+          "archivo": "Lib/Analytic/Primes/AuxiliaryPrimes.lean",
+          "referencias": [
+            "L69"
+          ],
+          "sha256": "1fcab6011bad8451e0e196550619c173e7de1f68cdad481dd98aaec64467cb5a"
+        },
+        {
+          "archivo": "Lib/Analytic/QuadraticTwist/ZeroFreeTwist.lean",
+          "referencias": [
+            "L147",
+            "L193"
+          ],
+          "sha256": "6813c98ba4f2072b5fe66a0e6dc206f040cd091ea8932707aa9eed1ce2dff91b"
+        },
+        {
+          "archivo": "Lib/CM/Genus/QuadraticZeta.lean",
+          "referencias": [
+            "L15-L24"
+          ],
+          "sha256": "f2eafaf8b973f83bece511840e623745b9560dd991840931e28a4051de605478"
+        },
+        {
+          "archivo": "Lib/General/LinearAlgebra/CommonEigenvectors.lean",
+          "referencias": [
+            "L35-L47"
+          ],
+          "sha256": "853500f39eb3ea52825e9631397c415be3b41224c71bf3d473ad27ddb9c9b019"
+        },
+        {
+          "archivo": "Lib/PadicHodge/PeriodRings/Ainf.lean",
+          "referencias": [
+            "L16-L18"
+          ],
+          "sha256": "b9c0cd1508c84d3bbfea09ec034861dfcf2c06e06cf035d511476d22c5039a16"
+        },
+        {
+          "archivo": "Main.lean",
+          "referencias": [
+            "L4-L13"
+          ],
+          "sha256": "e831c518e29e2f1bc06965cda6fed7a8ea77740915c64fdbb96639126ff1c013"
+        },
+        {
+          "archivo": "New/Columns/ChainValuation.lean",
+          "referencias": [
+            "L214",
+            "L251"
+          ],
+          "sha256": "50f6e45aa36678e32706b4f1f27389f88adf7f8c28ff4891d011df82ce536a4b"
+        },
+        {
+          "archivo": "New/Columns/ColumnDefs.lean",
+          "referencias": [
+            "L35"
+          ],
+          "sha256": "6b5f211b4f484f6114ad13f7c40c076d79d0f54c2217685f1bb29fcacf3b535f"
+        },
+        {
+          "archivo": "New/Columns/LocalStatement.lean",
+          "referencias": [
+            "L201",
+            "L285"
+          ],
+          "sha256": "b994e882a86b554fdf811d8e2aa213a6eef71a50bc1c8331b04fe396be825b2f"
+        },
+        {
+          "archivo": "New/Data/AdmissibleData.lean",
+          "referencias": [
+            "L12-L17",
+            "L126-L151",
+            "L25-L33",
+            "L75-L109",
+            "L80-L85"
+          ],
+          "sha256": "2ef88d7adf999522b500ecc860cc41cc7551fe91386e86ad6c0a4ee1f1c294b2"
+        },
+        {
+          "archivo": "New/Data/ChosenPlaceLevels.lean",
+          "referencias": [
+            "L65-L70",
+            "L67"
+          ],
+          "sha256": "e02dfb885b9ba634cd48eeccca9c654dc5a3ab9d3d5b46e72fb9e1f4e670d42f"
+        },
+        {
+          "archivo": "New/Data/DataExist.lean",
+          "referencias": [
+            "L20",
+            "L41",
+            "L47-L51",
+            "L49"
+          ],
+          "sha256": "2bec9ae60fca331a0f6de1181a3d0f8bd2910cda0d8bad79a70dad3eaf02fc1f"
+        },
+        {
+          "archivo": "New/Data/Different.lean",
+          "referencias": [
+            "L168",
+            "L174"
+          ],
+          "sha256": "0c42bf4cf5ddb40bffdd0831519a0334a7c9ac1926abfeb446774cebb4179480"
+        },
+        {
+          "archivo": "New/Endgame/LongForms.lean",
+          "referencias": [
+            "L13-L14",
+            "L16-L32",
+            "L36-L58",
+            "L60-L71"
+          ],
+          "sha256": "4e40251f0b3ffa1dc4d2f90cbb212d9dc0ed5f6fdf8a0d21d49f157cce04005c"
+        },
+        {
+          "archivo": "New/Endgame/PrimeError.lean",
+          "referencias": [
+            "L69"
+          ],
+          "sha256": "2c82bf09ecc6ab9810f456a8e6ab15c79460c19d31c33abec2612d8667240ec5"
+        },
+        {
+          "archivo": "New/Endgame/ShortAndEnough.lean",
+          "referencias": [
+            "L128-L132",
+            "L72-L82"
+          ],
+          "sha256": "eb7eaf3c1a7a7d91978d4c85e4be3e44526250f69aabf5507b8b0281eff7d6d3"
+        },
+        {
+          "archivo": "New/Exchange/ChainNorms.lean",
+          "referencias": [
+            "L49-L55",
+            "L53"
+          ],
+          "sha256": "1dae6d8f7cabbb684eb4e7cee40ee441c1f6cd7e33597af7c52e216ada98d49b"
+        },
+        {
+          "archivo": "New/Exchange/CharacterLiftNorm.lean",
+          "referencias": [
+            "L144-L149",
+            "L147"
+          ],
+          "sha256": "ba594073d1f2b35d492da469b397f585c2f0dc0ec12f49a4d37940bdcfe71fd0"
+        },
+        {
+          "archivo": "New/Exchange/CostOfSquares.lean",
+          "referencias": [
+            "L14-L18"
+          ],
+          "sha256": "e62d6551503c75a6f8310a3ef699bd02278b1f37999abd741ca5e542475c8bd8"
+        },
+        {
+          "archivo": "New/Exchange/CrudeRows.lean",
+          "referencias": [
+            "L186-L194",
+            "L191"
+          ],
+          "sha256": "5414216baabfea71ca9c8ae5c7dd1116671b5d1320e4becd83347fbed60a44a2"
+        },
+        {
+          "archivo": "New/Exchange/LValueRatio.lean",
+          "referencias": [
+            "L25-L40",
+            "L28-L44"
+          ],
+          "sha256": "3874dba797f823b1c427d03b093ccc588e38c1bdd563030723d79f67edc4297f"
+        },
+        {
+          "archivo": "New/Filling/ColumnCoords.lean",
+          "referencias": [
+            "L51"
+          ],
+          "sha256": "59add4f40d9cc2cf00f3b33e27cbb1f3821a4b48a4e90c3b1c7d3f77b2e2bec0"
+        },
+        {
+          "archivo": "New/Filling/Moments.lean",
+          "referencias": [
+            "L301"
+          ],
+          "sha256": "8f270747f723ba07ae66bd21d245dd900c21b6762a60653b1f5be34045fa4925"
+        },
+        {
+          "archivo": "New/Filling/PoincareSeries.lean",
+          "referencias": [
+            "L177"
+          ],
+          "sha256": "edb910801e1254a61890a96ead60ffab5f87ce0cbb00939fe4a4b6edd2d4bd3b"
+        },
+        {
+          "archivo": "New/Filling/RowDimension.lean",
+          "referencias": [
+            "L15"
+          ],
+          "sha256": "b74c0f8c32d4959d12d4b8d74440fb8869b9db51f516d732ed483f9f107b0490"
+        },
+        {
+          "archivo": "New/Heights/Heights.lean",
+          "referencias": [
+            "L15-L23",
+            "L25-L30",
+            "L45-L60",
+            "L62-L77"
+          ],
+          "sha256": "b600aa412f7a1248c083439fe4d0b87428db71896809c4bda87b0b980cf88440"
+        },
+        {
+          "archivo": "New/Heights/OneDeterminant.lean",
+          "referencias": [
+            "L113-L122",
+            "L124-L149"
+          ],
+          "sha256": "f639f87dd549954a36f7723b31c108b4dae9e0106dbd0b7969f0c14c78b386b7"
+        },
+        {
+          "archivo": "New/Main.lean",
+          "referencias": [
+            "L117-L204"
+          ],
+          "sha256": "b6b285737cc0c306f380442eae279fd3127693c1074e7978d80f8ffd14f4078e"
+        },
+        {
+          "archivo": "New/Rows/ComparisonForms.lean",
+          "referencias": [
+            "L14-L17",
+            "L194-L206",
+            "L200"
+          ],
+          "sha256": "9eaff7d9d71c050a20509b2d4b2ea811e12020f153e6f5371a819b6c8aef7b02"
+        },
+        {
+          "archivo": "New/Rows/HeckeValueHeight.lean",
+          "referencias": [
+            "L218-L225",
+            "L223"
+          ],
+          "sha256": "9ea7d2391dd74c93eecacbc9919eda761117504604238be09bb3f0125bc83f4b"
+        },
+        {
+          "archivo": "New/Rows/LiftVolumeHeight.lean",
+          "referencias": [
+            "L24-L37",
+            "L43-L50",
+            "L47",
+            "L72-L78",
+            "L76",
+            "L97-L127"
+          ],
+          "sha256": "650f05b34e098963f507f91ccb034bc0ed513e563695216d8c1f15bd35061a17"
+        },
+        {
+          "archivo": "New/Rows/MonomialCoefficientVector.lean",
+          "referencias": [
+            "L43-L70",
+            "L47",
+            "L58"
+          ],
+          "sha256": "340113c64f839b09e2f7551f768598110bd27f1a9245bcc1177b0db1629dae9d"
+        },
+        {
+          "archivo": "New/Rows/RowVolume.lean",
+          "referencias": [
+            "L21-L38",
+            "L25-L38",
+            "L37"
+          ],
+          "sha256": "430308a571735bfa3e62639ea23cee1ddb667f88bc80e50a606e73f7ec1deecd"
+        },
+        {
+          "archivo": "New/Rows/Separation.lean",
+          "referencias": [
+            "L61-L65"
+          ],
+          "sha256": "794fdd5d5211963a1f0b308459dd1e89755f9cb1e6624f81576f7b94496f591a"
+        },
+        {
+          "archivo": "New/Seesaw/BesselGeneric.lean",
+          "referencias": [
+            "L30-L33"
+          ],
+          "sha256": "61b447c3b196b48ebe52fcd65e530e7220feeecc0a60afec06a44cf30ac2d79d"
+        },
+        {
+          "archivo": "New/Seesaw/IndexTypes.lean",
+          "referencias": [
+            "L173",
+            "L30"
+          ],
+          "sha256": "253caeea644439a7de32d2fd95030b82a1d0326034af04e22d486b920eda6b9b"
+        },
+        {
+          "archivo": "New/Seesaw/SeesawTheorem.lean",
+          "referencias": [
+            "L135"
+          ],
+          "sha256": "5574c72f6384ca8bb542d21f0df79152d1b2320e9ac89693b224a97642b2d97b"
+        },
+        {
+          "archivo": "New/Selmer/FitTwists.lean",
+          "referencias": [
+            "L249-L263",
+            "L252-L263",
+            "L256",
+            "L35-L40",
+            "L47-L53"
+          ],
+          "sha256": "2bc85633c57272bf895de64abfb67495e05119d4e3d29a4e5388605307a42b89"
+        },
+        {
+          "archivo": "New/Selmer/FitTwistsExist.lean",
+          "referencias": [
+            "L20-L24",
+            "L24"
+          ],
+          "sha256": "8eb6bdec7a061ab94554f1a7522349353611744b4dd1d438eb9b8cc6ea73c79f"
+        },
+        {
+          "archivo": "New/Trace/BadShare.lean",
+          "referencias": [
+            "L92"
+          ],
+          "sha256": "ad3d8e9ae6d0904baabb18a0542f8ad5a1ef9d8b407f6f4690a44d43f03bea1f"
+        },
+        {
+          "archivo": "New/Trace/GoodFormTransfer.lean",
+          "referencias": [
+            "L114-L118",
+            "L116"
+          ],
+          "sha256": "461f22cd40b4e243bf067c3c9d0394cab62d8be2ef387cb2c0f6e8d240667930"
+        }
+      ]
+    },
+    "inventario": [
+      {
+        "id": "D01",
+        "grupo": "Análisis y elección de los datos",
+        "apartado": "0.17–0.18",
+        "asunto": "Transformada del error",
+        "objetivo": "Para los módulos $M$ y $1$, obtener la continuación de la transformada de $R_{d,M}(e^v)$ y de su análoga para $1$. Comprobar el crecimiento, la eliminación del polo en $1$ y el residuo con la diferencia de multiplicidades.",
+        "referencias": [
+          {
+            "archivo": "New/Endgame/PrimeError.lean",
+            "linea": 69,
+            "declaracion": "isPolar_primeError",
+            "url": "https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Endgame/PrimeError.lean#L69"
+          }
+        ]
+      },
+      {
+        "id": "D02",
+        "grupo": "Análisis y elección de los datos",
+        "apartado": "0.17",
+        "asunto": "Lema de Landau",
+        "objetivo": "Deducir la anulación de todos los residuos en $\\Ree s>\\beta$ a partir de la cota unilateral eventual y el signo de la parte real del residuo en cada real mayor que $\\beta$. La selección por momentos del §0.18 ya está demostrada.",
+        "referencias": [
+          {
+            "archivo": "Lib/Analytic/Landau/PolarLandau.lean",
+            "linea": 88,
+            "declaracion": "IsPolar.landau",
+            "url": "https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/Lib/Analytic/Landau/PolarLandau.lean#L88"
+          }
+        ]
+      },
+      {
+        "id": "D03",
+        "grupo": "Análisis y elección de los datos",
+        "apartado": "0.17",
+        "asunto": "Elección del primo del torcido",
+        "objetivo": "Desde la densidad de ceros, elegir un solo primo $d\\equiv M/2-1$ módulo $M$ que sirva a todos los caracteres del módulo en el rectángulo de altura $|\\operatorname{Im}\\rho|$.",
+        "referencias": [
+          {
+            "archivo": "Lib/Analytic/QuadraticTwist/ZeroFreeTwist.lean",
+            "linea": 193,
+            "declaracion": "exists_entireL_quadTwist_ne_zero",
+            "url": "https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/Lib/Analytic/QuadraticTwist/ZeroFreeTwist.lean#L193"
+          },
+          {
+            "archivo": "Lib/Analytic/QuadraticTwist/ZeroFreeTwist.lean",
+            "linea": 147,
+            "declaracion": "zero_density_quadTwist",
+            "url": "https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/Lib/Analytic/QuadraticTwist/ZeroFreeTwist.lean#L147"
+          }
+        ]
+      },
+      {
+        "id": "D04",
+        "grupo": "Análisis y elección de los datos",
+        "apartado": "0.18 y 0.20",
+        "asunto": "Primos en progresiones",
+        "objetivo": "Obtener primos en ventanas logarítmicas para potencias crecientes del módulo. Justificar a la vez la elección de $g_0,g_1$, la condición de norma sobre su producto y la disponibilidad del primo de nivel para cada extremo permitido.",
+        "referencias": [
+          {
+            "archivo": "Lib/Analytic/Primes/AuxiliaryPrimes.lean",
+            "linea": 69,
+            "declaracion": "exists_prime_modEq_one_log_mem",
+            "url": "https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/Lib/Analytic/Primes/AuxiliaryPrimes.lean#L69"
+          },
+          {
+            "archivo": "New/Data/DataExist.lean",
+            "linea": 41,
+            "declaracion": "exists_mul_principal",
+            "url": "https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Data/DataExist.lean#L41"
+          }
+        ]
+      },
+      {
+        "id": "D05",
+        "grupo": "Análisis y elección de los datos",
+        "apartado": "0.18",
+        "asunto": "Existencia para cada escala inicial",
+        "objetivo": "Construir los lugares gruesos con la restricción de tres términos y $H\\ge T/B$. Verificar simultáneamente las escalas, las potencias prescritas para $m,r$ y las condiciones de D04 para cada $x$ suficientemente grande.",
+        "referencias": [
+          {
+            "archivo": "New/Data/DataExist.lean",
+            "linea": 49,
+            "declaracion": "exists_data",
+            "url": "https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Data/DataExist.lean#L49"
+          },
+          {
+            "archivo": "New/Data/DataExist.lean",
+            "linea": 20,
+            "declaracion": "exists_three_term_free",
+            "url": "https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Data/DataExist.lean#L20"
+          }
+        ]
+      },
+      {
+        "id": "D06",
+        "grupo": "Análisis y elección de los datos",
+        "apartado": "0.18 y 0.20",
+        "asunto": "Torre ciclotómica",
+        "objetivo": "Justificar la identificación de los lugares infinitos con unidades módulo $N_1$ y el intervalo $x^{10}\\le\\operatorname{rd}_E\\le x^{12}$. Con esa identificación ya se contaron las fibras y se acotó el exceso factorial.",
+        "referencias": [
+          {
+            "archivo": "New/Data/Different.lean",
+            "linea": 168,
+            "declaracion": "card_infinitePlace_E",
+            "url": "https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Data/Different.lean#L168"
+          },
+          {
+            "archivo": "New/Data/Different.lean",
+            "linea": 174,
+            "declaracion": "card_placeClass_eq",
+            "url": "https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Data/Different.lean#L174"
+          },
+          {
+            "archivo": "New/Seesaw/IndexTypes.lean",
+            "linea": 30,
+            "declaracion": "hasLogBound_rootDisc",
+            "url": "https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Seesaw/IndexTypes.lean#L30"
+          }
+        ]
+      },
+      {
+        "id": "D07",
+        "grupo": "Las columnas y la cota superior",
+        "apartado": "0.21",
+        "asunto": "Generadores cortos",
+        "objetivo": "Producir columnas integrales ramificadas que generen el espacio sobre $\\C$ y cuyas normas de Weyl al cuadrado estén acotadas por $e^{\\mathcal B}$ en todo punto y para todos los automorfismos a la vez.",
+        "referencias": [
+          {
+            "archivo": "New/Columns/ChainValuation.lean",
+            "linea": 251,
+            "declaracion": "span_short_ramifiedColumns",
+            "url": "https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Columns/ChainValuation.lean#L251"
+          }
+        ]
+      },
+      {
+        "id": "D08",
+        "grupo": "Las columnas y la cota superior",
+        "apartado": "0.21",
+        "asunto": "Identidad entre cadenas",
+        "objetivo": "Construir un escalar no nulo común a todos los caracteres y, para cada carácter, un dato bueno que identifique los dos levantamientos sobre toda columna ramificada.",
+        "referencias": [
+          {
+            "archivo": "New/Seesaw/SeesawTheorem.lean",
+            "linea": 135,
+            "declaracion": "seesaw",
+            "url": "https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Seesaw/SeesawTheorem.lean#L135"
+          }
+        ]
+      },
+      {
+        "id": "D09",
+        "grupo": "Las columnas y la cota superior",
+        "apartado": "0.21",
+        "asunto": "Norma en el infinito",
+        "objetivo": "Para el carácter trivial y el dato bueno, demostrar el incremento $h_0+2\\sum_p\\gamma_p\\log p+\\mathcal B$ en el exponente de la norma puntual al cuadrado. El redondeo y la suma de pérdidas ya están justificados.",
+        "referencias": [
+          {
+            "archivo": "New/Columns/LocalStatement.lean",
+            "linea": 201,
+            "declaracion": "weylNormSq_Bmu_le",
+            "url": "https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Columns/LocalStatement.lean#L201"
+          }
+        ]
+      },
+      {
+        "id": "D10",
+        "grupo": "Las columnas y la cota superior",
+        "apartado": "0.21",
+        "asunto": "Divisibilidad local",
+        "objetivo": "Para cada $\\beta_p<\\gamma_p-E_p+1$ entero, construir el módulo de índice divisor de $p^l$, con $l\\le CE_p$. La divisibilidad en las columnas ramificadas debe valer para todos los caracteres de nivel primo con $p$ y todos los datos buenos.",
+        "referencias": [
+          {
+            "archivo": "New/Columns/LocalStatement.lean",
+            "linea": 285,
+            "declaracion": "exists_indexDvd_Bmu_divisible",
+            "url": "https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Columns/LocalStatement.lean#L285"
+          }
+        ]
+      },
+      {
+        "id": "D11",
+        "grupo": "Las columnas y la cota superior",
+        "apartado": "0.21 y 0.23",
+        "asunto": "Proyección sobre las filas",
+        "objetivo": "Justificar que $|\\mathcal G|e_0g$ conserva la integridad del levantamiento con su escalar y añade a lo sumo $x^{99}$ al exponente al pasar a la suma de normas por clases para el carácter trivial.",
+        "referencias": [
+          {
+            "archivo": "New/Rows/MonomialCoefficientVector.lean",
+            "linea": 47,
+            "declaracion": "goodProjTranslate_mem_integralForms",
+            "url": "https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Rows/MonomialCoefficientVector.lean#L47"
+          },
+          {
+            "archivo": "New/Rows/MonomialCoefficientVector.lean",
+            "linea": 58,
+            "declaracion": "normSqAt_goodProjTranslate_le",
+            "url": "https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Rows/MonomialCoefficientVector.lean#L58"
+          }
+        ]
+      },
+      {
+        "id": "D12",
+        "grupo": "Las columnas y la cota superior",
+        "apartado": "0.22",
+        "asunto": "Pérdida al ramificar",
+        "objetivo": "Probar $C>0$ en las coordenadas de las columnas, realizar $\\pi_N\\overline{\\pi_N}=N$, contar sus $f$ lugares y acotar cada núcleo central por $C/(N-1)$. La suma de esas pérdidas se efectúa en el texto.",
+        "referencias": [
+          {
+            "archivo": "New/Filling/ColumnCoords.lean",
+            "linea": 51,
+            "declaracion": "columnCoords",
+            "url": "https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Filling/ColumnCoords.lean#L51"
+          },
+          {
+            "archivo": "New/Seesaw/IndexTypes.lean",
+            "linea": 173,
+            "declaracion": "exists_pi_mul_star",
+            "url": "https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Seesaw/IndexTypes.lean#L173"
+          },
+          {
+            "archivo": "New/Columns/ColumnDefs.lean",
+            "linea": 35,
+            "declaracion": "card_piPlaces",
+            "url": "https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Columns/ColumnDefs.lean#L35"
+          },
+          {
+            "archivo": "New/Columns/ChainValuation.lean",
+            "linea": 214,
+            "declaracion": "finrank_ker_one_sub_centralGen_le",
+            "url": "https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Columns/ChainValuation.lean#L214"
+          }
+        ]
+      },
+      {
+        "id": "D13",
+        "grupo": "Las columnas y la cota superior",
+        "apartado": "0.22",
+        "asunto": "Momentos de las traslaciones",
+        "objetivo": "Deducir la cota de preimagen anterior a la ramificación, con error $19C/(2b^4)$. Verificar la unitariedad, la fórmula de Petersson, la cota de las proyecciones descartadas y el rango en términos de la masa.",
+        "referencias": [
+          {
+            "archivo": "New/Filling/Moments.lean",
+            "linea": 301,
+            "declaracion": "exists_translate_finrank_comap_le",
+            "url": "https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Filling/Moments.lean#L301"
+          },
+          {
+            "archivo": "New/Filling/PoincareSeries.lean",
+            "linea": 177,
+            "declaracion": "petersson_poincare",
+            "url": "https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Filling/PoincareSeries.lean#L177"
+          },
+          {
+            "archivo": "New/Trace/BadShare.lean",
+            "linea": 92,
+            "declaracion": "bad_share_le",
+            "url": "https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Trace/BadShare.lean#L92"
+          },
+          {
+            "archivo": "New/Filling/RowDimension.lean",
+            "linea": 15,
+            "declaracion": "finrank_rows_le_mass",
+            "url": "https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Filling/RowDimension.lean#L15"
+          }
+        ]
+      },
+      {
+        "id": "D14",
+        "grupo": "Los levantamientos y la cota inferior",
+        "apartado": "0.23",
+        "asunto": "Filas auxiliares",
+        "objetivo": "Construir el conjunto generador que permite completar la base. Probar la integridad tras multiplicar por el cociente de escalares, la cota $e^{x_1^2b^2}$ y el coste $4m^2tx^{999}$ de los escalares.",
+        "referencias": [
+          {
+            "archivo": "New/Exchange/CrudeRows.lean",
+            "linea": 191,
+            "declaracion": "crude_rows",
+            "url": "https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Exchange/CrudeRows.lean#L191"
+          }
+        ]
+      },
+      {
+        "id": "D15",
+        "grupo": "Los levantamientos y la cota inferior",
+        "apartado": "0.23",
+        "asunto": "Emparejamiento integral",
+        "objetivo": "Verificar la integridad del producto de las dos familias locales en lugares conjugados. La trivialidad de los estabilizadores debe eliminar el denominador que introducen los pesos de las clases.",
+        "referencias": [
+          {
+            "archivo": "Lib/Adelic/CuspForms/LevelForms.lean",
+            "linea": 192,
+            "declaracion": "norm_inner_le_one",
+            "url": "https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/Lib/Adelic/CuspForms/LevelForms.lean#L192"
+          },
+          {
+            "archivo": "New/Data/ChosenPlaceLevels.lean",
+            "linea": 67,
+            "declaracion": "classAut_eq_bot_of_le_chosenLevel",
+            "url": "https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Data/ChosenPlaceLevels.lean#L67"
+          }
+        ]
+      },
+      {
+        "id": "D16",
+        "grupo": "Los levantamientos y la cota inferior",
+        "apartado": "0.23–0.25",
+        "asunto": "Inyectividad y dimensión",
+        "objetivo": "Probar la inyectividad de la cadena y de cada levantamiento auxiliar, y la igualdad de dimensiones entre las filas y las formas buenas del paso $j$. La no anulación de los determinantes se sigue entonces por positividad.",
+        "referencias": [
+          {
+            "archivo": "New/Exchange/ChainNorms.lean",
+            "linea": 53,
+            "declaracion": "iotaAtLevel_injective",
+            "url": "https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Exchange/ChainNorms.lean#L53"
+          },
+          {
+            "archivo": "New/Exchange/CharacterLiftNorm.lean",
+            "linea": 147,
+            "declaracion": "auxLift_injective",
+            "url": "https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Exchange/CharacterLiftNorm.lean#L147"
+          },
+          {
+            "archivo": "New/Trace/GoodFormTransfer.lean",
+            "linea": 116,
+            "declaracion": "finrank_rows_eq_finrank_goodForms",
+            "url": "https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Trace/GoodFormTransfer.lean#L116"
+          }
+        ]
+      },
+      {
+        "id": "D17",
+        "grupo": "Los levantamientos y la cota inferior",
+        "apartado": "0.24",
+        "asunto": "Volumen de la cadena",
+        "objetivo": "Comparar los operadores de los distintos espacios para obtener la factorización de $Z(\\vartheta)$ y controlar los escalares con coste $2m^2tx^{999}$. La multiplicación de cotas ya se ha desarrollado.",
+        "referencias": [
+          {
+            "archivo": "New/Rows/RowVolume.lean",
+            "linea": 37,
+            "declaracion": "volume_iota_eq_prod_liftVolume",
+            "url": "https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Rows/RowVolume.lean#L37"
+          }
+        ]
+      },
+      {
+        "id": "D18",
+        "grupo": "Los levantamientos y la cota inferior",
+        "apartado": "0.24",
+        "asunto": "Formas de comparación",
+        "objetivo": "Construir la sobreyección común $A_j$, los operadores $\\Xi_\\xi$ y los escalares $\\gamma_\\xi$. Establecer su relación con el producto de Hecke y las condiciones de ortogonalidad, integridad y tamaño.",
+        "referencias": [
+          {
+            "archivo": "New/Rows/ComparisonForms.lean",
+            "linea": 200,
+            "declaracion": "exists_comparison_forms",
+            "url": "https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Rows/ComparisonForms.lean#L200"
+          }
+        ]
+      },
+      {
+        "id": "D19",
+        "grupo": "Los levantamientos y la cota inferior",
+        "apartado": "0.24",
+        "asunto": "Determinantes y valores de Hecke",
+        "objetivo": "Probar las dos cotas del determinante de la compresión y la estimación de altura del cociente inverso de productos de Hecke. En esta última hay que recuperar el término $-k\\mathcal U$ por paso.",
+        "referencias": [
+          {
+            "archivo": "New/Rows/LiftVolumeHeight.lean",
+            "linea": 47,
+            "declaracion": "norm_det_compressedGramOp_padic_le",
+            "url": "https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Rows/LiftVolumeHeight.lean#L47"
+          },
+          {
+            "archivo": "New/Rows/LiftVolumeHeight.lean",
+            "linea": 76,
+            "declaracion": "norm_det_compressedGramOp_arch_le",
+            "url": "https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Rows/LiftVolumeHeight.lean#L76"
+          },
+          {
+            "archivo": "New/Rows/HeckeValueHeight.lean",
+            "linea": 223,
+            "declaracion": "heightLe_inv_heckeValueProd_div",
+            "url": "https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Rows/HeckeValueHeight.lean#L223"
+          }
+        ]
+      },
+      {
+        "id": "D20",
+        "grupo": "Los levantamientos y la cota inferior",
+        "apartado": "0.23–0.25",
+        "asunto": "Caracteres con pocas congruencias",
+        "objetivo": "Construir una familia que satisfaga simultáneamente la coprimalidad, los presupuestos de denominadores para las $m$ potencias y las alturas de los cocientes ramificados. Las dos comparaciones deben admitir la misma familia.",
+        "referencias": [
+          {
+            "archivo": "New/Selmer/FitTwistsExist.lean",
+            "linea": 24,
+            "declaracion": "exists_isFitFamily",
+            "url": "https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Selmer/FitTwistsExist.lean#L24"
+          },
+          {
+            "archivo": "New/Selmer/FitTwists.lean",
+            "linea": 256,
+            "declaracion": "IsFitFamily",
+            "url": "https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Selmer/FitTwists.lean#L256"
+          }
+        ]
+      }
+    ],
+    "control_algebraico": "Se verificaron dos identidades simbólicas de alturas y se ensayaron exactamente el determinante de Gram, el de la compresión y el signo del cociente en matrices complejas de rango dos. Son comprobaciones auxiliares de los cálculos.",
+    "pdf": {
+      "ruta": "pdf/notas-hipotesis-riemann.pdf",
+      "compilacion_sin_advertencias_ni_desbordamientos": true,
+      "inspeccion_visual": "Revisión de la apertura, el índice, las páginas modificadas, las nuevas pp. 48–61 y la transición a la Nota 1. Todas las palabras de las antiguas pp. 48–356, salvo los folios, coinciden en orden y posición vertical con las de las pp. 62–370. Hay diferencias subpíxel en la composición horizontal.",
+      "paginas": 370,
+      "etiquetas_con_numeracion_conservada": 1138,
+      "etiquetas_nuevas": [
+        "eq:base-arch",
+        "eq:base-bloque",
+        "eq:base-coste",
+        "eq:base-escalar",
+        "eq:base-gram",
+        "eq:base-local",
+        "eq:base-meta",
+        "eq:cierre-cruda",
+        "eq:cierre-semiplano",
+        "eq:largas-alturas",
+        "eq:largas-inferior",
+        "eq:largas-norma",
+        "eq:largas-testigo",
+        "eq:razon-cadena",
+        "eq:razon-meta",
+        "eq:razon-paso",
+        "eq:razon-uno",
+        "subsec:guia-altura-base",
+        "subsec:guia-cierre",
+        "subsec:guia-formas-largas",
+        "subsec:guia-inventario",
+        "subsec:guia-razon-volumen"
+      ],
+      "etiquetas_anteriores_que_avanzan_catorce_paginas": 1072,
+      "marcadores": 440,
+      "enlaces_internos_con_destino_valido": 1994,
+      "fuera_de_las_paginas_48_a_61_cambia_el_texto_sin_folios": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        32,
+        36,
+        37,
+        38,
+        45
+      ],
+      "maximo_desplazamiento_horizontal_pt_en_paginas_de_texto_conservado": 0.11077880859375,
+      "paginas_con_variacion_de_pixeles_a_96_ppp_incluidas_diferencias_tipograficas": 191,
+      "sha256": "a24063108788885d7d3a52237154217701463e42af12b91e492f80a481c014cb",
+      "sha256_anterior": "dc39ad103d5f2405438a4583f62260f6b804bb895b95fdae4b1de31887f298e0"
+    }
   }
 }

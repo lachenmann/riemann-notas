@@ -1,0 +1,197 @@
+\subsection{El cociente de volúmenes de los levantamientos}
+\label{subsec:guia-razon-volumen}
+
+\fuente{Edición compacta de \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Endgame/LongForms.lean\#L16-L32}{\texttt{grh-lean}, revisión \texttt{72fead1}, \texttt{LongForms.lean}, líneas 16--32}. Reconstruimos \texttt{Data.heightLe\_volume\_ratio\_sq}. Usamos la factorización del volumen, las formas de comparación y las estimaciones de determinantes y de valores de Hecke que se indican a continuación.}
+
+En el §\ref{subsec:guia-altura-base} partimos de una familia de filas y
+estimamos la altura de $a_\iota=Z(\theta_\iota)/Z(1)$. Volvamos ahora
+al espacio entero de dimensión $D$. Fijada cualquier familia
+$\theta$ que cumpla \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Selmer/FitTwists.lean\#L249-L263}{\texttt{IsFitFamily}},
+probaremos que
+\begin{equation}
+ \operatorname{Alt}\bigl(a^{-2};\,2D(2L-h_{\rm pr})\bigr),
+ \qquad L=B\mathcal B,\qquad h_{\rm pr}=mk\mathcal U .
+ \label{eq:razon-meta}
+\end{equation}
+¿Por qué se invierte el cociente? Veremos que cada levantamiento
+aporta el término $-Dk\mathcal U$ en este sentido de la comparación.
+
+\paragraph{El volumen que corresponde a un paso.}
+Para $1\le j\le m$, sea $u_{j,\xi}$ el levantamiento auxiliar
+restringido al espacio de formas buenas sobre el grupo unitario de
+$W_j$, con carácter auxiliar $\xi$. Su dominio tiene
+\href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Trace/GoodFormTransfer.lean\#L114-L118}{dimensión $D$}
+y el levantamiento es \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Exchange/CharacterLiftNorm.lean\#L144-L149}{inyectivo}.
+Por tanto $\lambda_j(\xi)=\det(u_{j,\xi}^*u_{j,\xi})>0$.
+Para un carácter $\vartheta$ admisible en los $m$ pasos, el argumento
+de $\lambda_j$ es \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Exchange/LValueRatio.lean\#L25-L40}{$\vartheta^j$}.
+La \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Rows/RowVolume.lean\#L21-L38}{fórmula de comparación de la cadena}
+proporciona escalares $c(\vartheta)$ tales que
+\begin{equation}
+ 0\ne Z(\vartheta)=|c(\vartheta)|^D
+             \prod_{j=1}^{m}\lambda_j(\vartheta^j).
+ \label{eq:razon-cadena}
+\end{equation}
+Esta igualdad requiere comparar los espacios auxiliares con el de
+filas. La regla del producto de determinantes se
+aplicaría directamente si se compusieran matrices cuadradas.
+
+\paragraph{Una aplicación común a todos los caracteres.}
+Fijemos $j$ y omitamos ese índice en $u_{j,\xi}$. El teorema de las
+\href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Rows/ComparisonForms.lean\#L194-L206}{formas de comparación}
+da una aplicación sobreyectiva $A_j$ desde un espacio de tablas de
+coeficientes al dominio de $u_\xi$. Para cada $\xi$ da además una
+aplicación $\Xi_\xi$ de las tablas al espacio de llegada de $u_\xi$
+y un escalar $\gamma_\xi\ne0$ con
+\[
+ u_\xi^*\Xi_\xi=\gamma_\xi A_j,\qquad
+ \left|\frac{\gamma_\xi}{\gamma_1}\right|^2
+       =\frac{\Gamma_j(\xi)}{\Gamma_j(1)} .
+\]
+Aquí $\Gamma_j$ es el \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Rows/Separation.lean\#L61-L65}{producto de valores de Hecke}
+asociado a los tres pares del paso $j$. Los dos productos de Hecke
+que figuran en el cociente son no nulos. En efecto, para $\xi=1$ el
+cociente vale $1$ y para cualquier $\xi$ el lado izquierdo es positivo.
+La ventaja de la primera
+identidad es que podemos comparar dos levantamientos con espacios de
+llegada distintos usando el mismo $A_j$.
+
+Por ejemplo, en dimensión uno tomemos $u_\xi z=(z,0)$ y
+$\Xi_\xi z=(\gamma_\xi z,\alpha_\xi z)$ en $\C^2$. Entonces
+$u_\xi^*\Xi_\xi z=\gamma_\xi z$ para todo $\alpha_\xi$.
+La segunda coordenada de $\Xi_\xi z$ puede ser arbitrariamente grande.
+La identidad solo determina lo que se ve al proyectar sobre la primera
+coordenada. Esta es la razón para calcular el determinante en la imagen
+de $u_\xi$.
+
+\clearpage
+\paragraph{Un determinante en la imagen.}
+Sea $U_\xi=\operatorname{im}u_\xi$, sea $P_\xi$ la proyección ortogonal
+sobre $U_\xi$ y sea $h_j$ el entero positivo de normalización
+\href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Rows/ComparisonForms.lean\#L14-L17}{\texttt{smallHookNumber}}.
+Formemos el endomorfismo de $U_\xi$ y su determinante
+\[
+ K_\xi=h_j P_\xi\Xi_\xi\Xi_\xi^*|_{U_\xi},
+ \qquad \Delta_\xi=\det K_\xi .
+\]
+Como $u_\xi^*P_\xi=u_\xi^*$, tenemos
+$u_\xi^*K_\xi u_\xi=h_j|\gamma_\xi|^2 A_jA_j^*$.
+Al tomar bases ortonormales en el dominio y en $U_\xi$, la matriz de
+$u_\xi$ entre estos dos espacios es cuadrada. Por tanto, al
+\href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Rows/LiftVolumeHeight.lean\#L24-L37}{tomar determinantes},
+\[
+ \lambda_j(\xi)\Delta_\xi
+     =h_j^D|\gamma_\xi|^{2D}\det(A_jA_j^*).
+\]
+La sobreyectividad de $A_j$ hace que $A_j^*$ sea inyectiva. Así,
+$A_jA_j^*$ es definido positivo y $\Delta_\xi\ne0$. Dividamos la
+igualdad para el carácter trivial por la correspondiente a $\xi$.
+Se cancelan $h_j^D$ y el determinante común. Queda
+\begin{equation}
+ \frac{\lambda_j(1)}{\lambda_j(\xi)}
+   =\frac{\Delta_\xi}{\Delta_1}
+      \left(\frac{\Gamma_j(\xi)}{\Gamma_j(1)}\right)^{-D}.
+ \label{eq:razon-paso}
+\end{equation}
+
+\paragraph{Cómo se estima el primer factor.}
+Tomemos $\xi=\theta_\iota^j$ para cada $\iota$ sobre $\ell$.
+Pongamos $B_0=\mathcal B/(mk)$. Para este $j$, la condición sobre los
+\href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Selmer/FitTwists.lean\#L47-L53}{denominadores}
+de la familia da números $\beta_\ell$ cuya suma sobre cualquier
+conjunto finito de primos es a lo sumo $B_0$.
+Usamos las estimaciones
+\href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Rows/LiftVolumeHeight.lean\#L72-L78}{arquimediana} y
+\href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Rows/LiftVolumeHeight.lean\#L43-L50}{$\ell$-ádica}
+\[
+ |\sigma\Delta_1|\le e^{2DrB_0}
+ \quad(\sigma\in\operatorname{Aut}(\C)),\qquad
+ |\iota\Delta_{\theta_\iota^j}|_\ell\le e^{Dr\beta_\ell}.
+\]
+Precisemos las hipótesis. Si $z\in U_\xi$ y $\Xi_\xi^*z=0$, entonces
+$K_\xi z=0$, luego $z=0$. Para $z=u_\xi y$,
+$\Xi_\xi\Xi_\xi^*z=\overline{\gamma_\xi}\Xi_\xi A_j^*y$ satisface la
+\href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Selmer/FitTwists.lean\#L35-L40}{condición de ortogonalidad}
+por el teorema de comparación. En concreto, para cada lugar descompuesto
+permitido se exige ortogonalidad a la intersección de $U_\xi^\perp$,
+la imagen de $e_0$ y el núcleo del polinomio de Hecke evaluado en el
+valor de prueba. Escalar por $\overline{\gamma_\xi}$ la conserva.
+
+Del mismo teorema recibimos para toda tabla $\zeta$ la estimación
+\[
+ h_j\|\Xi_1\zeta\|_\sigma^2
+   \le e^{2rB_0}\sum_a\|\sigma\zeta_a\|_{\rm Weyl}^2 .
+\]
+El lema arquimediano para la compresión permite pasar de esta cota de
+norma a la de $|\sigma\Delta_1|$ con exponente $2DrB_0$. En el lugar finito usamos la
+integridad de $\Xi_\xi\zeta$ cuando la tabla conjugada es integral
+en el lugar conjugado. Aquí se usa que el
+nivel de $\theta_\iota$ es primo con $\ell$.
+
+El testigo de altura es $H_*=\Delta_1$. Al multiplicar el cociente
+por él queda exactamente el determinante estimado en $\ell$. Sumando
+$2DrB_0+DrB_0$ obtenemos
+\[
+ \operatorname{Alt}\bigl((\Delta_{\theta_\iota^j}/\Delta_1)_\iota;\,3DrB_0\bigr).
+\]
+
+\clearpage
+\paragraph{El coste de un levantamiento.}
+Para el segundo factor de \eqref{eq:razon-paso} usamos la
+\href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Rows/HeckeValueHeight.lean\#L218-L225}{estimación de Hecke}
+\[
+ \operatorname{Alt}\left(
+ \left(\frac{\Gamma_j(1)}{\Gamma_j(\theta_\iota^j)}\right)_{\!\iota};
+ \,10mx^{999}+k(6B_0-\mathcal U)\right).
+\]
+Al elevar la familia a la potencia $D$ y multiplicarla por la de
+determinantes, las \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Heights/Heights.lean\#L45-L60}{reglas de altura}
+dan para el cociente de volúmenes del paso $j$ la cota
+\[
+ D\bigl(3rB_0+10mx^{999}+6kB_0-k\mathcal U\bigr).
+\]
+
+Veamos por qué basta el margen disponible. Con
+\href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Data/AdmissibleData.lean\#L80-L85}{$k=r+1-m$ y $t=5r$},
+las \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Data/AdmissibleData.lean\#L25-L33}{escalas admisibles}
+dan $x^5\le r\le3x^5$, $m\le2\sqrt x$ y $B\ge10^{12}\log x$.
+En particular $r\le2k$, $t\ge10$ y $b\ge x^{10^{12}}$. Como $x\ge2$,
+\[
+ 10m^2x^{999}\le m^2t x^{999}
+       \le60x^{1005}\le xb\le A\le\mathcal B .
+\]
+Por tanto $10mx^{999}\le kB_0$. Los tres términos positivos dentro
+del paréntesis suman a lo sumo $13kB_0\le BkB_0$. Obtenemos así la
+\href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Rows/LiftVolumeHeight.lean\#L97-L127}{cota de un paso}
+\begin{equation}
+ \operatorname{Alt}\left(
+ \left(\frac{\lambda_j(1)}{\lambda_j(\theta_\iota^j)}\right)_{\!\iota};
+ \,Dk(BB_0-\mathcal U)\right).
+ \label{eq:razon-uno}
+\end{equation}
+
+\paragraph{El producto y el cuadrado.}
+Sea $P_\iota$ el producto de los $m$ cocientes de \eqref{eq:razon-uno}.
+Los testigos se multiplican y los exponentes se suman. Como
+$mkB_0=\mathcal B$ y $mk\mathcal U=h_{\rm pr}$, resulta
+\[
+ \operatorname{Alt}(P;\,D(L-h_{\rm pr})).
+\]
+Falta incorporar la normalización de \eqref{eq:razon-cadena}.
+La misma fórmula de comparación da, en el sentido de
+\href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Exchange/CostOfSquares.lean\#L14-L18}{\texttt{CostsSquares}},
+\[
+ q_\iota=\left|\frac{c(\theta_\iota)}{c(1)}\right|^{-2},
+ \qquad \operatorname{Alt}(q;\,2m^2t x^{999}).
+\]
+El cálculo anterior acota este último coste por $2\mathcal B\le2L$.
+Aquí se explica el cuadrado de \eqref{eq:razon-meta}. La estimación
+disponible para los escalares ya contiene la potencia $-2$.
+Por \eqref{eq:razon-cadena},
+\[
+ a_\iota^{-2}=P_\iota^2q_\iota^D,\qquad
+ 2D(L-h_{\rm pr})+D\cdot2L=2D(2L-h_{\rm pr}).
+\]
+Queda probada \eqref{eq:razon-meta}. Una cota de altura para esta
+familia puede ser negativa. La no negatividad se aplicará a la familia
+$a^{-2}a^2$, cuyo valor en cada componente es $1$.

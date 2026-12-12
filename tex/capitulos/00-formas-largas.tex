@@ -1,0 +1,200 @@
+\subsection{Las formas largas y la fórmula del producto}
+\label{subsec:guia-formas-largas}
+
+\fuente{Edición compacta de \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Endgame/LongForms.lean\#L60-L71}{\texttt{grh-lean}, revisión \texttt{72fead1}, \texttt{LongForms.lean}, líneas 60--71}. Reconstruimos \texttt{Data.integral\_forms\_long} y la no negatividad de las cotas de altura de la familia unidad. Se citan la existencia de los caracteres auxiliares y la inyectividad de la cadena de levantamientos.}
+
+Fijemos datos admisibles. Sean $y_1,\ldots,y_n$ filas linealmente
+independientes en el espacio $W$ de dimensión $D$. Las
+\href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Endgame/LongForms.lean\#L13-L14}{hipótesis}
+sobre la familia son
+\[
+ n\ge(1-4/b^2)D,\qquad \operatorname{IndexLe}(y,\delta),\qquad
+ C_\sigma(y)\le e^V\quad\text{para todo }\sigma\in\operatorname{Aut}(\C).
+\]
+Queremos averiguar hasta dónde puede bajar $V$. Si restringimos el
+índice, ¿qué nos impide hacer arbitrariamente pequeños a la vez todos
+los covolúmenes de los levantamientos por $\Theta_1$?
+
+\paragraph{Una sola elección para las dos estimaciones.}
+Recordemos que $\iota$ designa un par formado por un primo $\ell$ y
+un isomorfismo de cuerpos $\C\to\overline{\Q}_\ell$. El
+\href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Selmer/FitTwistsExist.lean\#L20-L24}{teorema de existencia}
+proporciona una familia $(\theta_\iota)_\iota$ que cumple
+\href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Selmer/FitTwists.lean\#L249-L263}{\texttt{IsFitFamily}}.
+Un \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Exchange/LValueRatio.lean\#L28-L44}{carácter admisible en los $m$ pasos}
+tiene parte moderada $\psi$ que cumple $\psi_w^j\ne1$ en cada lugar
+$w$ de su soporte auxiliar $Q(\vartheta)$ para $1\le j\le m$.
+En el caso trivial ese conjunto es vacío. El nivel de $\theta_\iota$
+es primo con $\ell$. Para cada $1\le j\le m$,
+los denominadores de las proyecciones correspondientes a
+$\theta_\iota^j$ se controlan mediante números $\gamma_{j,\ell}$ con
+$\sum_{\ell\in T}\gamma_{j,\ell}\le\mathcal B/(mk)$ para todo conjunto
+finito $T$ de primos. Es decir, para cada $j$ se elige un presupuesto
+por primo común a todos los isomorfismos sobre ese primo. En la
+estimación del determinante de una proyección sobre un espacio de
+dimensión $d'$ interviene el exponente $d'r\gamma_{j,\ell}$.
+El control alcanza a la imagen del levantamiento
+y a las rectas de rango uno indicadas en la definición. Para los pares
+ramificados se dispone además de la cota de altura $x^{999}$ para los
+cocientes inversos allí prescritos. El carácter puede variar incluso
+entre dos isomorfismos sobre un mismo primo. Fijada $\iota$, se usan
+las potencias de un mismo carácter en los $m$ pasos.
+
+La \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Exchange/ChainNorms.lean\#L49-L55}{inyectividad de la cadena}
+se conserva al restringirla a $W$. Para $v\ne0$,
+$\langle v,\Theta_\vartheta^*\Theta_\vartheta v\rangle
+=\|\Theta_\vartheta v\|^2>0$. Por tanto el
+\href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Rows/RowVolume.lean\#L25-L38}{determinante}
+$Z(\vartheta)$ es distinto de cero, tanto para $\vartheta=1$ como para
+$\vartheta=\theta_\iota$. Podemos formar
+\[
+ a_\iota=\frac{Z(\theta_\iota)}{Z(1)},\qquad
+ a_\iota^{-2}=\frac{Z(1)^2}{Z(\theta_\iota)^2}.
+\]
+Los §§\ref{subsec:guia-altura-base} y \ref{subsec:guia-razon-volumen}
+dan, para esta misma elección,
+\begin{equation}
+ \operatorname{Alt}(a;c_1),\qquad \operatorname{Alt}(a^{-2};c_2),
+ \qquad c_1=V+2\delta+Db,\quad c_2=2D(2L-h_{\rm pr}).
+ \label{eq:largas-alturas}
+\end{equation}
+Con dos elecciones independientes de caracteres, al multiplicar
+quedaría en general un cociente de determinantes.
+
+\paragraph{¿Puede ser negativa una cota de altura?}
+Sí. En la \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Heights/Heights.lean\#L15-L23}{definición de altura}
+tomemos la familia constante $2$ y el testigo $H_*=1/2$.
+Todo automorfismo de $\C$ fija $1/2$ y en cada lugar finito
+$|\iota(H_*\cdot2)|_\ell=1$. Sirven $\alpha=-\log 2$ y
+$\eta_\ell=0$ para todo $\ell$. Así, $\operatorname{Alt}(2;-\log 2)$.
+La familia que necesitamos examinar es la constante $1$.
+
+\clearpage
+\paragraph{Por qué el testigo de la unidad es algebraico.}
+Supongamos $\operatorname{Alt}(1;c)$ y tomemos un testigo
+$H_*\in\C^\times$. Por definición existen $\alpha$ y $\eta_\ell$ tales
+que, para todo $\sigma$ y toda $\iota$,
+\begin{equation}
+ |\sigma H_*|\le e^\alpha,\qquad
+ |\iota H_*|_\ell\le e^{\eta_\ell},\qquad
+ \alpha+\sum_{\substack{\ell<M\\\ell\ {\rm primo}}}\eta_\ell\le c
+ \quad\text{para $M$ suficientemente grande}.
+ \label{eq:largas-testigo}
+\end{equation}
+La primera dificultad es que $H_*$ se eligió en $\C$. Antes de tomar
+su norma a $\Q$ hay que demostrar que genera una extensión finita.
+
+Basta la \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/Lib/CM/Genus/QuadraticZeta.lean\#L15-L24}{cota uniforme en el primo $2$}.
+Elijamos un entero $s$ con $2^s>e^{\eta_2}$. En $2^{-s}\Z_2^\times$
+hay un elemento $t$ trascendente sobre $\Q$, pues este conjunto es
+no numerable y los números algebraicos sobre $\Q$ son numerables.
+Se tiene $|t|_2=2^s$. Si $H_*$ fuera trascendente, el isomorfismo
+$\Q(H_*)\to\Q(t)$ que envía $H_*$ en $t$ se prolongaría a un
+isomorfismo $\iota:\C\to\overline{\Q}_2$. Esto contradiría
+\eqref{eq:largas-testigo}.
+
+Precisemos el argumento de
+\href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/Lib/General/LinearAlgebra/CommonEigenvectors.lean\#L35-L47}{prolongación}.
+Los cuerpos $\C$ y $\overline{\Q}_\ell$ son algebraicamente cerrados
+y tienen el \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/Lib/PadicHodge/PeriodRings/Ainf.lean\#L16-L18}{cardinal del continuo}.
+Sobre subcuerpos numerables sus bases de trascendencia tienen ese mismo
+cardinal, pues al tomar la clausura algebraica de un cuerpo infinito
+se conserva su cardinal. Una biyección de las bases extiende el
+isomorfismo de los subcuerpos a los cuerpos de funciones racionales.
+Se prolonga luego a sus clausuras algebraicas. Aquí los isomorfismos
+son isomorfismos de cuerpos sin condición de continuidad.
+
+\paragraph{Una norma racional que recoge todos los conjugados.}
+Ya podemos poner
+\[
+ K=\Q(H_*),\qquad u=[K:\Q],\qquad
+ q=\operatorname{N}_{K/\Q}(H_*)\in\Q^\times .
+\]
+Para $F=\C$ o $F=\overline{\Q}_\ell$ hay $u$ inmersiones de $K$ en $F$,
+pues la extensión es separable. Cada inmersión se prolonga como antes
+a un isomorfismo de $\C$ sobre $F$. Por consiguiente, en el producto
+$q=\prod_{\tau:K\hookrightarrow F}\tau(H_*)$ cada factor satisface la
+cota correspondiente de \eqref{eq:largas-testigo}. Tomando logaritmos,
+\begin{equation}
+ \frac{\log|q|}{u}\le\alpha,\qquad
+ \frac{\log|q|_\ell}{u}\le\eta_\ell .
+ \label{eq:largas-norma}
+\end{equation}
+
+Elijamos $M$ que cumpla \eqref{eq:largas-testigo} y sea mayor que el
+valor absoluto del numerador y que el denominador de $q$. Para
+$|q|_\ell=\ell^{-\operatorname{ord}_\ell(q)}$, la
+\href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Heights/Heights.lean\#L25-L30}{factorización de $q$}
+y \eqref{eq:largas-norma} dan, sumando sobre primos,
+\[
+ 0=\frac1u\left(\log|q|+\sum_{\ell<M}\log|q|_\ell\right)
+ \le\alpha+\sum_{\ell<M}\eta_\ell\le c .
+\]
+Esto prueba \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Heights/Heights.lean\#L62-L77}{\texttt{HeightLe.nonneg}}.
+Bastó una suma finita. La definición permite escoger el corte $M$
+después de conocer $q$.
+
+\clearpage
+\paragraph{Cómo se construye el testigo al multiplicar.}
+Volvamos a \eqref{eq:largas-alturas}. Sean
+$(H_1,\alpha_1,\eta_{1,\ell})$ y $(H_2,\alpha_2,\eta_{2,\ell})$
+los datos de las dos cotas. Las
+\href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Heights/Heights.lean\#L45-L60}{reglas de producto y potencia}
+sugieren tomar
+\[
+ H_*=H_1^2H_2,\qquad \alpha=2\alpha_1+\alpha_2,\qquad
+ \eta_\ell=2\eta_{1,\ell}+\eta_{2,\ell}.
+\]
+En efecto, $H_*\ne0$ y
+$|\sigma H_*|=|\sigma H_1|^2|\sigma H_2|\le e^\alpha$.
+En cada lugar finito, como $a_\iota\ne0$,
+\[
+ |\iota H_*|_\ell
+ =|\iota(H_1 a_\iota)|_\ell^2\,
+  |\iota(H_2 a_\iota^{-2})|_\ell
+ \le e^{2\eta_{1,\ell}+\eta_{2,\ell}} .
+\]
+Por último, tomemos $M$ por encima de los dos umbrales de las sumas
+parciales. Sumando las cotas con coeficientes $2$ y $1$ se obtiene
+$\alpha+\sum_{\ell<M}\eta_\ell\le 2c_1+c_2$.
+Hemos probado $\operatorname{Alt}(1;2c_1+c_2)$.
+El testigo al que aplicamos la fórmula del producto es $H_1^2H_2$.
+Esto evita tener que probar por separado la algebraicidad de los
+cocientes $a_\iota$.
+
+\paragraph{La cota inferior.}
+La no negatividad recién demostrada da
+\[
+ 0\le 2c_1+c_2=2(V+2\delta+Db)+2D(2L-h_{\rm pr}).
+\]
+Dividimos por $2$ y pasamos los términos que contienen $D$ al otro
+miembro. Como $L=fAB^4\ge b$ por $A\ge xb$ y $f,x,B\ge1$, resulta
+\begin{equation}
+ D(h_{\rm pr}-3L)
+ \le D(h_{\rm pr}-2L-b)
+ \le V+2\delta .
+ \label{eq:largas-inferior}
+\end{equation}
+La comparación de volúmenes aporta $2L$ por dimensión. Al completar
+la base se añade a lo sumo $b$ por dimensión, y para cubrir ese coste
+basta un $L$ más.
+
+La expresión \emph{formas largas} se refiere aquí a una restricción
+colectiva. Para todo real $V<D(h_{\rm pr}-3L)-2\delta$ existe al menos
+un automorfismo $\sigma$ con $C_\sigma(y)>e^V$, pues la hipótesis
+contraria violaría \eqref{eq:largas-inferior}. El automorfismo puede
+depender de $V$. Tampoco se deduce una cota inferior para la longitud
+de cada fila.
+
+\paragraph{La familia construida a partir de las columnas.}
+Para las filas del §\ref{subsec:guia-suficiencia} sabemos que
+\eqref{eq:cov-hadamard} vale con $V=nh$ y que su índice satisface
+\eqref{eq:cov-defecto}. Con ese mismo $n$, \eqref{eq:largas-inferior} da
+\[
+ D(h_{\rm pr}-3L)\le
+ n(h_{\rm pr}-m\mathcal R+L)+2\delta .
+\]
+Aquí se encuentran las dos estimaciones del §\ref{subsec:guia-covolumen}.
+Al escribir $nh=Dh+(D-n)(-h)$ recuperamos
+\eqref{eq:cov-comparacion}. Queda así justificado el punto de partida
+de la cancelación que conduce a \eqref{eq:cov-balance}.

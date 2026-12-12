@@ -1,0 +1,124 @@
+\subsection{Del covolumen a los ceros de las funciones de Dirichlet}
+\label{subsec:guia-cierre}
+
+\fuente{La \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Main.lean\#L117-L204}{edición compacta, revisión \texttt{72fead1}}, permite seguir el argumento en el orden de sus implicaciones. Antes de reunirlas demostramos la \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Endgame/ShortAndEnough.lean\#L72-L82}{estimación preliminar} que utilizamos en el §\ref{subsec:guia-covolumen}.}
+
+\paragraph{Una cota que puede obtenerse antes de comparar los volúmenes.}
+Para reemplazar $nh$ por $Dh$ en \eqref{eq:cov-comparacion} controlamos
+el signo desfavorable de $h$. ¿Presupone ese control la estimación del
+resto que se quiere demostrar? Basta la desigualdad mucho más débil
+\begin{equation}
+ |h_{\rm pr}|+m|\mathcal R|\le b^2x^{99}.
+ \label{eq:cierre-cruda}
+\end{equation}
+La probaremos con las definiciones y las escalas del
+§\ref{subsec:guia-altura-fila}. En particular, $B^{100}\le x$,
+$B\ge38$, $b\ge x^{98}$, $xb\le A\le2xb$ y $T\le f\le N_1\le x^{35}$.
+
+Para $0\le y\le A$ y cada lugar $\sigma$, el sumando de
+$\operatorname{primeSum}(y,\sigma)$ correspondiente a $\nu$ está
+entre cero y $2\nu\cdot y/\nu$. En efecto, $0\le\lambda_{d,1}(\nu)\le
+2\Lambda(\nu)\le2\nu$ y el peso que se resta es no negativo. Hay a lo
+sumo $A$ sumandos. Por tanto,
+\[
+ 0\le\operatorname{primeSum}(y,\sigma)\le 2Ay\le 2A^2 .
+\]
+La \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Data/AdmissibleData.lean\#L12-L17}{constante de los parámetros}
+satisface $|\ell_d|\le c\le\log B\le B$. De $0\le\overline w\le 2B$
+y $\log A\le2B$ se obtiene $|Q|\le6AB$. Al sumar sobre $\mathcal T$
+y usar $B\le A$ resulta $|\mathcal R|\le8TA^2$.
+
+Para calcular $\mathcal U$ importa que la
+\href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Data/AdmissibleData.lean\#L126-L151}{parte factorial}
+usa un peso entero y la suma sobre primos usa el peso nominal. Escribamos
+\[
+ w_0(\sigma)=N_1\left\lceil\frac{w(\sigma)}{N_1}\right\rceil+r^8,\qquad
+ \mathcal U=\sum_\sigma\bigl[J(w_0(\sigma))-
+                 \operatorname{primeSum}(w(\sigma),\sigma)\bigr].
+\]
+Por las \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Data/AdmissibleData.lean\#L75-L109}{definiciones de los rangos y del redondeo},
+$k\le r\le3x^5\le x^6$ y $r^8\le x^{48}\le b$. Como
+$w(\sigma)\le2b$ y $N_1\le b$, tenemos $1\le w_0(\sigma)\le4b$.
+Para $1\le j\le4b$, $\log(j!)\le j\log j$ y $\log(4b)\le2B$.
+Además $|\log(\Omega/g)|=|\ell_d-G|\le24B$. Luego
+\[
+ |J(j)|\le 4b(2B+24B)=104bB\le104A^2,\qquad
+ |\mathcal U|\le106fA^2 .
+\]
+Finalmente $m\le2\sqrt x\le x$. Como $h_{\rm pr}=mk\mathcal U$,
+\[
+ |h_{\rm pr}|+m|\mathcal R|
+ \le(106x^{42}+8x^{36})A^2
+ \le456x^{44}b^2\le x^{99}b^2 .
+\]
+Así se prueba \eqref{eq:cierre-cruda}. El ahorro necesario aparecerá al
+multiplicar por la fracción $4/b^2$ de dimensiones que pueden faltar.
+
+\clearpage
+\paragraph{Qué permanece fijo al comparar los dos volúmenes.}
+Fijemos unos datos admisibles. En los §§\ref{subsec:guia-altura-fila}--\ref{subsec:guia-suficiencia}
+elegimos primero $q_*$, luego las traslaciones y por último las $n$
+filas independientes $y$. Son las mismas para todos los automorfismos
+$\sigma$. Los §§\ref{subsec:guia-altura-base}--\ref{subsec:guia-formas-largas}
+permiten variar el carácter con el isomorfismo $\iota$, manteniendo fijas
+las filas $y$. Las inmersiones $j$ y $j\circ c$ del
+§\ref{subsec:guia-altura-base} usan el mismo carácter. La extensión a una base interviene en la prueba de la
+cota inferior. La cota superior sigue correspondiendo a las $n$ filas
+iniciales. Así se pueden tomar a la vez
+\[
+ V=n(h_{\rm pr}-m\mathcal R+L),\qquad
+ D(h_{\rm pr}-3L)\le V+2\delta .
+\]
+El control de $D-n$ en \eqref{eq:cov-defecto} y \eqref{eq:cierre-cruda}
+dan $(D-n)(-h)\le4Dx^{99}$. Como $D>0$, la cancelación de $h_{\rm pr}$
+en \eqref{eq:cov-balance} da $(\star)$ para \emph{todo} dato admisible.
+
+\paragraph{Cuándo se puede dividir por el número de lugares gruesos.}
+La definición de dato admisible permite incluso que $\mathcal H$ sea
+vacío. La afirmación $H\ge T/B$ se obtiene al aplicar
+\href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Data/DataExist.lean\#L47-L51}{\texttt{exists\_data}}.
+Para cada $x$ suficientemente grande elegimos esos datos. Ahora sí
+$H>0$. El coeficiente $T/H$ se fija antes de buscar $u$ por
+\eqref{eq:dos-ventana}. Al cambiar la segunda escala se conserva $H$
+y se aplica $(\star)$ a los datos modificados. Así,
+\[
+ R_{d,M}(x)\le \frac{fB^5}{mH}+x^{-10^6}
+ \le\varphi(M)x^{6\varepsilon-1/2}+x^{-10^6}
+ \le x^{8\varepsilon-1/2}.
+\]
+La última absorción requiere $M$ y $\varepsilon$ fijos. Para cada
+primo $d$ de la clase hay un umbral propio. La ventana ha permitido
+elegir $x_1$ dejando libre el argumento $x$ de la cota.
+
+\paragraph{De la cota unilateral a la recta crítica.}
+Ante un supuesto cero $\rho$ del §\ref{subsec:guia-grh}, elegimos
+$\varepsilon$ por \eqref{eq:guia-grh-exponente} y pasamos a $M=18480q$.
+Elegimos después un primo $d$ que excluya ceros de los torcidos en
+el rectángulo requerido. Para ese $d$, la cota anterior permite aplicar
+el lema de Landau. La anulación del residuo contradice
+\eqref{eq:guia-grh-residuo}. Bajo las entradas indicadas, concluimos
+\begin{equation}
+ \Ree s>\tfrac12,\qquad (\chi\ne\chi_{0,q}\ \text{o}\ s\ne1)
+ \quad\Longrightarrow\quad L(s,\chi)\ne0
+ \qquad(q\ge1,\ \chi\bmod q).
+ \label{eq:cierre-semiplano}
+\end{equation}
+El §0.7 refleja los ceros de la franja mediante el carácter conjugado
+y da \eqref{eq:intro-grh}, incluso para caracteres inducidos en la
+franja. El §0.4 aplica el caso $q=1$ a $\zeta$ y trata aparte el origen,
+el polo y los enteros negativos pares. La
+\href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/Main.lean\#L4-L13}{interfaz formal} registra cinco enunciados.
+Dos expresan RH para zeta, uno es \eqref{eq:cierre-semiplano} y los otros
+dos localizan los ceros en la franja para todos los caracteres y para
+los primitivos, respectivamente.
+
+\paragraph{Alcance del cotejo.}
+La reproducción formal registrada en H9.12 corresponde a la revisión
+\href{https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact}{\texttt{72fead1} de \texttt{grh-lean}},
+distinta del espejo [L] consultado en las notas. El registro consigna 794 módulos
+propios y, en los cinco enunciados, los axiomas \texttt{propext},
+\texttt{Classical.choice} y \texttt{Quot.sound}. El presente desarrollo
+en español se ha contrastado con el texto de esa revisión. La
+reproducción anterior no verifica la prosa, los ejemplos ni las
+demostraciones alternativas del cuaderno. El inventario siguiente
+delimita las entradas de las que depende esta reconstrucción.

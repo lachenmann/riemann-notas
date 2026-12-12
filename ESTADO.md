@@ -1,5 +1,21 @@
 # Estado del cuaderno
 
+## H9.21–24 — Cota inferior, revisión del argumento e inventario, 11 de diciembre de 2026
+
+**H9.21.** El [§0.23](tex/capitulos/00-altura-base.tex), pp. 48–50, reconstruye `Data.heightLe_volume_rows`. El cambio de base desaparece del cociente de determinantes. El emparejamiento mixto controla los conjugados. Las dos inmersiones locales comparten el carácter y explican el coste 2δ. Completar la base cuesta a lo sumo Db.
+
+**H9.22.** El [§0.24](tex/capitulos/00-razon-volumen.tex), pp. 51–53, reconstruye `Data.heightLe_volume_ratio_sq`. El determinante en la imagen de cada levantamiento permite comparar los volúmenes. El producto de los m pasos y su normalización da la cota 2D(2L−h_pr) para el inverso del cuadrado.
+
+**H9.23.** El [§0.25](tex/capitulos/00-formas-largas.tex), pp. 54–56, desarrolla `HeightLe.nonneg` y `Data.integral_forms_long`. Se construye el testigo de la unidad y se prueba su algebraicidad antes de aplicar la fórmula del producto a su norma racional. Así se obtiene D(h_pr−3L) ≤ V+2δ.
+
+**H9.24.** El [§0.26](tex/capitulos/00-cierre.tex), pp. 57–58, prueba la estimación preliminar del resto y reúne las implicaciones hasta la no anulación y los enunciados de ceros. Se verificó dónde se necesita H ≥ T/B, la excepción del polo y la diferencia entre el carácter conjugado y el original. La portada orienta la lectura. El cotejo textual corresponde a la revisión `72fead1`. Se conserva el alcance de H9.12, sin una nueva ejecución de Lean.
+
+**Inventario posterior.** El [§0.27](tex/capitulos/00-inventario.tex), pp. 59–61, distingue 20 grupos de resultados especializados y enlaza 38 declaraciones. D01–D06 conciernen al análisis y los datos, D07–D13 a las columnas y D14–D20 a los levantamientos. Se cuentan tareas expositivas de extensión desigual. La cadena principal queda reconstruida bajo esas entradas y los resultados clásicos citados.
+
+El PDF de 370 páginas conserva la numeración de las 1138 etiquetas y añade 22. Los 1994 enlaces internos tienen destino válido. Se compararon las 26 notas y las fuentes, que avanzan catorce páginas sin cambios de texto salvo los folios. Las pequeñas variaciones tipográficas horizontales son menores de 0,12 puntos.
+
+**Para continuar**, desarrollar [D01, `isPolar_primeError`](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Endgame/PrimeError.lean#L69). Tratar los módulos M y 1, la singularidad removible en 1 y el signo de los residuos. Después, D02 y D03.
+
 ## H9.19 y H9.20 — Formas cortas y elección de las traslaciones, 11 de diciembre de 2026
 
 El [§0.21](tex/capitulos/00-formas-cortas.tex), pp. 42–45, reconstruye [`Data.short_forms`](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Endgame/ShortAndEnough.lean#L134-L168). Un mismo racional controla la norma sobre un conjunto generador y el índice para familias de columnas ramificadas integrales. Se acotan las pérdidas de las clases ±1 módulo m y del primo de nivel. La generación, la identidad entre cadenas, las estimaciones locales y las propiedades de la proyección se citan.
@@ -8,7 +24,7 @@ El [§0.22](tex/capitulos/00-suficiencia.tex), pp. 46–47, reconstruye [`Data.e
 
 El PDF tiene 356 páginas. Las 1126 etiquetas de H9.18 conservan su numeración y se añaden doce. Se comprobaron 1936 enlaces internos. Las 26 notas y las fuentes avanzan seis páginas sin cambios salvo los folios. Cotejo textual en la revisión de H9.12, sin nueva ejecución de Lean.
 
-**Para continuar**, reconstruir [`Data.heightLe_volume_rows`](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Endgame/LongForms.lean#L36-L58). Explicar cómo completar la base, extender las matrices locales y obtener V + 2δ + Db. Separar la contribución de las filas auxiliares y la del determinante.
+**Objetivo de H9.20 cumplido en H9.21.** Reconstruir [`Data.heightLe_volume_rows`](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Endgame/LongForms.lean#L36-L58). Explicar cómo completar la base, extender las matrices locales y obtener V + 2δ + Db. Separar la contribución de las filas auxiliares y la del determinante.
 
 ## H9.18 — La altura por fila y la elección del primo de nivel, 11 de diciembre de 2026
 

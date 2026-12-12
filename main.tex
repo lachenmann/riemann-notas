@@ -8,7 +8,7 @@
 \title{\textbf{Hipótesis de Riemann}\\[0.35em]
   \Large Notas de estudio}
 \author{Alevi Peña}
-\date{24 de noviembre de 2026}
+\date{11 de diciembre de 2026}
 
 \begin{document}
 \maketitle
@@ -17,57 +17,46 @@
   \small Cuaderno de lectura y desarrollo matemático
 \end{center}
 \vspace{0.5em}
-\noindent Estas notas organizan el estudio de dos exposiciones de la propuesta
-de Alpöge para las funciones $L$ de Dirichlet. La introducción presenta
-los primos, zeta, los caracteres, los enunciados de RH y GRH y el vocabulario
-analítico y aritmético utilizado en el cuaderno. Las notas desarrollan la relación entre
-sumas sobre potencias de primos y polos de una transformada, y demuestran
-cómo una cota superior en ventanas permite excluir esos polos.
-Incluyen también un estudio de las proyecciones racionales y los
-denominadores de retículos. La identidad de caracteres enlaza las
-condiciones de Frobenius con las sumas corregidas y explica la selección
-de los coeficientes positivos. La Nota~\ref{sec:marcos} demuestra la
-desigualdad de marcos y su integración para transferir pendientes medias.
-La Nota~\ref{sec:periodos} sigue las torres theta y demuestra el paso de
-divisibilidad a integridad, el control de norma por el mínimo espectral
-y el balance que recupera el término principal.
-La Nota~\ref{sec:geometria} demuestra las comparaciones de
-rangos y pendientes, el paso de interpolación a determinantes
-y la construcción del marco a partir de estimaciones por bloques.
-La Nota~\ref{sec:cohomologia} estudia las longitudes cohomológicas
-que controlan denominadores, distingue las dos cotas de torre
-y desarrolla la selección finita de una ventana común,
-con sus entradas aritméticas explícitas.
-La Nota~\ref{sec:parametros} calcula los exponentes del presupuesto,
-explica el equilibrio de raíz cuadrada y coordina los umbrales
-que permiten trabajar en una misma ventana.
-La Nota~\ref{sec:auxiliares} desarrolla la selección uniforme de
-primos auxiliares y el control de las sumas en la escala delgada,
-bajo las entradas analíticas que identifica.
-La Nota~\ref{sec:galois} desarrolla la extracción de sumandos,
-el pegado cuadrático y la transferencia de propiedades locales;
-explicita las entradas automorfas y conserva el enlace integral
-con la cohomología como un paso adicional.
-La Nota~\ref{sec:congruencias-selmer} desarrolla ese enlace en un
-modelo de congruencias y retículos; demuestra el límite del cambio
-de coeficientes y formula la comparación con Selmer bajo hipótesis
-explícitas. La Nota~\ref{sec:construccion-selmer} construye el mapa
-en rango dos, calcula el núcleo mediante datos locales y desarrolla
-un ejemplo aritmético con el primo $37$. La Nota~\ref{sec:finitud-uniforme}
-justifica la finitud del presupuesto cohomológico para datos fijos
-mediante teoría $K$ y desarrolla correcciones locales y cotas de torre.
-La Nota~\ref{sec:capa-fija} demuestra el conteo por fibras y la
-cancelación de la altura, y deduce la cota de capa fija desde
-las entradas homológicas y aritméticas que precisa.
-La Nota~\ref{sec:torsion-integral} desarrolla la cota de torsión
-en todos los primos mediante determinantes, una cubierta de
-congruencia y el descenso integral de índice finito.
+\noindent ¿Qué tiene que ver el volumen de una familia de formas con
+los ceros de una función $L$? Una suma sobre potencias de primos aparece
+en el exponente que limita la longitud de cada forma. Si la suma fuese
+demasiado grande, las formas serían tan cortas que el volumen de sus
+levantamientos quedaría por debajo de una cota aritmética. El paso
+decisivo consiste en hacer las dos estimaciones para la misma familia.
 
-Las Notas~\ref{sec:rango-homologico-ciclos}--\ref{sec:estabilidad-integral}
-reconstruyen los proveedores de la estimación de capa fija: ciclos,
-clases y unidades, transporte a Selmer, evaluaciones, rango, Hecke,
-alturas y estabilidad. Conservan las entradas clásicas y los límites
-del cotejo; no certifican la propuesta de demostración.
+\paragraph{Cómo leer el argumento.}
+La introducción presenta la función zeta, los caracteres de Dirichlet
+y los enunciados precisos de RH y GRH. Los §§0.4 y 0.7 explican cómo
+la no anulación en un semiplano permite localizar los ceros. Para
+entender de dónde procede la no anulación, el
+§\ref{subsec:guia-grh} parte de un supuesto cero y determina la
+estimación que bastaría para excluirlo.
+
+Los §§\ref{subsec:guia-dos-escalas} y \ref{subsec:guia-covolumen}
+reducen esa estimación a una comparación de volúmenes.
+Los §§\ref{subsec:guia-altura-fila}--\ref{subsec:guia-suficiencia}
+construyen la familia para la cota superior. Los
+§§\ref{subsec:guia-altura-base}--\ref{subsec:guia-formas-largas}
+explican la cota inferior. El §\ref{subsec:guia-cierre} recorre las
+implicaciones en sentido directo y el §\ref{subsec:guia-inventario}
+identifica las demostraciones que aún quedan por desarrollar.
+
+\paragraph{Dos recorridos de estudio.}
+La sección inicial sigue la edición compacta del desarrollo Lean de
+Levent Alpöge. Las veintiséis notas que siguen estudian las exposiciones
+A y B, con sus propias notaciones y métodos. Las Notas~1--4 tratan la
+parte analítica y los caracteres. Las Notas~5--10 estudian marcos,
+periodos, geometría, denominadores y parámetros. Las Notas~11--24
+desarrollan las comparaciones aritméticas y homológicas.
+Las Notas~25 y 26 vuelven a los levantamientos theta, los retículos
+y las condiciones locales.
+
+\paragraph{Alcance.}
+El cuaderno distingue las demostraciones que ofrece al lector de los
+resultados que recibe de las fuentes. La verificación formal registrada
+para una revisión concreta del código y la revisión matemática de
+esta exposición tienen alcances distintos. Se indican en el
+§\ref{subsec:guia-cierre} y en el inventario final de la guía.
 
 \clearpage
 \begingroup

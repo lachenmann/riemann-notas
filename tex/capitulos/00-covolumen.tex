@@ -1,7 +1,7 @@
 \subsection{El covolumen y la cancelación de la altura principal}
 \label{subsec:guia-covolumen}
 
-\fuente{Edición compacta de \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Main.lean\#L117-L145}{\texttt{grh-lean}, revisión \texttt{72fead1}, \texttt{New/Main.lean}, líneas 117--145}. Reconstruimos \texttt{star\_inequality} y la deducción de las dos cotas que compara. Tomamos como entradas los teoremas sobre formas cortas y suficientes, las estimaciones de altura y la fórmula del producto.}
+\fuente{Edición compacta de \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Main.lean\#L117-L145}{\texttt{grh-lean}, revisión \texttt{72fead1}, \texttt{New/Main.lean}, líneas 117--145}. Reconstruimos \texttt{star\_inequality} y la deducción de las dos cotas que compara. Los §§\ref{subsec:guia-altura-fila}--\ref{subsec:guia-cierre} desarrollan los resultados que aquí se utilizan.}
 
 ¿Por qué una suma sobre primos tiene que satisfacer una desigualdad
 geométrica? En el §\ref{subsec:guia-dos-escalas} separamos de la suma $P$
@@ -130,7 +130,7 @@ Al multiplicar dos familias se multiplican sus testigos $H_*$ y se suman
 las cotas.
 Para la familia constante $1$, la
 \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Heights/Heights.lean\#L47-L65}{fórmula del producto}
-implica que toda cota es no negativa. Usamos las
+implica que toda cota es no negativa. En los §§\ref{subsec:guia-altura-base} y \ref{subsec:guia-razon-volumen} se prueban las
 \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Endgame/LongForms.lean\#L16-L40}{dos estimaciones}
 \[
  \operatorname{Alt}(a;V+2\delta+Db),\qquad
@@ -164,8 +164,8 @@ Conservemos el término de corrección al reescribir la cota.
  D(h_{\rm pr}-3L)\le nh+2\delta=Dh+(D-n)(-h)+2\delta .
  \label{eq:cov-comparacion}
 \end{equation}
-Tomamos de \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Endgame/ShortAndEnough.lean\#L72-L82}{una estimación preliminar}
-la última desigualdad de la cadena
+La \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Endgame/ShortAndEnough.lean\#L72-L82}{estimación preliminar}
+\eqref{eq:cierre-cruda} del §\ref{subsec:guia-cierre} da la última desigualdad
 \[
  -h=-h_{\rm pr}+m\mathcal R-L
  \le |h_{\rm pr}|+m|\mathcal R|\le b^2x^{99}.
