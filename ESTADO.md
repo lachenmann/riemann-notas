@@ -2,9 +2,9 @@
 
 ## Investigación posterior a H9.80 · 12 de diciembre de 2026
 
-[La serie de Selmer al variar el cuerpo y el corte](Selmer-torres-y-ventanas.md) completa la [suma ponderada](Primos-y-suma-ponderada.md) con la estimación $\mathcal V(E,t)\le\sqrt b$ bajo las hipótesis de las torres y ventanas. Con las condiciones adicionales de tamaño y rango se deduce $\sum_{j=1}^m\eta_j\le mD^0(C_N+o(1))fmbL^2$. Se mantiene la [distinción entre cotas absolutas y coeficientes uniformes](Uniformidad-26-32.md).
+[De los defectos a las pendientes](De-los-defectos-a-las-pendientes.md) identifica el rango que cancela $D^0$ y explica por qué el término de [las longitudes](Selmer-torres-y-ventanas.md) entra una sola vez por paso. Bajo las hipótesis del §6, se demuestra en español la cota por traslación de la Nota 9 con exponente $C_*=\max\{e_D+1,e_L+2,3\}$. La posibilidad de usar $e_L=0$ depende de las hipótesis de la pérdida finita.
 
-La entrada 8 del [seguimiento](Seguimiento-Riemann.md) remite al paso de la suma a las pendientes y al presupuesto de la Nota 9. Cotejo estático del código. H9.80 permanece intacto.
+La entrada 9 del [seguimiento](Seguimiento-Riemann.md) remite a las dos cotas de pérdida y a la elección de pesos comunes. Sigue vigente la [distinción de uniformidad en (26.32)](Uniformidad-26-32.md). Cotejo estático del código. H9.80 permanece intacto.
 
 ## H9.77–80 — Cierre editorial provisional, 12 de diciembre de 2026
 

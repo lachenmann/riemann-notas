@@ -87771,5 +87771,299 @@
       "alcance": "Controles sintéticos de la separación por congruencias para ocho primos y cortes 1 a 300, selección de intervalos con hasta cuatro puntos enteros entre 0 y 17 y cinco factores racionales, extremos del cambio de escala para factores enteros 1 a 9, cinco exponentes verificados simbólicamente y sumas racionales con rango cero o positivo, incluyendo casos con Nc nulo. No se construyeron cuerpos ni familias automorfas."
     },
     "control_editorial": "Se comprobaron los enlaces locales y 67 intervalos en 44 archivos Lean contra la revisión fijada. Pandoc extrajo las 297 expresiones matemáticas del Markdown para una prueba separada de composición con pdfLaTeX. Sin revisión visual en Obsidian."
+  },
+  "investigacion_defectos_pendientes_20261212": {
+    "fecha": "2026-12-12",
+    "documento": "De-los-defectos-a-las-pendientes.md",
+    "edicion_de_referencia": "H9.80",
+    "manuscrito_modificado": false,
+    "fuente": "CocoSgt/riemann-hypothesis-lean",
+    "revision": "7cbf7a0c32fca1badf05931879a37c3f8a2b03b4",
+    "alcance": "DIVinN_at, InEta, índice hermitiano, denominadores, nivel, LinkDIVt, DIV y promedio por rangos. Cota del presupuesto por traslación con máximo de exponentes, deducida en español bajo PointwiseBoundVariant con sus entradas, ErrWindows y LargeX. La especialización eL=0 usa StLoss con sus hipótesis. No se concluye eD≤2. Sin ejecución de Lean ni auditoría transitiva de importaciones.",
+    "archivos": {
+      "src/Formalism/SharpRestriction/GlobalTheoremInputs.lean": {
+        "sha256": "4d51ccc0586441a159ad6d09ebc0a46b3c462e3c5b296d5a5bd7613266e17bfb",
+        "rangos": [
+          "59-63",
+          "34-38",
+          "48-53",
+          "77-95",
+          "45-50",
+          "122-140",
+          "158-164"
+        ]
+      },
+      "src/Formalism/LocalRingCardinality/DataArith.lean": {
+        "sha256": "f9cd7b6481f0f48c1d914de7aa3cdb06e8d3548403e803d7f9a4d0e9a5b8e895",
+        "rangos": [
+          "39-42",
+          "126-135"
+        ]
+      },
+      "src/Formalism/LocalToGlobal/Divisibility/LiftLat.lean": {
+        "sha256": "7a6b82ec1e1dfddb2d72d3597888967e7d314335a8717d7d946d4242d4ccffba",
+        "rangos": [
+          "116-124",
+          "202-213"
+        ]
+      },
+      "src/Formalism/LocalToGlobal/Divisibility/SumLeEtaSumNum.lean": {
+        "sha256": "9fcf679e892a0abad45120ad80a22e8b20a10a312cb0d82048253f1033f4d9a3",
+        "rangos": [
+          "18-44",
+          "45-58",
+          "60-84"
+        ]
+      },
+      "src/Formalism/LocalToGlobal/Divisibility/LinkDefN.lean": {
+        "sha256": "c8adefb28f10471c30dbbf80e807ce4a1b618ecf61da13928485a72ccf09861c",
+        "rangos": [
+          "34-40"
+        ]
+      },
+      "src/Development/AutomorphicArithmetic/ThetaCorrespondence/ThetaPairLifts/ThirdPlaceSeries/InpAtOf.lean": {
+        "sha256": "66eb3f839c2b7accb531ecf3e976fdaf754702325334670ff5b20a33df80bc02",
+        "rangos": [
+          "23-35",
+          "46-56"
+        ]
+      },
+      "src/Formalism/LocalToGlobal/IndefiniteForms/IndefUse.lean": {
+        "sha256": "58f4a0497d0b80e08cb6ac8f3fa26dc4f0c92f59fdda93d514649a099cf868a6",
+        "rangos": [
+          "109-111",
+          "136-146",
+          "271-294"
+        ]
+      },
+      "src/Formalism/LocalToGlobal/Divisibility/LinkDef.lean": {
+        "sha256": "0d7c00f670d0f663bf94a2112aa7944ecd82422b617b76766aa9b9815d606562",
+        "rangos": [
+          "85-94"
+        ]
+      },
+      "src/Formalism/LocalToGlobal/Divisibility/TwistedPlaceEtaSumLeExtended.lean": {
+        "sha256": "df4d56377100efd36b8695cfbef6c7366d8431dc72a47cdd7ffe7f358c42ac74",
+        "rangos": [
+          "63-96",
+          "30-61",
+          "262-280",
+          "154-170"
+        ]
+      },
+      "src/Formalism/QuotientMetricDivisors/DivIntoDualShift.lean": {
+        "sha256": "66362503e4f469dceb57ada72890da2f0e93873c73d38ce3426f249d3888beef",
+        "rangos": [
+          "52-61"
+        ]
+      },
+      "src/Formalism/HermitianLattices/StatementLat.lean": {
+        "sha256": "38a4a07538f89db787edb0f968266e3e34732c459c662e1d48c4e3be6b2bd4e6",
+        "rangos": [
+          "92-99"
+        ]
+      },
+      "src/Formalism/QuotientMetricDivisors/HermitianTwistDivisors/AuxStatement14.lean": {
+        "sha256": "d67431d9b9ca0f55c5233403e5655b42e074499e733fa125c8b522118a5df3a2",
+        "rangos": [
+          "348-380"
+        ]
+      },
+      "src/Formalism/QuotientMetricDivisors/HermitianTwistDivisors/ClassSumDualGeOfFamily.lean": {
+        "sha256": "ce7fd6a2a76afff2a661e57a434accecd5249996e73ee500519ca2597bdaca79",
+        "rangos": [
+          "150-160"
+        ]
+      },
+      "src/Formalism/LocalToGlobal/Divisibility/LiftLatLemmas.lean": {
+        "sha256": "d9f1ccab8af6b0b4fa7099377e70b68e041086c1a52b36d3eec0da70cec3ca9d",
+        "rangos": [
+          "344-363",
+          "663-668"
+        ]
+      },
+      "src/Formalism/LocalToGlobal/IndefiniteForms/IndefSide.lean": {
+        "sha256": "eff45b2225af32f6bfdd328ab1cfcf5bbb0d64e3137ddd473e0c020c5fb8c460",
+        "rangos": [
+          "275-285",
+          "336-343"
+        ]
+      },
+      "src/Formalism/QuotientMetricDivisors/StatementACE.lean": {
+        "sha256": "26c3529ace645a37057e76f81be4ab593d9d6bc1523b8a99baa9ed3b0c0b05dc",
+        "rangos": [
+          "43-57"
+        ]
+      },
+      "src/Formalism/QuotientMetricDivisors/HermitianTwistDivisors/BoundsSum.lean": {
+        "sha256": "7c74c766bd65f0c4500abab6951e59783b422d19fa2657d7d1866e3766be3adb",
+        "rangos": [
+          "26-76"
+        ]
+      },
+      "src/Formalism/DivisorInequality/DivisorInequalityProofs/BaseLevelBoundsWithCovolumeHolds.lean": {
+        "sha256": "b58c66252db22bf699823a715a9e81fad1f495d5a4bbae9d6f7da083278fb8ec",
+        "rangos": [
+          "47-69"
+        ]
+      },
+      "src/Formalism/QuotientMetricDivisors/Statement.lean": {
+        "sha256": "502bb8bb725605949758d6a522266e35aaf1d3f5842ca6bf34bc0b22f98d4cf0",
+        "rangos": [
+          "31-36"
+        ]
+      },
+      "src/Formalism/LocalToGlobal/Divisibility/Inputs.lean": {
+        "sha256": "7b8ca58faa37cee1f345a66c69fc97c400030b9ee0cae3e5ab5d5bf1afde45ad",
+        "rangos": [
+          "198-206",
+          "200-206"
+        ]
+      },
+      "src/Formalism/LocalToGlobal/Divisibility/ConstantGeTwentyEight.lean": {
+        "sha256": "4713087be5bc51d5a1a642f74ab5336d438e62a895b111be8f706ddcff42be5b",
+        "rangos": [
+          "211-245",
+          "184-209",
+          "111-121"
+        ]
+      },
+      "src/Formalism/LocalToGlobal/Divisibility/DivisionHeightBoundStatement.lean": {
+        "sha256": "acd6d35e584cda27acd508e09a7cb0c22572041d1ee40c2c3200e822b7ed2804",
+        "rangos": [
+          "131-157"
+        ]
+      },
+      "src/Formalism/LocalToGlobal/Divisibility/RecBridge.lean": {
+        "sha256": "ba20a46a7a5132ecd646b85dfd4ec4df838e818543083930b34d2a11533e962b",
+        "rangos": [
+          "179-199",
+          "261-286",
+          "534-572"
+        ]
+      },
+      "src/Formalism/LocalRingCardinality/DataParams₂.lean": {
+        "sha256": "39d84d7e7db5196715f955ac44f45e61a23fcf4ebd5065ca41444f836efd3099",
+        "rangos": [
+          "203-220",
+          "27-31",
+          "224-234"
+        ]
+      },
+      "src/Development/AutomorphicArithmetic/ThetaCorrespondence/ThetaPairLifts/ThirdPlaceSeries/DIVRecBridgeSel.lean": {
+        "sha256": "0de206a2fc6c31be807f5f06931f747cdf014ebdd0eb620d68241201dc036dde",
+        "rangos": [
+          "193-201"
+        ]
+      },
+      "src/Formalism/SharpRestriction/GlobalSchurBounds/QuadraticLogDerivCongr.lean": {
+        "sha256": "3c863264dc9f4fd63a46d3ee2b5ae5fd6fba7d64a572466ef5388b76830618bf",
+        "rangos": [
+          "580-590",
+          "464-502",
+          "1335-1352",
+          "1052-1066",
+          "262-267",
+          "1022-1028",
+          "1879-1887"
+        ]
+      },
+      "src/Formalism/RankGapBounds/MeanBoundSecondForm.lean": {
+        "sha256": "3e437728559aa38523941d029f892eeefed7f654d09dd5f4dae6bb0f278a4950",
+        "rangos": [
+          "111-121",
+          "105-109",
+          "151-163",
+          "161-167"
+        ]
+      },
+      "src/Formalism/SizeWindowBrackets/QuotientSlopeBoundsWith.lean": {
+        "sha256": "1bec3441ff655a4bf463b13dc317eec649852fe0b93e5d8dc9dd571cf1660857",
+        "rangos": [
+          "19-25",
+          "24-32",
+          "41-54",
+          "67-75",
+          "34-43",
+          "56-65",
+          "37-54",
+          "34-36"
+        ]
+      },
+      "src/Formalism/SizeWindowBrackets/ChainSlopeWindows/LevelOfCongruence.lean": {
+        "sha256": "b28d36820d558a77dd1b3d15fa0d8f13b130081b82f9439cc61bc676a137efd4",
+        "rangos": [
+          "105-111",
+          "175-197",
+          "50-66"
+        ]
+      },
+      "src/Formalism/SharpRestriction/AdmissibleParameterJoins/SumLogPrimeFactorsLe.lean": {
+        "sha256": "8224d8e9387c86a67912457eefe92f38f21ca2c1ac57df8f09da3ba4c2bbb2a6",
+        "rangos": [
+          "717-722",
+          "775-783"
+        ]
+      },
+      "src/Formalism/LocalRingCardinality/DataRows.lean": {
+        "sha256": "efb2802dd98b6df64e511bb301bb19c7f8353a38565309e936025c095313a4f7",
+        "rangos": [
+          "68-78"
+        ]
+      },
+      "src/Formalism/SizeWindowBrackets/ErrorFormsWeakWindowsFalse.lean": {
+        "sha256": "8b8613a5e3934127fb8b52ba402e658414662f63bff8f0e9fb52bedddd1173f2",
+        "rangos": [
+          "16-26",
+          "28-52",
+          "21-26"
+        ]
+      },
+      "src/Formalism/SizeWindowBrackets/ChainSlopeWindows/SubThreeMulLogTwoLe.lean": {
+        "sha256": "fd4d5681f52473477e8e04e8aed6dc14d81bc7daf63b354037a02d585dcdd00a",
+        "rangos": [
+          "259-317",
+          "462-488"
+        ]
+      },
+      "src/Formalism/SizeWindowBrackets/ErrorFormsEventualPowerBound.lean": {
+        "sha256": "f455efdea3aba8795ba61d6a290164f52cdc9708dbad58f9dd8b14fde0a78002",
+        "rangos": [
+          "11-45"
+        ]
+      },
+      "src/Formalism/LocalToGlobal/GlobalTheory/SuppSat.lean": {
+        "sha256": "47301a06ec1857f3b8e4e50ac7b7b3b0fba9efcbe468b888e18a41824f073f1b",
+        "rangos": [
+          "12-16"
+        ]
+      },
+      "src/Formalism/LocalToGlobal/GlobalTheory/PowFourLtCeilThresholdPrime.lean": {
+        "sha256": "940eebfa0d8e19a862e36af510c31e007e864ddf9f2a3e839918e733012ab31c",
+        "rangos": [
+          "2156-2158"
+        ]
+      },
+      "src/Formalism/SharpRestriction/GlobalSchurBounds/TopDensityNGeSixteen.lean": {
+        "sha256": "f952a3ad11b8a3e5ae77f196fa3c434780eea7db9905f9a6941148d8e2d299b7",
+        "rangos": [
+          "1699-1705"
+        ]
+      },
+      "src/Formalism/SharpRestriction/GlobalSchurBounds/LossesSmallShares.lean": {
+        "sha256": "ba647275567e1662bbc0ae3ebc3e48e0831d354658aeb9071c3cc474a1e6e13e",
+        "rangos": [
+          "301-306"
+        ]
+      }
+    },
+    "pruebas_aritmeticas": {
+      "indices_locales": 54240,
+      "cancelacion_simbolica": true,
+      "promedios": 640,
+      "presupuestos": 4800,
+      "alcance": "Controles sintéticos con aritmética exacta de índices relativos para retículos diagonales de rangos 1 a 4, cancelación algebraica del retorcimiento y del nivel, promedios de cotas comunes y verificación de las siete partidas y del término espectral del §6. Los controles de presupuesto usan mayorantes racionales de los logaritmos, exponentes eD y eL de 0 a 4 y casos de igualdad en el umbral. No se construyeron familias automorfas."
+    },
+    "control_editorial": "Enlaces locales e intervalos comprobados contra 38 archivos del espejo a la revisión fijada. 85 intervalos enlazados. Pandoc extrajo las 278 expresiones matemáticas para una composición separada con pdfLaTeX. Sin revisión visual en Obsidian."
   }
 }

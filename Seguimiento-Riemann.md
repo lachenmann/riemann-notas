@@ -2,7 +2,7 @@
 
 **12 de diciembre de 2026 · Punto de partida para retomar el proyecto**
 
-La edición de referencia es [H9.80](https://github.com/lachenmann/riemann-notas/tree/1a51942527d6c1a0ee5627a8585fb9bd3bc640a0). El manuscrito se mantiene sin cambios. Al retomar el trabajo, leer estas entradas y consultar el [estado del cuaderno](ESTADO.md). El punto de partida para la investigación de la [Nota 26](tex/capitulos/26-levantamientos-locales-filas-y-control-uniforme.tex) es la entrada 8.
+La edición de referencia es [H9.80](https://github.com/lachenmann/riemann-notas/tree/1a51942527d6c1a0ee5627a8585fb9bd3bc640a0). El manuscrito se mantiene sin cambios. Al retomar el trabajo, leer estas entradas y consultar el [estado del cuaderno](ESTADO.md). El punto de partida para la investigación de la [Nota 26](tex/capitulos/26-levantamientos-locales-filas-y-control-uniforme.tex) es la entrada 9.
 
 ## 1. Rubinstein · Teorema C y determinante de Gram
 
@@ -84,4 +84,12 @@ Bajo las hipótesis de la nota, fuera de la parte ordinaria el coste ponderado, 
 
 Con las hipótesis de tamaño del §5, $\mathcal V=o((\log x)^2N_c)$ y $(\log x)^2N_c=o(fmbL^2)$ uniformemente. El §6 separa la hipótesis de rango de la cota de Selmer y deduce $\sum_{j=1}^m\eta_j\le mD^0(C_N+o(1))fmbL^2$ para una constante fija $C_N>0$ de `LinkN`. Se conservan las dependencias de escala de la entrada 3. H9.80 sigue intacto.
 
-**Para retomar.** Leer los §§6–7 de la entrada 8 y el pasaje sobre `LinkDIVt` de la [Nota 9](tex/capitulos/09-parametros-y-ventanas-comunes.tex). Desde `InpAtOf`, seguir `DIVinN_at` hasta las pendientes. Precisar en qué paso se dobla el término, qué rango aparece en cada denominador, dónde se usa su positividad y qué queda del factor $mD^0$. Separar el aporte de `DIVt` y cotejar el resultado con $x^{C\varepsilon}\mathcal B$.
+**Continuación.** La entrada 9 identifica los rangos, el lugar del factor dos y la contribución de las longitudes al presupuesto por traslación.
+
+## 9. De los defectos a las pendientes · 12 de diciembre de 2026
+
+**Resultado.** [De los defectos a las pendientes](De-los-defectos-a-las-pendientes.md) sigue `DIVinN_at` hasta la comparación de base. Si $\eta_j\le D^0\beta$, las longitudes aportan a lo sumo $m\beta$ tras identificar y dividir por el rango positivo de la base. Se añaden $m(\log d_g+\log s)$ y las otras partidas del §4. El índice hermitiano contiene una vez la longitud del cociente. El retorcimiento común $2F_*$ se cancela antes del promedio por rangos de las palabras. El §4 precisa el sentido de `LinkDIVt`, `LinkDIV` y `DIV`.
+
+Bajo las hipótesis puntuales, `ErrWindows` y `LargeX`, el §6 demuestra en español que para toda traslación $\Delta_{u_0}\le x^{C_*\varepsilon}\mathcal B$, con $C_*=\max\{e_D+1,e_L+2,3\}$ y $a_E=2xb$ en la Nota 9. Se distingue el enunciado definido en el espejo de la demostración desarrollada aquí. Con las entradas de `StLoss` se puede usar $e_L=0$. Queda abierta la justificación de $e_D\le2$ para la familia concreta. H9.80 permanece intacto.
+
+**Para retomar.** Leer los §§6–7 de la entrada 9. Reconstruir la pérdida finita de `LinkG_at` a `stCore` y `LossF Fm 0`. Separar la cota de $\mathrm{ASK}-G_a$ de la de $\mathrm{IO}$, explicar la elección común de pesos, el papel de `CoverAll` y la alternativa `lossF_of_7W`. Verificar que las dos cotas sirven para cada traslación de la [Nota 9](tex/capitulos/09-parametros-y-ventanas-comunes.tex). Después, rastrear el exponente $e_D$ de la evaluación sin presuponer que vale 2.
