@@ -1,5 +1,9 @@
 # Estado del cuaderno
 
+## Investigación posterior a H9.80 · 12 de diciembre de 2026
+
+La nota [Uniformidad en (26.32)](Uniformidad-26-32.md) distingue el caso de parámetros acotados del crecimiento de la familia theta. Bajo las hipótesis del espejo citado se han localizado las dos ventanas de levantamiento y el control de invariantes, y se han deducido estimaciones por escala. El [seguimiento](Seguimiento-Riemann.md) indica la próxima comprobación. Se conserva el manuscrito H9.80 sin cambios. El cotejo fue estático.
+
 ## H9.77–80 — Cierre editorial provisional, 12 de diciembre de 2026
 
 **Lectura.** La portada enlaza el argumento de la edición compacta con las 26 notas de estudio. La [concordancia](tex/concordancia.tex) reúne las preguntas comunes en la p. 531, compara las sumas, las dos cotas unilaterales y las convenciones de notación en la p. 532 y precisa el alcance de los cinco enunciados en la p. 533.

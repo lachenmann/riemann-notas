@@ -2,7 +2,7 @@
 
 **12 de diciembre de 2026 · Punto de partida para retomar el proyecto**
 
-La edición de referencia es [H9.80](https://github.com/lachenmann/riemann-notas/tree/1a51942527d6c1a0ee5627a8585fb9bd3bc640a0). El manuscrito se mantiene sin cambios. Al retomar el trabajo, leer estas entradas y consultar el [estado del cuaderno](ESTADO.md). La cuestión pendiente en la [Nota 26](tex/capitulos/26-levantamientos-locales-filas-y-control-uniforme.tex) es cómo satisfacer simultáneamente las cotas de (26.32), p. 522, al variar la familia theta (§26.18, p. 524).
+La edición de referencia es [H9.80](https://github.com/lachenmann/riemann-notas/tree/1a51942527d6c1a0ee5627a8585fb9bd3bc640a0). El manuscrito se mantiene sin cambios. Al retomar el trabajo, leer estas entradas y consultar el [estado del cuaderno](ESTADO.md). El punto de partida para la investigación de la [Nota 26](tex/capitulos/26-levantamientos-locales-filas-y-control-uniforme.tex) es la entrada 3.
 
 ## 1. Rubinstein · Teorema C y determinante de Gram
 
@@ -45,3 +45,9 @@ $$
 $$
 
 **Alcance del cotejo.** El archivo de enunciados de `ComparatorChallenges` deja la prueba de `extended_riemann_hypothesis` con `sorry`. Esto describe únicamente el archivo enlazado. En este cotejo no se localizó una reproducción independiente ni se estableció un vínculo con las cotas de (26.32) discutidas en el §26.18. La construcción uniforme de los certificados sigue pendiente en las notas.
+
+## 3. Investigación de (26.32) · 12 de diciembre de 2026
+
+**Resultado.** La nota [Uniformidad en (26.32)](Uniformidad-26-32.md) muestra por qué las once constantes de la proposición 26.13 no pueden fijarse simultáneamente en la escala creciente del espejo. Para los índices torcidos del rango estudiado se deducen cotas dependientes de la escala. En el caso dividido se obtiene además un criterio para los menores a partir del exponente que anula los invariantes. La deducción conserva las hipótesis de la fuente.
+
+**Para retomar.** Empezar por el §3 de la nota y reconstruir la anulación de los invariantes a partir de la ausencia de salto cero y la comparación de Wach. La rama inerte mantiene un coste de filas separado. Los primos excluidos y la suma ponderada global quedan fuera de esta estimación. H9.80 se conserva como edición de referencia.

@@ -86385,5 +86385,188 @@
       "sha256": "18155838b425addc67edc8c11e296c1a2a7c0976ab530ed29af3e90f8a2742d1",
       "sha256_anterior": "5989d6837d3e5d226ab742d8715a24150c44daebb9167192d4210dca21274b20"
     }
+  },
+  "investigacion_uniformidad_26_32_20261212": {
+    "fecha": "2026-12-12",
+    "documento": "Uniformidad-26-32.md",
+    "edicion_de_referencia": "H9.80",
+    "manuscrito_modificado": false,
+    "fuente": "CocoSgt/riemann-hypothesis-lean",
+    "revision": "7cbf7a0c32fca1badf05931879a37c3f8a2b03b4",
+    "alcance": "Lectura localizada. Los intervalos indican los pasajes enlazados. Constantes 480 y 840 deducidas en la nota, condicionales al marco señalado. Sin reproducción de Lean ni examen de la clausura de importaciones.",
+    "archivos": {
+      "src/Formalism/LocalRingCardinality/Params.lean": {
+        "sha256": "1de4e5a1230e9d93b5ace3e4f7e112f65e3d5264d75db227476986d179881e17",
+        "rangos": [
+          "6-34"
+        ]
+      },
+      "src/Formalism/SharpRestriction/LevelLetterCocycles/MemPrimesOverOfMem.lean": {
+        "sha256": "36f4345f5366bac2cbd81a9c014e5d664cce47305a59d234039e6f4ca791be46",
+        "rangos": [
+          "16-22"
+        ]
+      },
+      "src/Formalism/AdmissibleDesigns/HigherColumnInvariantsBound.lean": {
+        "sha256": "77f3257eeae23d29a90ff17a19df9aa958fbcd3c54ad62333c6c5dd593ce03ba",
+        "rangos": [
+          "512-528",
+          "350-351",
+          "340-348"
+        ]
+      },
+      "src/Formalism/SharpRestriction/ElevenLe.lean": {
+        "sha256": "65e8de4c64d63e9deb6c249289b357852279496fa8d14dd66a918a11989406db",
+        "rangos": [
+          "9-33",
+          "51-52"
+        ]
+      },
+      "src/Formalism/LocalToGlobal/NormalizedHeckeFactors/TwoPowS0EqTwoPartModulus.lean": {
+        "sha256": "e5667b903e240176929ccd48f4e176291e8bc530f7fab48e4081126d49e0c268",
+        "rangos": [
+          "149-165"
+        ]
+      },
+      "src/Development/AbelianVarietyTheory/Proofs/InertiaEigenvalues/StarAndSizeBound.lean": {
+        "sha256": "e5905f8f0e1fb95fa2e316c91ec7cded08db9dee2d159cfd1d44cfa258fa9653",
+        "rangos": [
+          "22-39",
+          "22-39"
+        ]
+      },
+      "src/Development/AbelianVarietyTheory/Definitions/NonGaloisDescent/BoundAtTwoAndThreeForFamily.lean": {
+        "sha256": "6b83cc632a3b8fb2e0ae85b8fd8cf84de7ff1d04a7f66062cee41391177fd9d4",
+        "rangos": [
+          "18-49"
+        ]
+      },
+      "src/Development/AutomorphicArithmetic/ResidueCharacters/TwistedPlaces.lean": {
+        "sha256": "439691fcc175a0014f490085272a463a1b0a987a855bff85b9d4421d2fb52436",
+        "rangos": [
+          "45-77",
+          "16-26"
+        ]
+      },
+      "src/Formalism/SharpRestriction/LevelLetterCocycles/JointConditionsZpowers/CommutingEndomorphismCondition.lean": {
+        "sha256": "589c4390cd907a641bb4c3ee59376e10f009282790ad4fa79f5852b2a9db6018",
+        "rangos": [
+          "76-77",
+          "45-51",
+          "220-226",
+          "132-139",
+          "167-177",
+          "63-66"
+        ]
+      },
+      "src/Formalism/SharpRestriction/RamificationFrobenius/TotientGaloisClasses/HostFacts.lean": {
+        "sha256": "55932761ca70f4de199ea50ec2cf0b23c720102c73d9572956e9b20e8eb52d77",
+        "rangos": [
+          "95-100"
+        ]
+      },
+      "src/Development/AbelianVarietyTheory/Proofs/InertiaEigenvalues/StarInequalityRowsADOfGlobalTheorems.lean": {
+        "sha256": "2f7fe828e4eee2c9821fc96e47df03624c44732038b4a6c5032aa4f00ec2968c",
+        "rangos": [
+          "44-56",
+          "57-85"
+        ]
+      },
+      "src/Formalism/SharpRestriction/LevelLetterCocycles/DecompositionData.lean": {
+        "sha256": "24b52343e42a4af981e3de380819cecf1dce4a28d26c80641dc15e440bfdea23",
+        "rangos": [
+          "95-99"
+        ]
+      },
+      "src/Formalism/SharpRestriction/LevelLetterCocycles/EmbeddingTypes.lean": {
+        "sha256": "b061cca6fedda02a54a0a7bd7c6a811f83bd85ea303e7c66cf816bcb523012f9",
+        "rangos": [
+          "111-120",
+          "280-291"
+        ]
+      },
+      "src/Formalism/SharpRestriction/LevelLetterCocycles/JumpAndLengthOfAdmitted.lean": {
+        "sha256": "a361ff86d8d6ba6513d68bed1b03f35154f7a24bab733f89e31eede85c3cefc5",
+        "rangos": [
+          "1005-1020",
+          "615-619",
+          "676-700"
+        ]
+      },
+      "src/Development/AbelianVarietyTheory/Proofs/InertiaEigenvalues/LiftColumnRowSetup.lean": {
+        "sha256": "67ef2f5c4e5eaac4b3c93f96a17dd691ef9bf1bc0ecb59523301246c2161622c",
+        "rangos": [
+          "99-157"
+        ]
+      },
+      "src/Formalism/AdmissibleDesigns/KernelLengthHigherColumns.lean": {
+        "sha256": "effaba9ef3f1f0402bf0f23ba6d117dd763b762c688b2332426980da444414e9",
+        "rangos": [
+          "141-153"
+        ]
+      },
+      "src/Development/AbelianVarietyTheory/Proofs/InertiaEigenvalues/JointConditionAdm5.lean": {
+        "sha256": "1ba9012d488aa69f019aaf0596f3734aeba422552dc1af0ce4ec035dc12051af",
+        "rangos": [
+          "20-51",
+          "36-51"
+        ]
+      },
+      "src/Development/AbelianVarietyTheory/Proofs/InertiaEigenvalues/LocalDegreeSum.lean": {
+        "sha256": "4fe695f80dc9cb439d86c46870599b4c5355df969f90f85117b00eaa0620a292",
+        "rangos": [
+          "11-20"
+        ]
+      },
+      "src/Formalism/SharpRestriction/LevelLetterCocycles/JointConditionsZpowers/LocalErrorBoundPlaces.lean": {
+        "sha256": "22f0960872a3248d8dbca88fccf81695da50e228f93f2745d8ca21e30c81171a",
+        "rangos": [
+          "18-21",
+          "40-45"
+        ]
+      },
+      "src/Development/AbelianVarietyTheory/Proofs/InertiaEigenvalues/UnramifiedPlacesDeclared.lean": {
+        "sha256": "5e4cea58783e712e4e15a62ac74eb1b376628f5cf387913dba5a9363c0abe071",
+        "rangos": [
+          "30-62"
+        ]
+      },
+      "src/Formalism/SharpRestriction/LevelLetterCocycles/DataN.lean": {
+        "sha256": "aeb3839d2468c0e89fbf509a1b971bf983a09ccc1e3ccf99d89dc8ee78a9edc8",
+        "rangos": [
+          "229-232"
+        ]
+      },
+      "src/Development/AbelianVarietyTheory/Proofs/InertiaEigenvalues/ChosenTwistAnnihilatesSelmerGroups.lean": {
+        "sha256": "42e37c4e5d45dc7046956aced359e6f2bf0b210f0dac434f8d62aef7cc417310",
+        "rangos": [
+          "8-32"
+        ]
+      },
+      "src/Development/AbelianVarietyTheory/Proofs/InertiaEigenvalues/TorsionExponentKillsInvariantsNoJumpZero.lean": {
+        "sha256": "276d51bb51266ce0195c1b8bfd495595a18c15c87765c578dedbbaed1c6b324f",
+        "rangos": [
+          "53-71"
+        ]
+      },
+      "src/Development/AbelianVarietyTheory/Proofs/InertiaEigenvalues/LenUnitInvariantsTwistedLatticeLeOfKillingExpone.lean": {
+        "sha256": "325a72dcf5a2d2b9c01ad4c7a450f3420eb8be313f2582560527c9bf44871352",
+        "rangos": [
+          "92-104",
+          "122-137"
+        ]
+      },
+      "src/Development/AbelianVarietyTheory/Proofs/InertiaEigenvalues/AdmH0Setup.lean": {
+        "sha256": "80f1e719801f2f021806c978b9377ece406968babe5a66c295b4f9d386d1712a",
+        "rangos": [
+          "32-56"
+        ]
+      }
+    },
+    "pruebas_aritmeticas": {
+      "casos_presupuesto": 100296,
+      "casos_smith": 25706,
+      "alcance": "Sustitución de los máximos y comprobación de los coeficientes con enteros. Ensayos de la implicación de exponente a longitud sobre listas de Smith. No generan datos automorfos."
+    }
   }
 }
