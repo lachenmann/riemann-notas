@@ -1,0 +1,264 @@
+\subsection{Una misma aplicación por dos cadenas de levantamientos}
+\label{subsec:guia-cadenas}
+
+\fuente{Edición compacta de \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Seesaw/SeesawTheorem.lean\#L128-L154}{\texttt{grh-lean}, revisión \texttt{72fead1}, \texttt{SeesawTheorem.lean}, líneas 128--154}. Reconstruimos \texttt{Data.seesaw} mediante el despliegue de los períodos y la normalización de los datos finitos.}
+
+El §\ref{subsec:guia-cortas} usa la misma serie de Poincaré en dos
+cálculos. En la norma interviene el carácter trivial. En el índice
+puede intervenir un carácter distinto en cada lugar. Si al cambiar el
+carácter tuviésemos que cambiar también el factor de la columna, ya
+no estaríamos estimando la misma familia de filas.
+
+\paragraph{Qué se compara.}
+Fijados los datos admisibles, sea $\vartheta$ un
+\href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Seesaw/IndexTypes.lean\#L184-L203}{carácter auxiliar}
+de peso cero, con parte moderadamente ramificada de soporte $Q$,
+$Q\cap\overline Q=\varnothing$. Escribamos $q_\vartheta=\prod_{w\in Q}
+\mathrm Nw$, coprimo con $gN$, donde $g=g_0g_1$ y $N$ es el primo
+de nivel. Las dos construcciones terminan en formas algebraicas sobre
+$Y_m$.
+
+\begin{enumerate}[label=\textup{(\roman*)},leftmargin=2em]
+\item En la \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Seesaw/GradingsOfY.lean\#L74-L107}{cadena de los $Y_j$}
+partimos de $\Pi\phi$ en $Y_0$. En cada paso se multiplica el
+levantamiento theta por el índice del nivel $\mathcal J_j$ en el
+estabilizador de la red de $Y_j$. Denotemos por $I_\vartheta$ la
+composición de los $m$ pasos y por $\iota_\vartheta$ su expresión
+en formas algebraicas.
+
+\item En la \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Exchange/CrudeModularData.lean\#L33-L62}{cadena de los espacios definidos $X_j$}
+partimos de $\phi$. Una tupla $t$ de matrices adélicas finitas
+especifica una traslación del vector de vacío en cada paso.
+Llamemos $C_{\vartheta,t}$ a la composición resultante. La
+\href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Columns/ColumnDefs.lean\#L86-L96}{restricción normalizada}
+$R$ evalúa en $\operatorname{diag}(h,1)$, aplica la matriz de
+ramificación y multiplica por $\prod_\tau\tau(\overline\pi)^{-d_\tau}$,
+con $\pi\overline\pi=N$ y $d_\tau$ el exponente de ramificación en la inmersión $\tau$.
+\end{enumerate}
+
+La identidad que queremos probar es
+\begin{equation}
+ \iota_\vartheta\bigl(\Pi(c\phi)\bigr)
+ =R\left(\sum_t\Psi_\vartheta(t)C_{\vartheta,t}\phi\right)
+ =B_\mu^{\Psi_\vartheta}\phi .
+ \label{eq:d08-identidad}
+\end{equation}
+Existe $c\in\C^\times$ tal que, para cada $\vartheta$, se puede elegir
+un dato bueno $\Psi_\vartheta$ de soporte finito que da esta igualdad
+para \emph{toda} $\phi\in V_{\rm ram}$. En particular, la elección
+precede a la de las columnas cortas.
+
+\paragraph{La prueba por emparejamiento.}
+Denotemos por $\widehat R$ la misma restricción en el espacio con
+producto de Petersson, antes del paso a formas algebraicas. Probaremos
+la igualdad de los dos vectores emparejándolos con una forma arbitraria
+$\Xi$ de ese espacio. Tomamos el producto interno lineal en la segunda
+variable. Al mantener libre la forma de prueba se podrá recuperar el
+vector por no degeneración.
+
+\paragraph{Por qué se agrupan los pasos de dos en dos.}
+Escribamos $m=2(\varrho+1)$. Sean $\xi_j,y_j$ las componentes infinita
+y finita del punto elegido en el paso $j$. Denotemos por $P_j$ la
+\href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Seesaw/UnfoldingStages.lean\#L18-L32}{función que queda tras $j$ despliegues}.
+Depende de $\vartheta,\phi$ y de los puntos de índices menores que $j$.
+La función $P_0$ se obtiene sumando sobre el subgrupo racional de Bessel.
+La \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Filling/PoincareSeries.lean\#L138-L151}{fórmula de Poincaré}
+permite sustituir la integral de la serie completa por la integral de
+$P_0$ sobre el cociente por ese subgrupo. En ambos casos el despliegue
+da la misma suma de integrales de las funciones iniciales con los
+coeficientes de la columna.
+
+\clearpage
+
+En cada paso usamos la
+\href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/Lib/Weil/Periods/UnfoldingStep.lean\#L353-L361}{transferencia de un período de Bessel}.
+El período de $P_j$ contra el descenso de una forma rápida es la
+integral de $P_{j+1}$ contra esa forma sobre el nuevo cociente por
+los puntos racionales de Bessel. El lema da convergencia absoluta.
+Tras dos pasos, la
+\href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Seesaw/DoubleLiftValue.lean\#L55-L63}{fórmula para los dos términos constantes}
+reúne los dos núcleos en una integral sobre los grupos definidos
+consecutivos. Su dato finito es la evaluación del producto de los
+dos datos trasladados de la cadena de los $Y_j$. Denotémoslo por
+$S_i(y)$ para los pasos $2i+1,2i+2$.
+
+La \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Seesaw/DoubleLiftValue.lean\#L24-L32}{fórmula del doble levantamiento}
+convierte un coeficiente de matriz de entrada en otro de salida.
+Al principio, para $y_0$ en el nivel principal sobre $g$, la
+\href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Seesaw/BesselGeneric.lean\#L53-L62}{forma normal de $P_0$}
+da precisamente el coeficiente de la columna al restringir al grupo
+definido. Si ya hemos obtenido el coeficiente de los primeros $i$
+pares, las dos fórmulas anteriores lo transforman en el de los
+$i+1$ primeros pares. Así se prueba por inducción la
+\href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Seesaw/UnfoldingStages.lean\#L34-L67}{identidad de las etapas pares}.
+El funcional que extrae el coeficiente puede depender de los puntos
+infinitos. Se elige simultáneamente para todos los caracteres, columnas
+y puntos finitos.
+
+\paragraph{El extremo superior.}
+Sea $S(y)$ el tensor de los $\varrho+1$ datos $S_i(y)$ y sea
+$C_\vartheta(w)\phi$ el levantamiento por pares, extendido linealmente
+al tensor $w$. Por la invariancia de nivel, $S(y)$ solo depende de
+las clases de $y_j$ módulo $\mathcal J_j$. Con $y_m=1$, la
+\href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Filling/DegreeBounds.lean\#L14-L34}{fórmula de restricción del último coeficiente}
+da, con $[B_m]^*$ el cociente del grupo adélico por los puntos
+racionales de Bessel,
+\begin{equation}
+ \int_{[B_m]^*} P_m\,\overline\Xi
+   =a_m(\xi)\,L_{\Xi,\phi}(S(y)),\qquad
+ L_{\Xi,\phi}(w)=\langle\Xi,\widehat R(C_\vartheta(w)\phi)\rangle .
+ \label{eq:d08-extremo}
+\end{equation}
+Aquí $a_m$ es común a todos los $\vartheta$. Queda eliminar los puntos
+intermedios sin perder esta independencia.
+
+\paragraph{Un corte finito y su multiplicidad.}
+En la etapa $j<m$, sean $S_f$ la parte adélica finita del grupo de Bessel,
+$A_j$ un compacto abierto que contiene la imagen del nivel de las
+columnas y $H_j=S_f\cap A_j$. El
+\href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Seesaw/SeesawTheorem.lean\#L32-L75}{control del soporte}
+permite elegir $A_j$ antes que $\vartheta$. En la etapa cero se usa
+el nivel principal sobre $g$. En las restantes se usa el estabilizador
+de la red. En efecto, para una columna ramificada el
+\href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Seesaw/UnfoldingStages.lean\#L69-L87}{lema sobre las líneas de la red}
+acota por $j$ la variación de las valuaciones de las entradas diagonales
+respecto del modelo, con variación cero fuera de $Q\cup\overline Q$.
+Quedan finitas listas de enteros posibles. Para cada lista, la
+\href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Seesaw/EqualLinesOrbit.lean\#L81-L87}{clasificación por bases adaptadas}
+permite pasar de un representante a los demás por la acción de $S_f$
+y el estabilizador de la red.
+
+Para cada órbita necesaria en el cociente módulo $\mathcal J_j$,
+tomemos un representante $t$ del compacto así obtenido y toda su órbita
+por $H_j$. Su unión $T_j$ es finita porque $\mathcal J_j$ es abierto.
+Para una clase $t$ del corte, el número de traslados que la cubren es
+\[
+ \nu_j(t)=\#\{rH_j:r\in S_f,\ r^{-1}t\in T_j\}
+          =[S_t:S_t\cap H_j],\qquad S_t=\operatorname{Stab}_{S_f}(t).
+\]
+En efecto, el corte contiene una sola órbita de $H_j$ por órbita de
+$S_f$, de modo que las clases $rH_j$ que cuentan son las de $S_tH_j$.
+La multiplicidad es constante en cada órbita de $S_f$, pues la acción de $S_f$ permuta los traslados del corte.
+
+\clearpage
+
+\paragraph{Los denominadores.}
+Para $t=x\mathcal J_j$, $S_t=S_f\cap x\mathcal J_jx^{-1}$.
+Los representantes son integrales fuera de los lugares sobre
+$q_\vartheta$ y en la etapa cero se eligen en el nivel sobre $g$.
+En los lugares de $Q$ el nivel reducido es la identidad. Las potencias
+$q_\vartheta^b$ de sus elementos entran en subgrupos de congruencia
+arbitrariamente pequeños, pues los cocientes sucesivos tienen orden
+potencia de la característica residual, que divide a $q_\vartheta$.
+La conjugación por $x$ conserva la convergencia a la identidad.
+Así, para cada elemento de $S_t$, alguna potencia de ese tipo pertenece
+a $H_j$. Lo mismo se aplica a sus conjugados en $S_t$. En la acción
+sobre $S_t/(S_t\cap H_j)$ hay finitos puntos, luego el orden de cada
+permutación divide alguna potencia de $q_\vartheta$. Por el teorema de
+Cauchy, todo primo que divide el orden de la imagen divide $q_\vartheta$.
+Por transitividad, $\nu_j(t)$ divide ese orden. Esta es la
+\href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Seesaw/IntegralAsCosetSum.lean\#L16-L51}{divisibilidad del corte}.
+
+\paragraph{Descenso de la identidad.}
+Partamos de \eqref{eq:d08-extremo} con $S^{(m)}=S$. Al pasar del
+índice $j+1$ a $j$, la
+\href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/Lib/Weil/Lift/Arrow.lean\#L78-L82}{transposición del levantamiento}
+hace descender la forma de prueba. El período de Bessel de la nueva
+integranda en $(\xi_j,t)$ se calcula por la transferencia de un paso
+y la identidad ya obtenida en $j+1$. Es el producto de tres factores,
+\[
+ [K_{0,j}:\mathcal J_j]\, a_{j+1}(\xi[j\leftarrow\xi_j])\,
+ L_{\Xi,\phi}\bigl(S^{(j+1)}(y[j\leftarrow t])\bigr),
+\]
+donde $K_{0,j}$ es el estabilizador de la red y los corchetes dentro
+de un argumento sustituyen una coordenada. La sustitución no altera
+$P_j$. Si $j=0$, el corte garantiza la condición sobre $y_0$.
+
+En la \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Seesaw/IntegralAsCosetSum.lean\#L61-L78}{integración por etapas},
+cada clase finita tiene medida $[K_{0,j}:\mathcal J_j]^{-1}$ con la
+normalización usual. Se cancela así el índice del levantamiento.
+Además, la suma de los pesos $1/\nu_j(t)$ sobre los traslados que
+cubren un punto del soporte es uno. Por linealidad resulta la recurrencia
+\begin{equation}
+ S^{(j)}(y)=\sum_{t\in T_j}
+       \frac{S^{(j+1)}(y[j\leftarrow t])}{\nu_j(t)} .
+ \label{eq:d08-corte}
+\end{equation}
+La integral restante sobre la componente infinita transforma
+$a_{j+1}$ en $a_j$. Su normalización depende de $A_j$ y de las medidas
+fijas. La elección de $T_j$ y el nivel variable solo intervienen en
+\eqref{eq:d08-corte}. Al llegar al índice cero se evalúan las coordenadas
+libres en la identidad. La fórmula inicial de Poincaré da
+\begin{equation}
+ \langle\Xi,I_\vartheta(\Pi\phi)\rangle
+   =a\, L_{\Xi,\phi}(w_\vartheta),\qquad
+ a=a_0(1),\quad w_\vartheta=S^{(0)}(1).
+ \label{eq:d08-descenso}
+\end{equation}
+Esta \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Seesaw/SeesawTheorem.lean\#L77-L126}{inducción}
+construye $w_\vartheta$ sin usar $\Xi$ ni $\phi$. Cada nivel de columnas
+permuta su corte sin alterar las multiplicidades. Por
+\href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Seesaw/EdgePair.lean\#L210-L217}{equivarianza de la evaluación},
+el tensor es invariante bajo la acción conjunta de los niveles con
+última componente igual a $1$.
+
+Pongamos $H_*=g^{f n_m^2}$, la
+\href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Seesaw/GradingsOfY.lean\#L211-L222}{cota de cada corte}
+cuando $Q=\varnothing$. En este caso las clases del corte son integrales
+y se distinguen por reducción al nivel sobre $g$. Hay a lo sumo
+$g^{f n_m^2}$ matrices, pues el anillo de reducción tiene orden $g^f$
+y los rangos son a lo sumo $n_m$. Cada peso es un racional positivo
+a lo sumo uno. La suma de los módulos de los coeficientes de
+$w_\vartheta$ queda acotada por $H_*^m$.
+
+\clearpage
+
+\paragraph{Una normalización común.}
+Llamemos $V(t)$ al tensor de los vacíos trasladados y $V_N(t)$ al que
+se obtiene aplicando en cada par la suma de traslaciones $\tau_N$ en
+los lugares que dividen a $\pi$. La
+\href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Seesaw/GoodDatumExists.lean\#L40-L82}{evaluación finita}
+expresa cada $S(y)$ que aparece en el descenso como combinación de
+$C_*V_N(t)$, con un solo $C_*$ independiente de $\vartheta,y$.
+Aquí $\pi_G t$ es integral fuera de $q_\vartheta$. Para cada par se
+usa la \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Seesaw/AdmissibleEvaluation.lean\#L64-L72}{evaluación admisible}
+con denominador divisor de $H_*^4$. Hay $m/2$ pares, luego basta el
+denominador $d_*=H_*^{2m}$. Cuando $Q=\varnothing$ el tamaño por par
+es a lo sumo uno bajo todo automorfismo de $\C$.
+
+Al sustituir estas combinaciones en \eqref{eq:d08-corte}, obtenemos
+$w_\vartheta=C_*\sum_t r_tV_N(t)$, con $d_*r_t$ integral fuera de
+$q_\vartheta$ y, si $Q=\varnothing$, $\sum_t|\sigma r_t|\le H_*^m$
+para todo $\sigma$. En efecto, los pesos del corte son integrales
+fuera de $q_\vartheta$ y al agrupar términos solo se usa la desigualdad
+triangular. Tomemos $c=d_* /(aC_*)$ si $aC_*\ne0$ y $c=1$ en caso
+contrario. Entonces $ca w_\vartheta$ es una combinación de los $V_N(t)$
+con coeficientes $d_*r_t$ en el primer caso y cero en el segundo.
+Esta \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Seesaw/AdmissibleComb.lean\#L79-L83}{normalización}
+asegura $c\ne0$ sin suponer la no anulación de un período.
+
+\paragraph{Del tensor a un dato bueno.}
+Expandamos cada $\tau_N$. En cada par sumamos sobre vectores residuales,
+trasladando la última columna por $-y/N$ y la última fila por
+$-\overline y/N$. Las fases de Heisenberg son raíces de la unidad.
+El \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Seesaw/GoodDatumExists.lean\#L84-L136}{paso a los vacíos trasladados}
+da $ca w_\vartheta=\sum_t\Psi_\vartheta(t)V(t)$ con soporte admisible
+fuera de $q_\vartheta N$ y coeficientes integrales fuera de $q_\vartheta$.
+La proyección al vacío sobre $\pi$ elimina todos los residuos salvo
+$y=0$. Al reaplicar $\tau_N$ recuperamos el tensor inicial. Esto da
+la condición de la cadena en $N$ y se conserva la invariancia conjunta
+del tensor. Si $Q=\varnothing$, para todo $\sigma$,
+\[
+ \sum_t|\sigma\Psi_\vartheta(t)|\le H_*^{3m}N^{f n_m m/2}\le e^{x^{60}}.
+\]
+En efecto, hay a lo sumo $N^{f n_m}$ términos por par. Para la última
+cota usamos $f\le x^{35}$, $n_m=(5m+1)r+1\le x^6$, $m,B\le x$,
+$\log g\le22B$ y $\log N\le30mB$, por los §§0.20, 0.26 y 0.32.
+El logaritmo del producto queda acotado por $66x^{49}+15x^{44}\le x^{60}$.
+Son las condiciones de \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Columns/ChainValuation.lean\#L262-L279}{\texttt{IsGoodDatum}}.
+
+Multiplicando \eqref{eq:d08-descenso} por $c$ y usando la igualdad
+para toda $\Xi$ obtenemos \eqref{eq:d08-identidad}. Se han usado como
+entradas las fórmulas de períodos, los resultados sobre redes y la
+evaluación finita citados. Las cotas de norma y divisibilidad requieren
+estimar la cadena así obtenida.

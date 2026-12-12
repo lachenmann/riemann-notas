@@ -1,0 +1,227 @@
+\subsection{La norma de la cadena en los lugares infinitos}
+\label{subsec:guia-infinito}
+
+\fuente{Edición compacta de \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Columns/LocalStatement.lean\#L198-L226}{\texttt{grh-lean}, revisión \texttt{72fead1}, \texttt{LocalStatement.lean}, líneas 198--226}. Reconstruimos \texttt{Data.weylNormSq\_Bmu\_le}. Usaremos cotas intermedias algo más holgadas.}
+
+¿Por qué las ganancias en los primos finitos aparecen con signo positivo
+en una cota en el infinito? Conservemos $B=\log b$, $\mathcal B=fAB^3$ y
+$\Gamma=\sum_{p\in\mathcal P}\gamma_p\log p$ del §\ref{subsec:guia-cortas}.
+Sea $\Psi$ cualquier dato bueno para el carácter trivial. Para
+$\sigma\in\operatorname{Aut}(\C)$ escribamos $\|v\|_\sigma$ para la norma
+de Weyl del vector obtenido al aplicar $\sigma$ a las coordenadas de $v$.
+Para toda columna $\phi\in V$ y todo $u\in\R$ probaremos que
+\begin{equation}
+ \bigl(\forall z,\ \|\phi(z)\|_\sigma^2\le e^u\bigr)
+ \ \Longrightarrow\
+ \forall y,\quad \|(B_\mu^\Psi\phi)(y)\|_\sigma^2
+ \le\exp(u+h_0+2\Gamma+\mathcal B).
+ \label{eq:d09-meta}
+\end{equation}
+Aquí $z$ e $y$ recorren los puntos adélicos finitos de los grupos de
+partida y de llegada. Esta estimación admite incluso columnas que carecen
+de las condiciones de integridad o de ramificación del §\ref{subsec:guia-cortas}.
+
+\paragraph{La cantidad que debemos recuperar.}
+Sea $g=g_0g_1$, $J(l)=\log(l!)+l\log(g/\Omega)$ y sea $w_0(\tau)$
+el peso entero inicial, distinto en general del peso nominal $w(\tau)$.
+Por la \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Columns/SizeEstimates.lean\#L18-L39}{descomposición de la suma sobre primos}
+y la definición de $\gamma_p$,
+\[
+ 2\Gamma=m\left(\sum_{\tau\in\mathcal T}\operatorname{primeSum}(A,\tau)
+           +k\sum_\tau\operatorname{primeSum}(w(\tau),\tau)\right).
+\]
+Estas sumas se restan en \eqref{eq:fila-def} y en la
+\href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Data/AdmissibleData.lean\#L145-L151}{definición de $\mathcal U$}.
+Por tanto,
+\begin{equation}
+ h_0+2\Gamma=m\left(TJ(A)+k\sum_\tau J(w_0(\tau))\right)-TA\log N .
+ \label{eq:d09-objetivo}
+\end{equation}
+A la derecha se ven los dos términos que producirá la cadena. En cada
+paso aparecerán factoriales y al final habrá una sola resta debida al nivel.
+
+\paragraph{La suma antes de restringir.}
+Un \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/Lib/General/Algebra/ZerosCostDegree.lean\#L41-L44}{jet}
+en este cálculo es el número $P(\partial)F(0)$ asociado a un polinomio
+$P$ y una serie $F$. Para cada monomio de exponente múltiple $\alpha$
+se multiplica el coeficiente correspondiente de la serie por
+$\alpha!=\prod_i\alpha_i!$. Las matrices de los levantamientos se forman
+tomando por $P$ los coeficientes matriciales de la representación de Schur.
+
+La \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Exchange/CrudeModularData.lean\#L46-L62}{definición de $B_\mu^\Psi$}
+primero forma $F=\sum_\xi\Psi(\xi)C_\xi\phi$, donde $C_\xi$ es la cadena
+de $m$ levantamientos con las traslaciones $\xi$. Luego restringe $F$
+de $X_m$ a $Y_m$. Denotemos por $c_j$ el número de clases dobles al nivel
+de las columnas en $X_j$ y por $R_j$ una cota de la norma de operador
+de cada matriz de jets del paso $j$, después de aplicar $\sigma$, uniforme
+en los puntos y en $\xi$ del soporte. Entonces
+\begin{equation}
+ \|F(z_m)\|_\sigma
+ \le e^{u/2}\left(\prod_{j<m} c_j R_j\right)e^{x^{60}} .
+ \label{eq:d09-suma}
+\end{equation}
+
+\paragraph{Por qué se cuentan tuplas de clases.}
+El \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Columns/ChainValuation.lean\#L271-L279}{dato bueno}
+garantiza la invariancia conjunta del tensor de los núcleos. Al cambiar
+un representante en el puesto $j$, se transforman los dos núcleos
+contiguos. La suma ponderada por $\Psi$ se conserva. En el primer puesto
+interviene la invariancia de $\phi$ bajo su nivel. Así se puede desarrollar
+la última integral como suma sobre clases, dejando dentro la combinación
+de las cadenas anteriores. Los \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Data/ChosenPlaceLevels.lean\#L65-L70}{estabilizadores triviales}
+hacen que cada clase tenga peso uno. Fijado el último representante,
+la invariancia en los puestos anteriores subsiste. La
+\href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Seesaw/NamesAtSplitLevel.lean\#L298-L323}{inducción}
+da una suma por cada tupla de representantes.
+
+\clearpage
+
+Cada sumando, antes del coeficiente $\Psi(\xi)$, tiene norma a lo sumo
+$e^{u/2}\prod_{j<m}R_j$, por aplicación sucesiva de las matrices. La
+\href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Columns/ChainValuation.lean\#L299-L312}{expansión finita}
+permite aplicar $\sigma$ a los sumandos sin suponerlo continuo.
+Como el carácter trivial tiene conjunto auxiliar vacío, se dispone de
+$\sum_\xi|\sigma\Psi(\xi)|\le e^{x^{60}}$ por la
+\href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Seesaw/LatticeAndTorsionDefs.lean\#L33-L38}{condición sobre los coeficientes}.
+La desigualdad triangular da \eqref{eq:d09-suma}.
+
+\paragraph{El número de clases.}
+Veamos la \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Columns/SizeEstimates.lean\#L62-L79}{cota $c_j\le e^{x^{30}}$}.
+Para $n=n_j=k+j(t+1)$, pongamos $Q=N_1d$ y $S=6Q(fn)^2$.
+Primero usemos el nivel que estabiliza el retículo estándar.
+Para cada representante $a$, los
+\href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/Lib/Adelic/Transference/MassBasic.lean\#L98-L124}{lemas de base corta y aproximación}
+dan $Y\in\operatorname{GL}_n(E)$ y $Z\in M_n(E)$ tales que
+$U=a^{-1}Y$ y $U^{-1}-Z$ son integrales en los lugares finitos,
+con entradas de $Y,Z$ de módulo a lo sumo $S$ en toda inmersión.
+Aquí $Q$ pertenece a la diferente por el §\ref{subsec:guia-torre},
+pues $P_1'(\zeta)$ divide a $N_1$ al derivar $X^{N_1}-1$ en $\zeta$.
+
+La \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Core/ClassCountBound.lean\#L11-L37}{pareja de matrices}
+$G=Y^*Y=U^*U$ y $GZ$ es integral, ya que $UZ$ lo es.
+Determina la clase. Si dos parejas coinciden, también coinciden sus
+$Z$. La matriz $Y'Y^{-1}$ es unitaria y $U'U^{-1}=U'(U^{-1}-Z)+U'Z$
+es integral y unitaria. Esto da la equivalencia de los representantes.
+Las entradas de ambas matrices están acotadas por $n^2S^3$. Dos parejas
+distintas distan al menos uno en el máximo de todos los módulos, por
+la norma de un entero algebraico no nulo. Las bolas abiertas de radio
+$1/2$ son disjuntas. Comparando volúmenes en dimensión real $4fn^2$
+resultan a lo sumo $(1+2n^2S^3)^{4fn^2}$ clases.
+
+El \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Columns/ColumnDefs.lean\#L40-L47}{nivel de las columnas}
+contiene el principal de módulo $gN$ porque $\overline{\pi_G}\pi\mid gN$. Al reducir las matrices módulo
+$gN$ se cuentan a lo sumo $(gN)^{2fn^2}$ posibilidades por clase.
+Como $n\le x^6$, $f\le N_1\le x^{12}$, $d\le x$ y $\log(gN)\le52mB\le x^2$,
+el logaritmo del producto de ambas cotas es menor que $x^{30}$.
+
+\paragraph{De la estimación escalar al operador.}
+Escribamos $L=A+1$, $v=\log(g/\Omega)$ y
+\[
+ D_j=c_P(N_1 n_j n_{j+1}+1)^2+f n_j n_{j+1}\log(2L+2),
+\]
+donde $c_P$ es la constante $c$ de los parámetros. En el
+\href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Exchange/CrudeModularData.lean\#L25-L44}{núcleo del paso $j$}
+la escala contiene $\overline{\pi_G}$. Su módulo al cuadrado tras
+aplicar $\sigma$ es $g$ por \eqref{eq:datos-norma}, pues $\sigma$
+restringido a $K$ es una de sus dos inmersiones. Cada traslación
+individual tiene coeficiente uno. Usamos como entrada la
+\href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Rows/MemberKernels.lean\#L42-L87}{estimación escalar para jets}.
+Si el polinomio conjugado está acotado por $C e^{a+LR}$ en cada bola
+$\sum |z_i|^2\le e^v(2L+2)R$, $R\ge0$, el jet conjugado tiene módulo
+a lo sumo $C e^{a+D_j}$.
+
+Sea $l_{\tau i}=\sum_{i<h'<n_{j+1}}\kappa_\tau(h')$ la longitud de la
+fila $i$ en el lugar $\tau$, con $0\le i<n_j$. La
+\href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/Lib/Adelic/CuspForms/DeltaForms.lean\#L43-L71}{cota de Schur}
+controla el cuadrado de la norma del operador polinómico por
+$\prod_{\tau,i}\rho_{\tau i}^{l_{\tau i}}$, donde los $\rho_{\tau i}\ge0$
+son los cuadrados de los valores singulares en orden decreciente y
+suman a lo sumo $\sum |z_i|^2$. Para cada factor, el término de grado
+$l$ de la exponencial da
+\[
+ \rho^l\le l!\exp\bigl(l(v+1/L)+\rho e^{-v-1/L}\bigr).
+\]
+En la bola indicada, la suma de los últimos exponentes es a lo sumo
+$2LR$, pues $1+1/L\le e^{1/L}$. Al extraer la raíz y aplicar una forma
+lineal de norma dual uno a la imagen de un vector unitario, obtenemos
+la hipótesis escalar con $C=1$ y $a=\tfrac12\sum_{\tau,i}
+(J(l_{\tau i})+l_{\tau i}/L)$. El
+\href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/Lib/Weil/CompactLift/BranchingPeriod.lean\#L90-L104}{jet del coeficiente matricial}
+es el coeficiente de la matriz de jets. Tomando el supremo dual podemos
+elegir
+\begin{equation}
+ 2\log R_j=2D_j+\sum_{\tau,i}\bigl(J(l_{\tau i})+l_{\tau i}/L\bigr).
+ \label{eq:d09-jet}
+\end{equation}
+
+\clearpage
+
+\paragraph{Las longitudes que importan.}
+Pongamos $h_2=r^8$, $h=2h_2$ y $b_\tau=b_1$ en los lugares gruesos,
+$b_\tau=b_2$ en los demás, con $b_1,b_2$ los redondeos de $A/x,A/x_1$
+a múltiplos de $N_1$. Así $w_j(\tau)=b_\tau+jh+h_2$. En el
+\href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Curve/LiveSum.lean\#L75-L92}{diagrama de columnas}
+hay $A$ columnas de altura uno en $\mathcal T$ y ninguna de esa altura
+fuera de ella. Las de altura $k$ son a lo sumo $w_1(\tau)$ y para cada
+altura superior hay a lo sumo $h$. Las alturas intermedias entre $1$
+y $k$ no contribuyen. En particular, ninguna altura estrictamente
+entre $n_j$ y $n_{j+1}$ interviene, como exige la cota de Schur.
+
+\paragraph{El coste de sustituir las longitudes.}
+Para cada $\tau$, comparemos las filas con $a_0=A\mathbf{1}_{\tau\in\mathcal T}$,
+$a_i=w_0(\tau)$ si $0<i<k$ y $a_i=0$ si $i\ge k$. Como
+$(n_m+2)h\le h_2^2$, la cuenta anterior da la
+\href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Columns/SizeEstimates.lean\#L41-L60}{estimación}
+\[
+ l_{\tau i}\le a_i+e_i,\qquad
+ e_i=h_2^2+\mathbf{1}_{i=0}(b_1+b_2).
+\]
+Tenemos $0\le v\le24B$ por $v=G-\ell_d$ en el §\ref{subsec:guia-altura-fila}
+y $|\ell_d|\le c_P$. Por tanto $J$ es creciente. Como $a_i+e_i\le2A$,
+cada incremento unitario de $J$ cuesta a lo sumo $\log(2A+1)+v\le26B$.
+Además $l_{\tau i}/L\le2$. Usando $b_1,b_2\le2b$ y $n_m h_2^2\le b$,
+obtenemos
+\begin{equation}
+ \sum_i\bigl(J(l_{\tau i})+l_{\tau i}/L\bigr)
+ \le J(a_0)+kJ(w_0(\tau))+140bB .
+ \label{eq:d09-filas}
+\end{equation}
+En efecto, el error es a lo sumo $26B(4b+n_mh_2^2)+2n_m$.
+Se ha aumentado $k-1$ a $k$ por positividad.
+
+\paragraph{La restricción final.}
+En $\operatorname{diag}(y,1)$ se aplica la
+\href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Columns/ColumnDefs.lean\#L76-L100}{matriz de ramificación}
+y se multiplica por $\prod_\tau\tau(\overline{\pi})^{-d_\tau}$,
+con $\pi\overline\pi=N$. Si se conservan intactas $c(h')$ columnas de altura
+$h'$, el número de las que pierden una casilla y el peso del determinante dan
+\[
+ d_\tau=\sum_{1\le h'<n_m}\bigl(\kappa_\tau(h')-c(h')\bigr)
+        +\lfloor n_{m-1}/2\rfloor-w_m(\tau).
+\]
+Todas las de altura uno la pierden y $w_m(\tau)\le2b$, luego
+$d_\tau\ge a_0-2b$. Como $E$ es CM, $|\sigma\tau(\overline{\pi})|^2=N$.
+Por el \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/Lib/GLn/Branching/Branching.lean\#L224-L237}{teorema de ramificación},
+el cuadrado de la norma de la matriz entera es a lo sumo $L_*^{6L_*}$
+si $L_*$ domina el número de casillas de las columnas de altura al
+menos $k$ en el diagrama de llegada. Hay a lo sumo $2h$ columnas por
+tal altura y lugar, contando las que se conservan y las que descienden.
+Vale $L_*=2fn_m^2h\le x^{67}$. Así, la
+\href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Seesaw/LiftCharacters.lean\#L41-L51}{restricción}
+añade al exponente del cuadrado a lo sumo $x^{70}-TA\log N+2fb\log N$.
+
+\paragraph{El presupuesto.}
+Para comprobar los márgenes basta usar $X=\log x\ge10^6$,
+$10^{12}X\le B\le x^{1/100}$, $b=e^B$, $m\le2\sqrt x$,
+$r\le3x^5$, $n_m\le x^6$, $h_2\le x^{41}$ y
+$N_1\le7776\cdot2^{22}X^2x^{11}\le x^{12}$, por los
+§§\ref{subsec:guia-datos} y \ref{subsec:guia-torre}.
+En particular $D_j\le x^{51}$, pues $c_P\le X$ y $\log(2L+2)\le2B$.
+Al cuadrar \eqref{eq:d09-suma}, usar \eqref{eq:d09-jet} y
+\eqref{eq:d09-filas} y restringir, el exceso sobre $u+h_0+2\Gamma$
+de \eqref{eq:d09-objetivo} queda acotado por
+\[
+ 2x^{60}+2mx^{30}+2mx^{51}+140mfbB+x^{70}+2fb\log N
+ \le x^{71}+200mfbB\le fAB^3 .
+\]
+Aquí $\log N\le30mB$ y $A\ge xb$. Esto prueba \eqref{eq:d09-meta}.

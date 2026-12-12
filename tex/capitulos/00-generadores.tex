@@ -1,0 +1,265 @@
+\subsection{Cómo generar las columnas ramificadas con columnas cortas}
+\label{subsec:guia-generadores}
+
+\fuente{Edición compacta de \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Columns/ChainValuation.lean\#L234-L257}{\texttt{grh-lean}, revisión \texttt{72fead1}, \texttt{ChainValuation.lean}, líneas 234--257}. Reconstruimos \texttt{span\_short\_ramifiedColumns}. En la prueba de la generación antes de ramificar, especializamos el argumento de \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Columns/ChainValuation.lean\#L101-L147}{\texttt{span\_isShort\_eq\_top}} al peso inicial.}
+
+En el §\ref{subsec:guia-cortas} necesitábamos elegir columnas que fuesen
+integrales en todos los lugares finitos y pequeñas bajo todos los
+automorfismos de $\C$. La dificultad está en la simultaneidad. Si se
+escoge una base compleja y se multiplican sus elementos por escalares
+pequeños, se pierde el control de los denominadores.
+
+Para $L>0$ diremos que una columna $\phi$ es
+\href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Columns/ChainValuation.lean\#L89-L99}{$L$-corta}
+si es integral en el retículo de Weyl de cada punto $u$ para toda
+inmersión $p$-ádica y si $\|\sigma\phi(u)\|_{\rm W}^2\le L$ para todo
+$u$ y todo $\sigma\in\operatorname{Aut}(\C)$. Recordemos que
+$B=\log b$ y $\mathcal B=fAB^3$. Vamos a demostrar que
+\begin{equation}
+ \operatorname{span}_{\C}\{\phi\in V_{\rm ram}:
+              \phi\text{ es }e^{\mathcal B}\text{-corta}\}=V_{\rm ram}.
+ \label{eq:d07-meta}
+\end{equation}
+Primero dejaremos un margen de $4^f$ en la cota para generar $V$.
+Después gastaremos ese margen al efectuar las $f$ diferencias centrales.
+
+\paragraph{Una columna sobre una sola clase.}
+Fijemos datos admisibles. Sea $k=r-m+1$ el rango inicial, $G_f$ el grupo unitario adélico finito
+de la forma hermitiana identidad sobre $E^k$ y $\Gamma$ su grupo de
+puntos racionales. El \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Columns/ColumnDefs.lean\#L40-L71}{nivel inicial}
+$J$ está contenido en el estabilizador $K_f$ del retículo estándar.
+Los elementos de $V$ son funciones con valores en el espacio de peso
+$W_0$ que cumplen $\phi(\gamma u j)=\rho(\gamma)\phi(u)$ para
+$\gamma\in\Gamma$ y $j\in J$, con $\rho$ la representación del peso.
+
+Veamos que $\Gamma\cap uJu^{-1}=\{1\}$. Basta incluso que el nivel
+esté contenido en el \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Data/ChosenPlaceLevels.lean\#L38-L70}{nivel elegido},
+que exige congruencia con la identidad en los lugares que dividen a
+$\overline{\pi_G}$ de \eqref{eq:datos-norma}. Si $\gamma$ pertenece
+a la intersección, $\alpha=\operatorname{tr}\gamma-k$ es entero en
+todos los lugares finitos por invariancia de la traza. Además se anula
+módulo cada uno de los $f$ lugares elegidos sobre $g_0$. En efecto,
+$g_0\equiv1\pmod{N_1d}$ se descompone completamente en $E$ y
+$\pi_G\overline{\pi_G}=g_0g_1$ selecciona un lugar de cada par conjugado.
+
+Si $\alpha\ne0$, tendríamos $g_0^f\le|N_{E/\Q}\alpha|\le(2k)^{2f}$,
+pues cada conjugada de $\gamma$ es unitaria. Pero $k\le3x^5$ y
+$g_0\ge b^{10}>(2k)^2$. Así $\operatorname{tr}\gamma=k$, y la igualdad
+$\operatorname{tr}((\gamma-I)^*(\gamma-I))=0$ fuerza $\gamma=I$.
+Podemos, pues, asignar cualquier valor en $u$ y extenderlo por la ley
+anterior a $\Gamma uJ$, con valor cero fuera de esa clase.
+
+\paragraph{Una base corta en el retículo de cada representante.}
+Pongamos $Q=N_1d$, distinto del primo de nivel $N$. Por el
+§\ref{subsec:guia-torre}, la diferente $\mathfrak D_E$ está generada por
+$P_1'(\zeta)\sqrt{-d}$. La derivada de la factorización
+$Z^{N_1}-1=P_1(Z)H(Z)$ en $\zeta$ muestra que $P_1'(\zeta)$ divide a
+$N_1$ en $\mathcal O_E$. Como $\sqrt{-d}$ divide a $d$,
+\href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Data/Different.lean\#L324-L332}{$Q\in\mathfrak D_E$}.
+
+Para $u\in G_f$ consideremos $\Lambda_u=E^k\cap u\widehat{\mathcal O}_E^k$,
+donde $\widehat{\mathcal O}_E$ es el producto de los anillos locales
+enteros en los lugares finitos. Probaremos la
+\href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/Lib/Adelic/Transference/MassBasic.lean\#L98-L107}{cota de base corta}
+\begin{equation}
+ \exists\,Y\in\operatorname{GL}_k(E),\qquad
+ u^{-1}Y\in M_k(\widehat{\mathcal O}_E),\qquad
+ |\iota(Y_{ij})|\le R_0=6Q(fk)^2
+ \quad(\iota:E\hookrightarrow\C).
+ \label{eq:d07-base}
+\end{equation}
+Se busca una base del espacio vectorial sobre $E$ contenida en el retículo.
+Puede generar un submódulo propio sobre $\mathcal O_E$.
+
+\clearpage
+
+En las $f$ coordenadas complejas del tipo CM usamos el producto real
+$\tfrac12\operatorname{Tr}_{E/\Q}(v^*w)$. El retículo tiene dimensión
+real $a=2fk$. Sus completaciones son las prescritas por $u$, pues
+las condiciones locales difieren de las estándar en un conjunto finito
+y se pueden aproximar simultáneamente por el teorema chino del resto,
+tras quitar denominadores. Es autodual para la forma hermitiana porque
+$u$ es unitario. Si $v\ne0$ pertenece al retículo, $v^*v$ es un entero
+totalmente positivo del subcuerpo real. Su traza en ese subcuerpo es
+$\|v\|^2\ge1$.
+
+Para el producto real, el dual es $2\mathfrak D_E^{-1}\Lambda_u$.
+En efecto, la condición de traza entera se aplica también a cada
+múltiplo de $w\in\Lambda_u$ por un entero de $E$. Por definición de la
+codiferente, equivale a $v^*\Lambda_u\subseteq2\mathfrak D_E^{-1}$.
+La autodualidad hermitiana da la fórmula localmente y, por tanto,
+globalmente. Todo vector no nulo del dual mide al menos $2/Q$, pues
+al multiplicarlo por $Q/2$ se obtiene un vector de $\Lambda_u$.
+
+\paragraph{La transferencia que se necesita.}
+Si un retículo de dimensión $a$ tiene mínimo dual al menos $\delta>0$,
+su \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/Lib/Adelic/QuotientMeasure/Unimodular.lean\#L129-L145}{radio de recubrimiento}
+es a lo sumo $a^2/\delta$. En efecto, para covolumen $v$ el primer
+teorema de Minkowski aplicado a cubos da mínimos a lo sumo
+$\sqrt a\,v^{1/a}$ y $\sqrt a\,v^{-1/a}$ en el retículo y en su dual.
+Un vector mínimo mide entonces a lo sumo $a/\delta$. Es primitivo.
+La proyección sobre su perpendicular es un retículo, como se ve al completar ese vector a una base entera. Su dual es
+la intersección del dual anterior con ese hiperplano. Por inducción
+se aproxima la proyección y, redondeando en la dirección que falta,
+se añade a lo sumo $a/(2\delta)$ al error. La suma de estos márgenes
+desde dimensión uno es a lo sumo $a^2/\delta$.
+
+Tomemos $r_0=a^2Q/2$. Los vectores de $\Lambda_u$ de longitud a lo
+sumo $3r_0$ generan todo el espacio real. En caso contrario, un vector
+de longitud $2r_0$ perpendicular a su espacio generado distaría a lo
+sumo $r_0$ de algún punto del retículo. Ese punto mediría a lo sumo
+$3r_0$, pero distaría al menos $2r_0$ del vector elegido. Como
+$3r_0=6Q(fk)^2$, podemos extraer $k$ vectores independientes sobre $E$.
+Sus coordenadas en todas las inmersiones satisfacen \eqref{eq:d07-base}.
+
+\paragraph{Por qué bastan finitas clases.}
+Para la matriz $Y$ así obtenida, $H=Y^*Y$ tiene entradas enteras y
+sus conjugadas están acotadas en módulo por $kR_0^2$. Hay finitas
+posibilidades para $H$ por discreción del retículo de enteros de $E$.
+Además,
+\[
+ \mathcal O_E^k\ \subseteq\ Y^{-1}\Lambda_u\
+ \subseteq\ H^{-1}\mathcal O_E^k .
+\]
+La primera inclusión expresa que las columnas de $Y$ pertenecen a
+$\Lambda_u$. Para la segunda, si $Yt\in\Lambda_u$ entonces
+$Ht=Y^*(Yt)$ tiene entradas enteras. El cociente de los retículos
+extremos es finito. Si dos representantes dan la misma matriz $H$ y el
+mismo retículo intermedio, el cambio $Y'Y^{-1}$ es unitario y lleva
+$\Lambda_u$ en $\Lambda_{u'}$ biyectivamente. Por completación,
+$u'^{-1}Y'Y^{-1}u\in K_f$. Así hay finitas clases para $K_f$ y también
+para $J$, abierto de índice finito en $K_f$.
+
+Sea $\mathcal C=\Gamma\backslash G_f/J$. Por la trivialidad de los
+estabilizadores, la \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/Lib/Adelic/CuspForms/DeltaForms.lean\#L97-L115}{evaluación}
+en un representante por clase da
+\begin{equation}
+ V\simeq\bigoplus_{c\in\mathcal C} W_0,\qquad
+ C=\dim_\C V=|\mathcal C|\dim_\C W_0 .
+ \label{eq:d07-clases}
+\end{equation}
+Por eso basta construir generadores cortos en cada sumando.
+
+\clearpage
+
+\paragraph{El peso que realmente interviene.}
+En la etapa inicial el exponente del determinante es cero. En el
+\href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Curve/LiveSum.lean\#L75-L85}{diagrama del peso}
+solo entran alturas $h<k$. Como $k>1$, en cada $\tau\in\mathcal T$
+quedan $A$ columnas de altura uno y en los demás lugares el diagrama
+es vacío. Aquí $\mathcal T$ es la fibra de $1$ del §\ref{subsec:guia-torre}.
+Los productos de menores para un renglón son simplemente monomios.
+Para vectores $z_\tau\in\C^k$ escribamos
+\[
+ \operatorname{ev}(z)_\alpha=
+ \prod_{\tau\in\mathcal T}\prod_{i=1}^k z_{\tau i}^{\alpha_{\tau i}},
+ \qquad \alpha_{\tau i}\in\N,\qquad \sum_i\alpha_{\tau i}=A
+ \quad(\tau\in\mathcal T).
+\]
+En particular $W_0\ne0$ y, al existir la clase de la identidad, $C>0$.
+
+\paragraph{La normalización de la norma de Weyl.}
+En estas coordenadas el
+\href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/Lib/General/Algebra/ZerosCostDegree.lean\#L186-L203}{núcleo que define la matriz de Gram}
+es el producto de los primeros menores elevados a $A$. Evaluado en
+dos familias $y,z$, vale $\prod_{\tau\in\mathcal T}(y_\tau^t z_\tau)^A$.
+La fórmula multinomial da una matriz diagonal con entradas
+$\prod_{\tau\in\mathcal T}\bigl(A!/\prod_i\alpha_{\tau i}!\bigr)$. Tomando
+$y_\tau=\overline{z_\tau}$ se obtiene
+\begin{equation}
+ \|\operatorname{ev}(z)\|_{\rm W}^2
+ =\prod_{\tau\in\mathcal T}\left(\sum_{i=1}^k |z_{\tau i}|^2\right)^A .
+ \label{eq:d07-gram}
+\end{equation}
+La acción de una familia de matrices $M_\tau$ en un vector de evaluación
+lo lleva a $\operatorname{ev}((M_\tau z_\tau)_\tau)$ por
+\href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/Lib/GLn/SchurModule/Hook.lean\#L44-L54}{sustitución de las variables}.
+
+\paragraph{La misma elección en todos los lugares.}
+Fijemos un representante $u$ y la matriz $Y$ de \eqref{eq:d07-base}.
+Escribamos $\iota_\tau(a)=\Phi_\tau(\bar a)$, la inmersión que usa el
+\href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/Lib/GLn/SchurModule/WeightRepBasic.lean\#L64-L82}{peso}.
+Para cada elección independiente de raíces de la unidad $y_{\tau i}$
+tomemos en $u$ el valor
+\[
+ v_y=\operatorname{ev}\bigl((\iota_\tau(Y)y_\tau)_\tau\bigr)
+\]
+y extendámoslo a una forma $\phi_y$ soportada en $\Gamma uJ$.
+Estos vectores generan $W_0$. En efecto, si una forma lineal anulara
+todos los $v_y$, daría un polinomio que se anula en el producto de
+conjuntos infinitos de raíces de la unidad. Por inducción en el número
+de variables, ese polinomio es cero. Deshaciendo los cambios invertibles
+$\iota_\tau(Y)$ y usando la independencia de los monomios, la forma
+lineal es cero.
+
+Para medir la integridad en $u$ se aplica $u^{-1}$ en la representación
+del peso, tomando en cada lugar la componente determinada por la
+inmersión $p$-ádica compuesta con $\iota_\tau$. Queda así la evaluación
+en las matrices locales de $u^{-1}Y$ aplicadas a $y_\tau$. Sus entradas
+son enteras y las raíces de la unidad son unidades. En $\gamma uj$ la
+acción de $\gamma$ se cancela y la de $j^{-1}$ conserva la integridad.
+
+\clearpage
+
+Para cualquier $\sigma\in\operatorname{Aut}(\C)$, las entradas de
+$\sigma\iota_\tau(Y)$ siguen acotadas por $R_0$ y las de $\sigma y_\tau$
+tienen módulo uno. Cada coordenada del producto tiene módulo a lo sumo
+$kR_0$. En $\gamma uj$ las matrices racionales unitarias siguen siendo
+unitarias bajo cada inmersión del cuerpo CM. Por \eqref{eq:d07-gram},
+\begin{equation}
+ \|\sigma\phi_y(u')\|_{\rm W}^2
+ \le (k^3 R_0^2)^{AT}\le R_0^{5Af}
+ \qquad(u'\in G_f).
+ \label{eq:d07-cota}
+\end{equation}
+Usamos $k\le R_0$ y $T\le f$. Así se controla cada conjugado sin
+suponer que $\sigma$ conserva el módulo de cualquier número complejo.
+
+\paragraph{El coste de las diferencias centrales.}
+El primo de nivel $N$ es congruente con $1$ módulo $Q=N_1d$. Como
+$4\mid N_1$, el teorema de los dos cuadrados da $N=a^2+b_0^2$ y
+$\pi_N=a+ib_0\in\mathcal O_E$ satisface
+$\pi_N\overline{\pi_N}=N$. Para cualquier elección de
+\href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Seesaw/IndexTypes.lean\#L172-L182}{$\pi_N$}
+con esa propiedad hay exactamente
+\href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Columns/ColumnDefs.lean\#L24-L38}{$f$ lugares que la dividen}.
+En efecto, $N$ se descompone completamente en $E$ al dividirse tanto
+en $K$ como en $\Q(\zeta_{N_1})$. En cada par conjugado la suma de
+los dos órdenes de $\pi_N$ vale uno.
+
+Para $w\mid\pi_N$ levantemos un generador de $\mathbb F_N^\times$
+a una unidad local en $w$. Completémosla con la inversa conjugada en
+$\bar w$ y con $1$ en los demás lugares. El escalar resultante $a_w$
+es unitario y pertenece a $K_f$. La
+\href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Columns/ChainValuation.lean\#L170-L207}{traslación central}
+$z_w\phi(u)=\phi(ua_w)$ conserva el nivel y la integridad, pues
+$a_w$ preserva el retículo estándar. Si $\phi$ es $L$-corta, la
+desigualdad triangular da
+\[
+ \|\sigma((1-z_w)\phi)(u)\|_{\rm W}^2
+ \le(\sqrt L+\sqrt L)^2=4L.
+\]
+Por tanto $R=\prod_{w\mid\pi_N}(1-z_w)$ multiplica la cota a lo sumo
+por $4^f$. Las estimaciones del §\ref{subsec:guia-altura-fila} dan
+$f\le N_1\le x^{35}$, $d\le x$, $k\le x^6$ y $10^{12}\log x\le B$.
+Así $R_0=6Q(fk)^2\le x^{119}$ y
+\begin{equation}
+ \log(4^f R_0^{5Af})\le f\log4+595Af\log x\le fAB^3=\mathcal B.
+ \label{eq:d07-presupuesto}
+\end{equation}
+Las imágenes por $R$ de los generadores de \eqref{eq:d07-cota}
+generan su imagen $V_{\rm ram}$. Esto prueba \eqref{eq:d07-meta}.
+
+\paragraph{Una consecuencia para la dimensión.}
+La misma descripción permite calcular la
+\href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Columns/ChainValuation.lean\#L214-L232}{pérdida por un factor central}
+del §\ref{subsec:guia-suficiencia}. El escalar $a_w$ pertenece al nivel
+elegido, pues $N>g_0,g_1$. Si $ua_w^j=\gamma u h$ con $h\in J$,
+la libertad para ese nivel mayor implica $\gamma=1$. Por la condición
+sobre la última fila que define $J$, se tiene $a_w^j\in J$ exactamente
+cuando $N-1\mid j$. Así cada órbita en $\mathcal C$ tiene $N-1$
+clases. Una forma fija queda determinada por un valor en cada órbita.
+Por \eqref{eq:d07-clases}, $\dim\ker(1-z_w)\le C/(N-1)$.
+Esta cuenta usa la evaluación en coordenadas de Weyl. El cambio a
+coordenadas de Bessel para la estimación de momentos requiere una
+identificación adicional.

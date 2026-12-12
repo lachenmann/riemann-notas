@@ -1,0 +1,361 @@
+\subsection{La divisibilidad local y el coste de imponerla}
+\label{subsec:guia-divisibilidad}
+
+\fuente{Edición compacta de \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Columns/LocalStatement.lean\#L280-L307}{\texttt{grh-lean}, revisión \texttt{72fead1}, \texttt{LocalStatement.lean}, líneas 280--307}. Reconstruimos \texttt{Data.exists\_indexDvd\_Bmu\_divisible}. Indicaremos los resultados de transferencia, de jets y de divisores elementales que intervienen.}
+
+¿Cuántas condiciones hay que imponer a las columnas para poder dividir
+sus imágenes por $p^\beta$? Fijemos $p$ y una inmersión
+$\iota:\C\to\C_p$. Escribamos $M_\iota$ para el módulo de columnas
+integrales en esa inmersión y $C=\dim_\C V$, como en el
+§\ref{subsec:guia-cortas}. Abreviemos $L_p=\operatorname{loss}(p)$.
+Con $\gamma_p=0$ fuera de $\mathcal P$, la hipótesis es
+\begin{equation}
+ \beta\in\Z,\qquad \beta<\gamma_p-E_p+1,\qquad
+ E_p=\begin{cases}
+ 3L_p & p\in\mathcal P,\\
+ 4mfb & p=N,\\
+ 0 & \text{en los demás casos}.
+ \end{cases}
+ \label{eq:d10-umbral}
+\end{equation}
+Vamos a construir un módulo $U_\iota$ y un entero $l\ge0$ tales que
+\begin{equation}
+ \operatorname{IndexDvd}(M_\iota,U_\iota,p^l),\qquad l\le CE_p .
+ \label{eq:d10-indice}
+\end{equation}
+Para cada $\phi\in U_\iota\cap V_{\rm ram}$, cada torcido $\vartheta$
+con $p$ coprimo con la norma de su nivel y todo dato bueno $\Psi$
+de ese torcido, $p^{-\beta}B_\mu^\Psi\phi$ ha de ser integral en $\iota$.
+El módulo y el entero se eligen antes que $\vartheta$ y $\Psi$.
+
+\paragraph{Cómo leer el exponente.}
+Escribamos $\mathcal G_\iota(F)\le p^a$ cuando la norma de Weyl
+$p$-ádica de $F$ en cada punto es a lo sumo $p^a$. Multiplicar
+por $p^{-\beta}$ añade $\beta$ al exponente. Bastará, por tanto, que
+$a+\beta\le0$. Usaremos la
+\href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Columns/ChainValuation.lean\#L314-L336}{estimación para la cadena}.
+Si las modificaciones de los datos conmutan con los niveles y cada
+paso multiplica la norma por un factor a lo sumo $p^{a_j}$, la cadena
+sobre una entrada integral tiene exponente a lo sumo $\sum_{j<m}a_j$.
+La suma sobre el soporte de $\Psi$ conserva la cota por ultrametricidad
+y por la integridad de los coeficientes cuando el nivel es coprimo con $p$.
+
+\paragraph{Fuera de $\mathcal P\cup\{N\}$.}
+Aquí $\beta\le0$. Además $p\ne d$, pues $d\le c<x_1$ y $\kappa_d(d)=0$.
+Los datos ordinarios con parámetro $\pi_G$ dan
+\href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Curve/ConjugatesOfJets.lean\#L135-L143}{un factor por casilla}
+$|\iota(\overline{\pi_G})|_p/|\iota(\overline{\pi_G}d)|_p=1$.
+La cancelación vale incluso si $p\mid g_0g_1$. La
+\href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Columns/LocalStatement.lean\#L244-L250}{restricción final}
+conserva la cota. Tomamos $U_\iota=M_\iota$ y $l=0$.
+
+\paragraph{El primo de nivel.}
+En $p=N$ el cambio se hace en la entrada de la cadena. Sea $F_N$ el
+\href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Seesaw/NamesAtSplitLevel.lean\#L103-L107}{operador de Fourier}
+en la representación inicial sobre los lugares conjugados de los
+inducidos por $\iota$ y el tipo CM. Es una suma de traslaciones
+ponderadas por un carácter aditivo, seguida de una traslación diagonal
+inversa. Sea $d_j$ el
+\href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Seesaw/LiftCharacters.lean\#L53-L67}{punto diagonal del paso $j$}.
+En los lugares de ese conjunto que dividen al generador de nivel lleva
+$\operatorname{diag}(1,\ldots,1,N)$. En los restantes del conjunto lleva
+la identidad. Pongamos $a=m/2$, entero porque $m$ es una potencia
+positiva de dos. Elegimos
+\begin{equation}
+ U_\iota=\{\phi\in V:F_N^{a}\phi\text{ es una columna integral en }d_0\}.
+ \label{eq:d10-fourier}
+\end{equation}
+La condición en $d_0$ significa que en cada argumento $g$ se emplea
+la norma asociada a $g d_0$. Aquí resulta útil que
+$\operatorname{IndexDvd}$ admita como segundo módulo una preimagen,
+sin exigir de antemano su inclusión en $M_\iota$.
+
+\clearpage
+
+\paragraph{El índice de la preimagen.}
+Expliquemos la cuenta de
+\href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Seesaw/LiftCharacters.lean\#L125-L169}{\texttt{exists\_indexDvd\_fourierOp\_pow}}.
+En las coordenadas dadas por las clases y los cuadros de Weyl, una
+corrección diagonal cuesta un determinante $N^{t_*}$. En efecto, en
+cada coordenada se multiplica por $N$ elevado al número de apariciones
+de la última letra, sumadas sobre los lugares. Esta es la acción de la
+diagonal en la base de cuadros. Su producto da el exponente total
+$t_*$. El cálculo local con representantes integrales permite efectuar
+esta corrección antes de volver a las columnas. Se aplica
+\href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Core/ModuleIndex.lean\#L66-L73}{el criterio del determinante}
+y se toma la preimagen por la evaluación. Se necesita una corrección
+inicial y una por cada aplicación de $F_N$, pues sus traslaciones
+integrales y coeficientes de norma uno conservan la cota entre dos
+cambios de diagonal. Al componer matrices, los exponentes se suman.
+
+Las $k$ letras aportan el mismo exponente total por conjugación de
+las diagonales mediante permutaciones. Cada coordenada tiene a lo
+sumo $fA$ casillas y hay $C$ coordenadas, por la trivialidad de los
+estabilizadores del nivel de columnas. Así $kt_*\le CfA$. Como
+$a+1\le m$, $A\le2xb$ y $k\ge x$, se obtiene
+$l=(a+1)t_*\le4mfbC$.
+
+\paragraph{El coste en la imagen.}
+Para una columna ramificada, la
+\href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Columns/TwistedHeckeType.lean\#L78-L123}{identidad de los $a$ pares}
+extrae un escalar de norma a lo sumo $N^{2mfb}$ y aplica la cadena
+modificada a $F_N^a\phi$. La
+\href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Columns/TwistedHeckeType.lean\#L43-L74}{condición sobre la última columna}
+cuesta a lo sumo $N^{fb}$ en cada paso, de $d_j$ a $d_{j+1}$.
+Al restringir resulta el exponente $2mfb+mfb=3mfb$.
+Por \eqref{eq:d10-umbral}, $3mfb+\beta<1-mfb\le0$.
+
+\paragraph{Los primos pequeños inertes o ramificados.}
+Sea ahora $p\in\mathcal P$. Pongamos
+\[
+ r_p=\lceil\log_p m\rceil,\qquad
+ L_p^0=fB^2A/p,\qquad L_p=c_p L_p^0,\qquad
+ \omega_p=(1-\kappa_d(p))/2 .
+\]
+Aquí $c_p=m$ si $p\equiv\pm1\pmod m$ y $c_p=1$ en otro caso.
+Se tiene $L_p\ge1$ porque $p<x_1\le b\le A$. Para un conjunto $S$
+de lugares infinitos definamos el
+\href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Curve/LiveSum.lean\#L51-L65}{coste de las colisiones}
+\begin{equation}
+ K_p(S)=\sum_{\substack{\tau\in\mathcal T\setminus S,\ e\ge1\\
+ e\ {\rm impar}\ \text{o}\ p=d\\(-p^e)\tau\in\mathcal T\setminus S}}
+ \frac{A}{p^e}.
+ \label{eq:d10-colisiones}
+\end{equation}
+La notación $(-p^e)\tau$ usa la clase de $-p^e$ en el grupo de los
+lugares. Los primos que dividen $N_1$ se descomponen en $K$, de modo
+que $p$ es invertible módulo $N_1$. El problema aparece cuando ambos
+extremos de un emparejamiento pertenecen a la fibra de $1$ módulo $M$.
+
+Si $p=d$, no hay colisión. En efecto, $d\equiv M/2-1\pmod M$ y
+$d^2\equiv1\pmod M$, de modo que ninguna potencia de $d$ vale $-1$
+módulo $M$. Para un primo inerte y $e$ impar, la colisión exige
+$o_0=\operatorname{ord}_M(-p)\mid e$. Si toda colisión tiene $e\ge h$,
+la suma geométrica da $K_p(S)\le2fA/p^h$. Por tanto,
+\begin{equation}
+ mK_p(\varnothing)\le L_p
+ \quad\text{salvo, a lo sumo, si}\quad
+ \kappa_d(p)=-1,\quad c_p=1,\quad o_0\text{ impar},\quad o_0\le r_p .
+ \label{eq:d10-corte}
+\end{equation}
+En las dos clases con $c_p=m$ basta tomar $h=1$. Si $c_p=1$ y falta
+alguna de las otras condiciones, podemos tomar $h=r_p+1$, pues una
+colisión con $e\le r_p$ las implicaría todas. Ahora $p^{r_p}\ge m$
+y $B^2\ge2$ dan la cota. Este es el corte de casos de
+\href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Columns/JetExponentBound.lean\#L120-L151}{\texttt{mul\_collisionSum\_le\_loss}}.
+
+\clearpage
+
+\paragraph{Cuánto se pierde sin intervenir.}
+Probaremos que para $v\in M_\iota$,
+\begin{equation}
+ \mathcal G_\iota(B_\mu^\Psi v)
+ \le p^{-\gamma_p+L_p^0+mK_p(\varnothing)} .
+ \label{eq:d10-sin}
+\end{equation}
+Fuera de la excepción de \eqref{eq:d10-corte}, el exponente es a lo
+sumo $-\gamma_p+2L_p$. Sumándole $\beta$ queda menos de $1-L_p\le0$.
+Por ello bastan $U_\iota=M_\iota$ y $l=0$ también en ese caso.
+
+\paragraph{De las casillas a la ganancia.}
+Fijemos $j<m$ y $n=n_{j+1}$. En el lugar $\sigma$ llamemos
+$R_\sigma$ al número de columnas del diagrama de altura menor que $n$
+y distinta de uno, y $Z_\sigma$ al número de sus casillas. Las
+\href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Columns/JetExponentBound.lean\#L153-L175}{cotas del diagrama}
+dan, con $w_\sigma=w(\sigma)$,
+\[
+ R_\sigma\le w_\sigma+x^{60},\qquad
+ kw_\sigma\le Z_\sigma\le kw_\sigma+x^{60}.
+\]
+La altura uno aporta $A$ casillas en cada $\tau\in\mathcal T$. Sea
+$Q=TA+\sum_\sigma Z_\sigma$, $h=\lfloor\log_p Q\rfloor$ y
+$t_\sigma=A\mathbf1_{\mathcal T\setminus S}(\sigma)$.
+Para $\sigma'=(-p^e)\sigma$, el
+\href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Curve/LiveSum.lean\#L67-L78}{número de acoplamientos} es
+\[
+ D_{\sigma,e}=\min(t_\sigma/p^e,R_{\sigma'}+t_{\sigma'})
+ +R_\sigma/p^e+\min(Z_\sigma/p^e,Z_{\sigma'}).
+\]
+Escribamos $\sum_e^*$ para la suma con $e$ impar o $p=d$.
+Por la suma geométrica de \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Curve/LiveSum.lean\#L94-L102}{las potencias admitidas},
+el \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Columns/JetExponentBound.lean\#L113-L118}{exponente del jet} es
+\[
+ J_j(S)=\omega_p\left(\sum_{e\ge1}^* Q/p^e-
+ \sum_{0\le e\le h}^*\sum_\sigma D_{\sigma,e}\right)-fn^3(h+1).
+\]
+Para $e\ge1$ restemos los acoplamientos de las casillas disponibles.
+Pongamos $u=A/(pm)$. Como $p<x_1\le b^{1/10^6}$, $A\ge xb$ y
+$m\le2\sqrt{x}$, se tiene $u\ge\sqrt{x}\,b^{1-1/10^6}/2\ge x^{60}$.
+Las escalas dan asimismo $n^3\le u$ y
+$R_\sigma/p^e\le u$, pues $R_\sigma\le A/x+x^{60}\le A/m$. El último mínimo cuesta a lo sumo
+$k\min(w_\sigma/p^e,w_{\sigma'})+x^{60}$. En la fibra de $1$, el
+primer mínimo cuesta a lo sumo $\min(A/p^e,w_{\sigma'})+x^{60}$
+más $A/p^e$ si hay colisión. En $\mathcal T\cap S$ ese mínimo es cero,
+lo que ahorra al menos $A/x_1$ para $e=1$. Para $e>h$ se pueden restar
+los mismos mínimos de referencia, que son no negativos.
+
+Si $p=d$, aparece también $e=0$. Entonces $\sigma'=-\sigma$ y a lo
+sumo uno de estos lugares es grueso. No pueden ser ambos de la fibra
+de $1$. Así $R_\sigma,R_{\sigma'}\le u$ y el menor de los dos $Z$
+es a lo sumo $kA/x_1+x^{60}\le u$, pues $d\le c$.
+Bastan, pues, $4u$ de error por lugar y exponente, más $n^3$.
+De $Q\le f(A+2kb+x^{60})$ resulta $\log Q\le2B$ y por tanto
+$h\le2B/\log 2$. Así $5(h+1)\le B^2$. Los términos positivos que quedan al restar
+los mínimos dan las dos sumas de $\gamma_p/m$ del §\ref{subsec:guia-cortas}.
+En total se obtiene la
+\href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Columns/JetExponentBound.lean\#L165-L204}{cota}
+\begin{equation}
+ J_j(S)\ge\gamma_p/m-K_p(S)+\omega_p|\mathcal T\cap S|A/x_1-L_p^0/m.
+ \label{eq:d10-jet}
+\end{equation}
+
+\paragraph{Por qué se puede marcar un extremo de cada colisión.}
+La \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Curve/JetDivisibility.lean\#L58-L73}{divisibilidad de los jets de Schur}
+y su \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Columns/LocalStatement.lean\#L103-L143}{aplicación al núcleo}
+dan exponente $-J_j(\varnothing)$ por paso sin modificar los datos.
+Sumando \eqref{eq:d10-jet} y restringiendo a $Y_m$ se obtiene
+\eqref{eq:d10-sin}. Consideremos ahora la excepción de \eqref{eq:d10-corte}.
+Sea $\mathfrak l(\sigma)$ el primo de $E$ inducido por $\iota\circ\sigma$.
+Por la \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Data/WeilDataOfE.lean\#L116-L130}{acción de Frobenius},
+las potencias pares de $-p$ estabilizan ese primo y las impares lo
+llevan a su conjugado. Estas potencias describen todos los lugares
+que inducen uno u otro.
+
+\clearpage
+
+El orden de $-p$ módulo $N_1$ es múltiplo de $m$. En efecto, escribamos
+$m=2^a$, $s=22a$. Para que $(-p)^v\equiv1\pmod{2^{s+1}}$, $v$ ha de ser
+par, pues $p\not\equiv-1\pmod m$. Por factorizaciones sucesivas,
+\[
+ s+1\le v_2(p^v-1)=v_2(p-1)+v_2(p+1)+v_2(v)-1 .
+\]
+Como las dos primeras valoraciones son menores que $a$, se tiene
+$v_2(v)\ge a$. En particular, una potencia impar no estabiliza el
+primo. Además, $(-p)^{o_0}$ preserva $\mathcal T$ e intercambia los
+primos conjugados. Elijamos uno de cada par inducido por $\mathcal T$.
+El conjunto $\Lambda$ así obtenido constituye una
+\href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Columns/JetExponentBound.lean\#L49-L92}{marcación completa}.
+Si $S=\{\sigma:\mathfrak l(\sigma)\in\Lambda\}$, cada colisión tiene
+un extremo en $S$. Luego $K_p(S)=0$. Ningún lugar de estas órbitas es
+grueso, pues el grupo generado por $-p$ módulo $M$ tiene orden impar
+y no contiene a $-1$.
+
+\paragraph{Trasladar la corrección a la cadena.}
+Para $\mathfrak l\in\Lambda$ pongamos
+\[
+ A_{\mathfrak l}=A\,\#\{\tau\in\mathcal T:\mathfrak l(\tau)=\mathfrak l\},
+ \qquad Y_{\mathfrak l}=p^{A_{\mathfrak l}}T_{\mathfrak l,r_p},\qquad
+ Y=\prod_{\mathfrak l\in\Lambda}Y_{\mathfrak l}
+\]
+en un orden fijo. $T_{\mathfrak l,i}$ es el operador de Hecke de la
+doble clase con $i$ entradas diagonales iguales a $p$ y las restantes
+iguales a uno. Para la cadena parcial $C_{j+1}$, la
+\href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Columns/LocalStatement.lean\#L47-L101}{transferencia de Hecke}
+da, sobre entradas esféricas en $\mathfrak l$,
+\[
+ \sum_{i=0}^{r_p}c_iT_{\mathfrak l,i}C_{j+1}
+   =p^{\delta_p} C_{j+1}T_{\mathfrak l,r_p},
+ \qquad \delta_p=r_p f(n_m+r_p).
+\]
+Los $c_i$ son integrales y sirven a todo el soporte del dato bueno.
+La esfericidad inicial se sigue de $p\nmid g_0g_1N$ y de la coprimalidad
+del nivel del torcido con $p$.
+
+\paragraph{Lo que cuesta mover el producto.}
+Al pasar $Y_{\mathfrak l}$ al otro lado de la cadena parcial, la fórmula
+anterior introduce $p^{A_{\mathfrak l}-\delta_p}$. Su norma aporta
+$\delta_p-A_{\mathfrak l}$ al exponente. Para las traslaciones de Hecke
+del dato del paso $j$ se usa la estimación del núcleo
+\[
+ \sum_{\mathfrak l\in\Lambda} A_{\mathfrak l}
+       +r_p\sum_{\sigma\in S}R_\sigma-J_j(S).
+\]
+Aquí interviene la versión del lema de jets con un extremo marcado.
+Las diagonales compensan los acoplamientos omitidos, con a lo sumo
+$r_p$ entradas por columna de altura distinta de uno. La suma de los
+$A_{\mathfrak l}$ se cancela al transferir todos los factores.
+La \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Columns/LocalStatement.lean\#L145-L194}{inducción sobre los primos marcados}
+produce así un operador en cada dato. Tras $j$ pasos modificados
+se tiene la cadena original aplicada a $Y^j v$. En efecto, la
+transferencia en el paso siguiente añade una copia de $Y$ a la entrada.
+Al final, para $v\in M_\iota$, el exponente de $B_\mu^\Psi(Y^m v)$
+queda acotado por
+\begin{equation}
+ \sum_{j<m}\left(|\Lambda|\delta_p+
+     r_p\sum_{\sigma\in S}R_\sigma-J_j(S)\right).
+ \label{eq:d10-transferencia}
+\end{equation}
+
+\clearpage
+
+Veamos por qué la contribución positiva cabe en la ganancia adicional
+de \eqref{eq:d10-jet} y una unidad de pérdida. Para $\sigma\in S$,
+$R_\sigma\le A/x_1+x^{60}$. Si $p\le m$, se tiene
+$r_p(A/x_1+x^{60})\le u=A/(pm)$, por $m\le2\sqrt x$,
+$r_p\le x$ y $x_1\ge x^{10^6}$. Si $p>m$, entonces $r_p=o_0=1$
+y toda la órbita de un lugar de $\mathcal T$ sigue en $\mathcal T$.
+En este caso $R_\sigma\le u+A/x_1$ y $S\subseteq\mathcal T$.
+Por otra parte, $|\Lambda|\le f$ y $\delta_p\le u$, pues
+$f\le x^{12}$, $n_m\le x^6$ y $u\ge x^{60}$.
+Por consiguiente, como $B^2\ge2$,
+\[
+ |\Lambda|\delta_p+r_p\sum_{\sigma\in S}R_\sigma
+ \le 2fu+|\mathcal T\cap S|A/x_1
+ \le L_p/m+|\mathcal T\cap S|A/x_1.
+\]
+Esta es la \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Columns/JetExponentBound.lean\#L206-L221}{cuenta de las columnas bajas}.
+Aquí $\omega_p=1$ y $K_p(S)=0$. Al restar \eqref{eq:d10-jet} en
+\eqref{eq:d10-transferencia}, los términos con $A/x_1$ se cancelan
+y queda
+\begin{equation}
+ \mathcal G_\iota(B_\mu^\Psi(Y^m v))\le p^{2L_p-\gamma_p}.
+ \label{eq:d10-corregida}
+\end{equation}
+
+\paragraph{Por qué se amplía la imagen.}
+Controlar el índice de la imagen de $Y^m$ exigiría, en particular,
+descartar un núcleo. Basta añadir un múltiplo de las columnas integrales.
+En efecto, \eqref{eq:d10-colisiones} da $K_p(\varnothing)\le2fA/p$.
+Definamos
+\begin{equation}
+ j_p=\left\lceil 2mfA/p\right\rceil,\qquad
+ U_\iota=Y^mM_\iota+p^{j_p}M_\iota .
+ \label{eq:d10-ampliado}
+\end{equation}
+Por \eqref{eq:d10-sin}, el exponente en el segundo sumando es a lo sumo
+$L_p-\gamma_p$. En el primero vale \eqref{eq:d10-corregida}. Por
+ultrametricidad el máximo basta para toda la suma. De nuevo,
+$2L_p-\gamma_p+\beta<1-L_p\le0$.
+
+\paragraph{Una estimación por operador.}
+Usamos la cota de
+\href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Columns/MarkedPrimeType.lean\#L12-L67}{\texttt{IsMarked.hasType\_markOperator}},
+que aplica la \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Columns/TwistedHeckeType.lean\#L141-L152}{estimación de divisores elementales}
+al ciclo de los lugares de $\mathcal T$ sobre $\mathfrak l$ y su
+conjugado. El paso del ciclo es $(-p)^{o_0}$, que alterna los dos
+primos. Cada $Y_{\mathfrak l}$ preserva $M_\iota$ y para cualquier
+entero $s'\ge0$ la suma $Y_{\mathfrak l}M_\iota+p^{s'}M_\iota$
+admite un exponente de índice a lo sumo
+\[
+ C\left(\frac{128 A_{\mathfrak l}B}{mp}+\frac{s'}{x^{14}}+x^{40}\right).
+\]
+Para $s'=j_p$ estos exponentes
+\href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Core/ModuleIndex.lean\#L50-L64}{se suman al componer}.
+En efecto, si una matriz lleva una familia a $Y_1M_\iota+p^{j_p}M_\iota$,
+apliquemos una segunda matriz a las preimágenes elegidas para la parte
+$Y_1M_\iota$. La familia queda en $Y_1Y_2M_\iota+p^{j_p}M_\iota$
+porque $Y_1$ preserva $M_\iota$. Los determinantes se multiplican.
+
+Como $\sum A_{\mathfrak l}\le fA$ y $|\Lambda|\le f$, las $m$ copias
+del producto dan
+\[
+ l\le C\left(\frac{128fAB}{p}
+       +\frac{mf j_p}{x^{14}}+mf x^{40}\right)\le 3CL_p.
+\]
+En efecto, $j_p\le3mfA/p$ y $3m^2 f/x^{14}\le12/x$. Además
+$m x^{40}\le A/p$ y $128B+12/x+1\le3B^2$. Esto prueba
+\eqref{eq:d10-indice} en el último caso. La construcción de
+\eqref{eq:d10-ampliado} se fija para el lugar dado antes de elegir la familia de columnas.
+Los coeficientes de transferencia pueden variar con el dato y solo
+intervienen al comprobar la divisibilidad.
+Se obtiene así la uniformidad requerida en \eqref{eq:cortas-determinante}.

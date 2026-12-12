@@ -1,5 +1,19 @@
 # Estado del cuaderno
 
+## H9.31–34 — Columnas, cadenas y cotas locales, 11 de diciembre de 2026
+
+**D07.** El [§0.34](tex/capitulos/00-generadores.tex), pp. 76–79, construye generadores integrales con una misma cota para todos los conjugados. La reserva de un factor 4 por cada lugar sobre el generador del nivel permite tomar las diferencias centrales. El argumento por órbitas da también la cota del núcleo que usa el §0.22.
+
+**D08.** El [§0.35](tex/capitulos/00-cadenas.tex), pp. 80–83, compara las dos cadenas por emparejamiento. Las multiplicidades de los cortes permiten elegir un escalar independiente del carácter. El dato bueno puede variar con este último y sirve para todas las columnas ramificadas.
+
+**D09.** El [§0.36](tex/capitulos/00-infinito.tex), pp. 84–86, recupera los factoriales a partir de las longitudes de las filas y el término negativo del nivel al restringir. Para la norma se usa el carácter trivial.
+
+**D10.** El [§0.37](tex/capitulos/00-divisibilidad.tex), pp. 87–91, construye el módulo de divisibilidad. Se trata por separado el primo de nivel. En los primos pequeños se explica por qué se marcan ciertos lugares y por qué conviene ampliar la imagen del operador. El [§0.21](tex/capitulos/00-formas-cortas.tex) precisa cuándo se exige que las primeras m potencias del carácter conserven el soporte.
+
+**Control.** La edición de 400 páginas añade 25 ecuaciones. Conserva la numeración de las 1196 etiquetas anteriores y los 2136 enlaces internos tienen destino válido. Las 26 notas y las fuentes coinciden con la edición anterior salvo los folios. Se comprobaron las 38 referencias del inventario en la revisión `72fead1`. Se mantienen las entradas especializadas que enumera la p. 60. El cotejo fue textual, sin nueva ejecución de Lean.
+
+**Para continuar.** El [inventario](tex/capitulos/00-inventario.tex) registra diez tareas desarrolladas y diez pendientes. Seguir por D11, la proyección sobre las filas. D12 conserva pendiente el cambio de coordenadas de Weyl a Bessel y la verificación de la acción unitaria para los momentos de D13.
+
 ## H9.28–30 — Primos auxiliares, datos y torre ciclotómica, 11 de diciembre de 2026
 
 **D04.** El [§0.31](tex/capitulos/00-primos-ventanas.tex), pp. 69–70, obtiene un disco común a los caracteres de módulos que son potencias de una base fija. La cota local se prueba por sumación parcial. El principio del máximo garantiza un primo en cada ventana admisible. Su aplicación en el §0.32 proporciona dos primos distintos cuyo producto es una norma y conserva todas las ventanas para elegir el nivel.
@@ -10,7 +24,7 @@
 
 **Control.** El PDF de 384 páginas incorpora 17 ecuaciones y conserva la numeración de las 1176 etiquetas anteriores. Los 2071 enlaces internos tienen destino válido. El texto de las 26 notas y las fuentes se mantiene al desplazarlo siete páginas. Se cotejó la revisión 72fead1 sin volver a ejecutar Lean. Los argumentos en español incluyen pruebas alternativas y usan los resultados clásicos indicados en el inventario.
 
-**Para continuar**, quedan catorce tareas del [§0.27](tex/capitulos/00-inventario.tex). Comenzar por D07, la generación mediante columnas ramificadas cortas. A continuación, D08 y las estimaciones locales D09–D10.
+**Situación al término de H9.30.** Quedaban catorce tareas del [§0.27](tex/capitulos/00-inventario.tex). Comenzar por D07, la generación mediante columnas ramificadas cortas. A continuación, D08 y las estimaciones locales D09–D10.
 
 ## H9.25–27 — Transformada, lema de Landau y torcidos, 11 de diciembre de 2026
 

@@ -74324,5 +74324,792 @@
       "sha256": "cd19d8ed36ca8f5cdada06c8423b9756d7f64496f93b24c0475ef87dc1d5b0e5",
       "sha256_anterior": "e71942c78e5c8fee5e32c921db5953c33963d64c753daf926e2568e351e9d990"
     }
+  },
+  "h9_31_34_columnas_cadenas_cotas_locales_20261211": {
+    "fecha": "2026-12-11",
+    "base": "9498f69fac8bfafac6d910f5ed8c844c7d645620",
+    "base_github": "f30e2484b6fbf88a32f0c6de46ecb63a8e2e2a74",
+    "correspondencia_de_commits_previos_por_arbol_git": [
+      {
+        "local": "47b15436bbfcdee02b3c446b897775e11d0d1ff9",
+        "remote": "0d5480905dd5c569ec5ed59a4f9ebcffdf3b14e2",
+        "tree": "97101218f25d163a7aa03b922f15cf67aa77430c"
+      },
+      {
+        "local": "9cdad5cadce8722b5a80a28f9fe8404d8e0708d9",
+        "remote": "718fd6afdb4633ea190347b2e63dc6cb14fa0b1e",
+        "tree": "e845565931c8711379893c845d7a836378ec85ce"
+      },
+      {
+        "local": "84f8d3555a0be79804a2139df3cb71df17590033",
+        "remote": "3b608ea75a0414efb1fa87faa6894f89c1a53803",
+        "tree": "1288a518f4b8fb19bb6e16387c9541f95fcaa504"
+      },
+      {
+        "local": "dd623be1b2243f5cc779adba0a92e2bbe7edcc63",
+        "remote": "f75e557232a4159d0ac454042c3fccc4470284e3",
+        "tree": "ee48550ac196381300627057508621f6cc680c65"
+      },
+      {
+        "local": "607313621126879ca45bf2225e2fc710f504601d",
+        "remote": "4570822533bb4b1042ec383321e216fbb067c261",
+        "tree": "8775ae42b542f8a687d942e6779d52c2cae05f6f"
+      },
+      {
+        "local": "e6e706693715ff2bada6e2b8ee9841f157fc6511",
+        "remote": "afbe788091525ea0e680cf95d6f4eb8cb1ca4b07",
+        "tree": "dfed9da430e4a3ee38c2a2eeebe3db2ff245c39b"
+      },
+      {
+        "local": "f205ace6c6a2684560c8d14053e0e36ced981814",
+        "remote": "bb8721810457ea351b6b786a299e6555dfc35b51",
+        "tree": "45e3972b9a8b59fabcecefc98dace6c76a085e66"
+      },
+      {
+        "local": "cc1156c3d34b78429beff6924e887457c7d13f85",
+        "remote": "5faa095c79aa99f3c71ebc75a8d1dcf82d4799f5",
+        "tree": "17e6bf279a7c87f8da275a965bf82ed3065dc7ad"
+      },
+      {
+        "local": "aa4952ef35a6f5856fbf3e792f440a4e1005eed8",
+        "remote": "18cea5f946fa5118436a1b19c850d9af76312110",
+        "tree": "fe7d5eb3dc821e2251f37340d6c1caec20beb801"
+      },
+      {
+        "local": "cc9a6d499c4841b37c8fec75ace9dd7f43d065e6",
+        "remote": "0cf3b525bda4a5f31575e7cab78a18d75d8d11cf",
+        "tree": "420d393fed4c3e37367bd79de2413f67eeba8a1c"
+      },
+      {
+        "local": "9498f69fac8bfafac6d910f5ed8c844c7d645620",
+        "remote": "f30e2484b6fbf88a32f0c6de46ecb63a8e2e2a74",
+        "tree": "52ff03e6301dfefbb385a9c4664b69987f9195ad"
+      }
+    ],
+    "manuscrito": [
+      {
+        "etapa": "H9.31",
+        "archivo": "tex/capitulos/00-generadores.tex",
+        "apartado": "0.34",
+        "paginas": "76–79",
+        "ecuaciones": "0.99–0.104",
+        "alcance": "D07, span_short_ramifiedColumns. Se especializa la generación al peso inicial. Una base corta del espacio sobre E y las raíces de la unidad permiten controlar todos los conjugados. La ramificación cuesta a lo sumo 4^f en la norma al cuadrado. Se obtienen además la positividad de C, la norma de π_N, el número de lugares y la cota del núcleo central."
+      },
+      {
+        "etapa": "H9.32",
+        "archivo": "tex/capitulos/00-cadenas.tex",
+        "apartado": "0.35",
+        "paginas": "80–83",
+        "ecuaciones": "0.105–0.108",
+        "alcance": "D08, Data.seesaw. Se explican la agrupación por pares, las multiplicidades de los cortes y el descenso del emparejamiento. El escalar común precede a la elección del carácter y el dato bueno precede a la columna ramificada. Se citan los resultados sobre períodos, redes y evaluación finita."
+      },
+      {
+        "etapa": "H9.33",
+        "archivo": "tex/capitulos/00-infinito.tex",
+        "apartado": "0.36",
+        "paginas": "84–86",
+        "ecuaciones": "0.109–0.113",
+        "alcance": "D09, Data.weylNormSq_Bmu_le. Para el carácter trivial y todo dato bueno se desarrolla la suma por clases y la estimación del operador a partir de la cota escalar de jets y la de Schur. Se cuenta el coste de la restricción final y se recupera h₀ + 2Γ con margen ℬ. Se citan la aproximación y la cota de ramificación."
+      },
+      {
+        "etapa": "H9.34",
+        "archivo": "tex/capitulos/00-divisibilidad.tex",
+        "apartado": "0.37",
+        "paginas": "87–91",
+        "ecuaciones": "0.114–0.123",
+        "alcance": "D10, Data.exists_indexDvd_Bmu_divisible. Se separan los lugares ordinarios, el nivel y los primos pequeños. Para cada entero β < γ_p − E_p + 1 se elige el mismo módulo para todos los torcidos de nivel coprimo con p y sus datos buenos. Se desarrollan el coste de las colisiones, la marcación, la transferencia del producto y el índice de la imagen ampliada con los resultados de Fourier, jets, Hecke y divisores elementales que se citan."
+      }
+    ],
+    "concordancia": "El §0.21 distingue Twist de MFoldTwist y el grupo de traslaciones de los datos de la cadena. El §0.22 remite a la prueba de la cota del núcleo central.",
+    "cotejo": {
+      "repositorio": "https://github.com/lsernau/grh-lean",
+      "revision": "72fead102f663d5c7a407964a13dc0cf9d977207",
+      "directorio": "grh-compact/src",
+      "lean_ejecutado_en_esta_etapa": false,
+      "alcance": "Cotejo localizado de enunciados y argumentos. Las huellas corresponden a los archivos enlazados. El control de rangos de líneas no implica una auditoría transitiva.",
+      "archivos_con_enlaces_en_inventario_y_desarrollo": [
+        {
+          "archivo": "Lib/Adelic/CuspForms/DeltaForms.lean",
+          "referencias": [
+            "L43-L71",
+            "L97-L115"
+          ],
+          "sha256": "c95b7fcd2c4a5adf5835a60543e682a32d66ca68c531d6e7a18740df9264951e"
+        },
+        {
+          "archivo": "Lib/Adelic/CuspForms/LevelForms.lean",
+          "referencias": [
+            "L192"
+          ],
+          "sha256": "370aefe782b51ed2262685d7fde6432ee7c278f2f2525711fb0e260614e6f499"
+        },
+        {
+          "archivo": "Lib/Adelic/QuotientMeasure/Unimodular.lean",
+          "referencias": [
+            "L129-L145"
+          ],
+          "sha256": "127de79128c2ebcc4ea46595fdab3c44a49d90375d21451173e520376d1522df"
+        },
+        {
+          "archivo": "Lib/Adelic/Transference/MassBasic.lean",
+          "referencias": [
+            "L98-L107",
+            "L98-L124"
+          ],
+          "sha256": "b390d12f6e3fae76321621458e51bd3cdd69b64862b02954869e4855d7a78e40"
+        },
+        {
+          "archivo": "Lib/Analytic/Landau/PolarLandau.lean",
+          "referencias": [
+            "L88"
+          ],
+          "sha256": "e35bde1b697d2574c802a39830eef54e6bddc34d44ecd644aebc0cc99d83107e"
+        },
+        {
+          "archivo": "Lib/Analytic/Primes/AuxiliaryPrimes.lean",
+          "referencias": [
+            "L69"
+          ],
+          "sha256": "1fcab6011bad8451e0e196550619c173e7de1f68cdad481dd98aaec64467cb5a"
+        },
+        {
+          "archivo": "Lib/Analytic/QuadraticTwist/ZeroFreeTwist.lean",
+          "referencias": [
+            "L147",
+            "L193"
+          ],
+          "sha256": "6813c98ba4f2072b5fe66a0e6dc206f040cd091ea8932707aa9eed1ce2dff91b"
+        },
+        {
+          "archivo": "Lib/GLn/Branching/Branching.lean",
+          "referencias": [
+            "L224-L237"
+          ],
+          "sha256": "30bec6110b4b23a264f048bd40c882cf47650741c0882d23f59d5e6febd301b6"
+        },
+        {
+          "archivo": "Lib/GLn/SchurModule/Hook.lean",
+          "referencias": [
+            "L44-L54"
+          ],
+          "sha256": "4b042094b39475e2bcd2e0c18d48e4073710f4aaff8a92ff296eb5b1daad8ce1"
+        },
+        {
+          "archivo": "Lib/GLn/SchurModule/WeightRepBasic.lean",
+          "referencias": [
+            "L64-L82"
+          ],
+          "sha256": "633d0144aeed88afb0098c1e837a3917c68bee2eab5fc2942eaae80c1372b129"
+        },
+        {
+          "archivo": "Lib/General/Algebra/ZerosCostDegree.lean",
+          "referencias": [
+            "L186-L203",
+            "L41-L44"
+          ],
+          "sha256": "7b1da2a0e936a1afa3e1fc6f766c814861e3afb4d65510d0dc2e091fc37c5435"
+        },
+        {
+          "archivo": "Lib/Weil/CompactLift/BranchingPeriod.lean",
+          "referencias": [
+            "L90-L104"
+          ],
+          "sha256": "fb450af350a74e39a49c5a8b46d5e8aa8a0b3b5e2127b233d56b4a4352bd65ee"
+        },
+        {
+          "archivo": "Lib/Weil/Lift/Arrow.lean",
+          "referencias": [
+            "L78-L82"
+          ],
+          "sha256": "4a8734083475bab38f08cde9be5eaddd72e1455f704f3b00bebf2bca94638f2f"
+        },
+        {
+          "archivo": "Lib/Weil/Periods/UnfoldingStep.lean",
+          "referencias": [
+            "L353-L361"
+          ],
+          "sha256": "cd4c831fd7e81dd51dc4493a37c09114a6c09e32236b5194005230de1eb33754"
+        },
+        {
+          "archivo": "New/Columns/ChainValuation.lean",
+          "referencias": [
+            "L101-L147",
+            "L170-L207",
+            "L191-L202",
+            "L214",
+            "L214-L232",
+            "L214-L238",
+            "L234-L257",
+            "L248-L257",
+            "L251",
+            "L262-L279",
+            "L271-L279",
+            "L299-L312",
+            "L314-L336",
+            "L89-L99"
+          ],
+          "sha256": "50f6e45aa36678e32706b4f1f27389f88adf7f8c28ff4891d011df82ce536a4b"
+        },
+        {
+          "archivo": "New/Columns/ColumnDefs.lean",
+          "referencias": [
+            "L24-L38",
+            "L34-L38",
+            "L35",
+            "L40-L47",
+            "L40-L71",
+            "L76-L100",
+            "L86-L96"
+          ],
+          "sha256": "6b5f211b4f484f6114ad13f7c40c076d79d0f54c2217685f1bb29fcacf3b535f"
+        },
+        {
+          "archivo": "New/Columns/JetExponentBound.lean",
+          "referencias": [
+            "L113-L118",
+            "L120-L151",
+            "L153-L175",
+            "L165-L204",
+            "L206-L221",
+            "L49-L92"
+          ],
+          "sha256": "55937aa2831e13686982e0d736d876ade8d034501f62b07bdd9f017197075b2c"
+        },
+        {
+          "archivo": "New/Columns/LocalStatement.lean",
+          "referencias": [
+            "L103-L143",
+            "L145-L194",
+            "L198-L203",
+            "L198-L226",
+            "L201",
+            "L244-L250",
+            "L280-L288",
+            "L280-L307",
+            "L285",
+            "L47-L101"
+          ],
+          "sha256": "b994e882a86b554fdf811d8e2aa213a6eef71a50bc1c8331b04fe396be825b2f"
+        },
+        {
+          "archivo": "New/Columns/MarkedPrimeType.lean",
+          "referencias": [
+            "L12-L67"
+          ],
+          "sha256": "a79a52d8c0dad17165986108fa2ef501dc2d544d2e45c8325b702a55c371eb1c"
+        },
+        {
+          "archivo": "New/Columns/SizeEstimates.lean",
+          "referencias": [
+            "L18-L39",
+            "L23-L39",
+            "L41-L60",
+            "L62-L79",
+            "L81-L103"
+          ],
+          "sha256": "5c3f09b7e0855541166610c05c070b28adb9ec43e707c28408dbdfce566d3350"
+        },
+        {
+          "archivo": "New/Columns/TwistedHeckeType.lean",
+          "referencias": [
+            "L141-L152",
+            "L43-L74",
+            "L78-L123"
+          ],
+          "sha256": "a61eda0ec117968c83538d5853ff78879130ec67124d196f4eeb1ef6f1cd3601"
+        },
+        {
+          "archivo": "New/Core/ClassCountBound.lean",
+          "referencias": [
+            "L11-L37"
+          ],
+          "sha256": "ce6c42264c223a06bd18185cb2187465f805b7cd7059fd87db0e52eb00c9ddc3"
+        },
+        {
+          "archivo": "New/Core/ModuleIndex.lean",
+          "referencias": [
+            "L17-L25",
+            "L30-L48",
+            "L50-L64",
+            "L66-L73"
+          ],
+          "sha256": "dd3174cad977b01f88c1a6cb67b45d08a218cde372d6675d91c558d2889eeb99"
+        },
+        {
+          "archivo": "New/Curve/ConjugatesOfJets.lean",
+          "referencias": [
+            "L135-L143"
+          ],
+          "sha256": "0c3e1c4d040951cc963c00cf40338249f4940cbc0b890d6e2ed1758e283bc33f"
+        },
+        {
+          "archivo": "New/Curve/JetDivisibility.lean",
+          "referencias": [
+            "L58-L73"
+          ],
+          "sha256": "77a18b7bc95fada879e0d87de34cb410abf934c6b76dd7e85653e8e0af20a07e"
+        },
+        {
+          "archivo": "New/Curve/LiveSum.lean",
+          "referencias": [
+            "L17-L28",
+            "L34-L39",
+            "L51-L65",
+            "L67-L78",
+            "L75-L85",
+            "L75-L92",
+            "L94-L102"
+          ],
+          "sha256": "3255b78f09a05c00b117bcac1bda8629ce5053a5eeec418f27ca22a625511abf"
+        },
+        {
+          "archivo": "New/Data/AdmissibleData.lean",
+          "referencias": [
+            "L145-L151",
+            "L25-L33"
+          ],
+          "sha256": "2ef88d7adf999522b500ecc860cc41cc7551fe91386e86ad6c0a4ee1f1c294b2"
+        },
+        {
+          "archivo": "New/Data/ChosenPlaceLevels.lean",
+          "referencias": [
+            "L38-L70",
+            "L65-L70",
+            "L67"
+          ],
+          "sha256": "e02dfb885b9ba634cd48eeccca9c654dc5a3ab9d3d5b46e72fb9e1f4e670d42f"
+        },
+        {
+          "archivo": "New/Data/DataExist.lean",
+          "referencias": [
+            "L20",
+            "L41",
+            "L49"
+          ],
+          "sha256": "2bec9ae60fca331a0f6de1181a3d0f8bd2910cda0d8bad79a70dad3eaf02fc1f"
+        },
+        {
+          "archivo": "New/Data/Different.lean",
+          "referencias": [
+            "L168",
+            "L174",
+            "L324-L332"
+          ],
+          "sha256": "0c42bf4cf5ddb40bffdd0831519a0334a7c9ac1926abfeb446774cebb4179480"
+        },
+        {
+          "archivo": "New/Data/WeilDataOfE.lean",
+          "referencias": [
+            "L116-L130"
+          ],
+          "sha256": "acf2e73fbc547069829ef28638a31c195f8c9e0edd7adf239456a733511a7d9d"
+        },
+        {
+          "archivo": "New/Endgame/PrimeError.lean",
+          "referencias": [
+            "L69"
+          ],
+          "sha256": "2c82bf09ecc6ab9810f456a8e6ab15c79460c19d31c33abec2612d8667240ec5"
+        },
+        {
+          "archivo": "New/Endgame/ShortAndEnough.lean",
+          "referencias": [
+            "L114-L126",
+            "L114-L168",
+            "L170-L178",
+            "L19-L26"
+          ],
+          "sha256": "eb7eaf3c1a7a7d91978d4c85e4be3e44526250f69aabf5507b8b0281eff7d6d3"
+        },
+        {
+          "archivo": "New/Exchange/ChainNorms.lean",
+          "referencias": [
+            "L53"
+          ],
+          "sha256": "1dae6d8f7cabbb684eb4e7cee40ee441c1f6cd7e33597af7c52e216ada98d49b"
+        },
+        {
+          "archivo": "New/Exchange/CharacterLiftNorm.lean",
+          "referencias": [
+            "L147"
+          ],
+          "sha256": "ba594073d1f2b35d492da469b397f585c2f0dc0ec12f49a4d37940bdcfe71fd0"
+        },
+        {
+          "archivo": "New/Exchange/CrudeModularData.lean",
+          "referencias": [
+            "L25-L44",
+            "L33-L62",
+            "L46-L62",
+            "L88-L91"
+          ],
+          "sha256": "53c8bc2142d4aae1849d24977f0e35f0db9ffcbee43adecd0ff851863e6b29c0"
+        },
+        {
+          "archivo": "New/Exchange/CrudeRows.lean",
+          "referencias": [
+            "L191"
+          ],
+          "sha256": "5414216baabfea71ca9c8ae5c7dd1116671b5d1320e4becd83347fbed60a44a2"
+        },
+        {
+          "archivo": "New/Exchange/LValueRatio.lean",
+          "referencias": [
+            "L25-L40"
+          ],
+          "sha256": "3874dba797f823b1c427d03b093ccc588e38c1bdd563030723d79f67edc4297f"
+        },
+        {
+          "archivo": "New/Filling/ColumnCoords.lean",
+          "referencias": [
+            "L51"
+          ],
+          "sha256": "59add4f40d9cc2cf00f3b33e27cbb1f3821a4b48a4e90c3b1c7d3f77b2e2bec0"
+        },
+        {
+          "archivo": "New/Filling/DegreeBounds.lean",
+          "referencias": [
+            "L14-L34"
+          ],
+          "sha256": "e71da4728916f1390a15c16977bd50a46d948b3a7d5a96206d96964021f0c662"
+        },
+        {
+          "archivo": "New/Filling/FillingTheorem.lean",
+          "referencias": [
+            "L22-L40",
+            "L42-L47"
+          ],
+          "sha256": "03a0afc3fbedd7d4618cf8f4efbc5f0fb27028538ebc7cf2fecb7a91b4c49b5a"
+        },
+        {
+          "archivo": "New/Filling/Moments.lean",
+          "referencias": [
+            "L298-L307",
+            "L301"
+          ],
+          "sha256": "8f270747f723ba07ae66bd21d245dd900c21b6762a60653b1f5be34045fa4925"
+        },
+        {
+          "archivo": "New/Filling/PoincareSeries.lean",
+          "referencias": [
+            "L138-L151",
+            "L177"
+          ],
+          "sha256": "edb910801e1254a61890a96ead60ffab5f87ce0cbb00939fe4a4b6edd2d4bd3b"
+        },
+        {
+          "archivo": "New/Filling/RowDimension.lean",
+          "referencias": [
+            "L13-L22",
+            "L15"
+          ],
+          "sha256": "b74c0f8c32d4959d12d4b8d74440fb8869b9db51f516d732ed483f9f107b0490"
+        },
+        {
+          "archivo": "New/Heights/OneDeterminant.lean",
+          "referencias": [
+            "L88-L111"
+          ],
+          "sha256": "f639f87dd549954a36f7723b31c108b4dae9e0106dbd0b7969f0c14c78b386b7"
+        },
+        {
+          "archivo": "New/Rows/ComparisonForms.lean",
+          "referencias": [
+            "L200"
+          ],
+          "sha256": "9eaff7d9d71c050a20509b2d4b2ea811e12020f153e6f5371a819b6c8aef7b02"
+        },
+        {
+          "archivo": "New/Rows/HeckeValueHeight.lean",
+          "referencias": [
+            "L223"
+          ],
+          "sha256": "9ea7d2391dd74c93eecacbc9919eda761117504604238be09bb3f0125bc83f4b"
+        },
+        {
+          "archivo": "New/Rows/LiftVolumeHeight.lean",
+          "referencias": [
+            "L47",
+            "L76"
+          ],
+          "sha256": "650f05b34e098963f507f91ccb034bc0ed513e563695216d8c1f15bd35061a17"
+        },
+        {
+          "archivo": "New/Rows/MemberKernels.lean",
+          "referencias": [
+            "L42-L87"
+          ],
+          "sha256": "cd948141a37600347c037fa1eae7db4d329fd1f40c56dc92bab205e8c23ea082"
+        },
+        {
+          "archivo": "New/Rows/MonomialCoefficientVector.lean",
+          "referencias": [
+            "L38-L54",
+            "L47",
+            "L56-L70",
+            "L58"
+          ],
+          "sha256": "340113c64f839b09e2f7551f768598110bd27f1a9245bcc1177b0db1629dae9d"
+        },
+        {
+          "archivo": "New/Rows/RowVolume.lean",
+          "referencias": [
+            "L37"
+          ],
+          "sha256": "430308a571735bfa3e62639ea23cee1ddb667f88bc80e50a606e73f7ec1deecd"
+        },
+        {
+          "archivo": "New/Seesaw/AdmissibleComb.lean",
+          "referencias": [
+            "L79-L83"
+          ],
+          "sha256": "c322fb6d6ff69bda38c4ae3da7869deb64a39c998d4930643128a46958279506"
+        },
+        {
+          "archivo": "New/Seesaw/AdmissibleEvaluation.lean",
+          "referencias": [
+            "L64-L72"
+          ],
+          "sha256": "32c71935058c0613401fd17a01d1b659b59ce732dc17ad80b228450f7210a3ee"
+        },
+        {
+          "archivo": "New/Seesaw/BesselGeneric.lean",
+          "referencias": [
+            "L24-L28",
+            "L30-L33",
+            "L53-L62"
+          ],
+          "sha256": "61b447c3b196b48ebe52fcd65e530e7220feeecc0a60afec06a44cf30ac2d79d"
+        },
+        {
+          "archivo": "New/Seesaw/DoubleLiftValue.lean",
+          "referencias": [
+            "L24-L32",
+            "L55-L63"
+          ],
+          "sha256": "f1343abf0dd1b1125e9b2c6f5c7285bbbaf36fbe734cd0bf549cc25eb2662ee3"
+        },
+        {
+          "archivo": "New/Seesaw/EdgePair.lean",
+          "referencias": [
+            "L210-L217"
+          ],
+          "sha256": "ecaa6c2058d20775f9e50985e4d0ec47cd6ac9071dd6370b3999fb8b148eab31"
+        },
+        {
+          "archivo": "New/Seesaw/EqualLinesOrbit.lean",
+          "referencias": [
+            "L81-L87"
+          ],
+          "sha256": "6df035c65749f866306da3975336b1b40b80b86c6648e4f6f2f249ce6b1e745a"
+        },
+        {
+          "archivo": "New/Seesaw/GoodDatumExists.lean",
+          "referencias": [
+            "L40-L82",
+            "L84-L136"
+          ],
+          "sha256": "2fc8c6c164a3e194d713e1c3ca1f3e82768f5cfbb13a77f89172788282e60877"
+        },
+        {
+          "archivo": "New/Seesaw/GradingsOfY.lean",
+          "referencias": [
+            "L211-L222",
+            "L74-L107"
+          ],
+          "sha256": "2c67c6c76ae03344e21f60c710c60684f580748f26097e50d8e3707cdea85aaf"
+        },
+        {
+          "archivo": "New/Seesaw/IndexTypes.lean",
+          "referencias": [
+            "L154-L162",
+            "L172-L182",
+            "L173",
+            "L184-L203",
+            "L297-L302",
+            "L30"
+          ],
+          "sha256": "253caeea644439a7de32d2fd95030b82a1d0326034af04e22d486b920eda6b9b"
+        },
+        {
+          "archivo": "New/Seesaw/IntegralAsCosetSum.lean",
+          "referencias": [
+            "L16-L51",
+            "L61-L78"
+          ],
+          "sha256": "0d73fb340a67c7b4c2ff73282a6396d7e9428569c42d8f8bd3d83cf80e7e5c8b"
+        },
+        {
+          "archivo": "New/Seesaw/LatticeAndTorsionDefs.lean",
+          "referencias": [
+            "L33-L38"
+          ],
+          "sha256": "3a668094055f286f35369303277f5ce0a2760c833bc7876713db06f0cf9d8351"
+        },
+        {
+          "archivo": "New/Seesaw/LiftCharacters.lean",
+          "referencias": [
+            "L125-L169",
+            "L41-L51",
+            "L53-L67"
+          ],
+          "sha256": "f40b96a83bb131ee7ec8341b45895114e890ef29c317b1970aa7938c7513f860"
+        },
+        {
+          "archivo": "New/Seesaw/NamesAtSplitLevel.lean",
+          "referencias": [
+            "L103-L107",
+            "L298-L323"
+          ],
+          "sha256": "86e1264b2fb003840b4d7beeb952b646c7718dc9d14e1d77bf497e005ecb08f0"
+        },
+        {
+          "archivo": "New/Seesaw/SeesawTheorem.lean",
+          "referencias": [
+            "L128-L136",
+            "L128-L154",
+            "L135",
+            "L32-L75",
+            "L77-L126"
+          ],
+          "sha256": "5574c72f6384ca8bb542d21f0df79152d1b2320e9ac89693b224a97642b2d97b"
+        },
+        {
+          "archivo": "New/Seesaw/UnfoldingStages.lean",
+          "referencias": [
+            "L18-L32",
+            "L34-L67",
+            "L69-L87"
+          ],
+          "sha256": "a229915c7ced4c36aad9d6ab14e467516742b99cc47a9e7f44861875e8c264bf"
+        },
+        {
+          "archivo": "New/Selmer/FitTwists.lean",
+          "referencias": [
+            "L256"
+          ],
+          "sha256": "2bc85633c57272bf895de64abfb67495e05119d4e3d29a4e5388605307a42b89"
+        },
+        {
+          "archivo": "New/Selmer/FitTwistsExist.lean",
+          "referencias": [
+            "L24"
+          ],
+          "sha256": "8eb6bdec7a061ab94554f1a7522349353611744b4dd1d438eb9b8cc6ea73c79f"
+        },
+        {
+          "archivo": "New/Trace/BadShare.lean",
+          "referencias": [
+            "L92"
+          ],
+          "sha256": "ad3d8e9ae6d0904baabb18a0542f8ad5a1ef9d8b407f6f4690a44d43f03bea1f"
+        },
+        {
+          "archivo": "New/Trace/GoodFormTransfer.lean",
+          "referencias": [
+            "L116"
+          ],
+          "sha256": "461f22cd40b4e243bf067c3c9d0394cab62d8be2ef387cb2c0f6e8d240667930"
+        }
+      ]
+    },
+    "inventario": {
+      "apartado": "0.27",
+      "grupos_de_exposicion": 20,
+      "referencias_comprobadas": 38,
+      "desarrolladas": [
+        "D01",
+        "D02",
+        "D03",
+        "D04",
+        "D05",
+        "D06",
+        "D07",
+        "D08",
+        "D09",
+        "D10"
+      ],
+      "pendientes": [
+        "D11",
+        "D12",
+        "D13",
+        "D14",
+        "D15",
+        "D16",
+        "D17",
+        "D18",
+        "D19",
+        "D20"
+      ],
+      "D12": "Parcial. Quedan las coordenadas de Bessel y la acción unitaria para D13."
+    },
+    "control_algebraico": "Se comprobaron simbólicamente la cancelación de las sumas de primos y la absorción del coste de transferencia. Pruebas auxiliares en 702 casos de la identidad multinomial, 20 acciones de grupos simétricos para las multiplicidades y 11022 redondeos racionales con tres pérdidas de prueba.",
+    "pdf": {
+      "ruta": "pdf/notas-hipotesis-riemann.pdf",
+      "compilacion_sin_advertencias_ni_desbordamientos": true,
+      "inspeccion_visual": "Portada, muestra del índice, páginas revisadas de los §§0.21, 0.22 y 0.27, §§0.34–0.37, transición a la Nota 1, inicio de la Nota 26 y muestra de fuentes. Las pp. 76–384 anteriores y 92–400 actuales coinciden en texto, posición y renderizado a 96 ppp, excluidos los folios.",
+      "paginas": 400,
+      "etiquetas_con_numeracion_conservada": 1196,
+      "etiquetas_nuevas": [
+        "eq:d07-base",
+        "eq:d07-clases",
+        "eq:d07-cota",
+        "eq:d07-gram",
+        "eq:d07-meta",
+        "eq:d07-presupuesto",
+        "eq:d08-corte",
+        "eq:d08-descenso",
+        "eq:d08-extremo",
+        "eq:d08-identidad",
+        "eq:d09-filas",
+        "eq:d09-jet",
+        "eq:d09-meta",
+        "eq:d09-objetivo",
+        "eq:d09-suma",
+        "eq:d10-ampliado",
+        "eq:d10-colisiones",
+        "eq:d10-corregida",
+        "eq:d10-corte",
+        "eq:d10-fourier",
+        "eq:d10-indice",
+        "eq:d10-jet",
+        "eq:d10-sin",
+        "eq:d10-transferencia",
+        "eq:d10-umbral",
+        "subsec:guia-cadenas",
+        "subsec:guia-divisibilidad",
+        "subsec:guia-generadores",
+        "subsec:guia-infinito"
+      ],
+      "etiquetas_anteriores_que_avanzan_dieciseis_paginas": 1072,
+      "marcadores": 450,
+      "enlaces_internos_con_destino_valido": 2136,
+      "fuera_de_las_paginas_76_a_91_cambia_el_texto_sin_folios": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        42,
+        44,
+        45,
+        46,
+        59,
+        60,
+        61
+      ],
+      "maximo_desplazamiento_horizontal_pt_en_paginas_de_texto_conservado": 0,
+      "paginas_con_variacion_de_pixeles_a_96_ppp_incluidas_diferencias_tipograficas": 20,
+      "sha256": "f8220aa7df261ece39de0dcf5d4f2ed5d48e183afae36342a6a1198cec00623a",
+      "sha256_anterior": "cd19d8ed36ca8f5cdada06c8423b9756d7f64496f93b24c0475ef87dc1d5b0e5"
+    }
   }
 }

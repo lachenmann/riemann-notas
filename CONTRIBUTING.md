@@ -29,7 +29,9 @@ Conservamos $G_\chi$ para la suma individual y $H_\psi$ para la combinación que
 
 Cita A y B mediante sección, página impresa e identificador de proposición o ecuación cuando exista. Los ejemplares utilizados están identificados en [fuentes/README.md](fuentes/README.md). Si consultas una versión distinta, indícalo para que las referencias puedan cotejarse.
 
-El cotejo actual de Lean utiliza `CocoSgt/riemann-hypothesis-lean`, revisión exacta:
+Para la guía de la sección 0 en las etapas H9, cita la [edición compacta de lsernau/grh-lean](https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src), revisión `72fead102f663d5c7a407964a13dc0cf9d977207`.
+
+El cotejo de las 26 notas utiliza `CocoSgt/riemann-hypothesis-lean`, revisión exacta:
 
 ```text
 7cbf7a0c32fca1badf05931879a37c3f8a2b03b4

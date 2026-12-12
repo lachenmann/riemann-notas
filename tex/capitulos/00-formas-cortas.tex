@@ -1,7 +1,7 @@
 \subsection{Un mismo factor racional para la norma y el índice}
 \label{subsec:guia-cortas}
 
-\fuente{Edición compacta de \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Endgame/ShortAndEnough.lean\#L114-L168}{\texttt{grh-lean}, revisión \texttt{72fead1}, \texttt{ShortAndEnough.lean}, líneas 114--168}. Reconstruimos \texttt{Data.short\_forms}. Se citan la generación por columnas cortas, la identidad entre las dos cadenas de levantamientos y los resultados sobre normas, divisibilidad y proyección.}
+\fuente{Edición compacta de \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Endgame/ShortAndEnough.lean\#L114-L168}{\texttt{grh-lean}, revisión \texttt{72fead1}, \texttt{ShortAndEnough.lean}, líneas 114--168}. Reconstruimos \texttt{Data.short\_forms}. Los §§\ref{subsec:guia-generadores}--\ref{subsec:guia-divisibilidad} desarrollan la generación, la identidad de cadenas, la norma y la divisibilidad. La proyección se cita.}
 
 Una forma se hace más corta al dividirla por un entero grande. Pero si la
 dividimos por $p^3$, por ejemplo, corremos el riesgo de perder la
@@ -169,14 +169,14 @@ De $a_p+\gamma_p\le E_p$ y \eqref{eq:cortas-perdidas} resulta
 \end{equation}
 
 \paragraph{El cuadrado de la norma.}
-Se toma como entrada que las
+Por el §\ref{subsec:guia-generadores}, las
 \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Columns/ChainValuation.lean\#L248-L257}{columnas cortas}
 generan $V_{\rm ram}$. Forman el conjunto $S$ de columnas ramificadas
 integrales cuyas normas de Weyl al cuadrado, en cada punto y para todo
 $\sigma$, son a lo sumo $e^{\mathcal B}$. Como $\sigma$ fija los racionales,
 para $q_*\phi$ el exponente pasa a ser $2\log q_*+\mathcal B$.
 
-La \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Seesaw/SeesawTheorem.lean\#L128-L136}{identidad entre las dos cadenas}
+La \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Seesaw/SeesawTheorem.lean\#L128-L136}{identidad entre las dos cadenas} (§\ref{subsec:guia-cadenas})
 da una constante $c\in\C^\times$ común a todos los caracteres auxiliares.
 Para cada $\vartheta$ hay un dato bueno $\Psi_\vartheta$ tal que, sobre las
 columnas ramificadas,
@@ -191,10 +191,14 @@ es la proyección sobre las filas, la
 \[
  P_g\phi=|\mathcal G|\,e_0\bigl(g\cdot\Pi(c\phi)\bigr).
 \]
+El \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Seesaw/IndexTypes.lean\#L297-L302}{grupo de traslaciones}
+$\mathcal G=\prod_w\mathrm{GL}_r(\mathbf F_w)$ se forma con los lugares
+elegidos sobre $g_0$ y $g_1$. Su acción en esta fórmula es distinta de
+las traslaciones que intervienen en el dato $\Psi_\vartheta$.
 La constante $c$ ya está incluida en la identidad. Apliquémosla a
 $q_*\phi$ con $\vartheta=1$.
 
-La \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Columns/LocalStatement.lean\#L198-L203}{cota puntual}
+La \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Columns/LocalStatement.lean\#L198-L203}{cota puntual} (§\ref{subsec:guia-infinito})
 añade $h_0+2\Gamma+\mathcal B$ al exponente. El paso a la
 \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Rows/MonomialCoefficientVector.lean\#L56-L70}{norma por suma de clases}
 tras la proyección y la traslación añade $x^{99}$. Así, para el cuadrado
@@ -225,16 +229,19 @@ no exige que $M_2$ esté contenido en $M_1$.
 
 Sea $M_j$ el módulo de las \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Exchange/CrudeModularData.lean\#L88-L91}{columnas integrales en $j$}.
 Con el entero $\beta_p$ de \eqref{eq:cortas-racional}, el
-\href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Columns/LocalStatement.lean\#L280-L288}{teorema local de divisibilidad}
+\href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Columns/LocalStatement.lean\#L280-L288}{teorema local de divisibilidad} (§\ref{subsec:guia-divisibilidad})
 da un entero $0\le l\le CE_p$ y un módulo $U_j$ de columnas con
 $\operatorname{IndexDvd}(M_j,U_j,p^l)$. Para toda columna ramificada
 $\phi\in U_j$, todo carácter auxiliar admisible $\vartheta$ de nivel
 coprimo con $p$ y todo dato bueno $\Psi$ para ese carácter,
 $p^{-\beta_p}B_\mu^\Psi\phi$ es integral en $j$.
 
-Conviene distinguir $U_j$ de $S$. El primero es un módulo que se
-elige localmente y permite imponer divisibilidad. El segundo genera
-el espacio ramificado sobre $\C$ y proporciona la cota de norma.
+El módulo local $U_j$ sirve para la divisibilidad y el conjunto
+generador $S$ para la norma. En la identidad y la divisibilidad basta
+un \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Seesaw/IndexTypes.lean\#L184-L203}{\texttt{Twist}}, con $\psi_w\ne1$ en su soporte $Q$ y, para la segunda,
+$p\nmid\prod_{w\in Q}\mathrm Nw$. Al pasar a las filas exigimos un
+\href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Exchange/LValueRatio.lean\#L25-L40}{\texttt{MFoldTwist}}, con $\psi_w^a\ne1$ para todo $w\in Q$ y $1\le a\le m$.
+El carácter trivial cumple ambas condiciones con $Q$ vacío.
 
 El cociente $q_*/p^{-\beta_p}$ es una unidad de $\mathcal O_j$. Podemos
 pues reemplazar $p^{-\beta_p}$ por $q_*$. La identidad entre las cadenas
