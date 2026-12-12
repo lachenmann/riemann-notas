@@ -1,0 +1,144 @@
+\subsection{La masa del dato finito y la serie de Rallis}
+\label{subsec:guia-serie-rallis}
+
+\fuente{Edición compacta de \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/Lib/Weil/CompactLift/RallisFormula.lean\#L245-L266}{\texttt{grh-lean}, revisión \texttt{72fead1}, \texttt{RallisFormula.lean}, líneas 245--266}. Reconstruimos la conclusión de \texttt{rallis\_inner\_product\_euler} que lleva el nombre \texttt{HasSum}.}
+
+Para separar las constantes de la serie fijemos un conjunto finito
+$S_0$ de lugares finitos, estable por conjugación, y pongamos
+$A=S_0^c$. Llamaremos $K(A)$ al subgrupo de $G_f$ que es integral
+en cada lugar de $A$. En los lugares de $S_0$ aún no se ha impuesto
+ninguna condición. Denotemos por $K_0$ el compacto estándar y
+normalicemos su volumen en uno.
+
+\paragraph{Dos niveles en un mismo cálculo.}
+Sea $f=v\otimes F$, con $v$ en el espacio de Fock y $F$ en la
+parte finita. Para un subgrupo de nivel $J$, la condición
+\href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/Lib/SiegelWeil/RallisInner/SharpData.lean\#L84-L93}{\texttt{IsSharp}} exige
+que $F$ sea el vacío en $A$, que $v\otimes F$ satisfaga la condición
+del apartado anterior para todo $v$ y que $d_F=\langle F,F\rangle$
+sea no nulo. Exige además la identidad
+\begin{equation}
+ \langle F,\omega_{1,b}(k,1)F\rangle
+   =d_F\,\mathbf1_{J\cap K_0}(k)\quad(k\in K(A)),\qquad
+ c_F=\frac{d_F}{[K_0:J\cap K_0]} .
+ \label{eq:h58-masa}
+\end{equation}
+El compacto $J\cap K_0$ es el soporte que queda \emph{dentro} de
+$K(A)$. Las demás clases de $G_f/K(A)$ todavía contribuirán.
+
+\paragraph{Cómo reconocer la condición en matrices.}
+Sea $\mathfrak m$ un módulo propio no nulo en lugares disjuntos
+de sus conjugados, $R=\mathcal O_E/\mathfrak m$ y $S_0$ el soporte
+junto con sus conjugados. Sea $D$ una función no nula sobre las
+matrices de tamaño $N\times p$ con entradas en $R$. Supongamos que
+existe una sola matriz $L$ tal que
+\[
+                         D(X)\ne0\ \Longrightarrow\ LX=I_p .
+\]
+Supongamos además que la parte moderada de $b$ es trivial fuera
+del módulo. Tomemos $F$ dado por $D$ sobre el vacío y $J$ el núcleo
+de la reducción de $K_0$ módulo $\mathfrak m$.
+
+Para $k\in K_0$, la intersección de los dos soportes obliga a que
+$X$ y $X\bar k$ pertenezcan al soporte de $D$, usando $\bar k$
+para la reducción de $k$ o de su inverso según el sentido del
+traslado. Entonces $I_p=LX\bar k=\bar k$. Recíprocamente, si la
+reducción es la identidad, el dato no cambia y el carácter de
+determinante vale uno.
+
+\clearpage
+\paragraph{Qué ocurre fuera del compacto.}
+Falta descartar $k\in K(A)\setminus K_0$. En los lugares del módulo,
+toda matriz del soporte levanta una matriz que admite inversa
+izquierda integral. En efecto, al levantar $LX=I_p$ el producto es
+congruente a la identidad, luego invertible sobre el anillo local.
+Si $X$ y $Xk$ admiten tales inversas, una inversa izquierda de $X$
+multiplicada por $Xk$ muestra que $k$ es integral. Intercambiando las
+dos matrices se obtiene lo mismo para $k^{-1}$. La unitariedad da
+las condiciones en los lugares conjugados. Como $k$ ya era integral
+en $A$, la intersección de soportes implicaría $k\in K_0$.
+
+La misma inversa izquierda garantiza la inyectividad local exigida
+en el doblamiento. El \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/Lib/SiegelWeil/RallisInner/SharpData.lean\#L448-L470}{criterio
+para el dato modular} da por tanto \eqref{eq:h58-masa}. La norma
+finita es la media sobre las matrices y el
+\href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/Lib/ClassField/HeckeCharacter/LevelModulus.lean\#L49-L59}{índice del núcleo}
+es el orden del grupo de reducción. Resulta
+\begin{equation}
+ d_F=\frac{\sum_X|D(X)|^2}{|R|^{Np}},\qquad
+ c_F=\frac{\sum_X|D(X)|^2}{|R|^{Np}|\operatorname{GL}_p(R)|}.
+ \label{eq:h58-residual}
+\end{equation}
+Los dos divisores cuentan objetos distintos. Para una indicadora
+puntual ya aparecen ambos, aunque la suma del numerador valga uno.
+
+\paragraph{Una clase lateral.}
+Escribamos $G_\infty$ para el grupo en el infinito y
+$k_v(x)=\langle v,\Omega(x,1)v\rangle$ para el coeficiente real.
+Sea $y$ invariante por $J$. Para $u\in G_f$ consideremos
+\[
+ I(u)=\int_{G_\infty\times K(A)}
+ M_{f,f}(x,k)\,\langle y',R((1,u)(x,k))y\rangle_{\rm Pet}\,d(x,k).
+\]
+Por \eqref{eq:h58-masa}, en el dominio que contribuye se tiene
+$k\in J\cap K_0$ y $R(k)y=y$. La integración en $k$ multiplica por
+el volumen de ese subgrupo. Así se obtiene la
+\href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/Lib/Weil/CompactLift/RallisFormula.lean\#L193-L212}{integral parcial}
+\begin{equation}
+ I(u)=c_F\int_{G_\infty} k_v(x)
+                   \langle y',R(x,1)R(1,u)y\rangle_{\rm Pet}\,dx .
+ \label{eq:h58-parcial}
+\end{equation}
+En esta identidad no se ha pedido que $y'$ tenga nivel $J$.
+Los factores real y finito conmutan. No hemos permutado $u$ y $k$.
+
+\clearpage
+\paragraph{Un escalar común en el infinito.}
+Supongamos ahora que $v$ realiza una flecha de tipos $e,e'$ en el
+sentido de \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/Lib/Weil/Lift/Edge.lean\#L26-L40}{\texttt{IsEdge}}. Sean $y',y$
+formas de tipo $e$. El traslado finito $R(1,u)y$ conserva el tipo.
+La \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/Lib/Adelic/CuspForms/Petersson.lean\#L166-L182}{identidad de rango uno}
+para el núcleo cuspidal $e$ convierte \eqref{eq:h58-parcial} en
+\begin{equation}
+ \begin{aligned}
+ I(u)&=c_F\,B_v\langle y',R(1,u)y\rangle_{\rm Pet},\\
+ B_v&=\int_{G_\infty} k_v(x)\frac{\overline{e(x)}}{e(1)}\,dx\ne0 .
+ \end{aligned}
+ \label{eq:h58-real}
+\end{equation}
+La no anulación de $B_v$ forma parte de la hipótesis. Para los
+\href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/Lib/Weil/Lift/Edge.lean\#L126-L131}{armónicos conjuntos} se obtiene al
+factorizar la integral del tensor puro. En cada lugar, el
+\href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/Lib/Weil/Lift/Edge.lean\#L73-L88}{resultado local de positividad}
+da parte real positiva al emparejamiento con la representación
+integrada, antes de dividir por el valor del núcleo en la identidad.
+El producto es no nulo. Esto basta aun sin calcular su valor.
+
+\paragraph{La suma y su convergencia.}
+Para $\gamma\in G_f/K(A)$ elijamos el representante $u_\gamma$
+que se obtiene conservando las componentes en $A$ y poniendo la
+identidad en $S_0$. Definamos el
+\href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/Lib/SiegelWeil/RallisInner/SharpData.lean\#L45-L52}{coeficiente del vacío}
+\[
+ \rho_{N,b}(u)=
+ \bigl(b(\det_f u)\,\operatorname{finMultiplier}(u)^N\bigr)^{-1}.
+\]
+Sobre $u_\gamma K(A)$, el cambio $k\mapsto u_\gamma k$ conserva
+la medida. En los lugares de $A$ el dato es el vacío y $k$ es
+integral. Por la proyección sobre el vacío, el coeficiente de Weil
+extrae precisamente $\rho_{N,b}(u_\gamma)$. Así la integral de esa
+clase es $\rho_{N,b}(u_\gamma)I(u_\gamma)$.
+
+Las \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/Lib/SiegelWeil/RallisInner/SharpData.lean\#L201-L223}{clases abiertas disjuntas}
+son a lo sumo numerables. La suma de los módulos de sus integrales
+se acota por la integral del módulo en \eqref{eq:h57-doble}, finita
+por \eqref{eq:h57-absoluta}. Con $C_\infty=V_T B_v\ne0$ queda
+\begin{equation}
+ \langle L_f y',L_f y\rangle_{\rm Pet}
+ = C_\infty c_F \sum_{\gamma\in G_f/K(A)}
+       \rho_{N,b}(u_\gamma)\langle y',R(1,u_\gamma)y\rangle_{\rm Pet}.
+ \label{eq:h58-serie}
+\end{equation}
+En particular, las sumas sobre subconjuntos finitos convergen sin
+elegir un orden. La constante $C_\infty$ se fija antes de elegir
+los caracteres con los pesos prescritos y antes del dato finito.

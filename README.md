@@ -30,7 +30,9 @@ Los [§0.52](tex/capitulos/00-seis-copias.tex) y [§0.53](tex/capitulos/00-jet-i
 
 El [§0.56](tex/capitulos/00-punto-grande.tex) y el [§0.57](tex/capitulos/00-aproximacion-theta.tex), pp. 151–156, explican cómo elegir el punto de evaluación y aproximar un coeficiente no nulo en la identidad. El [§0.58](tex/capitulos/00-aislamiento.tex), pp. 157–159, deduce la separación por rotaciones. El [§0.59](tex/capitulos/00-periodos-productos.tex), pp. 160–164, reconstruye la ortogonalidad de los productos y el argumento de períodos del §0.54.
 
-El [estado del estudio](ESTADO.md) distingue la reproducción formal de H9.12 de las reconstrucciones expositivas de H9.13–56.
+El [§0.60](tex/capitulos/00-doblamiento.tex), pp. 165–167, reduce el producto de dos levantamientos a una integral. El [§0.61](tex/capitulos/00-serie-rallis.tex), pp. 168–170, obtiene la serie de Rallis y justifica su convergencia absoluta. El [§0.62](tex/capitulos/00-dato-dual.tex), pp. 171–173, explica cómo se aísla el término de la identidad para probar la inyectividad. El [§0.63](tex/capitulos/00-normalizacion-rallis.tex), pp. 174–177, compara las normalizaciones y calcula el exponente del nivel en la fórmula de volumen del §0.44.
+
+El [estado del estudio](ESTADO.md) distingue la reproducción formal de H9.12 de las reconstrucciones expositivas de H9.13–60.
 
 **Historial, 24 de noviembre de 2026:** edición preparada de **26 notas en 336 páginas**. La Nota 26, «Levantamientos locales, filas y control uniforme», desarrolla los levantamientos exactos de cociclos, la comparación de filas con torsión, los invariantes por menores y los núcleos del cambio de coeficientes y de base aritmética. Contiene trece resultados demostrados y seis ejercicios resueltos. Proporciona cotas explícitas para los caracteres negativos y conserva las hipótesis de periodos y del bloque automorfo. La base publicada es la edición de 25 notas, commit `e9251948cf0e4fb8bd1e87654afecddaaf849d3a`. No se ejecutó Lean ni se auditó su clausura transitiva; el cuaderno no certifica GRH.
 
@@ -74,7 +76,7 @@ El documento principal es `main.tex`. La [introducción y fundamentos](tex/capit
 | [tex/capitulos/26-levantamientos-locales-filas-y-control-uniforme.tex](tex/capitulos/26-levantamientos-locales-filas-y-control-uniforme.tex) | Levantamientos exactos, presentación de filas, torsión, invariantes y Bockstein, restricción aritmética y presupuesto uniforme. |
 | `tex/referencias.tex` | Referencias A/A93/B/B76/C, código consultado, bibliografía clásica —incluidos Ribet, Weibel, Milne y el alcance de las cotas de Soulé— y estado matemático de esta entrega. |
 
-El [PDF integrado](pdf/notas-hipotesis-riemann.pdf) reúne las 26 notas en **473 páginas**. La Nota 26 ocupa las pp. 453–467 y las fuentes y el estado, las pp. 468–473. Los §§0.56–0.59 añaden veinticinco ecuaciones numeradas, (0.226)–(0.250).
+El [PDF integrado](pdf/notas-hipotesis-riemann.pdf) reúne las 26 notas en **486 páginas**. La Nota 26 ocupa las pp. 466–480 y las fuentes y el estado, las pp. 481–486. Los §§0.60–0.63 añaden veinticuatro ecuaciones numeradas, (0.251)–(0.274).
 
 **Historial:** la edición de la Nota 16 contenía 200 páginas.
 

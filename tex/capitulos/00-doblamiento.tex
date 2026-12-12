@@ -1,0 +1,157 @@
+\subsection{Del producto de dos levantamientos a una sola integral}
+\label{subsec:guia-doblamiento}
+
+\fuente{Edición compacta de \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/Lib/SiegelWeil/RallisInner/SharpData.lean\#L145-L195}{\texttt{grh-lean}, revisión \texttt{72fead1}, \texttt{SharpData.lean}, líneas 145--195}. Reconstruimos \texttt{inner\_product\_formula} y distinguimos las dos estimaciones que justifican el desarrollo.}
+
+En \eqref{eq:d17-comun} comparamos dos productos internos de
+levantamientos distintos por medio de una misma serie. Cada
+levantamiento es ya una integral. ¿Cómo puede el producto de dos
+de ellos dar una serie de traslaciones en el grupo de partida?
+
+Trabajaremos primero con espacios hermitianos $S,T$ de rangos
+$p,N$, con $N>2p$. Escribamos
+$G=U(S)(\mathbb A)$, $H=U(T)(\mathbb A)$, $\Gamma=U(S)(F)$,
+donde $F$ es el cuerpo totalmente real de base. Los corchetes
+designan el cociente por los puntos racionales a la izquierda.
+Pongamos $V_T=\operatorname{vol}[H]$ y $R(g)y(x)=y(xg)$.
+Usamos productos internos antilineales en la primera variable.
+
+\paragraph{La identidad buscada.}
+Fijemos los caracteres $a,b$ del par. Para una forma automorfa
+$y$ de decrecimiento rápido y un dato de Weil $f$, escribamos
+\[
+ L_f y(h)=\int_{[G]}\theta_{a,b}[f](x,h)y(x)\,dx,\qquad
+ M_{f',f}(g)=\langle f',\omega_{1,b}(g,1)f\rangle .
+\]
+En el \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/Lib/SiegelWeil/RallisInner/SharpData.lean\#L69-L82}{coeficiente de Weil}
+solo queda el carácter del segundo espacio. La acción de la primera
+componente se evalúa con el elemento identidad en el segundo grupo.
+Si $y'$ tiene también decrecimiento rápido, la fórmula es
+\begin{equation}
+ \langle L_{f'}y',L_f y\rangle_{\rm Pet}
+ =V_T\int_G M_{f',f}(g)\,
+                 \langle y',R(g)y\rangle_{\rm Pet}\,dg .
+ \label{eq:h57-doble}
+\end{equation}
+A la derecha se integra en el grupo entero. El cociente de partida
+subsiste dentro del producto de Petersson.
+
+La hipótesis adicional recae sobre $f$. Se admite que $S$ sea
+definido. En el otro caso se pide que $f$ tenga una presentación
+local de Schwartz--Bruhat en lugares disjuntos de sus conjugados
+y que las matrices del soporte sean inyectivas en un mismo lugar.
+Esta es la condición \texttt{IsClean}. Se deja $f'$ libre.
+Aprovecharemos esta asimetría al estudiar el núcleo de $L_f$.
+
+\paragraph{La suma ortogonal con el espacio opuesto.}
+El dato \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/Lib/SiegelWeil/RallisInner/SharpData.lean\#L54-L67}{doblado}
+$D(f',f)$ reúne $f$ y la realización conjugada de $f'$ sobre
+$S\oplus S^-$. En el segundo sumando se ha cambiado el signo de la
+forma hermitiana. La regla del producto para theta identifica el
+producto de núcleos, con el primero conjugado, con un núcleo sobre
+este espacio descompuesto de rango $2p$.
+
+\clearpage
+\paragraph{Qué términos del doblamiento sobreviven.}
+Para cada lagrangiano racional $L$ de $S\oplus S^-$, sea $E_L$
+el funcional que toma el término cero en el modelo asociado a $L$.
+La \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/Lib/SiegelWeil/Formula/SiegelWeilFormula.lean\#L15-L28}{fórmula de Siegel--Weil}
+en el rango $N>2p$ da dos conclusiones que vamos a usar,
+\begin{equation}
+ \sum_L\|E_L\|<\infty,\qquad
+ \int_{[H]}\theta_{\rm dob}[D](h)\,dh
+       =V_T\sum_L E_L(D).
+ \label{eq:h57-sw}
+\end{equation}
+El volumen aparece al pasar de la media a la integral. La primera
+afirmación permitirá estimar la suma incluso cuando $D$ dependa
+de dos puntos de $[G]$.
+
+Escribamos una base de $L$ como las columnas de
+$\binom{K}{K'}$. Si $J$ es la matriz hermitiana de $S$, la
+isotropía dice que $K^*JK=K'^*JK'$. Para obtener una gráfica basta
+probar que $K'$ es invertible. Si $K'c=0$, el vector $Kc$ es
+isótropo. Cuando $S$ es definido, se sigue $Kc=0$ y, por
+independencia de las columnas, $c=0$.
+
+En el caso indefinido supongamos que $Kc\ne0$. La dirección
+$(Kc,0)$ pertenece a $L$. La invariancia del término cero bajo
+las traslaciones de esa dirección impone una restricción a la
+primera matriz de la pareja. En las coordenadas locales del dato,
+la matriz debe anular el vector que representa a $Kc$, transportado
+por el punto de partida. Este vector sigue siendo no nulo.
+
+En efecto, el \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/Lib/Weil/DualPair/KernelDecay.lean\#L56-L71}{lema de invariancia}
+permite promediar los caracteres de esas traslaciones. Donde el
+producto de la matriz por el vector es distinto de cero se elige
+una traslación cuyo carácter difiere de uno. La misma elección
+sirve en un entorno. Al descomponer el soporte compacto en piezas
+de este tipo, la invariancia anula la contribución de cada pieza.
+La inyectividad en el lugar elegido excluye el caso restante.
+Así, si el término es no nulo, $K'$ tiene núcleo trivial.
+
+\paragraph{La isometría que parametriza la gráfica.}
+Con $B=K'^{-1}$, la igualdad de Gram da
+$(-KB)^*J(-KB)=J$. Escribiendo $\delta^{-1}=-KB$ obtenemos
+\begin{equation}
+ L=\{(\delta^{-1}u,-u):u\in S\},\qquad \delta\in\Gamma .
+ \label{eq:h57-grafica}
+\end{equation}
+El \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/Lib/SiegelWeil/RallisInner/SharpData.lean\#L113-L143}{argumento de la gráfica}
+determina a $\delta$ de manera única. Con esta elección del inverso,
+el \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/Lib/SiegelWeil/RallisInner/SharpData.lean\#L95-L109}{término cero de la gráfica}
+sobre $D(f',f)$ es $M_{f',f}(\delta)$.
+
+\clearpage
+\paragraph{Cómo se abre uno de los cocientes.}
+En el producto de levantamientos sean $x$ la variable correspondiente
+a $y'$ y $z$ la de $y$. Para la gráfica de $\delta$ se traslada
+cada dato por su variable. Por unitariedad el primer traslado
+pasa al otro lado con inverso. Incluidos los dos valores de las
+formas, el término queda
+\[
+ \overline{y'(x)}\,y(z)\,M_{f',f}(x^{-1}\delta z).
+\]
+Como $y$ es invariante, $y(z)=y(\delta z)$.
+Si ponemos
+$\Phi(x,g)=M_{f',f}(g)\overline{y'(x)}\,y(xg)$,
+la suma queda lista para el cambio de variable
+\begin{equation}
+ \int_{[G]}\sum_{\delta\in\Gamma}
+       \Phi(x,x^{-1}\delta z)\,dz=\int_G\Phi(x,g)\,dg .
+ \label{eq:h57-despliegue}
+\end{equation}
+En efecto, multiplicar un dominio fundamental por todos los
+$\delta$ recompone $G$ salvo conjuntos nulos. La traslación
+izquierda por $x^{-1}$ conserva la medida. Elegir otros
+representantes racionales para $x,z$ solo permuta el índice.
+
+\paragraph{Dos controles de convergencia.}
+Conviene justificar el cálculo antes de aplicarlo. Para cada
+punto del cociente se escoge un representante reducido. El
+crecimiento de la acción de Weil sobre el dato fijo se acota por
+una potencia de la altura. El decrecimiento rápido de la forma,
+tomado con ese exponente, da una cota uniforme para el dato
+trasladado multiplicado por la forma. La continuidad de la
+aplicación bilineal de doblamiento acota así la norma del dato
+resultante $D_{x,z}$ por una constante $C$.
+
+Primero, en \eqref{eq:h57-despliegue} con valores absolutos,
+la suma del integrando está acotada por $C\sum_L\|E_L\|$.
+Por \eqref{eq:h57-sw} y el volumen finito de $[G]^2$, se obtiene
+\begin{equation}
+ \int_{[G]}\int_G|\Phi(x,g)|\,dg\,dx
+ \le C\,\operatorname{vol}([G])^2\sum_L\|E_L\|<\infty .
+ \label{eq:h57-absoluta}
+\end{equation}
+Segundo, antes de aplicar Siegel--Weil hay que permutar la integral
+en $h$ con las dos de partida. Se usa la mayorante integrable de la
+theta doblada, uniforme para datos de norma acotada, en el
+\href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/Lib/SiegelWeil/RallisInner/SharpData.lean\#L166-L195}{paso de Fubini}.
+Esta entrada controla el producto antes de tomar los términos cero.
+
+Ahora \eqref{eq:h57-sw} y \eqref{eq:h57-despliegue} dan la integral
+de $\Phi$ multiplicada por $V_T$. Integrar primero en $x$ prueba
+\eqref{eq:h57-doble}. Por \eqref{eq:h57-absoluta} el integrando de
+esa fórmula pertenece a $L^1(G)$. Esta es la cota que permitirá
+partir el grupo en clases laterales.

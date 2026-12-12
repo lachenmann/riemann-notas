@@ -1,0 +1,151 @@
+\subsection{Cómo aislar una integral para probar la inyectividad}
+\label{subsec:guia-dato-dual}
+
+\fuente{Edición compacta de \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/Lib/SiegelWeil/RallisInner/SharpData.lean\#L226-L278}{\texttt{grh-lean}, revisión \texttt{72fead1}, \texttt{SharpData.lean}, líneas 226--278}, y \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/Lib/Weil/CompactLift/RallisFormula.lean\#L214-L243}{\texttt{RallisFormula.lean}, líneas 214--243}. Deducimos la no anulación y su variante de convolución.}
+
+Si $L_f y=0$, la suma de \eqref{eq:h58-serie} para $y'=y$ vale
+cero. Su término de la clase identidad es $\|y\|^2$, tomando como
+representante la identidad. ¿Cómo descartar que los demás términos
+lo cancelen?
+
+Volvamos a \eqref{eq:h57-doble}. El primer dato $f'$ aún puede
+variar. Cualquiera que sea, se cumple
+\begin{equation}
+ 0=\int_G M_{f',f}(g)\langle y',R(g)y\rangle_{\rm Pet}\,dg .
+ \label{eq:h59-libre}
+\end{equation}
+Aquí hemos dividido por $V_T>0$. Para cada conjunto finito
+$P\subset A$ buscaremos un dato $f'_P$ con
+\begin{equation}
+ M_{f'_P,f}(g)=\mathbf1_{K(P)}(g_f)M_{f,f}(g) .
+ \label{eq:h59-dual}
+\end{equation}
+Se está imponiendo integridad solo en los lugares de $P$. Al
+aumentar $P$ disminuye el dominio de integración. El dato cambia
+a cada paso, mientras que la función que se recorta es la misma.
+
+\paragraph{Un marco isótropo en la parte finita.}
+En adelante incluimos los lugares conjugados en $P$, lo cual basta
+para agotar $A$. Por $N>2p$ hay sitio para colocar dos bloques de
+$p$ filas. En las coordenadas finitas del modelo tomemos un elemento
+integral $\epsilon$ con $\bar\epsilon\epsilon=-1$ de los datos de Weil.
+El \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/Lib/SiegelWeil/RallisInner/SharpData.lean\#L234-L240}{marco}
+\[
+ X=\begin{pmatrix}I_p\\ \epsilon I_p\\0\end{pmatrix}
+ \qquad\text{cumple}\qquad X^*X=0 .
+\]
+La condición se refiere a los adeles finitos. No se está afirmando
+que un espacio definido en el infinito contenga vectores isótropos
+racionales no nulos.
+
+Escojamos $z$ con $\bar z=-z$, de soporte en $P$ y con
+$|z_w|_w>1$ en cada lugar de $P$. Se obtiene dividiendo el elemento
+puramente imaginario fijado en los datos por un entero suficientemente
+divisible en esos lugares y restringiendo a $P$. Entonces
+\begin{equation}
+ U=1+zXX^*,\qquad U^*U=1,\qquad U^{-1}=1-zXX^* .
+ \label{eq:h59-unipotente}
+\end{equation}
+En efecto, $(XX^*)^2=X(X^*X)X^*=0$.
+
+\clearpage
+\paragraph{Por qué la prueba conserva los puntos integrales.}
+El \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/Lib/SiegelWeil/RallisInner/SharpData.lean\#L245-L260}{dato dual} se construye
+en dos pasos. Sea $\kappa$ la acción inducida por $U$ en el espacio
+de aplicaciones. Apliquemos a $f$ la acción de Weil de $\kappa$,
+compensando su multiplicador finito. Después apliquemos el operador
+de Heisenberg asociado a la inclusión de las $p$ filas identidad de
+$X$, restringida a $P$. Denotando por $E_P$ esa inclusión
+y por $W$ el operador de Heisenberg, el dato es
+\[
+ f'_P=W(E_P)\,\omega(\kappa)
+       \bigl(\operatorname{finMultiplier}(\kappa^{-1})\, f\bigr).
+\]
+El argumento del multiplicador es $\kappa^{-1}$. La posición
+del inverso se comprueba al proyectar.
+
+Sea $\Pi_P$ la proyección sobre el vacío en esos lugares.
+Los \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/Lib/Weil/Construction/Projections.lean\#L119-L128}{desplazamientos integrales}
+fijan su imagen y la proyección es autoadjunta. Además,
+\href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/Lib/Weil/Construction/Projections.lean\#L192-L201}{proyectar después de la acción}
+de $\kappa$ sobre un vector del vacío multiplica por
+$\operatorname{finMultiplier}(\kappa^{-1})^{-1}$.
+Por eso la compensación anterior da $\Pi_P f'_P=f$. Si $g_f$ es
+integral en $P$, también $\omega_{1,b}(g,1)f$ pertenece a la imagen
+de $\Pi_P$. Al emparejar podemos proyectar $f'_P$ y recuperamos
+$M_{f,f}(g)$.
+
+\paragraph{Por qué el coeficiente se anula fuera.}
+Sigamos el \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/Lib/SiegelWeil/RallisInner/SharpData.lean\#L261-L278}{argumento local}
+en la variable inversa del código. Supongamos no nulo el
+emparejamiento. En un lugar $w\in P$ sea $a$ una entrada de módulo
+máximo en una fila de la matriz finita que se está probando.
+Supongamos $|a|_w>1$. Elijamos $\sigma$ concentrado en $w$ con
+\[
+        |\sigma_w|_w=\max\{|a|_w,|z_w|_w\}^{-1}.
+\]
+Todas las entradas de la fila multiplicadas por $\sigma$ son
+integrales, y también lo es $z\sigma$. Pero
+\begin{equation}
+ |z_w a\sigma_w|_w=\min\{|a|_w,|z_w|_w\}>1 .
+ \label{eq:h59-contraste}
+\end{equation}
+
+En la posición correspondiente de las filas identidad se ensaya
+un desplazamiento con entrada $d\sigma$, para $d$ integral.
+Al transportarlo a los dos vectores del emparejamiento se obtienen
+desplazamientos integrales por las cotas anteriores. Al conmutarlo
+con la inclusión que define $f'_P$, la
+\href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/Lib/Weil/Construction/Projections.lean\#L109-L115}{ley de Heisenberg}
+introduce el carácter de la entrada cruzada $z_w a\sigma_w d_w$,
+salvo inversión o conjugación. Las entradas integrales aportan
+carácter trivial. La identidad en las filas escogidas aísla la
+entrada $a$ de la fila.
+
+\clearpage
+Como el emparejamiento es no nulo, ese carácter debe valer uno para
+todo $d$. La \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/Lib/Weil/Construction/FiniteHeisenberg.lean\#L41-L48}{autodualidad
+del retículo integral} obliga entonces a que $z_w a\sigma_w$ sea
+integral, en contradicción con \eqref{eq:h59-contraste}. Todas las
+filas son integrales en $P$. La relación unitaria da lo mismo para
+la inversa al considerar los lugares conjugados. Esto prueba
+\eqref{eq:h59-dual}.
+
+\paragraph{El paso al límite.}
+Sea $\Phi_0(g)=M_{f,f}(g)\langle y',R(g)y\rangle_{\rm Pet}$.
+Por \eqref{eq:h59-libre} y \eqref{eq:h59-dual}, su integral sobre
+$G_\infty\times K(P)$ es cero para cada $P$. Los indicadores decrecen
+al de $K(A)$. Puesto que $|\Phi_0|$ es integrable, el
+\href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/Lib/SiegelWeil/RallisInner/SharpData.lean\#L226-L232}{límite de las integrales}
+y \eqref{eq:h58-parcial} dan
+\begin{equation}
+ 0=I(1)=c_F\int_{G_\infty} k_v(x)
+               \langle y',R(x,1)y\rangle_{\rm Pet}\,dx .
+ \label{eq:h59-aislada}
+\end{equation}
+La mayorante procede del dato original. No hace falta una cota
+uniforme para las normas de los $f'_P$.
+
+Si $y$ es de tipo $e$ y $v$ realiza la flecha, podemos tomar $y'=y$.
+Por \eqref{eq:h58-real} obtenemos
+\begin{equation}
+                   c_F B_v\|y\|_{\rm Pet}^2=0 .
+ \label{eq:h59-inyeccion}
+\end{equation}
+Ambos factores escalares son no nulos. Por tanto $y=0$. Se ha
+aislado exactamente la integral que detecta la norma de $y$.
+Esta es la parte de \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/Lib/Weil/CompactLift/RallisFormula.lean\#L250-L263}{la
+fórmula de Rallis} que prueba la inyectividad en el nivel pedido.
+
+\paragraph{La variante usada en la reproducción.}
+En el §\ref{subsec:guia-punto-grande} la función de partida puede
+carecer de tipo fijo. Si $k_v$ es integrable, pongamos
+$Y(g)=\int k_v(x)y(g(x,1))\,dx$. Es continua, automorfa y acotada.
+Por \eqref{eq:h59-aislada}, $\langle y',Y\rangle=0$ para toda forma
+automorfa de decrecimiento rápido $y'$. En particular podemos tomar
+$y'=R(u,1)y$ para cada $u$. Al integrar estas igualdades contra
+$\overline{k_v(u)}$ se obtiene $\langle Y,Y\rangle=0$.
+Fubini se justifica por la acotación de $y$, el volumen finito
+y la integrabilidad del núcleo. Por continuidad $Y=0$. Así se
+recupera la \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/Lib/Weil/CompactLift/RallisFormula.lean\#L231-L243}{anulación
+de la convolución} usada en \eqref{eq:h53-reproduce}.

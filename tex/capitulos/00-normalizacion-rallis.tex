@@ -1,0 +1,207 @@
+\subsection{Las dos normalizaciones y el exponente del nivel}
+\label{subsec:guia-normalizacion-rallis}
+
+\fuente{Edición compacta de \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Exchange/TriangleArrows.lean\#L74-L106}{\texttt{grh-lean}, revisión \texttt{72fead1}, \texttt{TriangleArrows.lean}, líneas 74--106}, \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Exchange/CharacterLiftNorm.lean\#L108-L132}{\texttt{CharacterLiftNorm.lean}, líneas 108--132}, y \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Exchange/ChainNorms.lean\#L16-L37}{\texttt{ChainNorms.lean}, líneas 16--37}. Calculamos los factores de \eqref{eq:d17-comun} y \eqref{eq:d17-indice}.}
+
+Volvamos a la primera cuadrícula. Fijemos $0\le i<m$,
+$j=i+1$, $\xi=\vartheta^j$ y $N=r+t=6r$. Escribamos
+$\mathfrak m=MQ$, donde $M$ reúne los lugares elegidos y $Q$ los
+del torcido. Sean $R=\mathcal O_E/\mathfrak m$ y
+$q_\vartheta=\prod_{w\mid Q}q_w$. En el §\ref{subsec:guia-volumen-cadena}
+se comparaban una primera flecha $a_i$ y un levantamiento auxiliar
+$U_{j,\xi}$. Ambos parten de rango $r$ y llegan a rango $N$.
+
+\paragraph{Qué comparten las dos series.}
+El \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Seesaw/PairTensorData.lean\#L80-L92}{carácter de la cuadrícula}
+en la llegada de la primera flecha es
+\[
+ b_j=\mu_j^0\vartheta^j\upsilon^{\lfloor N/2\rfloor}.
+\]
+El \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Trace/GoodIdempotent.lean\#L123-L130}{par auxiliar} usa
+$\mu_j^0\xi$, con el \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Rows/StackedDeterminants.lean\#L133-L142}{mismo ajuste}
+por el rango. La admisibilidad de las primeras $m$ potencias
+conserva $Q$. En ambos casos, $A$ es el complemento de los lugares
+de $MQ$ y sus conjugados. Para $V=Y_0$ o $W_j$ pongamos
+\begin{equation}
+ \mathcal S_V(x,y)=\sum_{\gamma\in G_f/K(A)}
+ \frac{\rho_{N,b_j}(u_\gamma)}{|R|^{Nr}}\,
+                  \langle x,R_V(u_\gamma)y\rangle .
+ \label{eq:h60-suma}
+\end{equation}
+$R_V$ designa aquí la traslación finita. Es la serie de
+\href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Exchange/CharacterLiftNorm.lean\#L82-L86}{\texttt{Data.rallisTerm}}.
+La firma afecta al espacio de formas y a la acción. El grupo
+de adeles finitos en las coordenadas del modelo, los representantes
+y los coeficientes escalares son comunes.
+
+\paragraph{La primera flecha de la fila.}
+La isometría $J_i$ cambia sucesivamente el signo de la forma
+hermitiana y \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Exchange/TriangleArrows.lean\#L61-L72}{entrelaza las
+traslaciones finitas}. El dato modular es la indicadora puntual de la
+inclusión. Por \eqref{eq:h58-residual} la masa es
+$1/(|R|^{Nr}w_0)$, donde $w_l=|\operatorname{GL}_{r+lt}(R)|$.
+El vector $y$ de nivel principal en $M$ sigue fijo al imponer
+además las congruencias de $Q$. De \eqref{eq:h58-serie} resulta
+\begin{equation}
+         w_0\langle a_i x,a_i y\rangle=C_i\mathcal S_{Y_0}(x,y) .
+ \label{eq:h60-tri}
+\end{equation}
+El factor $C_i$ es el $C_\infty$ de esa flecha. Se ha usado el
+nivel de $y$ y se puede dejar libre la forma $x$ del tipo de partida.
+
+\clearpage
+\paragraph{Por qué el descenso vuelve al nivel inicial.}
+Para el argumento triangular importa también lo que ocurre con el
+vector $v$ caracterizado por $\langle v,x\rangle=
+\langle a_i y,a_i x\rangle$ para todo $x$. La existencia de la
+\href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Exchange/TriangleArrows.lean\#L32-L44}{flecha adjunta} identifica a $v$
+con el descenso, una vez deshecha la isometría de la fila siguiente.
+
+Sea $u$ del nivel inicial. En el grupo de llegada levantamos
+$\operatorname{diag}(\bar u,1)$, donde $\bar u$ es la reducción
+módulo $\mathfrak m$. Este bloque y $\bar u$ preservan juntos la
+inclusión. La \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Exchange/TriangleArrows.lean\#L94-L106}{equivarianza}
+del núcleo transforma los levantamientos de los dos vectores por
+una misma traslación unitaria y una misma fase. En el producto
+interno las fases se cancelan. Como $R(u)y=y$,
+\[
+ \langle v,R(u)x\rangle
+ =\langle a_i R(u)y,a_i R(u)x\rangle
+ =\langle a_i y,a_i x\rangle=\langle v,x\rangle .
+\]
+Luego $v$ tiene el nivel inicial. Si $v=0$, al tomar $x=y$ se
+obtiene $a_i y=0$ y por \eqref{eq:h59-inyeccion} se sigue $y=0$.
+
+La \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Exchange/GridParameters.lean\#L68-L71}{segunda cuadrícula} tiene
+rangos iniciales $r+1$ y $r+1+(t-1)=6r$. Sigue cumpliéndose
+$2(r+1)<6r$. Cambian el \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Exchange/GridModuli.lean\#L128-L138}{módulo},
+ahora $M^{b_1}$, y el carácter, sin el torcido y con redondeo
+superior del semirrango. La masa de la indicadora puntual sigue
+siendo la inversa del producto del número de matrices por el orden
+del grupo de partida. Esto justifica la propiedad inicial de las dos
+cuadrículas en \eqref{eq:d16-descenso}. Solo la primera se compara
+con los $U_{j,\xi}$ en \eqref{eq:h60-suma}.
+
+\paragraph{La masa del levantamiento auxiliar.}
+Por \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Exchange/CharacterLiftNorm.lean\#L33-L56}{adjunción e invariancia de nivel}
+podemos reemplazar el dato auxiliar en el levantamiento por
+$g_Q$ veces la indicadora de \eqref{eq:d16-soporte}. Este reemplazo
+vale en los dos argumentos de nivel principal. Puesto que se dejan
+libres $tr$ entradas en cada lugar del torcido,
+\begin{equation}
+ g_Q=\prod_{w\mid Q}|\operatorname{GL}_r(k_w)|,\qquad
+ c_{\rm aux}=\frac{g_Q^2 q_\vartheta^{tr}}{|R|^{Nr}w_0}.
+ \label{eq:h60-masa}
+\end{equation}
+El cuadrado procede de la norma del dato. El control del soporte
+y \eqref{eq:h59-inyeccion} dan la inyectividad para cualquier
+torcido moderado del par auxiliar. La condición sobre las $m$
+potencias se usó al comparar sus series con las de la cadena.
+
+\clearpage
+\paragraph{Del producto de Petersson al producto de clases.}
+Denotemos por $J_{\rm aux}$ el nivel de llegada y por $d_j$ la
+dimensión del peso allí. La \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Exchange/AlgebraicPartDefs.lean\#L73-L82}{conversión
+del producto interno} multiplica por $[K_0:J_{\rm aux}]d_j$.
+El primer factor depende del nivel. El segundo se fija con el peso.
+Al combinar \eqref{eq:h58-serie} y \eqref{eq:h60-masa} se obtiene
+\begin{equation}
+ \begin{aligned}
+ \langle U_{j,\xi}x,U_{j,\xi}y\rangle
+       &= A_j\delta\,\mathcal S_{W_j}(x,y),\\
+ A_j&=d_j C_{\infty,j}^{\rm aux}\ne0,\qquad
+ \delta=[K_0:J_{\rm aux}]\,\frac{g_Q^2q_\vartheta^{tr}}{w_0}.
+ \end{aligned}
+ \label{eq:h60-aux}
+\end{equation}
+Aquí $A_j$ es la constante de \eqref{eq:d17-comun}. El
+\href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Exchange/CharacterLiftNorm.lean\#L77-L86}{factor de Gram} $\delta$ depende
+del soporte del torcido, pero permanece fijo al variar $j$ para
+$\vartheta$ dado. En particular $|R|^{-Nr}$ ya pertenece a la serie
+y no se incorpora por segunda vez a $\delta$.
+
+\paragraph{Un elemento de Hecke simultáneo.}
+Para comparar \eqref{eq:h60-tri} y \eqref{eq:h60-aux} restrinjamos
+los dos argumentos al nivel principal $K$ en $M$. Para
+$u=u_\gamma$ sea $H_u=K\cap uKu^{-1}$. La combinación
+\[
+ T_u=\frac1{[K:H_u]}\sum_{k\in K/H_u}R_V(kuk^{-1})
+\]
+actúa sobre los vectores fijos por $K$. En ellos cada sumando es
+$R_V(ku)$ y depende solo de la clase de $k$. La traslación izquierda
+por $K$ permuta las clases. Al emparejar con $x$ fijo por $K$,
+cada sumando da $\langle x,R_V(u)y\rangle$.
+
+Las dos realizaciones de $T_u$ proceden de la misma combinación
+formal, trivial en los lugares elegidos. Tomemos su acción simultánea
+en los dos espacios y pasemos a las formas sesquilineales. La imagen
+es de dimensión finita, luego cerrada. Por la convergencia de
+\eqref{eq:h60-suma} en cada par de vectores de una base, el par de
+sumas pertenece a esa imagen. Esto produce el
+\href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Trace/GoodFormTransfer.lean\#L24-L47}{elemento común} $p_i$ de
+\eqref{eq:d17-comun}. La igualdad de sus determinantes sobre las
+formas buenas requiere además la comparación de trazas del
+§\ref{subsec:guia-inyectividad}.
+
+\clearpage
+\paragraph{El exponente que deja el nivel.}
+Calculemos el entero $a$ de \eqref{eq:d17-indice}. En un lugar
+$w\mid Q$ de cardinal $q$, pongamos $G_s=|\operatorname{GL}_s(k_w)|$.
+El parabólico $P_l$ de bloques $r,t,\ldots,t$, con $l$ bloques
+finales de tamaño $t$, tiene orden
+\begin{equation}
+ |P_l|=G_r G_t^l q^{k_l},\qquad
+ k_l=lrt+\binom l2 t^2 .
+ \label{eq:h60-parabolico}
+\end{equation}
+Los bloques diagonales son invertibles. Añadir el último bloque
+deja $t(r+(l-1)t)$ entradas nuevas por encima de la diagonal.
+La suma de esos incrementos desde $k_0=0$ da el
+\href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Seesaw/GradingsOfY.lean\#L163-L173}{recuento por bloques}.
+
+En este lugar el \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Rows/StackedDeterminants.lean\#L43-L48}{nivel auxiliar}
+preserva el complementario de las primeras $r$ coordenadas. Su
+\href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/Lib/General/LinearAlgebra/BlockMatrices.lean\#L52-L68}{índice} coincide por
+traspuesta inversa con el de $P_1$. Así la parte local de $\delta$
+es
+\begin{equation}
+ \delta_w=\frac{G_{r+t}}{G_rG_t q^{rt}}\,
+                  \frac{G_r^2q^{tr}}{G_r}
+          =\frac{G_{r+t}}{G_t}.
+ \label{eq:h60-delta}
+\end{equation}
+Por su parte, el \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Seesaw/GradingsOfY.lean\#L96-L100}{nivel final} impone
+$P_m$ en $w$. Como $w_l$ aporta $G_{r+lt}$, resulta
+\begin{equation}
+ [K_0:K_{\rm fin}]_w
+ =\frac{G_{r+mt}}{G_rG_t^m q^{k_m}}
+ =q^{-k_m}\delta_w^m\frac{G_{r+mt}}{G_rG_{r+t}^m}.
+ \label{eq:h60-local}
+\end{equation}
+Por ejemplo, para dos pasos hay dos rectángulos de tamaño $r\times t$
+y uno de tamaño $t\times t$. Olvidar el bloque entre las dos copias
+de tamaño $t$ cambiaría el exponente en $t^2$.
+
+Como comprobación aislada del recuento, tomemos bloques de tamaño
+uno, $m=2$ y $q=2$, sin imponer las condiciones globales del
+cuaderno. Hay $(8-1)(8-2)(8-4)=168$ bases ordenadas de un espacio
+de dimensión tres. El grupo triangular tiene $2^3=8$ elementos.
+Su índice es $21$. En \eqref{eq:h60-local} tenemos $\delta_w=6$ y
+el segundo miembro da $2^{-3}\cdot6^2\cdot168/6^2=21$.
+
+En los lugares de $M$ la reducción final es la identidad. Su índice
+es la parte de $w_m$ que ya estaba presente con el carácter trivial.
+Al multiplicar \eqref{eq:h60-local} sobre $Q$ obtenemos
+\eqref{eq:d17-indice} con la elección explícita
+\begin{equation}
+ a=-mrt-\binom m2t^2,\qquad
+ c_0=w_0(1)\left(\frac{w_1(1)}{\delta(1)}\right)^m .
+ \label{eq:h60-exponente}
+\end{equation}
+Es la elección de \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Exchange/ChainNorms.lean\#L19-L37}{\texttt{ChainNorms.lean}},
+pues $k_1=rt$. Para $Q$ vacío se recupera $w_m(1)$.
+Al sustituir en \eqref{eq:d17-triangulo} se cancelan los pesos y
+queda una copia de $\delta$ por flecha. Esas copias forman parte
+de los determinantes auxiliares en \eqref{eq:h60-aux}. Se obtiene
+así el \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Rows/RowVolume.lean\#L32-L58}{producto de volúmenes}
+\eqref{eq:d17-producto} con la potencia explícita de $q_\vartheta$.

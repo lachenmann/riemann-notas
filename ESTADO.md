@@ -1,5 +1,17 @@
 # Estado del cuaderno
 
+## H9.57–60 — La fórmula de Rallis en D16 y D17, 12 de diciembre de 2026
+
+**Convergencia.** El [§0.60](tex/capitulos/00-doblamiento.tex), pp. 165–167, explica qué gráficas sobreviven en el doblamiento y justifica el paso a una integral sobre el grupo. El [§0.61](tex/capitulos/00-serie-rallis.tex), pp. 168–170, calcula la masa finita y obtiene la serie de Rallis con convergencia absoluta.
+
+**Inyectividad y volumen.** El [§0.62](tex/capitulos/00-dato-dual.tex), pp. 171–173, varía el segundo dato para aislar una integral en la clase de la identidad. El [§0.63](tex/capitulos/00-normalizacion-rallis.tex), pp. 174–177, sigue los factores de nivel hasta el índice final del §0.44. La ecuación (0.274) da $a=-mrt-\binom{m}{2}t^2$.
+
+**Alcance.** Se citan la fórmula de Siegel–Weil, las mayorantes theta, la positividad local, las leyes del triángulo y la comparación de trazas. Se cotejó la revisión `72fead1` sin volver a ejecutar Lean.
+
+**Control.** La edición de 486 páginas incorpora 24 ecuaciones, conserva la numeración de las 1374 etiquetas anteriores y tiene 2521 enlaces internos con destino válido. Se comprobaron 700 casos de la fórmula del índice y se obtuvieron los índices 21 y 52 por enumeración independiente.
+
+**Para continuar.** El [inventario](tex/capitulos/00-inventario.tex) mantiene las veinte deducciones directas. En D16 queda explicar cómo la rigidez y los giros cúbicos permiten comparar las trazas de los proyectores del §0.43. Después corresponde revisar las leyes de intercambio del triángulo en D14 y D16.
+
 ## H9.53–56 — Separación y ortogonalidad de D18, 12 de diciembre de 2026
 
 **La separación.** El [§0.56](tex/capitulos/00-punto-grande.tex), pp. 151–153, localiza un punto cerca del supremo y deduce la fórmula de reproducción a partir de Rallis. El [§0.57](tex/capitulos/00-aproximacion-theta.tex), pp. 154–156, construye la aproximación con el margen estricto de (0.232). El [§0.58](tex/capitulos/00-aislamiento.tex), pp. 157–159, fija un aproximante al aplicar Fubini y compara después cada rotación por separado. La contradicción en (0.244) prueba la sobreyectividad del §0.45.
@@ -10,7 +22,7 @@
 
 **Control.** La edición de 473 páginas añade 25 ecuaciones, conserva la numeración de las 1345 etiquetas anteriores y tiene 2462 enlaces internos con destino válido. Las 26 notas y las fuentes conservan su texto y composición salvo los folios.
 
-**Para continuar.** El [inventario](tex/capitulos/00-inventario.tex) conserva las veinte deducciones directas. La siguiente lectura reúne D16 y D17 para cotejar la convergencia y la no anulación de las series de Rallis con la normalización de los levantamientos.
+**Situación al término de H9.56.** Quedaba por reconstruir la convergencia y la no anulación en la fórmula de Rallis y precisar los factores de nivel de D16 y D17.
 
 ## H9.49–52 — El jet indicador y la forma de prueba de D19, 12 de diciembre de 2026
 
