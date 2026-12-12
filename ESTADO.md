@@ -2,9 +2,9 @@
 
 ## Investigación posterior a H9.80 · 12 de diciembre de 2026
 
-[Las filas inertes B, C y D y la suma por grados](Filas-inertes.md) completa el cálculo local del §4.2 de [Uniformidad en (26.32)](Uniformidad-26-32.md). Para un primo inerte del rango tratado, el resto común admite la cota $33fn n_Vt^2L$. Las filas se suman por separado. El §6 distingue la tabla canónica de la estimación directa del índice. La rama dividida se estudia en [La fila conjugada](Fila-conjugada.md).
+[Los primos que faltaban y la suma ponderada](Primos-y-suma-ponderada.md) completa el inventario de primos y reúne los costes de la tabla. Bajo las hipótesis de escala grande y sumabilidad, se deduce para cada paso $\eta_{\rm tot}(j)\le d_j[64(C+1)^3 fmbL^2+\mathcal V]$. El §7 precisa el coste de volver de la familia recortada a la original. La [imposibilidad de fijar once cotas absolutas](Uniformidad-26-32.md) en la familia creciente sigue vigente.
 
-El [seguimiento](Seguimiento-Riemann.md) remite ahora al inventario de los primos excluidos. Quedan pendientes la suma ponderada global y la realización simultánea de (26.32) para la familia variable. El cotejo fue estático. El manuscrito H9.80 permanece intacto.
+El [seguimiento](Seguimiento-Riemann.md) remite ahora a la cota de la serie de Selmer al variar $E,t$ y al rango de cada paso. Se cotejó el código de forma estática. El manuscrito H9.80 permanece intacto.
 
 ## H9.77–80 — Cierre editorial provisional, 12 de diciembre de 2026
 

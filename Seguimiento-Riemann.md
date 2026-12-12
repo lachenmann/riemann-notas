@@ -2,7 +2,7 @@
 
 **12 de diciembre de 2026 · Punto de partida para retomar el proyecto**
 
-La edición de referencia es [H9.80](https://github.com/lachenmann/riemann-notas/tree/1a51942527d6c1a0ee5627a8585fb9bd3bc640a0). El manuscrito se mantiene sin cambios. Al retomar el trabajo, leer estas entradas y consultar el [estado del cuaderno](ESTADO.md). El punto de partida para la investigación de la [Nota 26](tex/capitulos/26-levantamientos-locales-filas-y-control-uniforme.tex) es la entrada 6.
+La edición de referencia es [H9.80](https://github.com/lachenmann/riemann-notas/tree/1a51942527d6c1a0ee5627a8585fb9bd3bc640a0). El manuscrito se mantiene sin cambios. Al retomar el trabajo, leer estas entradas y consultar el [estado del cuaderno](ESTADO.md). El punto de partida para la investigación de la [Nota 26](tex/capitulos/26-levantamientos-locales-filas-y-control-uniforme.tex) es la entrada 7.
 
 ## 1. Rubinstein · Teorema C y determinante de Gram
 
@@ -68,4 +68,12 @@ $$
 
 **Resultado.** En [Las filas inertes B, C y D y la suma por grados](Filas-inertes.md) se deduce que hay a lo sumo $f$ filas. En B cada una exige $J+1$ letras. En C y D la alternancia fuerza grado par y el coste de la banda depende de la suma de $d_w+1$ sobre los lugares marcados. Con las hipótesis de la nota, el resto común se acota por $33fn n_Vt^2L$, frente al coeficiente 840 del §4.2 de *Uniformidad*. El §6 vuelve al teorema del índice para aprovechar cotas menores sin modificar los racionales de la tabla. El cotejo fue estático y H9.80 sigue intacto.
 
-**Para retomar.** Leer el §7 de la nueva nota y las condiciones de la tabla a partir de `LargePrimeLengthVanishing`. Hacer el inventario de los primos que quedaron fuera del cálculo ordinario. Separar los divisores de $Q_S$ y el 3, los ramificados $q,d$, los dos generadores y los primos por encima de $\ell_\star$. Precisar el papel de la lista excepcional para evitar contar dos veces los primos ya tratados. Dejar después la suma ponderada global.
+**Continuación.** La entrada 7 sitúa los primos restantes en la suma ponderada y precisa las hipótesis para pasar a la Nota 25.
+
+## 7. Primos excluidos, lista excepcional y suma ponderada · 12 de diciembre de 2026
+
+**Resultado.** [Los primos que faltaban y la suma ponderada](Primos-y-suma-ponderada.md) separa los generadores, los divisores de $Q_S$ y el 3, los ramificados $q,d$, los primos grandes con coste de filas nulo, los excepcionales grandes y el resto ordinario. La lista excepcional concreta se reconstruye por divisores de enteros en ventanas. En la escala grande del §5 sus primos vuelven a A o C.
+
+Bajo las hipótesis de la nota, fuera de la parte ordinaria el coste ponderado, incluidos los términos globales de $G_0$ y reservando aparte la serie de Selmer, es a lo sumo $(4C+2)fmbL$. Para la tabla completa se deduce $\eta_{\rm tot}(j)\le d_j[64(C+1)^3 fmbL^2+\mathcal V]$. El §7 separa el coste adicional del transporte desde la familia recortada. Son deducciones en español a partir de cotas citadas. H9.80 sigue intacto.
+
+**Para retomar.** Leer el §7 de la entrada 7 y el pasaje sobre `vvRecord` y `LinkN_at` en la [Nota 25](tex/capitulos/25-comparacion-integral-theta-y-defecto-aritmetico.tex). Seguir la hipótesis `VVle` hasta el argumento de torres y ventanas. Determinar qué cota para $\mathcal V$ se obtiene al variar $E,t$ y compararla con $fmbL^2$ y $(\log x)^2N_c$. Después verificar el uso de $D_j^0=D^0$ al sumar en $j$. Conservar la distinción de la entrada 3 entre once cotas absolutas y una constante común que multiplica una escala variable.

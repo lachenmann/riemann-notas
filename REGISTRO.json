@@ -87214,5 +87214,255 @@
       },
       "alcance": "Datos sintéticos. Clasificación a ambos lados de los umbrales y en ellos. Sumas y racionales interiores con fracciones exactas para f par entre 2 y 12, particiones de 2f con grados al menos J+1 en B para J de 2 a 7 y particiones pares con todas las máscaras de banda en C y D. Resto para n de 1 a 10 y R de 1 a f. Pruebas numéricas NT, AT y de exclusión de banda con primos 11, 13, 17, 23, 101 y 1031 y escalas L de 8, 9, 10, 12, 20, 50 y 100. Se repitió el cálculo con 110 cifras decimales tras observar pérdida de precisión en NT para L=50. No se construyeron representaciones ni se certificaron intervalos numéricos."
     }
+  },
+  "investigacion_primos_suma_ponderada_20261212": {
+    "fecha": "2026-12-12",
+    "documento": "Primos-y-suma-ponderada.md",
+    "edicion_de_referencia": "H9.80",
+    "manuscrito_modificado": false,
+    "fuente": "CocoSgt/riemann-hypothesis-lean",
+    "revision": "7cbf7a0c32fca1badf05931879a37c3f8a2b03b4",
+    "alcance": "Partición de las características del soporte, construcción de la lista por ventanas y paso a la suma ponderada. Se asumen los resultados citados, AdmT, los parámetros y Large en los §§5–6 y la sumabilidad de vvTerm al mayorar la serie. Las proposiciones 1 y 2 son deducciones de la nota, con una constante adicional para transportar LinkN desde el recorte. No se verifica VVle para la familia. Lectura estática sin ejecutar Lean ni revisar la clausura de importaciones.",
+    "archivos": {
+      "src/Formalism/LocalRingCardinality/DataParams.lean": {
+        "sha256": "4fba067ef2b17f6f49e0eb9d74c35d72bce643de01adc2d800962d2f4d6c87a9",
+        "rangos": [
+          "34-40",
+          "266-268"
+        ]
+      },
+      "src/Formalism/LocalRingCardinality/Params.lean": {
+        "sha256": "1de4e5a1230e9d93b5ace3e4f7e112f65e3d5264d75db227476986d179881e17",
+        "rangos": [
+          "6-34"
+        ]
+      },
+      "src/Development/AutomorphicArithmetic/ResidueCharacters/TwistedPlaces.lean": {
+        "sha256": "439691fcc175a0014f490085272a463a1b0a987a855bff85b9d4421d2fb52436",
+        "rangos": [
+          "227-241",
+          "323-323",
+          "97-127",
+          "55-70",
+          "133-160",
+          "276-321",
+          "227-236",
+          "191-194"
+        ]
+      },
+      "src/Development/AbelianVarietyTheory/Definitions/NonGaloisDescent/BoundAtTwoThreeFamily.lean": {
+        "sha256": "c58947263891511aaf19f9bbbae73f56ae2fdd450817f4d9027e98febbfbfb7b",
+        "rangos": [
+          "124-139",
+          "21-27",
+          "29-34",
+          "105-118",
+          "91-94",
+          "82-85",
+          "17-24",
+          "141-143"
+        ]
+      },
+      "src/Formalism/SharpRestriction/LevelLetterCocycles/MemPrimesOverOfMem.lean": {
+        "sha256": "36f4345f5366bac2cbd81a9c014e5d664cce47305a59d234039e6f4ca791be46",
+        "rangos": [
+          "528-529",
+          "249-263",
+          "214-218",
+          "21-22",
+          "108-118",
+          "45-55",
+          "384-422",
+          "57-90",
+          "558-564",
+          "605-647",
+          "238-255",
+          "684-695"
+        ]
+      },
+      "src/Formalism/SharpRestriction/LevelLetterCocycles/ExportBoundOfAdmissible.lean": {
+        "sha256": "bdfc98f88029b0046557d06ae9223905e3c4b4048114a676072820d150905534",
+        "rangos": [
+          "915-962",
+          "281-286",
+          "95-117",
+          "498-506",
+          "754-765",
+          "576-609",
+          "348-354",
+          "611-638",
+          "651-663",
+          "825-832",
+          "53-79",
+          "893-896",
+          "1023-1053",
+          "1084-1096"
+        ]
+      },
+      "src/Formalism/SharpRestriction/LevelLetterCocycles/JointConditionsZpowers/CommutingEndomorphismCondition.lean": {
+        "sha256": "589c4390cd907a641bb4c3ee59376e10f009282790ad4fa79f5852b2a9db6018",
+        "rangos": [
+          "76-77",
+          "91-96"
+        ]
+      },
+      "src/Formalism/LocalRingCardinality/DataHost.lean": {
+        "sha256": "39252a17ac91969e59b2f1c89efe12b6ac0e7ea97bd462c1e250f8ea8b4c954f",
+        "rangos": [
+          "24-37",
+          "69-74",
+          "46-54"
+        ]
+      },
+      "src/Development/AbelianVarietyTheory/Proofs/InertiaEigenvalues/ConclusionOfFamilyFacts.lean": {
+        "sha256": "90554c1ae1412c0cf4af53022d077c1097f6b873ba8d6d68f9ace43dea60361c",
+        "rangos": [
+          "66-79",
+          "87-92",
+          "49-56",
+          "37-39"
+        ]
+      },
+      "src/Development/AbelianVarietyTheory/BlockTheory/NonGaloisCusps/BaseSizes.lean": {
+        "sha256": "09b9150eeea1045d06ca02300e38af16a347f8b7819f355dd1e73cfe3a26b9ad",
+        "rangos": [
+          "17-34"
+        ]
+      },
+      "src/Development/AbelianVarietyTheory/Proofs/InertiaEigenvalues/ExcludedPrimesFewAndSmallAlongFamily.lean": {
+        "sha256": "0cdedcf9f3ece1d2cbd4c06b92f218631f7d9c46a2a04ce542dd8ae808a970e8",
+        "rangos": [
+          "32-40",
+          "52-58",
+          "146-167",
+          "123-144",
+          "169-212"
+        ]
+      },
+      "src/Formalism/SharpRestriction/RamificationFrobenius/TotientGaloisClasses/ConjEMemHostFIff.lean": {
+        "sha256": "db32b7af86f38a66881c2345572c33156fdf027b2f0b2d6c64a6775f8e970647",
+        "rangos": [
+          "54-56"
+        ]
+      },
+      "src/Development/AbelianVarietyTheory/Proofs/InertiaEigenvalues/AdmissibleTableOfLocalBounds.lean": {
+        "sha256": "da37dd02e2d667a1401fc3c1f869c244532a6d469d89264da6354e30465dd85d",
+        "rangos": [
+          "54-78",
+          "88-103"
+        ]
+      },
+      "src/Development/AbelianVarietyTheory/Proofs/InertiaEigenvalues/LocalBoundTableAllPrimesConditionTwoThree.lean": {
+        "sha256": "fc56a4da062a1a43b197463e2061c897c5a6260bc9c4e3a86f6f85bf55334be2",
+        "rangos": [
+          "33-64"
+        ]
+      },
+      "src/Development/AbelianVarietyTheory/Proofs/InertiaEigenvalues/LocalBoundTableAllPrimesRamifiedTypePrimes.lean": {
+        "sha256": "9f2b958b92c5d1787854c343ad3da08bc8fcd39834e14477074174bcf128579c",
+        "rangos": [
+          "8-26"
+        ]
+      },
+      "src/Development/AbelianVarietyTheory/Proofs/InertiaEigenvalues/LocalBoundZeroAtLargePrimesOfCongruenceBound.lean": {
+        "sha256": "ab8788ec27e24bfcffecb5bd73da2d35213406136983b1e9d90a54e54fc27659",
+        "rangos": [
+          "87-117"
+        ]
+      },
+      "src/Development/AbelianVarietyTheory/Proofs/InertiaEigenvalues/LocalBoundTableAllPrimesVanishingExcluded.lean": {
+        "sha256": "5ce118db1dc8da930ba3bf189f6b87296a2d65baef0fe1ada768d6e0655a35b8",
+        "rangos": [
+          "8-29"
+        ]
+      },
+      "src/Formalism/SharpRestriction/LevelLetterCocycles/NEqRZeroMulXPow.lean": {
+        "sha256": "be85c7a2ed7a5c6f117db22a28c4e78c4c1322c0cfbf80af431182a342f84244",
+        "rangos": [
+          "418-426",
+          "460-465",
+          "931-950",
+          "1356-1359",
+          "1081-1084",
+          "1104-1107",
+          "1191-1195",
+          "1281-1286",
+          "1309-1313",
+          "1397-1418"
+        ]
+      },
+      "src/Development/AutomorphicArithmetic/CyclotomicBounds/SmallSum.lean": {
+        "sha256": "7ac93baaa880d60004437af59ab270122fe16cdfba108b6973f192b80113ed91",
+        "rangos": [
+          "41-55"
+        ]
+      },
+      "src/Formalism/SharpRestriction/GlobalTheoremInputs.lean": {
+        "sha256": "4d51ccc0586441a159ad6d09ebc0a46b3c462e3c5b296d5a5bd7613266e17bfb",
+        "rangos": [
+          "30-47",
+          "49-53"
+        ]
+      },
+      "src/Development/AutomorphicArithmetic/ThetaCorrespondence/ThetaPairLifts/ThirdPlaceSeries/LinkNFam.lean": {
+        "sha256": "bf49ec0e3809178eae0cde620bab3b8c0fd07a0fea5210a928f4519e310665fd",
+        "rangos": [
+          "37-53"
+        ]
+      },
+      "src/Development/AutomorphicArithmetic/Foundations/GaloisRepresentations/HeckeGaloisCriteria/LinkNOfGd.lean": {
+        "sha256": "a16761133533d53f76cc50f8de704921ee544eb04336a92bce4fde7994a597cc",
+        "rangos": [
+          "38-59",
+          "59-90"
+        ]
+      },
+      "src/Development/AutomorphicArithmetic/CharacterBoxes/DivinNOfHypV.lean": {
+        "sha256": "cefdce360890e26405199ef8db01d6b0c7e044c4ebebeb6bbcfd23de6148bde0",
+        "rangos": [
+          "17-27"
+        ]
+      }
+    },
+    "pruebas_aritmeticas": {
+      "casos": {
+        "particion_logica": 48,
+        "soportes_sinteticos": 73728,
+        "divisores_grandes": 425591,
+        "repartos_tres": 2499,
+        "cotas_racionales": 1926
+      },
+      "incidencias_del_ejemplo": [
+        [
+          202,
+          101
+        ],
+        [
+          206,
+          103
+        ],
+        [
+          206,
+          103
+        ],
+        [
+          211,
+          211
+        ],
+        [
+          214,
+          107
+        ]
+      ],
+      "polinomio": "64*C**3 + 86*C**2 + 634*C",
+      "margen": "106*C**2 - 446*C + 62",
+      "margen_en_C_menos_ocho": [
+        106,
+        1250,
+        3278
+      ],
+      "alcance": "Controles sintéticos. 48 combinaciones lógicas de pertenencia y umbral, 18 configuraciones con todas las partes de un soporte de 12 primos y pesos enteros de prueba, divisores de enteros entre 1 y 3b (extremo superior excluido) con umbral u de 12 a 150 y b=floor((u²−1)/8), reparto de totales racionales sobre el 3 y comprobación de la desigualdad final para C racional desde 8. La expansión simbólica del margen da coeficientes positivos en C−8. No se construyeron familias automorfas."
+    },
+    "control_editorial": "Se comprobaron las rutas locales, los intervalos y el contenido de los 23 archivos Lean contra la revisión fijada. Se extrajeron 275 expresiones matemáticas del Markdown con Pandoc y se compusieron en una prueba separada con pdfLaTeX. Sin revisión visual en Obsidian."
   }
 }
