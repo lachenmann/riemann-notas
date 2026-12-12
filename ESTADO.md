@@ -2,9 +2,9 @@
 
 ## Investigación posterior a H9.80 · 12 de diciembre de 2026
 
-[Los primos que faltaban y la suma ponderada](Primos-y-suma-ponderada.md) completa el inventario de primos y reúne los costes de la tabla. Bajo las hipótesis de escala grande y sumabilidad, se deduce para cada paso $\eta_{\rm tot}(j)\le d_j[64(C+1)^3 fmbL^2+\mathcal V]$. El §7 precisa el coste de volver de la familia recortada a la original. La [imposibilidad de fijar once cotas absolutas](Uniformidad-26-32.md) en la familia creciente sigue vigente.
+[La serie de Selmer al variar el cuerpo y el corte](Selmer-torres-y-ventanas.md) completa la [suma ponderada](Primos-y-suma-ponderada.md) con la estimación $\mathcal V(E,t)\le\sqrt b$ bajo las hipótesis de las torres y ventanas. Con las condiciones adicionales de tamaño y rango se deduce $\sum_{j=1}^m\eta_j\le mD^0(C_N+o(1))fmbL^2$. Se mantiene la [distinción entre cotas absolutas y coeficientes uniformes](Uniformidad-26-32.md).
 
-El [seguimiento](Seguimiento-Riemann.md) remite ahora a la cota de la serie de Selmer al variar $E,t$ y al rango de cada paso. Se cotejó el código de forma estática. El manuscrito H9.80 permanece intacto.
+La entrada 8 del [seguimiento](Seguimiento-Riemann.md) remite al paso de la suma a las pendientes y al presupuesto de la Nota 9. Cotejo estático del código. H9.80 permanece intacto.
 
 ## H9.77–80 — Cierre editorial provisional, 12 de diciembre de 2026
 

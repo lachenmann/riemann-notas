@@ -2,7 +2,7 @@
 
 **12 de diciembre de 2026 · Punto de partida para retomar el proyecto**
 
-La edición de referencia es [H9.80](https://github.com/lachenmann/riemann-notas/tree/1a51942527d6c1a0ee5627a8585fb9bd3bc640a0). El manuscrito se mantiene sin cambios. Al retomar el trabajo, leer estas entradas y consultar el [estado del cuaderno](ESTADO.md). El punto de partida para la investigación de la [Nota 26](tex/capitulos/26-levantamientos-locales-filas-y-control-uniforme.tex) es la entrada 7.
+La edición de referencia es [H9.80](https://github.com/lachenmann/riemann-notas/tree/1a51942527d6c1a0ee5627a8585fb9bd3bc640a0). El manuscrito se mantiene sin cambios. Al retomar el trabajo, leer estas entradas y consultar el [estado del cuaderno](ESTADO.md). El punto de partida para la investigación de la [Nota 26](tex/capitulos/26-levantamientos-locales-filas-y-control-uniforme.tex) es la entrada 8.
 
 ## 1. Rubinstein · Teorema C y determinante de Gram
 
@@ -76,4 +76,12 @@ $$
 
 Bajo las hipótesis de la nota, fuera de la parte ordinaria el coste ponderado, incluidos los términos globales de $G_0$ y reservando aparte la serie de Selmer, es a lo sumo $(4C+2)fmbL$. Para la tabla completa se deduce $\eta_{\rm tot}(j)\le d_j[64(C+1)^3 fmbL^2+\mathcal V]$. El §7 separa el coste adicional del transporte desde la familia recortada. Son deducciones en español a partir de cotas citadas. H9.80 sigue intacto.
 
-**Para retomar.** Leer el §7 de la entrada 7 y el pasaje sobre `vvRecord` y `LinkN_at` en la [Nota 25](tex/capitulos/25-comparacion-integral-theta-y-defecto-aritmetico.tex). Seguir la hipótesis `VVle` hasta el argumento de torres y ventanas. Determinar qué cota para $\mathcal V$ se obtiene al variar $E,t$ y compararla con $fmbL^2$ y $(\log x)^2N_c$. Después verificar el uso de $D_j^0=D^0$ al sumar en $j$. Conservar la distinción de la entrada 3 entre once cotas absolutas y una constante común que multiplica una escala variable.
+**Continuación.** La entrada 8 sigue la serie de Selmer hasta las ventanas y explica la suma de los pasos de la Nota 25.
+
+## 8. La serie de Selmer al variar el cuerpo y el corte · 12 de diciembre de 2026
+
+**Resultado.** [La serie de Selmer al variar el cuerpo y el corte](Selmer-torres-y-ventanas.md) reconstruye la selección de una ventana común, la reunión de las tres cotas y el cambio de escala que permite pasar de 401 a 400. Con las entradas citadas, $\mathcal V(E,t)\le\sqrt b$ para los miembros disponibles de la familia. Las excepciones de las torres son índices de torcidos. La entrada 7 seleccionaba primos.
+
+Con las hipótesis de tamaño del §5, $\mathcal V=o((\log x)^2N_c)$ y $(\log x)^2N_c=o(fmbL^2)$ uniformemente. El §6 separa la hipótesis de rango de la cota de Selmer y deduce $\sum_{j=1}^m\eta_j\le mD^0(C_N+o(1))fmbL^2$ para una constante fija $C_N>0$ de `LinkN`. Se conservan las dependencias de escala de la entrada 3. H9.80 sigue intacto.
+
+**Para retomar.** Leer los §§6–7 de la entrada 8 y el pasaje sobre `LinkDIVt` de la [Nota 9](tex/capitulos/09-parametros-y-ventanas-comunes.tex). Desde `InpAtOf`, seguir `DIVinN_at` hasta las pendientes. Precisar en qué paso se dobla el término, qué rango aparece en cada denominador, dónde se usa su positividad y qué queda del factor $mD^0$. Separar el aporte de `DIVt` y cotejar el resultado con $x^{C\varepsilon}\mathcal B$.

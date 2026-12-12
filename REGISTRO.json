@@ -87464,5 +87464,312 @@
       "alcance": "Controles sintéticos. 48 combinaciones lógicas de pertenencia y umbral, 18 configuraciones con todas las partes de un soporte de 12 primos y pesos enteros de prueba, divisores de enteros entre 1 y 3b (extremo superior excluido) con umbral u de 12 a 150 y b=floor((u²−1)/8), reparto de totales racionales sobre el 3 y comprobación de la desigualdad final para C racional desde 8. La expansión simbólica del margen da coeficientes positivos en C−8. No se construyeron familias automorfas."
     },
     "control_editorial": "Se comprobaron las rutas locales, los intervalos y el contenido de los 23 archivos Lean contra la revisión fijada. Se extrajeron 275 expresiones matemáticas del Markdown con Pandoc y se compusieron en una prueba separada con pdfLaTeX. Sin revisión visual en Obsidian."
+  },
+  "investigacion_selmer_torres_ventanas_20261212": {
+    "fecha": "2026-12-12",
+    "documento": "Selmer-torres-y-ventanas.md",
+    "edicion_de_referencia": "H9.80",
+    "manuscrito_modificado": false,
+    "fuente": "CocoSgt/riemann-hypothesis-lean",
+    "revision": "7cbf7a0c32fca1badf05931879a37c3f8a2b03b4",
+    "alcance": "Selección común de ventanas, partes de la serie de Selmer, cambio de escala de 401 a 400 y paso de HypV, LinkN y SmallLevelRankEq a DIVinN. Se citan las entradas de torre, capa fija, conteos, automorfía, pares y construcción de la familia. Las dos proposiciones, la comparación con la Nota 14 y la suma en j son deducciones en español con las hipótesis indicadas. Sin ejecución de Lean ni auditoría de la clausura de importaciones.",
+    "archivos": {
+      "src/Development/AutomorphicArithmetic/CharacterBoxes/ExistsPageN.lean": {
+        "sha256": "732c3347fb02e410cf9af8831afdbba1d230fc522c3dbbccdb4b708e5dde73db",
+        "rangos": [
+          "12-17",
+          "19-25",
+          "27-49",
+          "51-65"
+        ]
+      },
+      "src/Development/AutomorphicArithmetic/CharacterBoxes/DivinNOfHypV.lean": {
+        "sha256": "cefdce360890e26405199ef8db01d6b0c7e044c4ebebeb6bbcfd23de6148bde0",
+        "rangos": [
+          "17-57",
+          "10-11",
+          "76-115",
+          "117-130"
+        ]
+      },
+      "src/Development/AutomorphicArithmetic/AutomorphicVarieties/StmtFields.lean": {
+        "sha256": "6504b5c58704921aae65b2651c419051c6f0cf3c040bc517dc663cfa19dce50a",
+        "rangos": [
+          "47-48",
+          "66-67",
+          "69-71"
+        ]
+      },
+      "src/Development/AutomorphicArithmetic/AutomorphicVarieties/NumberFieldTowers/XTwApplyApply.lean": {
+        "sha256": "c2e7a92efa7592787e53fe71e7c0de2c233bcd442adb1e05ad12f86383714056",
+        "rangos": [
+          "118-124"
+        ]
+      },
+      "src/Development/AutomorphicArithmetic/AutomorphicVarieties/LayeredIsomorphisms/SecondBound.lean": {
+        "sha256": "d0e3d59ca3196bc37ccf563afbe6829d6497e607c533b7984f27d5b8c91a29d6",
+        "rangos": [
+          "11-31",
+          "36-44",
+          "32-34"
+        ]
+      },
+      "src/Development/AutomorphicArithmetic/AutomorphicVarieties/LayeredIsomorphisms/ThmBabOfLemmaK.lean": {
+        "sha256": "8c18862cdb0e969e14e8e7bb0b429a60f3be96587f907194d6604276d692a3ca",
+        "rangos": [
+          "9-12"
+        ]
+      },
+      "src/Development/AutomorphicArithmetic/AutomorphicVarieties/LayeredIsomorphisms/Near1.lean": {
+        "sha256": "ce808763ab7c876f1450be042cd5e57cb68961d7f7b12678c945eed5e2b52853",
+        "rangos": [
+          "6-19"
+        ]
+      },
+      "src/Development/AutomorphicArithmetic/AutomorphicVarieties/LayeredIsomorphisms/Exc.lean": {
+        "sha256": "7bb13ceb4141dea9a35e93dbba8b71b06e44b172584e06c886b0c5a518146cfe",
+        "rangos": [
+          "7-40"
+        ]
+      },
+      "src/Development/AutomorphicArithmetic/AutomorphicVarieties/LayeredIsomorphisms/ThmBabOf.lean": {
+        "sha256": "c263c5de2b26c9ade93525ea218afa71304f44a9916bc97b7e2573f5fd61e33b",
+        "rangos": [
+          "12-22",
+          "75-103"
+        ]
+      },
+      "src/Development/AutomorphicArithmetic/AutomorphicVarieties/LayeredIsomorphisms/Window1.lean": {
+        "sha256": "9b80fe0dd466a58b0fae61b8d875bce2c40be17d56341c072a95462c41778d88",
+        "rangos": [
+          "6-58"
+        ]
+      },
+      "src/Development/AutomorphicArithmetic/AutomorphicVarieties/LayeredIsomorphisms/Window.lean": {
+        "sha256": "354e0ad1b87c54c46a40486a037d0a10b598ffc1b1d8e840e4f80560090a50be",
+        "rangos": [
+          "7-43"
+        ]
+      },
+      "src/Development/AutomorphicArithmetic/AutomorphicVarieties/LayeredIsomorphisms/Layerdisc.lean": {
+        "sha256": "0f3c529f7cb9fd7115b668f9a15c493fbd192ccd8f19500c64f90cb89edfb797",
+        "rangos": [
+          "8-16"
+        ]
+      },
+      "src/Development/AutomorphicArithmetic/AutomorphicVarieties/LayeredIsomorphisms/PartA.lean": {
+        "sha256": "73c1660109e43f18debb3b2fd6ccdd4f7022c79c7c8eb7467ca7385cb5e72eb1",
+        "rangos": [
+          "24-59",
+          "39-78"
+        ]
+      },
+      "src/Development/AutomorphicArithmetic/AutomorphicVarieties/GeneratorCountTuples/LemmaK.lean": {
+        "sha256": "65f1f885b171ff2aaf4478e96a1099e6d8adb3e863f7b35cfa8641028d4ad4be",
+        "rangos": [
+          "9-17"
+        ]
+      },
+      "src/Development/AutomorphicArithmetic/AutomorphicVarieties/LayeredIsomorphisms/Klen.lean": {
+        "sha256": "a4a479699418e10e610e89596fd95af23f5f0bd17fcfb22ee29078240db918c1",
+        "rangos": [
+          "23-26"
+        ]
+      },
+      "src/Development/AutomorphicArithmetic/AutomorphicVarieties/LayeredIsomorphisms/Kexp.lean": {
+        "sha256": "9b5ee8c9c9b2fed70a419758cc416e75cc5ddd261481c718ae850226d72981ec",
+        "rangos": [
+          "6-10"
+        ]
+      },
+      "src/Development/AutomorphicArithmetic/AutomorphicVarieties/LayeredIsomorphisms/ImportsAlt.lean": {
+        "sha256": "64dfdb3fb277bfa34743573339b931a9e3696ff189570dfa2a940e095517cf47",
+        "rangos": [
+          "9-45"
+        ]
+      },
+      "src/Development/AutomorphicArithmetic/AutomorphicVarieties/LayeredIsomorphisms/PartB.lean": {
+        "sha256": "4b6133d7cc4a262e1a96e0b0e4bf48f7ce9fdc6d4e8dc4102d3ce039be4055ab",
+        "rangos": [
+          "62-95"
+        ]
+      },
+      "src/Development/AutomorphicArithmetic/AutomorphicVarieties/LayeredIsomorphisms/Point2.lean": {
+        "sha256": "2e4ab589f6336247b0f18f3d0b1fcefac944ff582487421ab6608fbbbc5cf322",
+        "rangos": [
+          "8-18"
+        ]
+      },
+      "src/Development/AutomorphicArithmetic/AutomorphicVarieties/LayeredIsomorphisms/Final.lean": {
+        "sha256": "def019c1ab61e3f781ea87e3f7b6b2adaafeed0cfceb23eca48b8ccf5b6f3c8e",
+        "rangos": [
+          "6-16"
+        ]
+      },
+      "src/Development/AutomorphicArithmetic/AutomorphicVarieties/LengthEqAddEigen.lean": {
+        "sha256": "b10fd612b8aec69ff4f2839049eb06613d0078d2aeddac738f0f8461eb3151f2",
+        "rangos": [
+          "88-103",
+          "66-76",
+          "107-128"
+        ]
+      },
+      "src/Development/AutomorphicArithmetic/AutomorphicVarieties/PrimeSetBoundDataOfPrimitiveChar.lean": {
+        "sha256": "8d78f096654f4cdd977c71b1b163bb0883c53a295d0928816d96b0d6a8362cf1",
+        "rangos": [
+          "32-41",
+          "75-86",
+          "145-156",
+          "59-67"
+        ]
+      },
+      "src/Development/AutomorphicArithmetic/AutomorphicVarieties/CMFieldExponentialBounds/minusle.lean": {
+        "sha256": "cfcfbbd6e38f27efcfa3b0647c824de3470705e17f5d665bb0dd935ff87fdf3b",
+        "rangos": [
+          "6-10"
+        ]
+      },
+      "src/Development/AutomorphicArithmetic/AutomorphicVarieties/CMFieldExponentialBounds/ConductorBoundsOfIsChiField.lean": {
+        "sha256": "0aac6a0e5cfa8c19b5f19d15fcad05fac66b882520fdcd7253b2d300e3f47309",
+        "rangos": [
+          "77-81"
+        ]
+      },
+      "src/Development/AutomorphicArithmetic/AutomorphicVarieties/CMFieldExponentialBounds/LogConductorMulHeightLeOfPageN.lean": {
+        "sha256": "2aad58f4fae8542a82dd7d7cd408018bd6124d46d794995638e8b6d6c71dead2",
+        "rangos": [
+          "6-9"
+        ]
+      },
+      "src/Development/AutomorphicArithmetic/AutomorphicVarieties/CMFieldExponentialBounds/AdmissibleOfPageN.lean": {
+        "sha256": "ded642308ff9cd83eed14643f20899986c271c73f2ee900bccf6f7a32f3b350d",
+        "rangos": [
+          "91-133"
+        ]
+      },
+      "src/Development/AutomorphicArithmetic/AutomorphicVarieties/CMFieldExponentialBounds/ErrorTermsLeSqrtExpRpow.lean": {
+        "sha256": "1725fcaea1649db68c3876803ae79e3140ac464dbbe9b04be77cf47b51ecdc59",
+        "rangos": [
+          "6-13"
+        ]
+      },
+      "src/Development/AutomorphicArithmetic/AutomorphicVarieties/HeightAndVanishing/JointWinOfCounts.lean": {
+        "sha256": "3c71cf0dabc617e3d1ab9fc04939c311e4242912407cdfbc71c8e0764563d558",
+        "rangos": [
+          "16-33"
+        ]
+      },
+      "src/Development/AutomorphicArithmetic/AutomorphicVarieties/ModularityArgument/ThresholdArguments/DenseThresholdCases/WindowBoundOfLiteratureLevel.lean": {
+        "sha256": "576e18ba083451bcffe9e94075dc8d22ccfa6995fa8d30d68ea108b1cc910cf0",
+        "rangos": [
+          "25-34"
+        ]
+      },
+      "src/Development/AutomorphicArithmetic/CharacterBoxes/PairGood.lean": {
+        "sha256": "e5ddbc7f4573275caad502b8414dc3579ed904d1fa6c5f3848080bbd94fb3abb",
+        "rangos": [
+          "18-31"
+        ]
+      },
+      "src/Development/AutomorphicArithmetic/CharacterBoxes/WinPairs.lean": {
+        "sha256": "41c1edf737bb6e1a4791d4440488a885889209db750698359ab4d1e237dc2f6e",
+        "rangos": [
+          "5-25",
+          "34-55",
+          "58-81"
+        ]
+      },
+      "src/Development/AutomorphicArithmetic/CharacterBoxes/TwistForm.lean": {
+        "sha256": "f6fcb4d6d30327b91dc81247a280070efc3196de2053cad36cbf14ec1daae2c3",
+        "rangos": [
+          "19-26"
+        ]
+      },
+      "src/Development/AutomorphicArithmetic/ShortNorms/supplyOfAdmOf.lean": {
+        "sha256": "b70c2177d57dfcd03f82784741813b7c6e6b525c69ffec5cae5527f03013a364",
+        "rangos": [
+          "129-135"
+        ]
+      },
+      "src/Development/AutomorphicArithmetic/CharacterBoxes/Supply.lean": {
+        "sha256": "c57b63c82b55380b31aabae74ba797be099cd0edaba3de88387995fea2cfe31f",
+        "rangos": [
+          "42-43"
+        ]
+      },
+      "src/Development/AutomorphicArithmetic/CharacterBoxes/ZeroFreeAllOfTopG.lean": {
+        "sha256": "349d9eafe63952c2fa4ccb2055bef7de0144d442c552196183fe48f01958f033",
+        "rangos": [
+          "16-17"
+        ]
+      },
+      "src/Formalism/LocalRingCardinality/DataArith.lean": {
+        "sha256": "f9cd7b6481f0f48c1d914de7aa3cdb06e8d3548403e803d7f9a4d0e9a5b8e895",
+        "rangos": [
+          "198-205"
+        ]
+      },
+      "src/Formalism/LocalRingCardinality/DataParams₂.lean": {
+        "sha256": "39d84d7e7db5196715f955ac44f45e61a23fcf4ebd5065ca41444f836efd3099",
+        "rangos": [
+          "228-230",
+          "208-208"
+        ]
+      },
+      "src/Formalism/LocalRingCardinality/Params.lean": {
+        "sha256": "1de4e5a1230e9d93b5ace3e4f7e112f65e3d5264d75db227476986d179881e17",
+        "rangos": [
+          "28-30"
+        ]
+      },
+      "src/Formalism/SharpRestriction/ElevenLe.lean": {
+        "sha256": "65e8de4c64d63e9deb6c249289b357852279496fa8d14dd66a918a11989406db",
+        "rangos": [
+          "11-12",
+          "24-33"
+        ]
+      },
+      "src/Formalism/SharpRestriction/GlobalSchurBounds/QuadraticLogDerivCongr.lean": {
+        "sha256": "3c863264dc9f4fd63a46d3ee2b5ae5fd6fba7d64a572466ef5388b76830618bf",
+        "rangos": [
+          "231-244"
+        ]
+      },
+      "src/Formalism/SharpRestriction/GlobalSchurBounds/RamificationTwoAndConjugationAtQAndD.lean": {
+        "sha256": "20bea07e161eccd570a4db88a02b73a5f95cc51edc104d97e62f69aec4c620ee",
+        "rangos": [
+          "602-606"
+        ]
+      },
+      "src/Formalism/SharpRestriction/GlobalTheoremInputs.lean": {
+        "sha256": "4d51ccc0586441a159ad6d09ebc0a46b3c462e3c5b296d5a5bd7613266e17bfb",
+        "rangos": [
+          "40-53",
+          "59-63"
+        ]
+      },
+      "src/Formalism/SharpRestriction/AdmissibleParameterJoins/NandDIVb.lean": {
+        "sha256": "b65827af4dcc5969709bc1b7324fdf8100e84bebd6362fc65d619f5fca2e5c6b",
+        "rangos": [
+          "12-30",
+          "52-65"
+        ]
+      },
+      "src/Development/AutomorphicArithmetic/ThetaCorrespondence/ThetaPairLifts/ThirdPlaceSeries/InpAtOf.lean": {
+        "sha256": "66eb3f839c2b7accb531ecf3e976fdaf754702325334670ff5b20a33df80bc02",
+        "rangos": [
+          "23-31"
+        ]
+      }
+    },
+    "pruebas_aritmeticas": {
+      "radios": 2400,
+      "ventanas": 20240,
+      "cambio_escala": 54,
+      "exponentes": 5,
+      "suma_y_absorcion": 5832,
+      "alcance": "Controles sintéticos de la separación por congruencias para ocho primos y cortes 1 a 300, selección de intervalos con hasta cuatro puntos enteros entre 0 y 17 y cinco factores racionales, extremos del cambio de escala para factores enteros 1 a 9, cinco exponentes verificados simbólicamente y sumas racionales con rango cero o positivo, incluyendo casos con Nc nulo. No se construyeron cuerpos ni familias automorfas."
+    },
+    "control_editorial": "Se comprobaron los enlaces locales y 67 intervalos en 44 archivos Lean contra la revisión fijada. Pandoc extrajo las 297 expresiones matemáticas del Markdown para una prueba separada de composición con pdfLaTeX. Sin revisión visual en Obsidian."
   }
 }
