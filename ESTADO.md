@@ -1,5 +1,17 @@
 # Estado del cuaderno
 
+## H9.28–30 — Primos auxiliares, datos y torre ciclotómica, 11 de diciembre de 2026
+
+**D04.** El [§0.31](tex/capitulos/00-primos-ventanas.tex), pp. 69–70, obtiene un disco común a los caracteres de módulos que son potencias de una base fija. La cota local se prueba por sumación parcial. El principio del máximo garantiza un primo en cada ventana admisible. Su aplicación en el §0.32 proporciona dos primos distintos cuyo producto es una norma y conserva todas las ventanas para elegir el nivel.
+
+**D05.** El [§0.32](tex/capitulos/00-datos.tex), pp. 71–73, construye los datos para cada escala inicial suficientemente grande. Una esfera de Behrend excluye las relaciones de tres términos no triviales. La cuenta de lugares gruesos da H ≥ T/B antes de variar la segunda escala.
+
+**D06.** El [§0.33](tex/capitulos/00-torre.tex), pp. 74–75, identifica los lugares infinitos y cuenta sus fibras. Una base entera del cuerpo compuesto, la diferente y la derivada del polinomio ciclotómico dan las dos cotas del discriminante raíz para todos los datos admisibles.
+
+**Control.** El PDF de 384 páginas incorpora 17 ecuaciones y conserva la numeración de las 1176 etiquetas anteriores. Los 2071 enlaces internos tienen destino válido. El texto de las 26 notas y las fuentes se mantiene al desplazarlo siete páginas. Se cotejó la revisión 72fead1 sin volver a ejecutar Lean. Los argumentos en español incluyen pruebas alternativas y usan los resultados clásicos indicados en el inventario.
+
+**Para continuar**, quedan catorce tareas del [§0.27](tex/capitulos/00-inventario.tex). Comenzar por D07, la generación mediante columnas ramificadas cortas. A continuación, D08 y las estimaciones locales D09–D10.
+
 ## H9.25–27 — Transformada, lema de Landau y torcidos, 11 de diciembre de 2026
 
 **D01.** El [§0.28](tex/capitulos/00-transformada.tex), pp. 62–63, demuestra la fórmula de la transformada para M y 1. Explica por qué se resta una sola unidad en la media de las derivadas logarítmicas y cómo se cancelan el polo doble y el simple.
@@ -10,7 +22,7 @@
 
 **Control.** PDF de 377 páginas, 13 ecuaciones nuevas y 2034 enlaces internos con destino válido. Se conserva la numeración de las 1160 etiquetas previas. Las notas y las fuentes avanzan siete páginas sin cambio de contenido. Se cotejaron las fuentes de la revisión 72fead1 sin volver a ejecutar Lean.
 
-**Para continuar**, quedan 17 grupos de exposición en el [§0.27](tex/capitulos/00-inventario.tex). D04 exige ventanas logarítmicas para módulos crecientes. La divergencia en una clase fija de D03 resulta insuficiente para ello. Seguir con D05 y estudiar D06 en paralelo.
+**Situación al término de H9.27.** Quedaban 17 grupos de exposición en el [§0.27](tex/capitulos/00-inventario.tex). D04 exige ventanas logarítmicas para módulos crecientes. La divergencia en una clase fija de D03 resulta insuficiente para ello. Seguir con D05 y estudiar D06 en paralelo.
 
 ## H9.21–24 — Cota inferior, revisión del argumento e inventario, 11 de diciembre de 2026
 

@@ -1,0 +1,151 @@
+\subsection{Un primo en cada ventana para módulos crecientes}
+\label{subsec:guia-primos-ventanas}
+
+\fuente{Edición compacta de \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/Lib/Analytic/Primes/AuxiliaryPrimes.lean\#L33-L71}{\texttt{grh-lean}, revisión \texttt{72fead1}, \texttt{AuxiliaryPrimes.lean}}. Reconstruimos \texttt{exists\_prime\_modEq\_one\_log\_mem}. Para la cota local de $L$ emplearemos sumación parcial.}
+
+En \eqref{eq:torcido-divergencia} la progresión era fija. Ahora crece el
+módulo y se nos imponen los dos extremos del intervalo.
+Fijemos un múltiplo positivo $D$ de $4$ y un entero $n\ge0$. Para todo
+$W$ suficientemente grande en función de $D,n$ probaremos que
+\begin{equation}
+ \left.
+ \begin{aligned}
+ q=D^k,\quad k\ge2,\quad q&\le W^n\\
+ W\le U&\le W^n
+ \end{aligned}
+ \right\}
+ \Longrightarrow\quad
+ \exists\,p\text{ primo},\quad p\equiv1\pmod q,\quad U\le\log p\le U+W.
+ \label{eq:ventanas-primo}
+\end{equation}
+El umbral es uniforme en $k$ y $U$. El primo puede depender de ambos.
+
+\paragraph{Un disco común a todos los caracteres.}
+Para todo entero $a\ge0$ y todo $\eta>0$ suficientemente pequeño,
+si $q=D^k\le\eta^{-a}$, $k\ge2$, afirmamos que
+\begin{equation}
+ \eta|\widetilde L_\chi'(s)|<|\widetilde L_\chi(s)|
+ \qquad (|s-1|\le\eta,\quad\chi\bmod q).
+ \label{eq:ventanas-disco}
+\end{equation}
+Si $\chi^2=1$, el carácter desciende al módulo $D^2$. En efecto, cada
+unidad congruente con $1$ módulo $D^2$ es un cuadrado módulo $D^k$.
+Para un primo impar que divide a $D$ se parte de la raíz $1$ módulo
+$p$ y se corrige una cifra por vez, ya que la derivada $2$ en $1$ es
+invertible. Para $2$ se parte de $1$ módulo $8$. Si $y$ es una raíz impar
+módulo $2^j$, $j\ge3$, sustituir $y$ por $y+2^{j-1}$ cambia su cuadrado
+en $2^j$ módulo $2^{j+1}$. El teorema chino del resto reúne las raíces.
+Así, $\chi$ es trivial en el núcleo de la reducción. Como $D^2$ y $D^k$
+tienen los mismos factores primos, las funciones corregidas son idénticas
+a las del nivel fijo. Basta la continuidad y la no anulación en $1$
+para esa familia finita.
+
+Para $\chi$ no principal y $0<r<1/9$, se tiene la
+\href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/Lib/Analytic/Primes/AuxiliaryPrimes.lean\#L15-L31}{cota local}
+\[
+ |L(s,\chi)|\ll_r q^{2r}\qquad (|s-1|\le2r).
+\]
+En efecto, las sumas parciales de $\chi$ tienen módulo a lo sumo $q$
+por periodicidad y suma nula en cada período. Hasta $q$ basta sumar
+$m^{-1+2r}$. Más allá de $q$, la sumación parcial da una cota
+$|s|q\int_q^\infty t^{-2+2r}\dd t\ll_r q^{2r}$, pues la suma hasta $q$
+es cero. La fórmula de Cauchy da entonces $|L'(s,\chi)|\ll_r q^{2r}$
+en $|s-1|\le r$.
+
+\paragraph{El producto de tres funciones.}
+Supongamos $\chi^2\ne1$. Elijamos $r$ como antes con $10ar<1$ y
+$0<\eta<r$. Si fallase \eqref{eq:ventanas-disco} en $s$, tendríamos
+$|L(s,\chi)|\ll_r\eta q^{2r}$. El segmento hasta $\sigma=1+\eta$
+mide a lo sumo $2\eta$ y está en el disco de radio $r$. La estimación
+de la derivada da la misma cota en $\sigma$. Ahora bien, para el
+carácter principal $\chi_0$ del módulo $q$,
+\[
+ 1\le L(\sigma,\chi_0)^3 |L(\sigma,\chi)|^4 |L(\sigma,\chi^2)|.
+\]
+En el logaritmo del producto, cada potencia de primo coprima con $q$
+contribuye con un múltiplo positivo de
+$3+4\cos\theta+\cos(2\theta)=2(1+\cos\theta)^2$, donde $\theta$ es
+el argumento del valor del carácter en esa potencia. Como
+$L(\sigma,\chi_0)\le\zeta(\sigma)\le1+1/\eta$ y $\chi^2$ es no
+principal, el producto es $O_r(\eta q^{10r})=O_r(\eta^{1-10ar})$.
+Esto contradice la desigualdad para $\eta$ pequeño y prueba
+\eqref{eq:ventanas-disco}.
+
+Pongamos $V=\sqrt W$, $\eta=1/V$ y $a=2n$. Así $q\le\eta^{-a}$.
+Para $b_m=\mathbf{1}_{m\equiv1\bmod q}\Lambda(m)$, la ortogonalidad
+y la corrección del único carácter principal dan
+\begin{equation}
+ F(z)=\frac{1-z\sum_{\chi\bmod q}B_\chi(1+z)}{\varphi(q)}
+ =z\sum_{m\ge1}\frac{b_m}{m^{1+z}}\quad(\Ree z>0),
+ \qquad B_\chi=\widetilde L_\chi'/\widetilde L_\chi.
+ \label{eq:ventanas-serie}
+\end{equation}
+\clearpage
+
+La primera expresión de \eqref{eq:ventanas-serie} es holomorfa cerca de $|z|\le1/V$.
+Allí cada $|zB_\chi(1+z)|\le1$, luego $|F|\le2$ y $F(0)=1/\varphi(q)$.
+En particular, para $\delta=1/U$,
+\[
+ \sum_{m\ge1} b_m m^{-1-\delta}\le2U .
+\]
+
+\paragraph{Aislar la ventana.}
+Supongamos que falta el primo buscado. Retiremos la suma anterior a
+$U$ y multipliquemos por una exponencial que permita estimar el resto
+en la circunferencia. Siguiendo el
+\href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/Lib/Analytic/Primes/AuxiliaryPrimes.lean\#L72-L119}{argumento del máximo},
+definimos
+\begin{equation}
+ G(z)=e^{-h(z)}\left(F(z)-z\sum_{\log m<U} b_m m^{-1-z}\right),
+ \qquad h(z)=2-Uz-\frac V4(1+Vz)^2 .
+ \label{eq:ventanas-maximo}
+\end{equation}
+La suma retirada es finita. Así $G$ es holomorfa y
+$G(0)=e^{V/4-2}/\varphi(q)$.
+
+\paragraph{La elección del término cuadrático.}
+En $|z|=1/V$ escribamos $u=\Ree z$. Como
+$\Ree(z^2)=2u^2-1/V^2$, se obtiene
+\begin{equation}
+ E=\Ree h(z)=2-(U+\tau)u,\qquad
+ \tau=\frac W2(1+Vu),\qquad 0\le\tau\le W .
+ \label{eq:ventanas-arco}
+\end{equation}
+El extremo $U+\tau$ recorre precisamente la ventana. Para comparar
+términos en $z$ y en un real $\sigma$ usaremos
+\[
+ e^{-E}|m^{-1-z}|=m^{-1-\sigma}
+                  \exp\bigl((\sigma-u)\log m-E\bigr).
+\]
+Puesto que $(U+\tau)\delta\le2$, tenemos
+$E\ge(\delta-u)(U+\tau)$.
+
+\emph{Primer arco.} Si $u\le\delta$, entonces $E\ge0$ y, para
+$\log m<U$, se cumple $(\delta-u)\log m\le E$. La suma retirada en
+\eqref{eq:ventanas-maximo} se estima con $\sigma=\delta$. Concluimos
+que $|G(z)|\le2+2U/V$.
+
+\emph{Segundo arco.} Si $u>\delta$, podemos emplear la serie de
+\eqref{eq:ventanas-serie} y cancelar los sumandos con $\log m<U$.
+Para $\log m>U+W$, el signo de $\delta-u$ da de nuevo
+$(\delta-u)\log m\le E$. Esa cola aporta a lo sumo $2U/V$.
+
+Dentro de la ventana cerrada solo pueden contribuir potencias de primos
+de exponente al menos dos, por la hipótesis de ausencia de primos.
+Aquí tomamos $\sigma=-1/4$. Como $u\le1/V\le1/4$ para $W$ grande y
+$W\le U$,
+\[
+ (-1/4-u)\log m\le-2uU\le E.
+\]
+La contribución de estos términos está acotada por $C/V$, donde
+\[
+ C=\sum_p\sum_{j\ge2}\frac{\log p}{p^{3j/4}}
+ \le\frac1{1-2^{-3/4}}\sum_{\ell\ge2}\frac{\log\ell}{\ell^{3/2}}<\infty .
+\]
+Por el principio del máximo y las cotas $U,q\le W^n$,
+\[
+ \frac{e^{\sqrt W/4-2}}{W^n}
+ \le |G(0)|\le2+\frac{2W^n+C}{\sqrt W}.
+\]
+Para $W$ grande es imposible. Queda demostrada \eqref{eq:ventanas-primo}
+con un único umbral para todos los módulos y todos los extremos indicados.

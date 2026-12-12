@@ -1,0 +1,202 @@
+\subsection{La construcción de los datos para cada escala inicial}
+\label{subsec:guia-datos}
+
+\fuente{Edición compacta de \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Data/DataExist.lean\#L47-L108}{\texttt{grh-lean}, revisión \texttt{72fead1}, \texttt{DataExist.lean}, líneas 47--108}. Reconstruimos \texttt{exists\_data} cotejando sus condiciones con la \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Data/AdmissibleData.lean\#L19-L45}{definición de \texttt{Data}}.}
+
+Elijamos primero $M=18480q$ con $q\ge1$, el primo $d\equiv M/2-1\pmod M$
+y $0<\varepsilon<1/100$. Ahora se nos da un número real $x$. Queremos
+construir todos los datos del §\ref{subsec:guia-dos-escalas} para ese
+$x$, tan pronto como supere un umbral que puede depender de $M,d,\varepsilon$.
+La dificultad es compatibilizar la cantidad de lugares gruesos con las
+congruencias de los primos.
+
+\paragraph{Escalas y redondeos.}
+Escribamos $X=\log x$ y tomemos
+\begin{equation}
+ W=x^{\varepsilon/6},\qquad x_{1,0}=e^W,\qquad
+ B=W^6=x^\varepsilon,\qquad b=e^B .
+ \label{eq:datos-escalas}
+\end{equation}
+La \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Data/AdmissibleData.lean\#L12-L17}{constante $c$ de los parámetros}
+es fija. Como $W$ domina a toda potencia fija de $X$, para $x$ grande
+\[
+ 10^{12}c\le\log B=\varepsilon X,\quad 100\log B\le X,\quad
+ (10^6 X)^2\le W,\quad 10^6 W\le B,\quad 6\log W=\log B.
+\]
+En particular, $10^6X\le W$. Tomemos $m$ y $r$ iguales a las primeras
+potencias de $2$ y de $3$ estrictamente mayores que $\sqrt x$ y $x^5$,
+respectivamente. Si $m=2^j$, hagamos $s=22j$. Entonces
+\begin{equation}
+ \sqrt x\le m\le2\sqrt x,\quad x^5\le r\le3x^5,\quad
+ 2^s=m^{22},\quad s\le22+11X/\log 2\le32X .
+ \label{eq:datos-redondeos}
+\end{equation}
+La última desigualdad vale para $X$ grande. Abreviemos
+\[
+ C_s=3^{\lfloor\log_3s\rfloor+5},\quad T=C_s2^s,\quad N_1=MT,\quad
+ D=Md,\quad M_\omega=D^{s+6}.
+\]
+Como $6\mid D$ y $\lfloor\log_3s\rfloor+5\le s+5$, se tiene
+$N_1d\mid M_\omega$.
+
+\paragraph{Un solo exponente para todas las ventanas.}
+Fijemos un entero $n>6$ con $n\varepsilon/6>76\log D$.
+Para $X\ge1$ se cumple $2(s+6)\le76X$, de donde
+\begin{equation}
+ 2^s\le M_\omega^2=D^{2(s+6)}\le W^n .
+ \label{eq:datos-modulo}
+\end{equation}
+Este $n$ permanece fijo mientras $x$ crece. Podemos aplicar
+\eqref{eq:ventanas-primo} con base $D$ y exponente del módulo $2(s+6)$.
+La misma elección de $n$ servirá como dimensión de una caja de enteros.
+
+\paragraph{Dos primos cuyo producto es una norma.}
+Sea $K=\Q(\sqrt{-d})$ y sea $h_K$ el número de clases de ideales de $K$.
+Para $i=0,\ldots,h_K$, apliquemos \eqref{eq:ventanas-primo} con
+$U_i=10B+2iW$. Para $x$ suficientemente grande,
+\[
+ W\le U_i<U_i+W\le11B\le W^n.
+\]
+En efecto, $2h_K+1\le W^5$ y $11\le W^{n-6}$. Las ventanas son disjuntas,
+así que obtenemos $h_K+1$ primos distintos $p_i$ con
+\[
+ b^{10}\le p_i\le b^{11},\qquad p_i\equiv1\pmod{M_\omega^2}.
+\]
+
+\clearpage
+
+En particular, $p_i\equiv1\pmod{N_1d}$. Como $d\equiv7\pmod8$, el
+discriminante de $K$ es $-d$ y, por reciprocidad cuadrática,
+$(-d/p_i)=(p_i/d)=1$. Por tanto, el polinomio de $(1+\sqrt{-d})/2$
+tiene dos raíces distintas módulo $p_i$. Cada primo se descompone
+en dos ideales conjugados de norma $p_i$,
+\[
+ (p_i)=\mathfrak p_i\overline{\mathfrak p_i}.
+\]
+
+El \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Data/DataExist.lean\#L38-L45}{argumento en el grupo de clases}
+consiste en elegir una de las dos componentes para cada $i$. Dos de
+ellas, $\mathfrak p_i$ y $\mathfrak p_j$ con $i\ne j$, representan
+la misma clase. La clase de $\overline{\mathfrak p_j}$ es la inversa
+de la de $\mathfrak p_j$. Así, $\mathfrak p_i\overline{\mathfrak p_j}$
+es principal. Un generador $\pi_G$ pertenece a $\mathcal O_K$ porque
+el ideal es entero. Tomando normas y usando que $K$ es imaginario,
+\begin{equation}
+ g_0=p_i,\qquad g_1=p_j,\qquad
+ \pi_G\overline{\pi_G}=g_0g_1,\qquad g_0\ne g_1 .
+ \label{eq:datos-norma}
+\end{equation}
+El cruce de las dos componentes permite prescindir de que alguno de
+los ideales primos sea principal por separado.
+
+\paragraph{El primo que se elegirá después.}
+Para cada $100B\le U\le2^s$, \eqref{eq:datos-modulo} garantiza
+$W\le U\le W^n$. Por tanto, para cada uno de esos $U$ existe un primo
+$N$ con
+\begin{equation}
+ N\equiv1\pmod{M_\omega^2},\qquad
+ U\le\log N\le U+W\le U+\sqrt B .
+ \label{eq:datos-nivel}
+\end{equation}
+La última desigualdad usa $\sqrt B=W^3$. Así quedan disponibles
+las ventanas del §\ref{subsec:guia-altura-fila} antes de conocer el
+extremo $\lambda$ de \eqref{eq:fila-objetivo}. Una vez fijados los pesos
+definitivos podremos tomar $U=\lambda$. El orden de estas elecciones
+permite volver a elegir $x_1$ sin repetir la construcción de $g_0,g_1$.
+
+\paragraph{Cómo excluir las relaciones de tres términos.}
+Usaremos la identificación de los lugares con $(\Z/N_1)^\times$
+que se demuestra en el §\ref{subsec:guia-torre}. Sea $\pi$ la reducción
+módulo $2^{s+1}$, posible porque $2\mid M$. Los lugares gruesos han
+de valer $-1$ módulo $MC_s$ y, para $0<i<j\le L=324s$, han de satisfacer
+\begin{equation}
+ \sigma,\tau,\rho\in\mathcal H,\quad
+ \pi(\tau/\sigma)^j=\pi(\rho/\sigma)^i
+ \quad\Longrightarrow\quad \pi(\tau/\sigma)=1.
+ \label{eq:datos-tres}
+\end{equation}
+Mostraremos que pueden elegirse al menos $T/B$ lugares con ambas
+propiedades. La idea de la
+\href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Data/DataExist.lean\#L16-L36}{construcción de Behrend}
+es convertir una relación entre potencias en una combinación convexa
+de puntos de una misma esfera.
+
+Sea $\gamma=1+MC_s$. Todo primo
+que divide $N_1$ divide $M$, luego $\gamma$ es invertible módulo $N_1$. Las clases $-\gamma^e$
+ya satisfacen la primera congruencia. Si $o$ es el orden de $\pi(\gamma)$,
+entonces
+\[
+ o\ge 2^s/(MC_s).
+\]
+En efecto, $\gamma\equiv1\pmod4$ y para $a\ge1$ se tiene
+$v_2(\gamma^a-1)=v_2(MC_s)+v_2(a)$. Para exponente impar el cociente
+$(\gamma^a-1)/(\gamma-1)$ es impar y cada duplicación añade exactamente un
+factor $2$, pues $\gamma^a+1\equiv2\pmod4$. Aplicando esto a $a=o$ se
+obtiene incluso $2^{s+1}\le MC_s o$.
+
+\clearpage
+
+Elijamos la mayor potencia de dos $R$ con $R^n\le2^s/W$. Existe
+porque $2^s\ge x^{11}$. Como $C_s\le243s$ y $s\le32X$, para $x$ grande
+$MC_s L^n\le W$. Por tanto,
+\begin{equation}
+ \frac{2^s}{2^nW}<R^n\le\frac{2^s}{W},\qquad
+ (LR)^n\le o,\qquad R\le W .
+ \label{eq:datos-caja}
+\end{equation}
+La última cota resulta de \eqref{eq:datos-modulo}. Para
+$v\in\{0,\dots,R-1\}^n$ pongamos $e(v)=\sum_{\ell=0}^{n-1}v_\ell(LR)^\ell$.
+Las normas al cuadrado toman a lo sumo $n(R-1)^2+1\le nR^2$ valores.
+Alguna esfera contiene al menos $R^n/(nR^2)$ puntos de la caja. Tomemos
+como $\mathcal H$ las clases $-\gamma^{e(v)}$ correspondientes a esos puntos.
+Son distintas incluso tras aplicar $\pi$, pues los exponentes son
+distintos y pertenecen a $[0,o)$.
+
+\paragraph{Por qué no hay acarreo ni reducción del exponente.}
+Sean $u,v,w$ los puntos correspondientes a $\sigma,\tau,\rho$.
+La hipótesis de \eqref{eq:datos-tres} dice que
+\[
+ j e(v)\equiv i e(w)+(j-i)e(u)\pmod o .
+\]
+Cada cifra de ambos miembros es a lo sumo $j(R-1)<LR$. No hay acarreo.
+Ambos enteros son menores que $(LR)^n\le o$. La congruencia es, pues,
+una igualdad de enteros y la unicidad de la expansión en base $LR$ da
+\[
+ jv=iw+(j-i)u.
+\]
+Al poner $\lambda=i/j\in(0,1)$ obtenemos
+\[
+ \|v\|^2=\lambda\|w\|^2+(1-\lambda)\|u\|^2
+          -\lambda(1-\lambda)\|w-u\|^2 .
+\]
+Como las tres normas son iguales, $w=u$ y también $v=u$. Esto demuestra
+\eqref{eq:datos-tres} para todos los pares $i,j$ a la vez.
+
+\paragraph{Cuántos lugares sobreviven.}
+Por \eqref{eq:datos-caja} y la elección de la esfera,
+\begin{equation}
+ H=|\mathcal H|\ge\frac{R^n}{nR^2}>
+ \frac{2^s}{n2^nW^3}\ge\frac{C_s2^s}{W^6}=\frac TB .
+ \label{eq:datos-gruesos}
+\end{equation}
+En la última desigualdad basta exigir $n2^nC_s\le W^3$, lo que se
+cumple porque $n$ está fijo y $C_s=O(\log x)$. El margen entre
+$W^3$ y $W^6$ absorbe la pérdida que supuso pasar de la caja a la esfera.
+
+\paragraph{Los cuantificadores de la construcción.}
+Todas las condiciones adicionales sobre $x$ proceden de una lista
+finita de umbrales. El exponente $n$, el número de clases y la
+constante $c$ ya están fijados. Las cotas con $s$ variable se han
+reducido a comparaciones entre potencias de $\log x$ y potencias
+positivas de $x$. El máximo de los umbrales sirve, por tanto, para
+cada real $x$ posterior. Hemos obtenido \eqref{eq:dos-inicial} y
+\eqref{eq:dos-datos} junto con los requisitos sobre $r$, las congruencias
+de los lugares gruesos, la condición de tres términos, la norma y la
+disponibilidad de los primos de nivel.
+
+La desigualdad $H\ge T/B$ pertenece a esta elección de datos. Permite
+fijar $T/H\le B$ antes de aplicar \eqref{eq:dos-ventana}. Al sustituir
+$W$ por $u=\log x_1$ únicamente en la coordenada de la segunda escala,
+las condiciones que hay que revisar son $10^6 X\le u$, $10^6u\le B$
+y $6\log u\le\log B$. Las tres se conservan en la ventana del
+§\ref{subsec:guia-dos-escalas}. El conjunto $\mathcal H$ permanece intacto.

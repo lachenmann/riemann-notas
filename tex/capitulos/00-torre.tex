@@ -1,0 +1,136 @@
+\subsection{Los lugares de la torre y el discriminante raíz}
+\label{subsec:guia-torre}
+
+\fuente{Edición compacta de \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Data/Different.lean\#L77-L148}{\texttt{grh-lean}, revisión \texttt{72fead1}, \texttt{Different.lean}} y \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Seesaw/IndexTypes.lean\#L19-L33}{\texttt{IndexTypes.lean}, líneas 19--33}. Desarrollamos la identificación de los lugares y \texttt{hasLogBound\_rootDisc}.}
+
+Conservemos $M,d$ y $N_1=MT$ del apartado anterior. Estudiaremos
+\[
+ K=\Q(\sqrt{-d}),\qquad F=\Q(\zeta),\qquad E=K(\zeta),
+ \qquad \zeta=e^{2\pi i/N_1}.
+\]
+La descripción de los lugares vale desde que se fija el entero $s\ge1$.
+Solo al estimar el tamaño de la diferente necesitaremos las condiciones
+de escala de los datos.
+
+\paragraph{Por qué se conserva el grado ciclotómico.}
+Como $d\equiv M/2-1\pmod M$ y $4\mid M$, ningún primo que divide a
+$M$ divide a $d$. Los factores primos de $N_1$ son los de $M$.
+El discriminante de $K$ es $-d$ y el de $F$ solo tiene factores primos
+que dividen a $N_1$. Para ver esto último, si $p\nmid N_1$, el polinomio
+$X^{N_1}-1$ es separable módulo $p$. También lo es su factor ciclotómico
+$P_1=\Phi_{N_1}$. Por tanto, $p$ no divide el discriminante de la base
+de potencias de $\zeta$ ni el del cuerpo.
+
+Ahora bien, $d$ se ramifica en $K$ y no se ramifica en $F$. Por la
+multiplicatividad de los índices de ramificación, $K$ no puede estar
+contenido en $F$. Como $K$ es cuadrático, $[E:F]=2$ y, en consecuencia,
+$[E:K]=[F:\Q]=\varphi(N_1)$. Así $P_1$ sigue siendo irreducible sobre $K$.
+
+\paragraph{Una inmersión por lugar.}
+Fijemos la inclusión de $K$ en $\C$. Cada lugar infinito de $E$ es
+un par de inmersiones conjugadas. Exactamente una prolonga la inclusión
+elegida, pues las dos restricciones a $K$ son distintas. Las prolongaciones
+se obtienen enviando $\zeta$ a $\zeta^a$ para cada unidad $a$ módulo
+$N_1$. Con esta elección se transporta la ley de grupo
+\begin{equation}
+ \Phi_E\simeq\operatorname{Gal}(E/K)\simeq(\Z/N_1)^\times,
+ \qquad f=|\Phi_E|=\varphi(N_1)=T\varphi(M).
+ \label{eq:torre-lugares}
+\end{equation}
+Aquí $\Phi_E$ denota el conjunto de lugares infinitos. En particular,
+$a$ y $-a$ dan lugares distintos. La conjugación compleja cambia también
+la inclusión de $K$. Como cada unidad módulo $M$ admite los $T$
+levantamientos $a+jM$ con $0\le j<T$, la
+\href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Data/Different.lean\#L166-L176}{fibra de $1$}
+tiene tamaño $T$. La reducción módulo cualquier divisor de $N_1$
+es la aplicación \texttt{placeClass} que se utilizó en \eqref{eq:datos-tres}.
+
+\paragraph{Una base entera para el cuerpo compuesto.}
+Usaremos los hechos clásicos $\mathcal O_K=\Z[(1+\sqrt{-d})/2]$
+y $\mathcal O_F=\Z[\zeta]$. Veamos por qué sus bases enteras
+$(u_i)$ y $(v_j)$ producen una base entera $(u_i v_j)$ de $E$.
+Ya sabemos por los grados que forman una base racional. Para
+$\alpha=\sum a_{ij}u_i v_j\in\mathcal O_E$, tomemos las trazas relativas
+a $K$ de los productos $\alpha v_\ell$. Obtenemos un sistema con
+matriz $(\operatorname{Tr}_{F/\Q}(v_jv_\ell))$ e incógnitas
+$\sum_i a_{ij}u_i$, pues sobre $K$ se recorren todos los conjugados de
+$F$. Los segundos miembros pertenecen a $\mathcal O_K$. Por la regla
+de Cramer, $\operatorname{disc}(F)a_{ij}\in\Z$. Al intercambiar los
+cuerpos se obtiene $\operatorname{disc}(K)a_{ij}\in\Z$. Los dos
+discriminantes son coprimos. Luego todos los $a_{ij}$ son enteros.
+
+\clearpage
+
+\paragraph{La diferente y su norma.}
+Así $\mathcal O_E=\mathcal O_K[\zeta]$. Por la fórmula de la diferente
+para una base de potencias y la transitividad en una torre, la
+\href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Data/Different.lean\#L297-L330}{diferente absoluta}
+está generada por $\Delta=P_1'(\zeta)\sqrt{-d}$. En efecto, el primer
+factor genera la diferente relativa y el segundo es la derivada del
+polinomio de $(1+\sqrt{-d})/2$ evaluada en esa raíz.
+
+La elección de un \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Data/Different.lean\#L334-L366}{generador puramente imaginario}
+no modifica sus módulos. Si $l=\varphi(N_1)$, derivar
+$P_1(Z)=Z^lP_1(1/Z)$ en $\zeta$ da
+$\overline{P_1'(\zeta)}=-\zeta^{2-l}P_1'(\zeta)$.
+Como $4\mid N_1$, la unidad $\omega=\zeta^{1-l/2+N_1/4}$ cumple
+$\omega^2=-\zeta^{2-l}$. Por tanto $\omega P_1'(\zeta)$ es real y
+$\varpi=\omega\Delta$ es imaginario puro.
+
+Por la identidad entre la norma de la diferente y el valor absoluto
+del discriminante, y agrupando las $2f$ inmersiones por pares conjugados,
+\begin{equation}
+ |\operatorname{disc} E|=|N_{E/\Q}(\varpi)|
+ =\prod_{v\in\Phi_E}|\varpi|_v^2,\qquad
+ \operatorname{rd}_E=\left(\prod_{v\in\Phi_E}|\varpi|_v\right)^{1/f}.
+ \label{eq:torre-media}
+\end{equation}
+Cada $|\cdot|_v$ es el módulo complejo ordinario. El cuadrado procede
+de las dos inmersiones y se cancela con el factor $2$ del grado al
+tomar la raíz. Resta acotar los módulos por separado.
+
+\paragraph{Cómo interviene la escala $x$.}
+Sea $P_0=\Phi_M$. La
+\href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Data/Different.lean\#L154-L164}{identidad ciclotómica}
+$P_1(Z)=P_0(Z^T)$ se ve directamente en las raíces. Si $\alpha^T$
+tiene orden $M$, entonces $\alpha$ tiene orden $a$ que divide a $MT$
+y $a/(a,T)=M$. Para cada primo que divide a $T$, el exponente en $M$
+es positivo. El exponente en $a$ ha de ser la suma de los exponentes
+en $M$ y en $T$. Lo mismo vale para los demás primos, en los que el
+segundo exponente es cero. Así $a=MT$. Recíprocamente, toda raíz
+primitiva de orden $MT$ elevada a $T$ tiene orden $M$. Los dos
+polinomios son mónicos de igual grado y sus raíces son simples.
+
+Si la inmersión elegida en $v$ lleva $\zeta$ a $\zeta_v$, derivando
+la identidad obtenemos
+\begin{equation}
+ |\varpi|_v=\sqrt d\,T\,|P_0'(\zeta_v^T)|,\qquad
+ \log|\varpi|_v=\log T+\tfrac12\log d+\log|P_0'(\zeta_v^T)|.
+ \label{eq:torre-derivada}
+\end{equation}
+Los dos últimos sumandos se controlan uniformemente. En efecto, la
+\href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Data/AdmissibleData.lean\#L12-L17}{definición de $c$}
+incluye $2d$ y la suma de $|\log|P_0'(\xi)||$ sobre todas las raíces
+primitivas de orden $M$. Por tanto, el valor absoluto de su suma
+es a lo sumo $c$. El crecimiento de la torre queda concentrado en $T$.
+
+\paragraph{El margen de una potencia a cada lado.}
+Pongamos $X=\log x$. Para cualesquiera datos admisibles,
+$10^{12}c\le\log B\le X/100$ y $c\ge M\ge18480$. En particular,
+$X\ge10^6$. De $2^s=m^{22}$ y $\sqrt x\le m\le2\sqrt x$ resulta
+\[
+ 11X\le\log T\le 11X+22\log2+\log(7776X),
+\]
+pues $C_s\le243s$ y $s\le32X$. Para $X\ge10^6$ se tiene
+$22\log2+\log(7776X)\le X/2$, como se comprueba en el extremo
+izquierdo y luego por derivación. También $c\le X/2$. Aplicando
+\eqref{eq:torre-derivada} y después \eqref{eq:torre-media} obtenemos
+\begin{equation}
+ x^{10}\le|\varpi|_v\le x^{12}\quad(v\in\Phi_E),\qquad
+ x^{10}\le\operatorname{rd}_E\le x^{12}.
+ \label{eq:torre-discriminante}
+\end{equation}
+Así queda justificada la cota usada en el §\ref{subsec:guia-altura-fila}.
+En ella intervienen $m,s$ y las escalas de los datos. La elección del
+punto favorable $x_1$ y la cantidad de lugares gruesos no afectan al
+discriminante de $E$.

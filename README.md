@@ -10,11 +10,13 @@ El manuscrito editable está en LaTeX. Cada tramo distingue las demostraciones d
 
 El [§0.19](tex/capitulos/00-covolumen.tex), pp. 36–38, obtiene (⋆) comparando las dos cotas de un mismo covolumen. El [§0.20](tex/capitulos/00-altura-fila.tex), pp. 39–41, explica cómo se elige el primo de nivel para acotar la altura por fila. El [§0.21](tex/capitulos/00-formas-cortas.tex), pp. 42–45, construye el racional que controla la norma y el índice. El [§0.22](tex/capitulos/00-suficiencia.tex), pp. 46–47, elige las traslaciones y completa la deducción de la cota superior del covolumen a partir de las entradas citadas.
 
-Los [§0.23](tex/capitulos/00-altura-base.tex), [§0.24](tex/capitulos/00-razon-volumen.tex) y [§0.25](tex/capitulos/00-formas-largas.tex), pp. 48–56, desarrollan las dos estimaciones de altura y su combinación mediante la fórmula del producto. El [§0.26](tex/capitulos/00-cierre.tex), pp. 57–58, prueba la cota preliminar del resto y recorre el argumento hasta los ceros de las funciones de Dirichlet. El [inventario del §0.27](tex/capitulos/00-inventario.tex), pp. 59–61, registra tres tareas desarrolladas y diecisiete pendientes.
+Los [§0.23](tex/capitulos/00-altura-base.tex), [§0.24](tex/capitulos/00-razon-volumen.tex) y [§0.25](tex/capitulos/00-formas-largas.tex), pp. 48–56, desarrollan las dos estimaciones de altura y su combinación mediante la fórmula del producto. El [§0.26](tex/capitulos/00-cierre.tex), pp. 57–58, prueba la cota preliminar del resto y recorre el argumento hasta los ceros de las funciones de Dirichlet. El [inventario del §0.27](tex/capitulos/00-inventario.tex), pp. 59–61, registra seis tareas desarrolladas y catorce pendientes.
 
 El [§0.28](tex/capitulos/00-transformada.tex), pp. 62–63, calcula la transformada del error para los dos módulos. El [§0.29](tex/capitulos/00-landau.tex), pp. 63–64, prueba el lema de Landau. El [§0.30](tex/capitulos/00-torcidos.tex), pp. 65–68, obtiene la densidad de los torcidos excepcionales y elige un mismo primo para todos los caracteres a altura fija.
 
-El [estado del estudio](ESTADO.md) distingue la reproducción formal de H9.12 de las reconstrucciones expositivas de H9.13–27.
+El [§0.31](tex/capitulos/00-primos-ventanas.tex), pp. 69–70, demuestra la existencia de primos en ventanas para potencias de una base fija. El [§0.32](tex/capitulos/00-datos.tex), pp. 71–73, construye los datos de las dos escalas, incluidos los lugares gruesos. El [§0.33](tex/capitulos/00-torre.tex), pp. 74–75, identifica los lugares en la torre ciclotómica y deduce las cotas del discriminante raíz.
+
+El [estado del estudio](ESTADO.md) distingue la reproducción formal de H9.12 de las reconstrucciones expositivas de H9.13–30.
 
 **Historial, 24 de noviembre de 2026:** edición preparada de **26 notas en 336 páginas**. La Nota 26, «Levantamientos locales, filas y control uniforme», desarrolla los levantamientos exactos de cociclos, la comparación de filas con torsión, los invariantes por menores y los núcleos del cambio de coeficientes y de base aritmética. Contiene trece resultados demostrados y seis ejercicios resueltos. Proporciona cotas explícitas para los caracteres negativos y conserva las hipótesis de periodos y del bloque automorfo. La base publicada es la edición de 25 notas, commit `e9251948cf0e4fb8bd1e87654afecddaaf849d3a`. No se ejecutó Lean ni se auditó su clausura transitiva; el cuaderno no certifica GRH.
 
@@ -58,7 +60,7 @@ El documento principal es `main.tex`. La [introducción y fundamentos](tex/capit
 | [tex/capitulos/26-levantamientos-locales-filas-y-control-uniforme.tex](tex/capitulos/26-levantamientos-locales-filas-y-control-uniforme.tex) | Levantamientos exactos, presentación de filas, torsión, invariantes y Bockstein, restricción aritmética y presupuesto uniforme. |
 | `tex/referencias.tex` | Referencias A/A93/B/B76/C, código consultado, bibliografía clásica —incluidos Ribet, Weibel, Milne y el alcance de las cotas de Soulé— y estado matemático de esta entrega. |
 
-El [PDF integrado](pdf/notas-hipotesis-riemann.pdf) reúne las 26 notas en **377 páginas**. La Nota 26 ocupa las pp. 357–371 y las fuentes y el estado, las pp. 372–377. Los §§0.28–0.30 añaden trece ecuaciones numeradas, (0.69)–(0.81).
+El [PDF integrado](pdf/notas-hipotesis-riemann.pdf) reúne las 26 notas en **384 páginas**. La Nota 26 ocupa las pp. 364–378 y las fuentes y el estado, las pp. 379–384. Los §§0.31–0.33 añaden diecisiete ecuaciones numeradas, (0.82)–(0.98).
 
 **Historial:** la edición de la Nota 16 contenía 200 páginas.
 
