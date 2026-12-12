@@ -1,0 +1,206 @@
+\subsection{Una familia de caracteres para las dos cotas}
+\label{subsec:guia-familia}
+
+\fuente{Edición compacta de \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Selmer/FitTwistsExist.lean\#L20-L65}{\texttt{grh-lean}, revisión \texttt{72fead1}, \texttt{FitTwistsExist.lean}, líneas 20--65}. Reconstruimos \texttt{exists\_isFitFamily} a partir del teorema de torsión simultánea y la cota de denominadores por filas.}
+
+Podríamos intentar elegir un carácter que reduzca los denominadores
+de la primera proyección y repetir la elección para la segunda. El
+problema se vería al volver a \eqref{eq:d17-producto}. El carácter
+del segundo paso tiene que ser el cuadrado del primero. Además, las
+rectas de \eqref{eq:d19-testigo} y los cocientes ramificados de
+\eqref{eq:d19-tres} deben admitir las mismas potencias. Examinemos
+qué datos se pueden reunir antes de elegir el carácter.
+
+\paragraph{Una lista finita independiente del torcido.}
+Fijemos un primo $\ell$ y una identificación
+$\iota\colon\C\to\overline{\Q}_\ell$. Aquí una fila $R$ es una
+representación de Galois. Expresa el bloque que, junto con una sucesión
+de caracteres, describe el sistema del levantamiento. En esta parte
+del argumento estudiaremos cociclos con valores en una red de esa
+representación.
+
+Consideremos los sistemas propios de Hecke que aparecen en formas
+buenas no nulas de $W_m$. Hay un número finito porque el espacio es
+de dimensión finita. Todo sistema que aparezca en $W_j$ pertenece a
+la lista. En efecto, la \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Trace/GoodFormTransfer.lean\#L100-L110}{transferencia}
+dice que la ausencia en $W_m$ implica la ausencia en $W_j$. Se obtiene
+aplicando la igualdad de determinantes del §\ref{subsec:guia-inyectividad}
+a la identidad menos un operador que aísla el sistema en cuestión.
+
+Para cada sistema y cada $j$ tomamos una
+\href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Selmer/RowsExist.lean\#L57-L83}{fila del par auxiliar sin torcer}.
+La propiedad \texttt{HasRow} permite usarla para todos los torcidos.
+Añadimos una \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Selmer/RowsExist.lean\#L24-L38}{fila del sistema trivial}
+por cada $(p,j)$ con $p$ de rango uno para $j$. Esta segunda lista
+también es finita. La elección se hace para la reunión de ambas.
+Podemos variar las filas al variar $\iota$.
+
+\paragraph{La precisión se fija antes de elegir el carácter.}
+Sea $M_0$ el orden del grupo elegido, $v_\ell(\ell)=1$ y $f$ el
+número de lugares infinitos. Con el entero $X$ y la pérdida $L_\ell$
+que precisaremos al sumar sobre los primos, definamos el
+\href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Selmer/RibetElement.lean\#L34-L38}{presupuesto por unidad de rango}
+\begin{equation}
+ c_\ell=v_\ell(M_0)+2^{-\ell},\quad
+ b_\ell=h_2^{27}\bigl(c_\ell+v_\ell(X)\bigr)+4fL_\ell,\quad
+ M=\lfloor r b_\ell\rfloor+1 .
+ \label{eq:d20-precision}
+\end{equation}
+Así $M>r b_\ell$ incluso cuando $r b_\ell$ es entero. La precisión
+$\ell^M$ cubre todos los rangos de partida, incluido el rango uno.
+La pequeña suma $2^{-\ell}$ deja margen positivo aun si $\ell\nmid M_0$.
+
+\clearpage
+\paragraph{Qué proporciona el torcido simultáneo.}
+En un lugar elegido que no divide a $\ell$ tomemos un generador de
+inercia moderada. El \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Selmer/RowBalanced.lean\#L120-L131}{lema de equilibrio}
+permite trabajar en un anillo de coeficientes común suficientemente
+grande. Para una fila de rango $n$, el término de equilibrio más las
+valoraciones de los dos determinantes de $R(s)-1$, para el generador
+y su inverso conjugado, tiene longitud normalizada a lo sumo
+$10fnc_\ell$. La finitud de la lista permite imponer estas condiciones
+a la vez. Añadimos las \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Selmer/ValueFamilies.lean\#L24-L40}{familias de valores}
+correspondientes a todos los pares ramificados y ambos signos.
+
+El \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Selmer/TwistTheorem.lean\#L98-L123}{teorema de torsión simultánea}
+con parámetros $c=\eta=c_\ell$ da un conjunto auxiliar $Q$ fuera de
+los lugares excluidos y un carácter anticiclotómico $\psi$. Para
+cada $1\le j\le m$ el incremento permitido en la valoración de los
+valores es $8c+\eta=9c_\ell$. Para cada fila la longitud permitida es
+$10fnc_\ell+\eta$. Precisemos el segundo enunciado.
+
+Se trabaja, tras ampliar suficientemente los coeficientes, con una
+red en $\psi^jR$ y cociclos continuos módulo $\ell^M$, no ramificados
+fuera de $\ell g_0g_1$, $Q$ y sus conjugados. Se imponen las relaciones
+cristalinas y la anulación en un elemento $\gamma$ del núcleo del
+carácter ciclotómico que actúa por un escalar $z$ con $z-1$ unidad.
+El elemento y el escalar pueden depender de la fila y de la potencia.
+La \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Selmer/AptTupleDefs.lean\#L26-L39}{longitud normalizada} de este módulo
+es a lo sumo $(10fn+1)c_\ell$. Suprimir la condición en $\gamma$
+cambiaría el módulo que se está acotando.
+
+\paragraph{Por qué las potencias conservan el nivel.}
+La \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Selmer/TwistForRows.lean\#L8-L43}{conversión por reciprocidad de Artin}
+da un carácter $\tau$ cuyo inverso corresponde a $\psi$. La condición
+auxiliar impone para generadores moderados $s_w$ la desigualdad
+\[
+ \sum_{w\in Q} v_\ell(\psi^j(s_w)-1)\le c_\ell .
+\]
+Si la parte moderada de $\tau^j$ fuese trivial en algún $w\in Q$,
+la reciprocidad local daría $\psi^j(s_w)=1$ y la suma sería infinita.
+Por ello todas las potencias conservan $Q$ y $\tau$ pertenece a
+\texttt{MFoldTwist}. Además $\ell\nmid\operatorname N Q$.
+La interpolación de los valores introduce una potencia de esta norma,
+que es una unidad, y una potencia positiva del cociente. Al dividir
+la cota de valoración por ese exponente se obtiene, para ambos signos,
+\begin{equation}
+ |\iota(\rho_p(\tau^j,s)^{-1})|_\ell
+   \le \exp(9c_\ell\log\ell)\qquad(p\ \text{ramificado}).
+ \label{eq:d20-valor}
+\end{equation}
+
+\clearpage
+\paragraph{De las filas al determinante.}
+Fijemos $\xi=\tau^j$. La \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Rows/RowVolume.lean\#L72-L82}{descomposición por sistemas
+y proyectores} permite generar $U_\xi$ con levantamientos de vectores
+propios en los sumandos de las tuplas buenas. Cada generador no nulo
+admite una fila de la primera lista. La imagen del proyector de
+su tupla está contenida en la imagen de $e_0$, y el carácter del
+par se obtiene multiplicando el del par inicial por $\xi$.
+Estas dos condiciones permiten usar la fila ya elegida. Para la recta $\C T_\xi$ se usa
+la segunda lista y el polinomio $X-1$ como etiqueta en cada lugar elegido. La
+\href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Selmer/DenominatorBound.lean\#L42-L57}{cota de denominadores} se aplica a
+ambos espacios con $\beta_\ell=b_\ell\log\ell$.
+
+Veamos el \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Selmer/DeterminantBound.lean\#L108-L127}{paso lineal} de esta cota.
+Sea $Z$ uno de los espacios, $d=\dim Z$, $n$ el rango de partida
+y $x_b=P_Z y'_b$. Elijamos una base entre los generadores. Citamos la
+\href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Selmer/DenominatorBound.lean\#L115-L166}{construcción mediante el argumento
+de Ribet}. Para cada vector de la base da un operador diagonal sobre
+ella que, tras incorporar el factor $M_0^3$, tiene valor propio de
+módulo al menos $e^{-n\beta_\ell}$ en ese vector. El operador se lee sobre las formas lisas mediante la inclusión
+del espacio de nivel. Los emparejamientos de los $y_a$ con las imágenes de los $x_b$ por ese operador escalado
+son integrales bajo las hipótesis de prueba e integridad.
+
+Podemos combinar los operadores con coeficientes enteros locales
+sin perder la cota en ninguna posición. Para cada posición dividamos
+la forma lineal en los coeficientes por uno de sus coeficientes de
+módulo máximo. Su reducción es no nula. Un cuerpo residual infinito
+permite evitar la unión finita de los hiperplanos de anulación.
+Por ejemplo, si dos formas reducidas fuesen $u+v$ y $u-v$,
+elegir $u=v=1$ anularía la segunda. Se elige un punto fuera de ambos
+núcleos y se levantan sus coordenadas al anillo de valoración.
+El operador combinado tiene determinante de módulo al menos
+$e^{-dn\beta_\ell}$. La matriz de emparejamientos modificada tiene
+determinante integral. Al factorizarlo en las matrices de las formas
+lineales, del operador y de los $x_b$, queda
+\begin{equation}
+ \left|\iota\det(\langle y_a,P_Zy'_b\rangle)\right|_\ell
+   \le e^{dn\beta_\ell}.
+ \label{eq:d20-det}
+\end{equation}
+En \eqref{eq:d19-finito} se toman $(d,n)=(D,r)$. Para la recta
+se toman $(1,1)$ antes de la suma central que da el factor $N$.
+
+\paragraph{Los enteros que controlan la suma.}
+La \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/Lib/Cyclotomic/OddSha/OddShaBound.lean\#L62-L72}{cota de la parte impar}
+proporciona un solo entero $1\le X\le 2^{4(N_E+t+3)^{27}}h_E$,
+donde $E\subset\Q(\zeta_{N_E})$ y $h_E$ es el número de clases.
+La \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Selmer/DeterminantBound.lean\#L72-L80}{pérdida local} es
+\[
+ L_\ell=10^6\frac{m}{k}\bigl(b_1v_\ell(g_0g_1)+v_\ell(A_*)\bigr),
+ \quad A_*=(2b_1)!\left(
+ \prod_{\max(0,b_1-30h_2^3)<a\le b_1+30h_2^3}a\right)^{h_2^3}.
+\]
+
+\clearpage
+\paragraph{Por qué el presupuesto es uniforme.}
+Para cualquier conjunto finito $T$ de primos y cualquier entero
+positivo $a$ se tiene
+$\sum_{\ell\in T}v_\ell(a)\log\ell\le\log a$ por factorización.
+Además,
+\[
+ \sum_{\ell\in T}2^{-\ell}\log\ell\le
+ \sum_{n\ge1}n2^{-n}=2 .
+\]
+Por tanto, independientemente de las identificaciones $\iota$,
+\begin{equation}
+ \begin{aligned}
+ \sum_{\ell\in T}\beta_\ell
+ &\le h_2^{27}(\log M_0+2+\log X)\\
+ &\quad+4f\,10^6\frac{m}{k}
+             \bigl(b_1\log(g_0g_1)+\log A_*\bigr)\le B_0,\\
+ \sum_{\ell\in T}9c_\ell\log\ell
+ &\le9(\log M_0+2)\le x^{999}.
+ \end{aligned}
+ \label{eq:d20-sumas}
+\end{equation}
+Para las \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Selmer/FitTwistsExist.lean\#L38-L54}{últimas desigualdades}
+se usa la cota de $X$ junto con la del número de clases en función
+del discriminante. En el producto de $A_*$ hay a lo sumo $60h_2^3$
+enteros, cada uno a lo sumo $b_1+30h_2^3$. Así
+\[
+ \log A_*\le 2b_1\log(2b_1)+60h_2^6\log(b_1+30h_2^3).
+\]
+Las estimaciones de tamaño de los datos admisibles acotan cada uno
+de los dos sumandos de la primera mayoración por $B_0/2$.
+La suma se hace sobre los primos, una vez por primo, pues sus
+mayorantes sirven para toda identificación sobre el mismo $\ell$.
+
+\paragraph{Volvamos a la familia unidad.}
+Para cada $\iota$ tomemos como $\theta_\iota$ el carácter $\tau$
+obtenido en su construcción simultánea. La coprimalidad ya está
+probada. Las desigualdades \eqref{eq:d20-det} y \eqref{eq:d20-sumas}
+dan los dos controles de denominadores. Por \eqref{eq:d20-valor},
+con testigo de altura $1$, la segunda suma da el coste $x^{999}$
+para cada cociente ramificado inverso. Estas son las tres cláusulas de
+\href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Selmer/FitTwists.lean\#L249-L263}{\texttt{IsFitFamily}}.
+
+Se entiende ahora el orden del razonamiento. La elección usa las
+filas, los datos locales y los valores interpolados. Una vez hecha,
+el §\ref{subsec:guia-altura-base} estima la familia de los
+$a_\iota=Z(\theta_\iota)/Z(1)$ y el §\ref{subsec:guia-razon-volumen}
+estima la de los $a_\iota^{-2}$. Para cada $\iota$ obtenemos
+$a_\iota^2 a_\iota^{-2}=1$. Es esta igualdad componente a componente
+la que permite aplicar la fórmula del producto en el
+§\ref{subsec:guia-formas-largas}.

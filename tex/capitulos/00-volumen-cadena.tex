@@ -1,0 +1,152 @@
+\subsection{El volumen de la cadena y los operadores comunes}
+\label{subsec:guia-volumen-cadena}
+
+\fuente{Edición compacta de \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Rows/RowVolume.lean\#L21-L58}{\texttt{grh-lean}, revisión \texttt{72fead1}, \texttt{RowVolume.lean}, líneas 21--58}. Reconstruimos \texttt{Data.volume\_iota\_eq\_prod\_liftVolume} y el coste de la normalización de \eqref{eq:razon-cadena}.}
+
+Para dos matrices rectangulares inyectivas $A,B$ que se puedan
+componer, $\det((BA)^*BA)$ depende de la posición de la imagen de
+$A$ respecto de $B^*B$. Por ejemplo, si $A$ incluye la primera
+coordenada en $\C^2$ y $B=\operatorname{diag}(2,3)$, el volumen al
+cuadrado de la composición es $4$, mientras que el producto de los
+dos volúmenes al cuadrado es $36$. La fórmula que buscamos compara
+la cadena con $m$ levantamientos auxiliares de dimensión inicial
+constante $D$. Para hacerlo volveremos al triángulo del
+§\ref{subsec:guia-inyectividad}.
+
+\paragraph{Una serie que se lee en dos espacios.}
+Fijemos un carácter $\vartheta$ admisible en los $m$ pasos.
+Para $0\le i<m$ pongamos $j=i+1$, $\xi=\vartheta^j$. En la primera
+cuadrícula designemos por $a_i$ la primera flecha de la fila $i$,
+incluida la isometría $J_i$ de partida. Escribamos $w_n$ para los
+pesos del triángulo y $\delta$ para el
+\href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Exchange/CharacterLiftNorm.lean\#L77-L87}{factor de Gram} del par
+auxiliar. Para $\vartheta$ fijo este último es independiente de $j$.
+Los rangos y los lugares del nivel son los mismos, pues las primeras
+$m$ potencias conservan el soporte.
+
+Las fórmulas de Rallis para la \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Exchange/TriangleArrows.lean\#L74-L96}{primera
+flecha} y el \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Exchange/CharacterLiftNorm.lean\#L108-L131}{levantamiento
+auxiliar} tienen, respectivamente, constantes $C_i$ y $A_j\ne0$
+independientes de $\vartheta$. En ambas series se usa el mismo
+índice de clases laterales y los mismos coeficientes. El carácter
+del paso $i$ incluye precisamente la potencia $\vartheta^{i+1}$.
+Cambia el espacio en el que actúan las traslaciones. Existe un
+\href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Trace/GoodFormTransfer.lean\#L24-L47}{mismo elemento de Hecke} $p_i$
+que permite escribir, en los espacios de nivel principal y, en particular, sobre las formas buenas,
+\begin{equation}
+ \begin{aligned}
+  w_0\langle a_i x,a_i y\rangle
+     &= C_i\langle x,p_i(Y_0)y\rangle,\\
+  \langle u_{j,\xi}x',u_{j,\xi}y'\rangle
+     &= A_j\delta\langle x',p_i(W_j)y'\rangle .
+ \end{aligned}
+ \label{eq:d17-comun}
+\end{equation}
+Para ver la simultaneidad, proyectemos una traslación de la serie al
+nivel principal $K$. En vectores fijos por $K$ se promedia sobre las
+clases de $K/(K\cap gKg^{-1})$. Al emparejar con otro vector fijo por
+$K$, todas las traslaciones $kg$ dan el mismo término por unitariedad.
+En el operador se puede usar $kgk^{-1}$ en lugar de $kg$, de modo
+que fuera del soporte de $g$ la acción sigue siendo trivial.
+
+\paragraph{Por qué la suma sigue siendo un operador común.}
+Consideremos la aplicación lineal que a cada elemento de Hecke asocia
+el par de formas sesquilineales de los segundos miembros de
+\eqref{eq:d17-comun}, incluyendo los escalares. Su imagen es un
+subespacio de dimensión finita y por tanto cerrado. El argumento del
+promedio sitúa cada par de sumandos en esa imagen. La convergencia de
+las dos series, evaluadas en los pares de vectores de sendas bases,
+sitúa allí al par de sumas. Esto prueba la existencia de $p_i$.
+No se requiere que la serie converja en el álgebra de Hecke.
+
+\paragraph{El paso de una fila a la siguiente.}
+Pongamos $S_i=C_i p_i(Y_0)$ sobre las filas $W$. Sean $A_{i,n}$ las
+cadenas ponderadas del §\ref{subsec:guia-inyectividad}, y escribamos
+$B_{i,n}=A_{i,n}J_i$. La letra $A_j$ con un solo índice en
+\eqref{eq:d17-comun} representa aquí una constante. Probaremos por
+inducción, para $i+n=m$, la identidad de
+\href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Exchange/TriangleNorms.lean\#L51-L66}{productos internos}
+\begin{equation}
+ \langle B_{i,n}x,B_{i,n}y\rangle
+  =\kappa_{i,n}\frac{w_0w_1^n}{w_n}
+     \langle x,T_{i,n}y\rangle,\qquad
+ T_{i,n}=S_i\cdots S_{m-1}.
+ \label{eq:d17-triangulo}
+\end{equation}
+Se toma $y\in W$ y $x$ puede ser cualquier forma de nivel principal
+en $Y_0$. La libertad en la primera variable será útil al descender.
+Para $n=0$ la isometría $J_i$ da la fórmula con $\kappa_{i,0}=1$ y
+producto vacío.
+
+\clearpage
+Pasemos de longitud $n$ a $n+1$. Escribamos $B=B_{i,n+1}$,
+$B'=B_{i+1,n}$ y $J_{i+1}v=d_{i,0}a_i x$. La
+\href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Exchange/TriangleNorms.lean\#L23-L43}{ley de descenso y su adjunta}
+dan escalares $\beta,\alpha$ tales que
+\[
+ B'v=\frac{w_{n+1}}{w_1w_0\overline\beta}\,d_{i,n}Bx,\qquad
+ \langle Bx,By\rangle=w_n\alpha\langle d_{i,n}Bx,B'y\rangle .
+\]
+El producto $\alpha\beta$ tiene coste a lo sumo $n$ en el sentido de
+\eqref{eq:d14-coste}. Para justificar que podemos despejar el descenso,
+si $\beta$ fuese cero, la primera igualdad, con la convención de
+división de Lean, daría $B'v=0$ para todo $x$. La inyectividad de la
+cadena más corta y la propiedad de la primera flecha darían $x=0$
+para todo $x$. En los datos del cuaderno hay filas no nulas. En efecto,
+si $D=0$, al tomar $F=W$ en el \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Filling/FillingTheorem.lean\#L42-L47}{argumento
+de las traslaciones} del §\ref{subsec:guia-suficiencia}, la preimagen
+sería todo el dominio de dimensión $C>0$ y mediría a lo sumo
+$(1/2+b^{-2})C<C$.
+
+\paragraph{La cancelación de los pesos.}
+La primera variable es antilineal. Al sustituir $d_{i,n}Bx$ aparece
+$\beta$, y por adjunción de la primera flecha se tiene
+$\langle v,z\rangle=\langle a_i x,a_i z\rangle
+=w_0^{-1}\langle x,S_i z\rangle$ para $z\in W$.
+Aplicando la hipótesis inductiva en la fila $i+1$ obtenemos
+\[
+ \begin{aligned}
+ \langle Bx,By\rangle
+  &=w_n\alpha\beta\,\frac{w_1w_0}{w_{n+1}}\langle B'v,B'y\rangle\\
+  &=\alpha\beta\kappa_{i+1,n}\frac{w_0w_1^{n+1}}{w_{n+1}}
+                          \langle x,S_iT_{i+1,n}y\rangle .
+ \end{aligned}
+\]
+Así se conserva el orden de los operadores y el coste de
+$\kappa_{i,n+1}$ es a lo sumo $n+n^2\le(n+1)^2$. Escribamos
+$\kappa=\kappa_{0,m}$. No se ha supuesto que los $S_i$ conmuten.
+
+Sea $q_\vartheta=\operatorname N Q(\vartheta)$ y $d$ la dimensión del
+peso de llegada. Al volver a \eqref{eq:d16-cadena} necesitamos el
+\href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Exchange/ChainNorms.lean\#L16-L37}{índice de nivel}. El recuento en los
+grupos residuales da una constante $c_0$ y un entero $a$ independientes
+del carácter tales que
+\begin{equation}
+ [K_0:K_{\rm fin}]
+  =c_0 q_\vartheta^a\delta^m\frac{w_m}{w_0w_1^m}.
+ \label{eq:d17-indice}
+\end{equation}
+En los lugares elegidos se toma el grupo de reducción entero para
+el índice. En los lugares de $Q$ se divide el orden del grupo general
+lineal por el del parabólico de los bloques. Al reunir las potencias de los \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Exchange/CostOfSquares.lean\#L28-L36}{cardinales residuales} queda $q_\vartheta^a$. El cociente de
+pesos de \eqref{eq:d17-indice} es el inverso exacto del que quedó
+en \eqref{eq:d17-triangulo}.
+
+Por \eqref{eq:d16-newton}, los determinantes de $p_i(Y_0)$ y
+$p_i(W_j)$ coinciden. Tomando valores absolutos en los determinantes
+de Gram y usando que ambos espacios tienen dimensión $D$, cada
+$|A_j\delta|^D|\det p_i(W_j)|$ da $\lambda_j(\vartheta^j)$. Por tanto
+\begin{equation}
+ \begin{aligned}
+ c(\vartheta)&=\kappa\,d\,c_0 q_\vartheta^a
+                     \prod_{i=0}^{m-1}\frac{C_i}{A_{i+1}},\\
+ Z(\vartheta)&=|c(\vartheta)|^D\prod_{j=1}^m\lambda_j(\vartheta^j).
+ \end{aligned}
+ \label{eq:d17-producto}
+\end{equation}
+La positividad de \eqref{eq:d16-positivo} y $D>0$ dan $c(\vartheta)\ne0$.
+En el cociente con el carácter trivial desaparecen los factores
+constantes. Las \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Exchange/TriangleLevelExponent.lean\#L148-L155}{potencias
+del nivel} son unidades en los lugares de la familia admisible.
+Solo se paga el coste de $\kappa$, a lo sumo $m^2$ unidades, es decir,
+$2m^2tx^{999}$ en altura.

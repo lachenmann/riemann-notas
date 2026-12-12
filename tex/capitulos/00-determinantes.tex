@@ -1,0 +1,286 @@
+\subsection{El determinante de la proyección y los valores de Hecke}
+\label{subsec:guia-determinantes}
+
+\fuente{Edición compacta de \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Rows/LiftVolumeHeight.lean\#L43-L95}{\texttt{grh-lean}, revisión \texttt{72fead1}, \texttt{LiftVolumeHeight.lean}, líneas 43--95} y \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Rows/HeckeValueHeight.lean\#L149-L237}{\texttt{HeckeValueHeight.lean}, líneas 149--237}. Reconstruimos las dos cotas de la compresión y el cálculo de la altura de los cocientes inversos.}
+
+En \eqref{eq:razon-paso} separamos dos factores. El primero compara
+determinantes de orden $D$. El segundo compara valores de Hecke y se
+eleva a la potencia $D$. Durante todo este apartado suponemos dada una
+familia que cumple \texttt{IsFitFamily}. Veremos al final qué parte
+de la estimación depende de la elección de los caracteres.
+
+\paragraph{Cómo escribir el determinante en un lugar finito.}
+Fijemos $\iota$ sobre $\ell$ y $\xi=\theta_\iota^j$. Abreviemos
+$U=U_\xi$, $P=P_\xi$, $\Xi=\Xi_\xi$, $h=h_j$. La
+\href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Selmer/FitTwists.lean\#L37-L53}{condición de denominadores} acota por
+$e^{Dr\beta_\ell}$ el valor absoluto en $\iota$ de
+$\det(\langle y_a,P y'_b\rangle)$. Exige que cada $y_a$ sea integral
+en \emph{todas} las inmersiones sobre $\ell$. Para $y'_b$ exige
+integridad en $\iota$ y la condición de prueba del
+§\ref{subsec:guia-comparacion}. ¿Cómo obtener precisamente la matriz
+de $K=hP\Xi\Xi^*|_U$ con estas restricciones?
+
+Para cada clase $c$ elijamos por aproximación un elemento racional
+$\delta_c$ que lleve $\dot c$ a posición integral sobre $\ell$.
+Escribamos $\rho$ para la representación del peso y $G$ para la
+matriz de Gram de Weyl. La matriz entera $B$ del emparejamiento de
+Fock satisface $GB=h\,1$. En la casilla $a=(i,c)$ coloquemos la
+conjugada de $\rho(\delta_c^{-1})\overline{B_{\cdot k}}$ y dejemos
+las demás nulas. La tabla $f_{ak}$ así obtenida satisface
+\begin{equation}
+ \langle f_{ak},\zeta\rangle
+  =h\,\overline{[\rho(\delta_c)\overline{\zeta_a}]_k}.
+ \label{eq:d19-fock}
+\end{equation}
+En efecto, la invariancia de la forma de Gram traslada $\delta_c$ a
+la segunda variable y $GB=h\,1$ extrae la coordenada. Al comprobar
+el calibre de la tabla conjugada en la posición integral queda una
+columna entera de $B$. Por la coprimalidad del nivel, $\Xi f_{ak}$
+es integral en toda inmersión sobre $\ell$.
+
+\paragraph{Una base elegida por el determinante.}
+Las formas lineales $l_{ak}(z)=\langle f_{ak},\Xi^*z\rangle$
+separan los puntos de $U$. En efecto, por \eqref{eq:d19-fock} su
+anulación simultánea da $\Xi^*z=0$. Para $z=u_\xi v$, esto equivale
+a $\overline{\gamma_\xi}A_j^*v=0$ por \eqref{eq:d18-adjunto}, luego
+$v=0$ por sobreyectividad de $A_j$.
+
+Fijemos una base cualquiera de $U$. Entre las matrices de $D$ filas
+tomadas de esta familia finita escojamos una cuyo determinante tenga
+valor absoluto máximo en $\iota$. Es distinto de cero. Designemos las
+formas elegidas por $l_a$, sus tablas por $f_a$ y la base dual por
+$(z_b)$. Si reemplazamos la fila $b$ por $l_{ik}$, el determinante se
+multiplica por $l_{ik}(z_b)$, como se ve escribiendo la nueva fila en
+la base de las anteriores. Resulta la
+\href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/Lib/General/LinearAlgebra/CommonEigenvectors.lean\#L16-L33}{desigualdad de Auerbach}
+\[
+ |\iota l_{ik}(z_b)|_\ell\le1
+ \qquad\text{para toda casilla $i$, coordenada $k$ y columna $b$.}
+\]
+Por \eqref{eq:d19-fock} esta es exactamente la condición de integridad
+de la tabla conjugada de $h\Xi^*z_b$ en $\iota\circ{\rm conj}$.
+Aquí se necesita el factor $h$. Dividir por él podría perder
+integridad en un primo divisor suyo.
+
+Tomemos $y_a=\Xi f_a$ y $y'_b=\Xi(h\Xi^*z_b)$. El segundo vector es
+integral en $\iota$ y satisface la condición de prueba, pues pertenece
+a $\Xi A_j^*(\operatorname{dom}u_\xi)$. La entrada de fila $a$ y
+columna $b$ de la matriz de $K$ en esta base vale
+\[
+ l_a(Kz_b)=\langle\Xi f_a,Kz_b\rangle
+          =\langle y_a,P y'_b\rangle .
+\]
+La condición de denominadores da, por tanto,
+\begin{equation}
+ |\iota\Delta_{\theta_\iota^j}|_\ell\le e^{Dr\beta_\ell}.
+ \label{eq:d19-finito}
+\end{equation}
+La base puede variar con $\iota$. El determinante del endomorfismo
+es independiente de ella, de modo que no aparece ningún factor de
+cambio de base en la estimación.
+
+\paragraph{Qué ocurre al conjugar la proyección.}
+Pasemos a $\xi=1$ y conservemos las abreviaturas. Un automorfismo
+$\sigma$ de $\C$ puede no conmutar con la conjugación compleja $c$.
+La contractividad ordinaria de $P$ no basta para controlar todas
+las normas $\|\cdot\|_\sigma$.
+
+Escojamos un lugar descompuesto fuera del nivel y sea $H$ su operador
+de prueba. Para los levantamientos se tiene
+$U\subset\operatorname{im}e_0\cap\ker H$. Si $y$ satisface la condición
+de prueba, el paso a complementos ortogonales da
+\[
+ y\in U+\ker e_0+\operatorname{im}H .
+\]
+En efecto, $e_0$ es una proyección autoadjunta y $H$ conmuta con su
+adjunto, luego $\operatorname{im}H=(\ker H)^\perp$. Las
+\href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Selmer/FitTwists.lean\#L92-L111}{identidades de adjunción en cada lugar}
+hacen que los dos últimos sumandos sean ortogonales a $U$ también
+para el producto en $\sigma$. La componente en $U$ sigue siendo
+$Py$. Por Pitágoras, $\|Py\|_\sigma\le\|y\|_\sigma$ para estos $y$.
+
+Sea ahora $Kz=\alpha z$, $z\ne0$. Pongamos $\zeta=\Xi^*z\ne0$,
+$\sigma'=c\sigma c$, $\widetilde\zeta=c\sigma^{-1}c\sigma\zeta$,
+con los automorfismos aplicados coordenada a coordenada. Así
+$\sigma'\widetilde\zeta=\sigma\zeta$. Como la matriz de Gram de las
+tablas es racional, obtenemos
+\[
+ \sigma\langle\Xi\widetilde\zeta,z\rangle
+ =\sigma\langle\widetilde\zeta,\zeta\rangle
+ =\sum_a\|\sigma\zeta_a\|_{\rm Weyl}^2=:S>0.
+\]
+Apliquemos Cauchy--Schwarz a la primera variable en $\sigma'$ y a
+la segunda en $\sigma$. El vector $\Xi\zeta$ satisface la condición
+de prueba. Por la cota de las tablas en los dos lugares,
+\[
+ |\sigma\alpha|S
+ =h|\sigma\langle\Xi\widetilde\zeta,P\Xi\zeta\rangle|
+ \le h\|\Xi\widetilde\zeta\|_{\sigma'}\|\Xi\zeta\|_\sigma
+ \le e^{2rB_0}S .
+\]
+Dividimos por $S$ y multiplicamos sobre las raíces del polinomio
+característico, con multiplicidad. Con \eqref{eq:d19-finito} resulta
+\begin{equation}
+ |\sigma\Delta_1|\le e^{2DrB_0},\qquad
+ \operatorname{Alt}\bigl((\Delta_{\theta_\iota^j}/\Delta_1)_\iota;\,3DrB_0\bigr).
+ \label{eq:d19-altura}
+\end{equation}
+El testigo común es $\Delta_1$. La suma de los $\beta_\ell$ sobre
+cualquier conjunto finito de primos es a lo sumo $B_0$.
+
+\paragraph{Tres intervalos de valores de Hecke.}
+Pasemos al segundo factor de \eqref{eq:razon-paso}. Para un par
+$p=(\nu,z)$, sea $p[d]=(\nu,d)$ si $1\le d\le z$. Con $S$ ahora
+igual al conjunto de lugares elegidos, escribamos el
+\href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Exchange/LValueRatio.lean\#L45-L48}{cociente}
+\[
+ \rho_p(\xi,s)=
+ \frac{|L^{S\cup Q(\xi)}(z,(\nu\xi^s)^{-1})|}
+      {|L^S(z,\nu^{-1})|},\qquad s=\pm1 .
+\]
+El superíndice indica los factores de Euler que se omiten. Cuando
+$s=1$ lo suprimiremos en $\rho$. Los
+\href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Rows/Separation.lean\#L43-L65}{tres pares} $p_i$ de $\Gamma_j$ tienen
+extremos y signos
+\[
+ (z_0,s_0)=((7m+k)/2,1),\quad
+ (z_+,s_+)=(m,1),\quad (z_-,s_-)=(m/2,-1).
+\]
+Al \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Exchange/TriangleLevelExponent.lean\#L160-L173}{desarrollar los productos}
+y poner $q=\operatorname N Q(\xi)$ obtenemos
+\begin{equation}
+ \frac{\Gamma_j(\xi)}{\Gamma_j(1)}
+ = q^{\sum_i z_i^2}
+   \prod_{i\in\{0,+,-\}}\prod_{d=1}^{z_i}\rho_{p_i[d]}(\xi,s_i)^2 .
+ \label{eq:d19-tres}
+\end{equation}
+Para $\xi=\theta_\iota^j$ toda potencia de $q$ tiene valor absoluto
+uno en $\iota$. La altura que buscamos es la del inverso. Interesa
+por ello contar los factores $\rho^{-1}$ antes de elevarlos al cuadrado.
+
+Tomemos los primeros $7m/2$ términos del intervalo central y los
+dos intervalos laterales completos. La parte moderada de los caracteres
+es no trivial exactamente en $S$. Estos $7m/2+m+m/2=5m$ términos
+cumplen la \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Selmer/FitTwists.lean\#L239-L248}{condición de ramificación}.
+Por hipótesis sobre la familia cada inverso cuesta a lo sumo $x^{999}$.
+
+Quedan $k/2$ términos centrales. Para cada uno el par $p=(\nu,z)$
+admite el levantamiento a rango $2z$, cumple $m<z\le r$, tiene parte
+moderada $\omega^j$ y peso $-c_\tau$ con
+$w_j(\tau)+r-t\le c_\tau\le w_j(\tau)$. Son las hipótesis de
+\texttt{IsRankOne}. La recta que vamos a proyectar es la generada
+por el levantamiento del carácter trivial de $U(1)$. El rango $2z$
+designa el grupo de llegada. La dimensión de la recta es uno.
+
+\paragraph{Una escala que sirve para todos los primos.}
+Para uno de esos pares sea $T_\xi$ el
+\href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Exchange/AlgebraicPartDefs.lean\#L245-L255}{levantamiento escalado},
+$H_\xi=\|T_\xi\|^2$ y $M_0$ el orden del grupo elegido. La
+\href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Exchange/TriangleLevelExponent.lean\#L114-L140}{fórmula del valor especial} da
+\begin{equation}
+ I_p(\xi)=M_0\,{\rm den}_p^2 H_\xi/q^{2z-1},
+ \qquad \rho_p(\xi)=I_p(\xi)/I_p(1).
+ \label{eq:d19-valor}
+\end{equation}
+Sea $J=\sum_\tau\operatorname{jetSize}(w_0(\tau))$. La
+\href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Rows/Separation.lean\#L80-L96}{cota para la familia constante} $H_1$ es
+$B_0-J$. Se elige un par plano $p'$ del mismo rango, con peso paralelo
+$-z$ y carácter de rango uno trivial. El testigo $I_{p'}(1)/H_1$
+deja en los lugares finitos el valor integral $I_{p'}(1)$. En el
+infinito se comparan las normas de los dos levantamientos en el mismo
+rango. La comparación de los jets de grados $c_\tau-z$ con los de
+grados $w_0(\tau)$ aporta $-J$. Citamos las fórmulas de norma y de
+integridad usadas en esta comparación.
+
+Para estimar $1/H_\xi$ debemos evitar que el testigo de altura
+dependa del primo. Los grados $d_\tau=c_\tau-z$ están entre el peso
+nominal y ese peso más $x^{42}$. El
+\href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Rows/GluedFormTheta.lean\#L27-L39}{lema del jet de una función indicadora}
+da $t_*\ne0$ común con $|\sigma t_*|\le e^{fmb/k}$. Para cada lugar
+sobre $\ell$ se puede escoger un coeficiente de Taylor $a$ en rango
+$12$ de esos grados tal que, con $F_\ell=\operatorname{forcedPart}(\ell)$,
+\[
+ \left|\phi\left(\kappa_0^{12}\prod_\tau d_\tau!\,a/t_*\right)\right|_\ell
+ \ge\ell^{-F_\ell}.
+\]
+Aquí $\kappa_0$ es la escala del vector de vacío.
+
+Dividamos $2z$ en $12+4+4+(2z-20)$. Al primer rango corresponde
+el jet y al segundo un par plano fijo $q_2$ asociado a $(\chi,\omega)$.
+En los dos últimos usemos pares planos $q_3(\chi')$ y $q_1(\chi')$
+para los caracteres del grupo finito $G$ de caracteres moderados de
+peso cero en $S$. Fijemos una raíz $V$ por
+\[
+ V^{|G|}=\prod_{\chi'\in G}
+     I_{q_3(\chi')}(1) I_{q_1(\chi')}(1)\,t_* I_{q_2}(1).
+\]
+Todos los factores son no nulos. Las cotas de las partes algebraicas
+planas y de $t_*$ dan $|\sigma V|\le e^{B_0}$.
+
+\clearpage
+\paragraph{Dos elecciones locales y un solo testigo.}
+Sea $N$ el número de clases de $U(1)$ al nivel elegido. Los
+estabilizadores son triviales. Para el núcleo del primer bloque la
+\href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Rows/HeckeValueHeight.lean\#L25-L55}{inversión de Fourier} escribe el
+valor en la identidad como suma de promedios torcidos por caracteres,
+tras trasladar los representantes para que el de la clase neutra sea
+$1$. Algún promedio tiene valor absoluto $\ell$-ádico al menos tan
+grande como el valor inicial. Sea $\psi$ su carácter.
+
+Al variar $\chi_1$ en $G$, también $\chi_3=\psi/\chi_1$ recorre $G$.
+El producto que define $V^{|G|}$ se conserva si en el primer factor
+usamos $\chi_3$ y en el segundo $\chi_1$. Alguna pareja da un término
+de valor absoluto al menos $|\phi V|_\ell$. Aplicamos la
+\href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Rows/HeckeValueHeight.lean\#L84-L106}{fórmula de los cuatro bloques}.
+Las tres sumas de clases introducen los tres valores $I$, con $q_2$
+torcido por $\xi$. El promedio anterior recupera un factor $N$ de
+los tres del denominador. Usando \eqref{eq:d19-valor} para $q_2$,
+la \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Rows/HeckeValueHeight.lean\#L194-L216}{forma de prueba} $X_\phi$ satisface
+\[
+ |\phi V|_\ell\,\ell^{-F_\ell}\le
+ \left|\phi\left(N^2\langle X_\phi,T_\xi\rangle/\rho_{q_2}(\xi)\right)\right|_\ell .
+\]
+Usemos $\phi=\iota$ y $\phi=\iota\circ{\rm conj}$, con formas que
+pueden ser distintas. La \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Selmer/RankOneDenominator.lean\#L39-L56}{cota de la recta}
+da $|\iota(N\langle X_\iota,P_{\C T_\xi}X_{\iota\circ{\rm conj}}\rangle)|_\ell
+\le e^{\beta_\ell}$. El factor $N$ procede de sumar las traslaciones centrales torcidas
+de la segunda forma. Así se obtiene un vector que cumple la condición
+de prueba para el complemento de la recta, partiendo de la condición
+para el núcleo de theta. En la recta la suma actúa por $N$.
+
+Para seguir las potencias de $N$, pongamos $X=X_\iota$,
+$X'=X_{\iota\circ{\rm conj}}$ y $\rho=\rho_{q_2}(\xi)$. Al multiplicar
+las dos desigualdades locales y usar que $\rho$ es real, el segundo
+miembro es el valor absoluto en $\iota$ de
+\[
+ \frac{N^4\langle X,T_\xi\rangle\langle T_\xi,X'\rangle}{\rho^2}
+ = N\langle X,P_{\C T_\xi}X'\rangle\,\frac{N^3 H_\xi}{\rho^2}.
+\]
+El primer factor tiene la cota de la recta. Pasemos el segundo al
+otro miembro. Así, para $Y_\iota=\rho_{q_2}(\xi)^2/(N^3H_\xi)$,
+\begin{equation}
+ |\iota(V\overline V Y_\iota)|_\ell
+ \le e^{\beta_\ell+2F_\ell\log\ell}.
+ \label{eq:d19-testigo}
+\end{equation}
+El testigo cuesta $2B_0$ en el infinito. Por la
+\href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Columns/SizeEstimates.lean\#L27-L35}{suma sobre primos},
+$P_*=\sum_\ell 2F_\ell\log\ell$ satisface
+$\mathcal U=J-P_*$ según la \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Data/AdmissibleData.lean\#L136-L151}{definición}.
+La altura de $Y$ queda acotada por $3B_0+P_*$. Ahora, por
+\eqref{eq:d19-valor},
+$\rho_p(\xi)^{-1}=q^{2z-1}N^3H_1Y_\iota\rho_{q_2}(\xi)^{-2}$.
+Los enteros no aumentan las normas finitas y $q_2$ es ramificado.
+Al sumar las tres contribuciones se obtiene
+\[
+ \underbrace{B_0-J}_{H_1}
+ +\underbrace{3B_0+P_*}_{Y}
+ +\underbrace{2x^{999}}_{\rho_{q_2}^{-2}}
+ \le6B_0-\mathcal U .
+\]
+Por \eqref{eq:d19-tres}, al duplicar los dos recuentos resulta
+\[
+ \operatorname{Alt}\bigl((\Gamma_j(1)/\Gamma_j(\theta_\iota^j))_\iota;
+                \,10mx^{999}+k(6B_0-\mathcal U)\bigr).
+\]
+Con \eqref{eq:d19-altura} queda justificado el cálculo de \eqref{eq:razon-uno}.

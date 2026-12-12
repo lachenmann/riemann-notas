@@ -1,0 +1,143 @@
+\subsection{Las tablas y la separación de las formas buenas}
+\label{subsec:guia-comparacion}
+
+\fuente{Edición compacta de \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Rows/ComparisonForms.lean\#L194-L227}{\texttt{grh-lean}, revisión \texttt{72fead1}, \texttt{ComparisonForms.lean}, líneas 194--227}. Reconstruimos \texttt{exists\_comparison\_forms} a partir de las fórmulas del núcleo, la separación y la ortogonalidad de los productos.}
+
+Fijemos $1\le j\le m$. Al variar el carácter auxiliar $\xi$ en
+\texttt{Data.Twist}, los levantamientos $u_\xi=u_{j,\xi}$ conservan
+su dominio de dimensión $D$. Para comparar sus adjuntos necesitamos
+una familia de vectores en cada espacio de llegada. ¿Con qué índices
+podemos designarlos de una vez para todos los caracteres?
+
+\paragraph{Las dos partes de un índice.}
+En la \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Rows/ComparisonForms.lean\#L19-L40}{descomposición}
+$V_j=V''\oplus V^\circ$ se distinguen $3m$ coordenadas en $V''$.
+Una elección $i$ de \texttt{MemberIndex} prescribe, entre otros datos,
+una matriz de filas en esa parte. En $V^\circ$ elegimos una clase $c$
+del nivel principal de módulo $\varpi^2$ y un representante $\dot c$.
+Sea $H_-$ el espacio de coordenadas del peso $k^-$ sobre $V^\circ$,
+con el producto interno de Weyl. Nuestro espacio de tablas es
+\[
+ \mathcal T_j=\bigoplus_{i,c}H_-,
+ \qquad \zeta=(\zeta_{ic})_{i,c}.
+\]
+El carácter intervendrá en la aplicación de la tabla, mientras que sus
+índices y su norma quedan fijos.
+
+Para cada $i$ se \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Rows/ComparisonForms.lean\#L44-L75}{elige una red}
+$L_i$ que une las dos partes para el carácter trivial. La misma red
+sirve para $\xi$. Sea $J_i$ el nivel que fija las filas prescritas y
+las de $\varpi\,1$. Escribamos $y_{\xi i}$ para el multiplicador de la
+recta, $\beta_1\ne0$ para su escala común, $g=g_0g_1$ y $l$ para el
+exponente de pérdida del producto. Formemos
+\begin{equation}
+ \Xi_\xi\zeta=g^l\sum_{i,c}\ \sum_{h\bmod J_i}^{\rm clases}
+   \Phi_{L_i,(h,\dot c)}
+      \bigl(\overline{\beta_1 y_{\xi i}(h)},\zeta_{ic}\bigr).
+ \label{eq:d18-tabla}
+\end{equation}
+La \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Rows/GluedFormTheta.lean\#L243-L251}{forma puntual} $\Phi$ coloca
+en la clase indicada el producto de Cartan de los dos vectores, con
+el transporte determinado por $L_i$. El estabilizador racional de
+cada clase de $J_i$ es trivial. Así, la suma de clases no introduce
+denominadores de automorfismos.
+
+\paragraph{Qué queda al aplicar el adjunto.}
+Denotemos por $\Theta^\circ(\zeta_{i,\cdot})$ la función theta de una
+fila de la tabla. Para el otro factor usamos la
+\href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Rows/Separation.lean\#L102-L120}{identidad de los núcleos}. Al apilar las
+filas de $i$ sobre las de $\varpi\,1$, la multiplicación por
+$[1\ 0]$ recupera la matriz de $i$. La identidad se aplica entonces
+a todas las elecciones con un solo escalar $\kappa_\xi$. El producto
+de la suma de núcleos por $\kappa_\xi$ es la función fija $F_i^\natural$,
+y $|\kappa_\xi|^2=C/\Gamma_j(\xi)$ para una constante común $C$.
+
+Sea $G$ el grupo de matrices de orden $r$ módulo $\varpi^2$ congruentes
+con la identidad módulo $\varpi$. Escribamos $b_i$ para el escalar de
+Weil de $L_i$. Para toda forma buena $F$ obtenemos por
+\href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Rows/ComparisonForms.lean\#L77-L110}{adjunción}
+\begin{equation}
+ \begin{aligned}
+ \overline{\kappa_\xi}\langle F,u_\xi^*\Xi_\xi\zeta\rangle
+  &= |G|g^l\overline{\beta_1}\sum_i\overline{b_i}\,
+                      I_i(F,\zeta_{i,\cdot}),\\
+ I_i(F,v)&=\int_{[U(W_j)]}\overline{F F_i^\natural}\,
+                                  \Theta^\circ(v).
+ \end{aligned}
+ \label{eq:d18-integral}
+\end{equation}
+En efecto, al pasar $u_\xi$ a la primera variable se puede aplicar la
+\href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Rows/GluedFormTheta.lean\#L368-L378}{fórmula theta del producto} a cada
+suma de clases. Aparece una suma de integrales trasladadas por los
+elementos de $G$. Un cambio de variable y el nivel de $F$ las hacen
+iguales. La conjugación de $\kappa_\xi$ procede de la primera variable.
+Todo el segundo miembro es independiente de $\xi$.
+
+\clearpage
+Usamos aquí el \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Rows/Separation.lean\#L190-L236}{lema de separación}. Si
+$I_i(F,v)=0$ para todo $i,v$, entonces $F=0$. En su demostración se
+obtiene la holomorfía de $\overline F$ mediante la inyectividad del
+levantamiento y la descripción de su adjunto. Para $F\ne0$ se elige un
+punto donde su módulo se aproxima al supremo. La aproximación por las
+$F_i^\natural$ y la fórmula de reproducción permiten detectar allí
+un producto no nulo. Citamos esta parte analítica.
+
+Si $\kappa_\xi=0$, todas las $F_i^\natural$ serían nulas, y la
+separación daría $D=0$, excluido en el §\ref{subsec:guia-volumen-cadena}.
+Por tanto $\kappa_\xi\ne0$ y también $C$ y los productos de Hecke son
+no nulos. Ya podemos dividir en \eqref{eq:d18-integral}.
+
+\paragraph{Una misma aplicación sobreyectiva.}
+Retomemos la notación del §\ref{subsec:guia-razon-volumen}.
+Escribamos $A_j=u_1^*\Xi_1$ y $\gamma_\xi=\overline{\kappa_1/\kappa_\xi}$.
+Comparando con la identidad para el carácter trivial resulta
+\begin{equation}
+ u_\xi^*\Xi_\xi=\gamma_\xi A_j,\qquad
+ \gamma_1=1,\qquad |\gamma_\xi|^2=\frac{\Gamma_j(\xi)}{\Gamma_j(1)}.
+ \label{eq:d18-adjunto}
+\end{equation}
+Si $F$ es ortogonal a la imagen de $A_j$, tomemos una tabla nula
+salvo en la fila $i$, donde vale $v$. La igualdad
+\eqref{eq:d18-integral} para $\xi=1$ da $I_i(F,v)=0$, pues
+$b_i\ne0$ y los demás factores son no nulos. Variando la fila y su
+contenido obtenemos $F=0$. En dimensión finita esto prueba la
+sobreyectividad.
+
+\paragraph{La condición de prueba.}
+Fijemos un lugar descompuesto permitido y sea $H$ el polinomio de
+Hecke evaluado en el valor de prueba de ese lugar. Para
+$U_\xi=\operatorname{im}u_\xi$ debemos mostrar que $\Xi_\xi A_j^*F$
+es ortogonal a todo
+$Z\in\operatorname{im} e_0\cap\ker H\cap U_\xi^\perp$.
+La \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Rows/ComparisonForms.lean\#L166-L192}{anulación por filas} da
+$\Theta^\circ((\Xi_\xi^*Z)_{i,\cdot})=0$ para cada $i$.
+Para ver dónde intervienen las hipótesis, al evaluar esta función en
+un punto se coloca el vector del núcleo conjugado en la fila $i$ de
+una tabla. Por adjunción se obtiene un emparejamiento con $Z$.
+La proyección $e_0$ y la equivariancia permiten usar la ortogonalidad
+a los levantamientos para anular la transformada theta de $Z$.
+Además, las sumas de reflexiones matan la imagen de $e_0$. Se
+usan aquí la no trivialidad del carácter en $Q$, la igualdad del
+ideal del módulo cuadrado con $(\varpi)$ y la desigualdad de rangos
+$2r+2\dim V''+3<\dim V_j$ de los datos. Con la condición de
+Hecke se aplica la
+\href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Rows/MemberOrthogonality.lean\#L121-L137}{ortogonalidad de los productos}.
+Ahora basta sustituir $\zeta=\Xi_\xi^*Z$ en \eqref{eq:d18-integral}
+para el carácter trivial. Se anulan todos los sumandos, luego
+$\langle\Xi_\xi A_j^*F,Z\rangle=0$.
+
+\paragraph{Las dos cotas que acompañan a la construcción.}
+Para $\ell\nmid\operatorname N Q(\xi)$, si $\overline{\zeta_{ic}}$
+tiene calibre de Weyl a lo sumo uno en $\dot c$ para
+$\phi\circ{\rm conj}$, entonces $\Xi_\xi\zeta$ es
+\href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Rows/ComparisonForms.lean\#L113-L126}{integral en $\phi$}. La
+\href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Rows/LineArithmetic.lean\#L26-L39}{escala común} controla el primer
+vector y $g^l$ compensa la pérdida del producto de Cartan.
+Para $\xi=1$ la \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Rows/ComparisonForms.lean\#L128-L164}{cota de tamaño} es
+\[
+ h_j\|\Xi_1\zeta\|_\sigma^2\le
+ e^{2rB_0}\sum_a\|\sigma\zeta_a\|_{\rm Weyl}^2 .
+\]
+Un factor $e^{rB_0}$ controla el multiplicador al cuadrado. El otro
+absorbe la escala $g^{2l}$, el entero $h_j$ y los recuentos de
+índices y clases al aplicar la desigualdad triangular.

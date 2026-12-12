@@ -1,5 +1,15 @@
 # Estado del cuaderno
 
+## H9.41–44 — Comparación de volúmenes y elección de los caracteres, 12 de diciembre de 2026
+
+**D17 y D18.** El [§0.44](tex/capitulos/00-volumen-cadena.tex), pp. 114–115, identifica los operadores de Hecke comunes y calcula el escalar de (0.60). El [§0.45](tex/capitulos/00-comparacion.tex), pp. 116–117, construye las formas de comparación y obtiene la sobreyección a partir del lema de separación.
+
+**D19 y D20.** El [§0.46](tex/capitulos/00-determinantes.tex), pp. 118–121, explica las dos cotas del determinante y el término negativo de la altura de Hecke. El [§0.47](tex/capitulos/00-familia.tex), pp. 122–125, reúne los sistemas que deben controlarse antes de elegir un carácter para cada identificación. Sus primeras potencias sirven a la vez para las dos estimaciones de altura.
+
+**Control.** La edición de 434 páginas añade 17 ecuaciones, conserva la numeración de las 1269 etiquetas anteriores y tiene 2297 enlaces internos con destino válido. Se cotejaron las 38 referencias del inventario en la revisión `72fead1`. Las 26 notas y las fuentes conservan el texto y la composición salvo los folios. Se comprobaron identidades algebraicas en ejemplos finitos. No se volvió a ejecutar Lean.
+
+**Para continuar.** El [inventario](tex/capitulos/00-inventario.tex) registra las veinte deducciones directas y distingue las entradas que aún se citan. Conviene abrir primero la torsión simultánea de D20. Hay que explicar cómo se obtiene una sola familia que controle los cociclos y los valores interpolados para las primeras m potencias. Después corresponde reconstruir los operadores de Ribet usados en (0.177).
+
 ## H9.38–40 — Filas auxiliares, emparejamiento e inyectividad, 11 de diciembre de 2026
 
 **D14.** El [§0.41](tex/capitulos/00-filas-auxiliares.tex), pp. 103–106, construye generadores que permiten completar la base del §0.23. La normalización común preserva la generación. El coste de variar el carácter procede de los intercambios de los dos caminos del período.
@@ -10,7 +20,7 @@
 
 **Control.** La edición de 422 páginas añade 18 ecuaciones, conserva la numeración de las 1248 etiquetas anteriores y tiene 2242 enlaces internos con destino válido. Se cotejaron las 38 referencias del inventario en la revisión `72fead1`. Las 26 notas y las fuentes conservan el texto y la composición salvo los folios. Se hicieron comprobaciones algebraicas en ejemplos finitos, sin nueva ejecución de Lean.
 
-**Para continuar.** El [inventario](tex/capitulos/00-inventario.tex) registra dieciséis tareas desarrolladas y cuatro pendientes, D17–D20. Retomar (0.60) en el [§0.24](tex/capitulos/00-razon-volumen.tex). D17 requiere construir un mismo operador de Hecke para cada comparación y controlar el escalar del producto de determinantes. Las entradas especializadas que aún se citan figuran en las pp. 59–61.
+**Situación al término de H9.40.** Quedaban cuatro tareas directas, D17–D20.
 
 ## H9.35–37 — Proyección, coordenadas y momentos, 11 de diciembre de 2026
 
