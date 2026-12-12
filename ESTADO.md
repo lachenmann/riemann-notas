@@ -1,5 +1,17 @@
 # Estado del cuaderno
 
+## H9.65–68 — Descensos y leyes de intercambio, 12 de diciembre de 2026
+
+**Inyectividad.** El [§0.68](tex/capitulos/00-descensos.tex), pp. 190–192, construye los descensos y comprueba la no anulación en la base. El [§0.69](tex/capitulos/00-cuadrado.tex), pp. 193–195, explica cómo la primera ley permite desplazar un descenso y deducir la inyectividad en ambas cuadrículas sin dividir por la constante de proporcionalidad.
+
+**Volumen y filas.** El [§0.70](tex/capitulos/00-cuadrado-adjunto.tex), pp. 196–198, obtiene la ley adjunta para la primera cuadrícula. El [§0.71](tex/capitulos/00-coste-intercambios.tex), pp. 199–202, justifica las divisiones en la forma de Gram y recupera las cotas de altura $2m^2tx^{999}$ para la cadena y $4m^2tx^{999}$ para las filas. El orden inicial de las sumas se cuenta por separado.
+
+**Alcance.** Se cotejó la revisión `72fead1` sin volver a ejecutar Lean. Se usan el intercambio de integrales theta, las identidades de los núcleos, la suma de Gauss matricial y las cotas del período final, entre otras entradas.
+
+**Control.** La edición de 511 páginas incorpora 30 ecuaciones, conserva la numeración de las 1434 etiquetas anteriores y contiene 2614 enlaces internos con destino válido. Se comprobó la transformada en los 729 argumentos de un ejemplo sobre el cuerpo de tres elementos. También se ensayaron las sumas de Gauss, los signos, la cancelación de pesos y las cuentas de costes.
+
+**Para continuar.** H9.69–72 revisará las entradas especializadas que siguen citadas. Para cada una se identificarán las hipótesis, la conclusión utilizada, el punto de aplicación y la parte que queda remitida a la fuente.
+
 ## H9.61–64 — Comparación de trazas de D16, 12 de diciembre de 2026
 
 **Rigidez y giros.** El [§0.64](tex/capitulos/00-rigidez.tex), pp. 178–180, distingue el anulador y el determinante en la inercia. El [§0.65](tex/capitulos/00-giros-cubicos.tex), pp. 181–182, explica cómo tres giros permiten evitar dos etiquetas sin cambiar los coeficientes en matrices de polinomio reducible.
@@ -10,7 +22,7 @@
 
 **Control.** La edición de 498 páginas incorpora 28 ecuaciones, conserva la numeración de las 1402 etiquetas anteriores y tiene 2563 enlaces internos con destino válido. Se comprobaron los giros sobre las 756 órbitas primitivas en grado tres sobre el cuerpo de 19 elementos, además de ejemplos de escala, signos, proyectores y determinantes.
 
-**Para continuar.** H9.65–68 reúne D14 y D16. Queda reconstruir la elección de los descensos, las dos leyes de intercambio y el coste de iterarlas, distinguiendo las hipótesis que se usan en cada cuadrícula.
+**Situación al término de H9.64.** Quedaba por reconstruir la elección de los descensos, las dos leyes de intercambio y el coste de iterarlas en D14 y D16.
 
 ## H9.57–60 — La fórmula de Rallis en D16 y D17, 12 de diciembre de 2026
 

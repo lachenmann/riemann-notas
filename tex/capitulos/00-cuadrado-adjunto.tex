@@ -1,0 +1,148 @@
+\subsection{La transformada finita y la segunda ley del cuadrado}
+\label{subsec:guia-cuadrado-adjunto}
+
+\fuente{Edición compacta de \texttt{grh-lean}, revisión \texttt{72fead1}.
+\href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Exchange/SquareLawFourier.lean\#L199-L220}{\texttt{SquareLawFourier.lean}, líneas 199--220} y
+\href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Exchange/TriangleArrows.lean\#L156-L188}{\texttt{TriangleArrows.lean}, líneas 156--188}.
+Estudiamos la segunda ley, que se pide solo en la primera cuadrícula.}
+
+La fórmula de volumen compara productos internos. Para ello debemos
+llevar el descenso desde una variable del producto hasta la otra.
+Tomar adjuntos en \eqref{eq:h66-cuadrado} invertiría las dos flechas
+de cada camino. Aquí interesa invertir solo las ascendentes. El nuevo
+cuadrado tiene como puntos intermedios dos espacios del mismo rango.
+
+\paragraph{La ley buscada.}
+Fijemos $z=0$, $N=r+nt$, $D_1=N+t$ y $R=\mathcal O_E/MQ$.
+Sea $u\in F_{i,n+2}$. El adjunto del levantamiento da un vector $x$
+tal que $\langle a_{i,n+1}v,u\rangle=\langle v,x\rangle$ para todo
+$v\in F_{i,n+1}$. Queremos un escalar $\alpha_{i,n}$ independiente de
+$u$ e $y$ tal que
+\begin{equation}
+ \langle d_{i,n}x,y\rangle
+   =\alpha_{i,n}\langle d_{i,n+1}u,a_{i+1,n}y\rangle
+   \qquad(y\in F_{i+1,n}).
+ \label{eq:h67-adj}
+\end{equation}
+En ambos miembros se enlazan los rangos $N+2t$ y $N$ pasando por
+$D_1$. La diferencia de rangos intermedios es cero. Esta observación
+explicará por qué desaparece el producto de valores $L$.
+
+\paragraph{El efecto de conjugar un núcleo.}
+Sea $\psi$ el carácter aditivo primitivo del anillo residual y
+$q_R=|R|$. Usaremos la \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/Lib/Weil/GaussSum/LocalHomUnit.lean\#L29-L32}{transformada sin normalizar}
+\begin{equation}
+ \widehat f(H)=\sum_Y f(Y)\psi(\operatorname{tr}(HY)).
+ \label{eq:h67-fourier}
+\end{equation}
+La matriz $H$ tiene el tamaño transpuesto al de $Y$.
+La \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/Lib/SiegelWeil/RallisInner/SharpData.lean\#L326-L337}{inversión de la pareja} expresa el conjugado del
+núcleo de rangos $a,b$ como un múltiplo del núcleo con los espacios
+y caracteres intercambiados. El dato finito pasa a
+$\widehat{\bar f}$, el polinomio se conjuga y se transpone con los
+signos de las formas, y se traslada una variable por el escalar
+finito del módulo. El factor $\epsilon_{a,b}$ cumple
+\[
+       |\epsilon_{a,b}|^2 q_R^{ab}=1 .
+\]
+Por ello interesa relacionar $\widehat{\overline{p^+}}$ con
+$\widehat{\bar p}$. El orden en que se aplican las dos operaciones
+importa incluso para una delta.
+
+\clearpage
+\paragraph{Qué ocurre con el bloque libre.}
+Sea $p$ una función en matrices $D_1\times N$. Para calcular la
+transformada del dato de \eqref{eq:h65-dato} multipliquemos
+\[
+ H=\begin{pmatrix}A&B\\ C&D\end{pmatrix},
+ \qquad X=\begin{pmatrix}Y&S\\0&I_t\end{pmatrix},
+ \qquad
+ \operatorname{tr}(HX)=\operatorname{tr}(AY)+
+        \operatorname{tr}(CS)+\operatorname{tr}D .
+\]
+Aquí $A$ tiene tamaño $N\times D_1$ y $D$ es cuadrada de tamaño $t$.
+El promedio en $S$ es uno si $C=0$. Si $C\ne0$, la primitividad de
+$\psi$ permite elegir $S_0$ con $\psi(\operatorname{tr}(CS_0))\ne1$.
+Trasladar la suma por $S_0$ obliga a que valga cero. Sustituyendo
+$Y$ por $-Y$, queda
+\begin{equation}
+ \widehat{\overline{p^+}}(H)=
+     \mathbf 1_{C=0}\,\widehat{\bar p}(-A)\,\psi(\operatorname{tr}D).
+ \label{eq:h67-bloque}
+\end{equation}
+El bloque $B$ queda libre. En lugar de exigir $D=I_t$ tenemos
+ahora una fase que recorre todas las matrices $D$.
+
+\paragraph{La suma que recupera la identidad.}
+Sea $\eta$ el carácter multiplicativo del cuadrado. Es primitivo en
+el sentido siguiente. Para $a\ne0$ existe una unidad $1+ca$ en la
+que $\eta$ difiere de uno. En efecto, el
+\href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Exchange/CostOfSquares.lean\#L40-L49}{módulo sin cuadrados} da un producto de cuerpos.
+En un factor donde $a$ es no nulo se prescribe una unidad con carácter
+no trivial y se toma uno en los demás. El argumento usa que la parte
+moderada es no trivial en cada lugar del módulo. De aquí la importancia
+de no pasar esta prueba sin más al módulo $M^{b_1}$.
+
+Para una función $S_0$ sobre matrices cuadradas de tamaño $t$ que
+satisface $S_0(gD)=\eta(\det g)S_0(D)$, pongamos
+$G=\sum_D\eta(\det D)\psi(\operatorname{tr}D)$, extendiendo el
+carácter por cero en los no invertibles. La
+\href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/Lib/Weil/GaussSum/LocalHomUnit.lean\#L68-L85}{suma de Gauss matricial} da
+\begin{equation}
+ \overline G\sum_D S_0(D)\psi(\operatorname{tr}D)
+       =q_R^{t^2} S_0(I_t),\qquad |G|^2=q_R^{t^2}.
+ \label{eq:h67-gauss}
+\end{equation}
+La segunda igualdad se obtiene con $S_0(D)=\eta(\det D)$. Para la
+primera, la transformada en un argumento invertible se determina por
+un cambio de variable. En un argumento singular se anula por
+primitividad. La inversión de Fourier da entonces la igualdad.
+
+\clearpage
+\paragraph{El factor de Fourier.}
+Apliquemos la primera ley finita al dato $\widehat{\bar p}$,
+intercambiando los tamaños $N$ y $D_1$ de los dos índices iniciales.
+Los dos órdenes de los grupos lineales son ahora iguales y se
+cancelan. La regla de prolongación da una masa $q_R^{-Nt}$ en el
+bloque libre $B$ y fija $D=I_t$. Para $A,B$ fijos la función
+$S_0(D)$ que se obtiene al evaluar $L$ sobre la inclusión y el bloque
+$\left(\begin{smallmatrix}A&B\\0&D\end{smallmatrix}\right)$ cumple
+la equivarianza de \eqref{eq:h67-gauss}. Basta multiplicar por
+$\operatorname{diag}(I_N,g)$ a la izquierda. Por tanto se puede
+reemplazar $q_R^{-Nt}S_0(I_t)$ por la suma con fase multiplicada por
+\begin{equation}
+ \gamma_F=\frac{\overline G}{q_R^{t(N+t)}},
+ \qquad |\gamma_F|^2=q_R^{-t(2N+t)} .
+ \label{eq:h67-gamma}
+\end{equation}
+Así se recupera exactamente \eqref{eq:h67-bloque}. Escribiendo $J$
+para la inclusión correspondiente en cada lado y $\lambda'$ para
+el escalar del cuadrado de rangos iguales, la
+\href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Exchange/SquareLawFourier.lean\#L202-L220}{identidad finita} queda
+\begin{equation}
+ \sum_Y\widehat{\bar p}(Y)L'\binom{Y}{J}
+   =\gamma_F\lambda'\sum_X
+      \widehat{\overline{p^+}}(X)L\bigl((J\ X)\bigr).
+ \label{eq:h67-ley}
+\end{equation}
+
+\paragraph{Regreso al producto interno.}
+Para leer esta igualdad en las formas se elige el polinomio cuya
+transpuesta con signos y conjugación es el polinomio de la arista
+invertida. La \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/Lib/SiegelWeil/RallisInner/SharpData.lean\#L430-L439}{identidad de Petersson} convierte
+el emparejamiento con el descenso en la integral del núcleo. En el
+lado de $p$ se usa $\langle a_{i,n+1}v,u\rangle=\langle v,x\rangle$.
+El intercambio de núcleos da las dos transformadas de
+\eqref{eq:h67-ley}. Se introduce en $y$ la traslación inversa del
+escalar finito. La equivarianza del levantamiento la transporta a la
+otra arista y la unitariedad cancela las dos traslaciones. Al deshacer
+el emparejamiento de Petersson en el lado de $p^+$ se obtiene
+\eqref{eq:h67-adj}. Este es el
+\href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Exchange/TriangleArrows.lean\#L160-L184}{paso entre los dos productos internos}.
+
+Para el coste solo interesan los módulos cuadrados de los factores.
+Los escalares de Petersson son fijos, los de inversión y
+\eqref{eq:h67-gamma} aportan potencias de $q_R$ y en $\lambda'$ el
+producto de valores $L$ tiene longitud cero. De ahí que
+$|\alpha_{i,n}|^2=C q_R^k$ con $k$ entero y $C$ independiente del
+torcido. El próximo cálculo mostrará que esto tiene coste cero.

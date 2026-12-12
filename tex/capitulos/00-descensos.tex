@@ -1,0 +1,140 @@
+\subsection{Las dos cuadrículas y la elección de los descensos}
+\label{subsec:guia-descensos}
+
+\fuente{Edición compacta de \texttt{grh-lean}, revisión \texttt{72fead1}.
+\href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Exchange/TriangleArrows.lean\#L110-L128}{\texttt{TriangleArrows.lean}, líneas 110--128} y
+\href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Exchange/TriangleNorms.lean\#L17-L27}{\texttt{TriangleNorms.lean}, líneas 17--27}.
+Reconstruimos la elección de las flechas de \texttt{exists\_isTriangle}.}
+
+En el §\ref{subsec:guia-inyectividad} se hizo descender un vector
+después de levantarlo varias veces. ¿Cómo se elige el descenso cuando
+ya conocemos todos los levantamientos? La primera flecha de cada fila
+determina una condición de adjunción. A partir de ella se construye
+un dato finito que cambia al pasar de una columna a la siguiente.
+El cambio habrá de servir en todos los cuadrados de la fila.
+
+\paragraph{Dos maneras de contar los índices.}
+Sea $z=0$ para la primera cuadrícula y $z=1$ para la que añade una
+recta en el origen. En el nodo $(a,b)$ el
+\href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Exchange/GridParameters.lean\#L15-L28}{rango} es $r+z+a(t+z)+b(t-z)$. Para formar
+el triángulo fijamos $a=0$ y variamos el desplazamiento $i$ de los
+signos y de los parámetros. Escribimos $F_{i,n}$ para las formas del
+nodo $(0,n)$ con desplazamiento $i$, donde $i+n\le m$. Así,
+\begin{equation}
+ s=t-z,\qquad N_n=r+z+ns,\qquad
+ a_{i,n}:F_{i,n}\to F_{i,n+1},\qquad
+ d_{i,n}:F_{i,n+1}\to F_{i+1,n}.
+ \label{eq:h65-rangos}
+\end{equation}
+Pasar de la fila $i$ a la siguiente cambia el tipo de las formas.
+El rango en una columna fija permanece igual. Más adelante, en el
+camino de D14, sí se moverá la primera coordenada $a$ de la cuadrícula.
+
+Pongamos $M$ para el producto de los lugares elegidos, $Q$ para el
+módulo del torcido y $R=\mathcal O_E/\mathfrak m_z$. Los
+\href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Exchange/GridModuli.lean\#L122-L136}{módulos} y \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Seesaw/PairTensorData.lean\#L90-L92}{pesos} son
+\begin{equation}
+ \mathfrak m_0=MQ,\qquad \mathfrak m_1=M^{b_1},\qquad
+ w_n=|\operatorname{GL}_{N_n}(R)|.
+ \label{eq:h65-niveles}
+\end{equation}
+En la segunda construcción triangular se toma el torcido trivial.
+El anillo para el posterior emparejamiento de los dos caminos será
+en cambio el de módulo $M^{b_1}Q$. De él se reduce a los dos
+anillos de \eqref{eq:h65-niveles}.
+
+\clearpage
+\paragraph{El primer descenso.}
+En la columna cero, aumentar $i$ en uno invierte los signos de la
+forma hermitiana. El grupo unitario sigue siendo el mismo y la
+\href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Exchange/TriangleArrows.lean\#L25-L30}{identificación con el espacio opuesto}
+conserva el producto de Petersson. Sea $J_i$ la composición de $i$
+identificaciones aplicada al espacio inicial $V$ del nivel prescrito.
+Denotemos por $\widetilde J_i$ la isometría en el espacio completo
+antes de restringir el nivel. El \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Exchange/TriangleArrows.lean\#L50-L72}{levantamiento}
+$a_{i,n}$ usa la indicadora puntual de la inclusión
+$J=\binom{I_{N_n}}{0}$.
+
+Escribamos $A_i(d)$ para el carácter de la primera flecha de la fila
+$i$ evaluado en rango $d$. En la arista de descenso se utiliza
+$A_i(d)^{-1}\upsilon^d$. El índice de este carácter permanece fijo al
+recorrer la fila. En las flechas ascendentes el índice avanza con $n$.
+El \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/Lib/SiegelWeil/RallisInner/SharpData.lean\#L362-L370}{descenso modular} integra el núcleo con las
+variables intercambiadas. Todavía hay que elegir su dato para que
+realice la adjunción.
+
+Al cambiar el signo del primer espacio aparece una constante de
+comparación de los núcleos. La \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/Lib/SiegelWeil/RallisInner/SharpData.lean\#L430-L439}{identidad de Petersson}
+para el polinomio del descenso aporta otra. La
+\href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Exchange/TriangleArrows.lean\#L32-L44}{construcción de la primera flecha} incorpora
+el producto de la primera constante por la conjugada de la segunda
+al dato modular $p_{i,0}$. La linealidad en el dato y la antilinealidad
+en la primera variable del producto dan
+\begin{equation}
+ \langle u,a_{i,0}\widetilde J_i y\rangle
+   =\langle d_{i,0}u,\widetilde J_{i+1}y\rangle .
+ \label{eq:h65-adj}
+\end{equation}
+Esta elección se hace para la fila y el carácter, antes de elegir
+$u$ e $y$. No se requiere invertir una constante de comparación.
+
+\paragraph{El regreso al nivel.}
+Para $y\in V$ definamos $v$ por
+$\widetilde J_{i+1}v=d_{i,0}a_{i,0}J_i y$. A priori $v$ pertenece al
+espacio completo. Para cualquier $x$ de ese espacio, por
+\eqref{eq:h65-adj},
+\begin{equation}
+ \langle v,x\rangle
+   =\langle a_{i,0}J_i y,a_{i,0}\widetilde J_i x\rangle .
+ \label{eq:h65-regreso}
+\end{equation}
+Para un elemento $k$ del nivel inicial levantemos
+$\operatorname{diag}(\bar k,I_s)$ en el compacto de llegada, donde
+$\bar k$ denota la reducción. El bloque preserva la inclusión al
+actuar simultáneamente en los dos lados. La
+\href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Exchange/TriangleArrows.lean\#L94-L106}{equivarianza} introduce el mismo factor unitario
+en las dos imágenes. Los factores se cancelan y $k$ fija a $y$.
+El segundo miembro es invariante al trasladar $x$ por $k$. Por
+unitariedad $k$ fija a $v$, de modo que $v\in V$.
+
+\clearpage
+\paragraph{Dónde basta la no anulación.}
+En \eqref{eq:h65-regreso} pongamos $x=y$. Si $v=0$, obtenemos
+$\|a_{i,0}J_i y\|^2=0$. Los dos casos de la
+\href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Exchange/TriangleArrows.lean\#L74-L93}{primera flecha} tienen rango de llegada
+$r+t=6r$, pues la recta que se añade en la segunda cuadrícula
+se descuenta del incremento. En los datos del cuaderno $6r>2(r+1)$.
+La inclusión tiene inversa por la izquierda en el soporte y se
+aplica el argumento del §\ref{subsec:guia-dato-dual}. Así
+\begin{equation}
+ d_{i,0}a_{i,0}J_i y=J_{i+1}v,\qquad v=0\ \Longrightarrow\ y=0 .
+ \label{eq:h65-unpaso}
+\end{equation}
+A la derecha de la columna inicial, el rango de partida crece y el
+incremento sigue siendo $s$. Allí usaremos intercambios.
+
+\paragraph{Cómo se prolonga un dato.}
+Pongamos $N=N_n$ y $q_R=|R|$. El dato $p=p_{i,n}$ es una función
+sobre matrices de tamaño $(N+s)\times N$. Para el siguiente descenso
+se necesita una función sobre matrices de tamaño $(N+2s)\times(N+s)$.
+La regla \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Exchange/SquareLawFourier.lean\#L74-L86}{\texttt{nextDatum}} es
+\begin{equation}
+ p^+\begin{pmatrix}Y&S\\ C&D\end{pmatrix}
+  =\mathbf 1_{C=0}\mathbf 1_{D=I_s}
+        \frac{p(-Y)}{q_R^{(N+s)s}},\qquad p_{i,n+1}=p_{i,n}^+ .
+ \label{eq:h65-dato}
+\end{equation}
+Aquí $Y$ tiene el tamaño del argumento de $p$, y $S$ tiene $N+s$
+filas y $s$ columnas. Para cada $Y$, el denominador cuenta exactamente
+las elecciones de $S$. Si $p$ es la delta en $Y_0$, la masa se
+reparte entre las matrices con bloque inicial $-Y_0$, todas de la
+misma masa. En general, sumando primero en $S$ y cambiando $Y$ por
+$-Y$, se obtiene
+\begin{equation}
+ \sum_X p^+(X)=\sum_Y p(Y),\qquad
+ \sum_X|p^+(X)|^2=q_R^{-(N+s)s}\sum_Y|p(Y)|^2 .
+ \label{eq:h65-masas}
+\end{equation}
+Estas identidades comprueban la normalización. Para entender el signo
+menos hace falta examinar las dos matrices que parametrizan un
+cuadrado. Una describe una aplicación y la otra describe su núcleo.

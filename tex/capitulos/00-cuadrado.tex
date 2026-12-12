@@ -1,0 +1,148 @@
+\subsection{El intercambio en un cuadrado y la inyectividad}
+\label{subsec:guia-cuadrado}
+
+\fuente{Edición compacta de \texttt{grh-lean}, revisión \texttt{72fead1}.
+\href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Exchange/OneSquare.lean\#L49-L70}{\texttt{OneSquare.lean}, líneas 49--70} y
+\href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Exchange/SquareLawFourier.lean\#L108-L127}{\texttt{SquareLawFourier.lean}, líneas 108--127}.
+Deducimos la primera ley de \texttt{IsTriangle}.}
+
+Fijemos $i+n+1<m$, $N=N_n$ y $D_1=N+s$. Desde $F_{i,n+1}$ hasta
+$F_{i+1,n+1}$ se puede pasar por rango $N$ o por rango $N+2s$.
+Las composiciones respectivas son
+\begin{equation}
+ a_{i+1,n}d_{i,n},\qquad d_{i,n+1}a_{i,n+1}.
+ \label{eq:h66-rutas}
+\end{equation}
+Compararlas obliga a mirar a la vez los dos extremos. La suma de sus
+rangos es $2D_1=N+(N+2s)$, justo la suma de los rangos intermedios.
+
+\paragraph{La entrada de intercambio.}
+El \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Exchange/ExchangeTheorem.lean\#L11-L21}{teorema de intercambio} compara integrales
+theta de rangos complementarios sobre datos asociados. Escribamos
+$2e$ para la diferencia de rangos intermedios y $q_-$ para la suma
+de los índices negativos en los extremos. Se exige la misma suma en
+los dos espacios intermedios y, en cada lugar infinito $v$,
+\begin{equation}
+ 2q_-+2\le 2D_1\le 2\mu(v)+2q_-,\qquad e=s .
+ \label{eq:h66-rango}
+\end{equation}
+Aquí $\mu(v)=(n+1)h$. Los bloques añadidos tienen signo positivo.
+En un índice inicial de parámetro $a$, el
+\href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Exchange/GridParameters.lean\#L30-L38}{signo de la columna $j$} en la fila $i$ es
+$(-1)^{i+a+\min((a-i)_+,j)}$. Para $a\le i$ el signo de cada fila
+es independiente de la columna. Para $a>i$ el signo en $(i+1,j)$
+coincide con el de $(i,j+1)$. En ambos casos las dos sumas de
+índices negativos coinciden término a término.
+
+Para la primera desigualdad basta $q_-\le2(r+z)$ y $D_1\ge6r$.
+Para la otra usamos $D_1=r+z+(n+1)(t-z)\le(n+1)(r+t)$ y
+$h\ge r+t$. Los caracteres de las cuatro aristas han de dar el
+mismo producto con el ajuste de rango. En efecto, al dividir
+\href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Seesaw/IndexTypes.lean\#L208-L218}{$\mu^0_{i+n+2}$ por $\mu^0_{i+1}$} queda
+$(\upsilon^{-h}\chi)^{n+1}$. En la primera cuadrícula queda además
+$\vartheta^{n+1}$. Para rangos $u+v=2D_1$,
+$\lfloor u/2\rfloor+\lceil v/2\rceil=D_1$, también con los papeles
+invertidos. Así se obtiene el ajuste $\upsilon^{D_1}$ de la
+\href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Exchange/TriangleArrows.lean\#L129-L155}{comprobación de los caracteres}.
+
+\clearpage
+\paragraph{La identidad sobre datos asociados.}
+Fijemos un vector a la entrada y una forma lineal a la salida.
+Escribamos $L(X)$ para el valor del camino de rango mayor con datos
+puntuales dados por las dos mitades de columnas de $X$, y $L'(Y)$
+para el del menor con las dos mitades de filas de $Y$. Los tamaños
+son $(N+2s)\times 2D_1$ y $2D_1\times N$. Sea $\eta$ el carácter
+multiplicativo residual del intercambio. La
+\href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Exchange/SquareLawFourier.lean\#L67-L72}{ley del cuadrado} afirma que
+\begin{equation}
+ \begin{aligned}
+ L(gX)&=\eta(\det g)L(X),&L'(Yk)&=\eta(\det k)L'(Y),\\
+ \sum_Y\Psi(Y)L'(Y)&=\lambda\sum_X\Phi(X)L(X),
+ &\lambda&=\kappa_*/c .
+ \end{aligned}
+ \label{eq:h66-ley}
+\end{equation}
+La última igualdad requiere datos asociados $\Phi,\Psi$. El factor
+$c=c(\vartheta)$ del intercambio es no nulo. La constante $\kappa_*$
+es independiente del torcido y puede anularse.
+
+¿Por qué se puede usar una sola constante para todos los datos?
+Al reunir los dos extremos en una suma ortogonal, el producto de
+núcleos se expresa mediante un solo núcleo. Los datos permitidos en
+el soporte y el decrecimiento rápido de las formas proporcionan una
+\href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Exchange/OneSquare.lean\#L33-L44}{mayorante integrable}. Así se intercambian las
+integraciones y las sumas finitas. Para el dato real se aproxima por
+polinomios, que se descomponen en sumas de productos en las dos
+variables. Las convoluciones reales dan en cada aproximación un
+múltiplo de la misma familia de valores. Se hace el argumento a la vez
+en todas las coordenadas, incluidos los torcidos. El
+\href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Exchange/OneSquare.lean\#L71-L99}{subespacio generado por esa familia} tiene dimensión
+a lo sumo uno y es cerrado. El límite pertenece al mismo subespacio.
+De aquí procede $\kappa_*$. El teorema de intercambio aporta $c$
+al comparar con el otro camino.
+
+\paragraph{La gráfica y su anulador.}
+Reordenemos las coordenadas centrales mediante la permutación que
+intercambia los dos primeros bloques. En el orden $N,(N+2s)$ escribamos
+$X=(X_1\ X_2)$, $Y=\binom{Y_1}{Y_2}$. Las funciones
+\href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Exchange/BlockPartners.lean\#L91-L108}{asociadas a una función $f$} son
+\begin{equation}
+ \Phi(X)=\eta^{-1}(\det X_2)f(X_2^{-1}X_1),\qquad
+ \Psi(Y)=\eta^{-1}(\det Y_1)f(-Y_2Y_1^{-1}),
+ \label{eq:h66-asociados}
+\end{equation}
+con valor cero si el bloque que se invierte no es invertible. En
+efecto, cuando $X$ da las últimas filas de $k^{-1}$ e $Y$ las primeras
+columnas de $k$, se tiene $XY=0$. Por ello coinciden los argumentos
+de $f$. El menor complementario da $\det X_2=\det Y_1/\det k$.
+Así $\Phi(X)=\eta(\det k)\Psi(Y)$, como exige la
+\href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/Lib/General/LinearAlgebra/PartnerAlgebra.lean\#L19-L30}{definición de datos asociados}.
+
+\clearpage
+\paragraph{Los dos pesos.}
+Tomemos $f$ igual a la delta en $-\binom{Y_0}{0}$, con $Y_0$ de
+tamaño $D_1\times N$. En \eqref{eq:h66-asociados} la variable
+$Y_1$ recorre $\operatorname{GL}_N(R)$ y $X_2$ recorre
+$\operatorname{GL}_{N+2s}(R)$. Los caracteres inversos cancelan los
+factores de equivarianza en \eqref{eq:h66-ley}. Quedan $w_n$ y
+$w_{n+2}$ copias, respectivamente. Al volver al orden de las aristas,
+las dos matrices representativas son
+\begin{equation}
+ Y=\begin{pmatrix}Y_0\\ I_N\\0\end{pmatrix},\qquad
+ X_S=\begin{pmatrix}I_{D_1}&-Y_0&S\\0&0&I_s\end{pmatrix}.
+ \label{eq:h66-bloques}
+\end{equation}
+Inicialmente $S=0$. El producto $X_SY$ vale cero. Multiplicar $X_0$
+a la izquierda por la matriz triangular de bloques diagonales
+identidad y bloque superior $S$ da $X_S$. Su determinante es uno.
+Por tanto podemos promediar en $S$ sin cambiar $L(X_0)$. Al sumar
+con pesos $p_{i,n}(Y_0)$ recuperamos exactamente
+\eqref{eq:h65-dato}. Como los funcionales separan vectores, resulta
+\begin{equation}
+ w_n a_{i+1,n}d_{i,n}
+     =\lambda_{i,n}w_{n+2}d_{i,n+1}a_{i,n+1}.
+ \label{eq:h66-cuadrado}
+\end{equation}
+
+\paragraph{Desplazar el descenso.}
+Recordemos $A_{i,0}=1$ y $A_{i,n+1}=w_n a_{i,n}A_{i,n}$. Una
+\href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Exchange/TriangleNorms.lean\#L36-L49}{inducción} da, para $i+n<m$,
+\begin{equation}
+ A_{i+1,n}d_{i,0}a_{i,0}
+  =\frac{w_{n+1}}{w_1w_0}
+   \left(\prod_{j=0}^{n-1}\lambda_{i,j}\right)d_{i,n}A_{i,n+1}.
+ \label{eq:h66-paso}
+\end{equation}
+En longitud cero queda el factor $1/w_0$. Al añadir una flecha,
+\eqref{eq:h66-cuadrado} multiplica el factor anterior por
+$\lambda_{i,n}w_{n+2}/w_{n+1}$, pues $A_{i,n+2}$ ya contiene
+$w_{n+1}$. Los cocientes de pesos se cancelan sucesivamente.
+
+Si $A_{i,n+1}J_i y=0$, el lado izquierdo aplicado a $J_i y$ es
+$A_{i+1,n}J_{i+1}v=0$ por \eqref{eq:h65-unpaso}. Por inducción
+$v=0$, luego $y=0$. La prueba funciona incluso si algún
+$\lambda_{i,j}$ vale cero. En la primera cuadrícula se obtiene la
+\href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Exchange/ChainNorms.lean\#L39-L55}{inyectividad de la cadena}. En la segunda, un
+vector ortogonal a la imagen del descenso completo da por adjunción
+una cadena de norma cero. Esto prueba la
+\href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Exchange/RowsReached.lean\#L36-L56}{sobreyectividad} que usa D14.

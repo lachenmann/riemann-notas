@@ -1,0 +1,193 @@
+\subsection{El coste de la cadena y el de las filas auxiliares}
+\label{subsec:guia-coste-intercambios}
+
+\fuente{Edición compacta de \texttt{grh-lean}, revisión \texttt{72fead1}.
+\href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Exchange/CostOfSquares.lean\#L14-L38}{\texttt{CostOfSquares.lean}, líneas 14--38},
+\href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Exchange/TriangleNorms.lean\#L51-L66}{\texttt{TriangleNorms.lean}, líneas 51--66} y
+\href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Exchange/CrudeRows.lean\#L42-L114}{\texttt{CrudeRows.lean}, líneas 42--114}.
+Volvemos a las dos cotas de los §§\ref{subsec:guia-filas-auxiliares}
+y \ref{subsec:guia-volumen-cadena}.}
+
+El intercambio aporta un cociente $\kappa_*/c(\vartheta)$. En el
+triángulo se usa para calcular una forma de Gram. En el camino entre
+las dos cuadrículas se usa para transportar un período con datos de
+longitud controlada. Esta diferencia explica los dos recuentos de
+cuadrados.
+
+\paragraph{Qué se carga a un cuadrado.}
+Escribamos $\mathcal C_k(f)$ para la condición \eqref{eq:d14-coste}
+sobre una función de los torcidos. En ella, para cada familia
+$\theta$ que satisface \texttt{IsFitFamily}, se estima la altura de
+los inversos de los módulos cuadrados normalizados. Las cotas de
+altura se suman al multiplicar. En la notación de
+\href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Exchange/CostOfSquares.lean\#L15-L24}{\texttt{CostsSquares}} esto se traduce en
+\begin{equation}
+ \mathcal C_k(f),\ \mathcal C_l(g),\ k+l\le K
+          \quad\Longrightarrow\quad \mathcal C_K(fg).
+ \label{eq:h68-suma}
+\end{equation}
+Sea $q_\vartheta=\operatorname N Q(\vartheta)$. Si
+$|f(\vartheta)|^2=C|\mathcal O_E/M^bQ(\vartheta)|^a$ con $C>0$,
+$b$ fijo y $a\in\Z$, el cociente de módulos cuadrados se reduce a
+$q_\vartheta^a$. En la inmersión $\iota$ sobre $\ell$,
+$\ell\nmid q_{\theta_\iota}$. Así
+\begin{equation}
+ \left|\iota\bigl(q_{\theta_\iota}^{-a}\bigr)\right|_\ell=1 .
+ \label{eq:h68-unidad}
+\end{equation}
+En la \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Heights/Heights.lean\#L15-L23}{definición de altura} sirven el multiplicador
+uno y todas las cotas logarítmicas nulas. Más generalmente, se puede
+introducir esa potencia en cualquier familia sin aumentar su cota.
+Esto prueba el \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Exchange/TriangleLevelExponent.lean\#L148-L154}{criterio de coste cero}
+usado para $\alpha_{i,n}$. Si una constante fija es cero, el código
+usa la inversión totalizada, con $0^{-1}=0$. La familia nula admite
+la misma cota. Al formar un cociente ordinario de volúmenes habrá
+que justificar la no anulación por separado.
+
+\clearpage
+\paragraph{El coste del factor que depende del torcido.}
+Sea $(\nu,e)$ un par ramificado exactamente en los lugares elegidos
+$S_0$, con $1\le e\le t$. Fijemos $1\le j\le m$ y escribamos
+$\xi=\vartheta^j$. Su soporte auxiliar es el mismo que el de
+$\vartheta$. Para $S=S_0\cup Q$ usamos la abreviatura
+\href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/Lib/SiegelWeil/Tower/LargeSideConstantTerm.lean\#L23-L25}{$\Pi_S$} dada por
+\begin{equation}
+ \Pi_S(\omega,e)=
+  \left(\prod_{w\in S}q_w\right)^{e^2}
+                 \prod_{l=1}^e |L^S(l,\omega)|^2 .
+ \label{eq:h68-pi}
+\end{equation}
+El intercambio da $c(\vartheta)\ne0$ y
+$|c(\vartheta)|^2=C\Pi_S((\nu\xi)^{-1},e)$.
+Designemos por $\rho_l(\xi)$ el \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Exchange/LValueRatio.lean\#L44-L48}{cociente} del
+módulo del valor torcido, con los factores de $S$ retirados, por
+el del valor sin torcer, con los de $S_0$ retirados. De
+\eqref{eq:h68-pi} se sigue la \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Exchange/TriangleLevelExponent.lean\#L158-L173}{identidad}
+\begin{equation}
+ \left|\frac{c(\vartheta)}{c(1)}\right|^{-2}
+       = q_\vartheta^{-e^2}\prod_{l=1}^e\rho_l(\xi)^{-2}.
+ \label{eq:h68-cociente}
+\end{equation}
+Los puntos inferiores $l$ mantienen el carácter y siguen dando
+pares ramificados admisibles. Por \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Selmer/FitTwists.lean\#L252-L262}{la condición
+sobre la familia}, cada inverso $\rho_l^{-1}$ tiene altura a lo
+sumo $x^{999}$ al evaluar en $\xi=\theta_\iota^j$. Por
+\eqref{eq:h68-unidad} la potencia del nivel no añade altura. El
+coste es a lo sumo $2ex^{999}\le2tx^{999}$, es decir,
+\href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Exchange/CostOfSquares.lean\#L51-L63}{$\mathcal C_1(c)$}.
+
+\paragraph{La orientación del factor.}
+En la primera cuadrícula de \eqref{eq:h66-cuadrado} se toma $e=t$
+y $j=n+1$. El multiplicador del camino es $\lambda_{i,n}=\kappa_*/c$.
+Para el cálculo de Gram pongamos
+\begin{equation}
+ \beta_{i,n}=\overline{c/\kappa_*},\qquad
+ \lambda_{i,n}=1/\overline{\beta_{i,n}} .
+ \label{eq:h68-beta}
+\end{equation}
+Si $\kappa_*\ne0$, el factor fijo desaparece al normalizar y la
+conjugación conserva el módulo. Por eso se dispone de
+$\mathcal C_1(\beta_{i,n})$. Sería injustificado atribuir la misma
+cota al recíproco solo por invertir una desigualdad de altura.
+La primera ley se formuló en \eqref{eq:h66-cuadrado} sin dividir
+por $\kappa_*$. Veremos enseguida por qué en el cálculo de Gram se
+puede usar \eqref{eq:h68-beta} con la división ordinaria.
+
+\clearpage
+\paragraph{Dos desplazamientos para la forma de Gram.}
+Para $i+n<m$ pongamos $B_{i,n}=A_{i,n}J_i$. Escribamos $\alpha$
+y $\beta$ para los productos de $\alpha_{i,j}$ y $\beta_{i,j}$,
+respectivamente, con $0\le j<n$. Si $x\ne0$, el vector $v$ de
+\eqref{eq:h65-unpaso} correspondiente a $x$ es no nulo y también lo
+es $B_{i+1,n}v$. Por \eqref{eq:h66-paso}, el producto de las
+$\lambda_{i,j}$ es no nulo. Basta un solo $x$ de este tipo. Existe
+porque el espacio de filas tiene dimensión positiva como se comprobó
+en el §\ref{subsec:guia-volumen-cadena}. Esto justifica
+\eqref{eq:h68-beta} en todos los factores que se usan aquí.
+
+La \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Exchange/TriangleNorms.lean\#L36-L43}{iteración de la segunda ley} da
+\begin{equation}
+ \langle u,a_{i,n}B_{i,n}y\rangle
+      =\alpha\langle d_{i,n}u,B_{i+1,n}y\rangle .
+ \label{eq:h68-iterada}
+\end{equation}
+En $n=0$ es \eqref{eq:h65-adj}. Para pasar a $n+1$ se lleva
+$a_{i,n+1}$ al primer argumento por adjunción. Se extrae $w_n$ y
+se aplica la hipótesis al nuevo vector $x'$ de ese argumento.
+La ley \eqref{eq:h67-adj} cambia $d_{i,n}x'$ por el emparejamiento
+con $d_{i,n+1}u$ y añade $\alpha_{i,n}$. El peso $w_n$ completa
+$B_{i+1,n+1}$ en el segundo argumento.
+
+Tomemos $B=B_{i,n+1}$, $B'=B_{i+1,n}$. Sustituimos $u=Bx$ y
+usamos \eqref{eq:h66-paso} para despejar el descenso. Resulta
+\begin{equation}
+ \langle Bx,By\rangle=
+ \alpha\beta\frac{w_n w_1w_0}{w_{n+1}}\langle B'v,B'y\rangle .
+ \label{eq:h68-gram}
+\end{equation}
+El factor es $\beta$ porque la primera variable conjuga el escalar.
+Por \eqref{eq:h68-suma} el producto $\alpha\beta$ cuesta a lo sumo
+$n$. La \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Exchange/TriangleNorms.lean\#L51-L66}{inducción sobre la longitud} en
+\eqref{eq:d17-triangulo} suma este coste al anterior. Con la cota
+del código, $n+n^2\le(n+1)^2$, se obtiene
+\begin{equation}
+ \mathcal C_{m^2}(\kappa),\qquad
+ \text{cota de altura para la cadena}\quad 2m^2 t x^{999}.
+ \label{eq:h68-cadena}
+\end{equation}
+Los índices de nivel restantes se cancelan o dan unidades por
+\eqref{eq:h68-unidad}. La suma de los incrementos $0,\ldots,m-1$
+es $\binom m2$. Esto explica el margen de la cota cuadrática elegida.
+
+\clearpage
+\paragraph{El transporte de un período en D14.}
+Ahora usamos las dos cuadrículas con desplazamiento cero y los datos
+de módulo $M^{b_1}Q$. El camino de etapa $j$ desciende desde $(0,m)$
+a $(0,j)$ y avanza por $j$ aristas hasta $(j,j)$ en cada cuadrícula.
+Para pasar a la etapa $j+1$ se desplaza el último descenso a través
+de las $j$ aristas y se cambia el emparejamiento en la diagonal.
+En cada cuadrícula, los incrementos en las dos direcciones son
+$t+z$ y $t-z$. Por ello la diferencia entre los rangos intermedios
+del \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Exchange/RowLadder.lean\#L13-L34}{cuadrado de este camino} es $2t$ incluso cuando
+$z=1$. Aquí los dos cuadrados usan $e=t$.
+
+El \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Exchange/GridMove.lean\#L60-L76}{orden} $u$ de un dato controla la equivarianza y
+una suma de a lo sumo $\texttt{tupleBound}(\vartheta)^u$ evaluaciones,
+con coeficientes no nulos de orden finito e inversas por la izquierda
+en las aristas prescritas. Un intercambio reemplaza dos matrices
+por otras dos. El \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Exchange/SquareLawFourier.lean\#L168-L176}{núcleo de la gráfica}
+transporta la condición de inversa de un bloque al bloque opuesto.
+Al promediar sobre los cambios de base se puede escoger un representante
+por órbita y compensar el denominador del núcleo. Los nuevos
+coeficientes no nulos son raíces de la unidad, también al multiplicar
+por la fase aditiva. Cada matriz nueva tiene a lo sumo
+$\texttt{tupleBound}(\vartheta)$ elecciones. De aquí el incremento
+\href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Exchange/GridMove.lean\#L237-L254}{de dos en el orden} por intercambio.
+
+Por \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Exchange/RowLadder.lean\#L36-L62}{inducción en el número de aristas}, el traslado
+en la cuadrícula $z$ aporta un denominador $c_{j,z}$ de coste $j$
+y aumenta el orden en $2j$. Al reunir ambos caminos queda el intercambio
+diagonal, de denominador $c_{j,*}$ y coste uno. La inversión del núcleo
+de la recta añadida da un factor $f_j$ con $|f_j|^2$ igual a una
+potencia del cardinal residual. El \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Exchange/CrudeRows.lean\#L52-L80}{denominador total}
+y las dos cuentas son
+\begin{equation}
+ d_j=c_{j,0}c_{j,1}c_{j,*}f_j^{-1},\qquad
+ \mathcal C_{2j+1}(d_j),\qquad \Delta u=4j+2 .
+ \label{eq:h68-ruta}
+\end{equation}
+Todos los denominadores son no nulos. El factor fijo de proporcionalidad
+puede ser cero. La definición de \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Exchange/CrudeRows.lean\#L42-L52}{\texttt{HasRoute}}
+emplea una cota común para ambas cuentas, y $2j+1\le4j+2$.
+Al componer las rutas en \eqref{eq:d14-camino} se obtiene
+\begin{equation}
+ \mathcal C_{2m^2}(\gamma),\qquad u_{\rm fin}=4m+2m^2,\qquad
+ \text{cota de altura para las filas}\quad 4m^2 t x^{999}.
+ \label{eq:h68-filas}
+\end{equation}
+Por ejemplo, para $m=2$ los incrementos de orden son $2$ y $6$,
+mientras que los costes aritméticos se acotan por $1$ y $3$. El
+\href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Exchange/CrudeRows.lean\#L106-L114}{argumento formal} conserva la cota común de ocho.
+El orden inicial $4m$ limita la suma de partida y no se vuelve a
+cobrar como altura. Con este mismo $\gamma$ se normalizan en
+\eqref{eq:d14-meta} todas las filas generadoras.
