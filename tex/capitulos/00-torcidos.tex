@@ -1,0 +1,279 @@
+\subsection{Un mismo primo para todos los torcidos}
+\label{subsec:guia-torcidos}
+
+\fuente{Edición compacta de \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/Lib/Analytic/QuadraticTwist/ZeroFreeTwist.lean\#L142-L206}{\texttt{grh-lean}, revisión \texttt{72fead1}, \texttt{ZeroFreeTwist.lean}, líneas 142--206}. Reconstruimos \texttt{zero\_density\_quadTwist} y la elección de \texttt{exists\_entireL\_quadTwist\_ne\_zero}.}
+
+Fijemos $M\ge1$, una unidad $a$ módulo $M$ y supongamos que los primos
+$d\equiv a\pmod M$ son coprimos con $M$ y congruentes con $7$ módulo $8$.
+Dados $\beta>1/2$ e $Y\ge0$, queremos elegir uno de esos primos de modo que
+\begin{equation}
+ \widetilde L_{\xi\kappa_d}(s)\ne0
+ \quad\text{para todo }\xi\bmod M,\quad
+ \Ree s\ge\beta,\quad |\operatorname{Im}s|\le Y.
+ \label{eq:torcido-simultaneo}
+\end{equation}
+Si $Y<0$, la región es vacía. Para $\beta\ge1$ basta la no anulación
+clásica. En ambos casos solo se necesita la existencia de primos en la
+clase, que justificaremos al final.
+
+\paragraph{Contar primos excepcionales.}
+Fijemos por ahora un carácter $\xi$ y un número $\eta>0$. Sea
+$\mathcal E_\xi(X)$ el conjunto de primos $d\le X$ con $d\nmid M$ y
+$d\equiv7\pmod8$ para los cuales el torcido tiene al menos un cero en
+$\Ree s\ge1/2+9\eta$, $|\operatorname{Im}s|\le Y$. Probaremos que
+\begin{equation}
+ \#\mathcal E_\xi(X)\ll_{M,\xi,Y,\eta} X^{1-\eta/2}.
+ \label{eq:torcido-densidad}
+\end{equation}
+Cada primo se cuenta una sola vez, cualquiera que sea la multiplicidad
+o el número de sus ceros. Si $1/2+9\eta\ge1$, el conjunto es vacío.
+
+\paragraph{El conductor que determina la escala.}
+Sea $\psi$ el carácter primitivo de conductor $f\mid M$ que induce a
+$\xi$. El carácter $\chi=\psi\kappa_d$ es primitivo de conductor $q=fd$.
+En efecto, las unidades módulo $fd$ forman el producto de los dos grupos
+de unidades. Si el carácter descendiese a un divisor propio de $fd$,
+uno de sus factores descendería a un divisor propio de su conductor.
+Esto es imposible por la primitividad de $\psi$ y porque $\kappa_d$
+es no principal de módulo primo. Al pasar a $Md$ solo se añaden
+factores $1-\chi(p)p^{-s}$, sin ceros en $\Ree s>0$.
+
+Estudiaremos, pues, $L(s,\chi)$. Su paridad $\chi(-1)=(-1)^j$,
+$j\in\{0,1\}$, es fija porque $\kappa_d(-1)=-1$. Para $X\ge1$ elegimos
+$T=\sqrt{fX}$. Así $q\le T^2$ para todos los primos que debemos contar.
+
+\paragraph{Dos mitades de una integral.}
+Para $t>0$ y coeficientes $|c(n)|\le1$, introduzcamos las
+\href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/Lib/Analytic/DirichletTheta/MellinTheta.lean\#L15-L27}{series theta y sus integrales}
+\[
+ g_j(u)=u^j e^{-\pi u^2},\qquad
+ \theta_c(t)=\sum_{n\ge1}c(n)g_j(nt),\qquad
+ J_T(c)=\int_{1/T}^\infty|\theta_c(t)|\frac{\dd t}{\sqrt t}.
+\]
+Como $|g_j(u)|\ll e^{-u}$ para $u>0$, se tiene
+$|\theta_c(t)|\ll(e^t-1)^{-1}$. La transformada de Mellin de $g_j$,
+por el cambio $w=\pi t^2$, es
+\[
+ \mathcal M_j(s)=\int_0^\infty g_j(t)t^{s-1}\dd t
+ =\tfrac12\pi^{-(s+j)/2}\Gamma\bigl((s+j)/2\bigr),\qquad \Ree s>0.
+\]
+Para $\Ree s>1$, el cambio $u=nt$ da, por convergencia absoluta,
+\[
+ \int_0^\infty\theta_c(t)t^{s-1}\dd t=
+ \mathcal M_j(s)\sum_{n\ge1}c(n)n^{-s}.
+\]
+Con $c=\chi$, el segundo factor es precisamente $L(s,\chi)$.
+
+\clearpage
+
+\paragraph{Qué aporta la primitividad.}
+Sea $S(h)=\sum_{a\bmod q}\chi(a)e^{2\pi iah/q}$. Para $h$ invertible,
+el cambio $a\mapsto h^{-1}a$ da $S(h)=\overline{\chi(h)}S(1)$.
+Si $(h,q)>1$, hay una unidad $b\equiv1\pmod{q/(h,q)}$ con $\chi(b)\ne1$,
+pues de lo contrario $\chi$ descendería a ese módulo. Multiplicar
+$a$ por $b$ deja la exponencial fija y fuerza $S(h)=0$. Por Parseval
+finito, $\sum_{h\bmod q}|S(h)|^2=q\varphi(q)$, luego $|S(1)|=\sqrt q$.
+
+Con la convención $e^{-2\pi iux}$ para Fourier se tiene
+$\widehat g_j=(-i)^j g_j$. Aplicamos la
+\href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/Lib/Analytic/DirichletTheta/MellinTheta.lean\#L118-L143}{fórmula de Poisson}
+a cada clase módulo $q$ en la suma sobre $\Z$. Por paridad esta suma
+vale $2\theta_\chi(t)$ y su expresión transformada es
+$(-i)^j(qt)^{-1}\sum_{h\in\Z}S(h)g_j(h/(qt))$. Por tanto,
+\[
+ \sqrt q\,t|\theta_\chi(t)|=|\theta_\chi(1/(qt))|.
+\]
+Para $q$ fijo esto da decaimiento rápido en cero y prolonga la identidad
+de Mellin a $\Ree s>0$. Además, al sustituir $u=1/(qt)$ y usar $T/q\ge1/T$,
+\begin{equation}
+ \int_0^{1/T}|\theta_\chi(t)|\frac{\dd t}{\sqrt t}
+ =\int_{T/q}^\infty|\theta_\chi(u)|\frac{\dd u}{\sqrt u}
+ \le J_T(\chi).
+ \label{eq:torcido-cola}
+\end{equation}
+
+\paragraph{Cómo un cero obliga a que una integral sea grande.}
+Sea $\mu$ la función de Möbius. En $\Ree s>1$ la serie de coeficientes
+$\mu(n)\chi(n)$ representa a $1/L(s,\chi)$ por el producto de Euler.
+Si multiplicamos las dos transformadas de Mellin completas, obtenemos
+$\mathcal M_j(s)^2$. La idea es cortar la segunda integral para poder
+seguir el producto hasta la recta crítica. Escribamos
+\[
+ \begin{aligned}
+ A(s)&=\mathcal M_j(s)L(s,\chi),&
+ B_T(s)&=\int_{1/T}^\infty\theta_{\mu\chi}(t)t^{s-1}\dd t,\\
+ F_T(s)&=\mathcal M_j(s)^2-A(s)B_T(s).
+ \end{aligned}
+\]
+Estas funciones son holomorfas y acotadas en la franja cerrada
+$1/2\le\Ree s\le2$ para $q,T$ fijos. Basta usar sus integrales, con
+$t^{-1/2}$ en $(0,1)$ y $t$ en $[1,\infty)$ como mayorantes de
+$|t^{s-1}|$. Para interpolar necesitamos cotas uniformes en los bordes.
+
+En $\Ree s=2$, $A$ está acotada uniformemente por convergencia absoluta.
+Al restar el producto truncado del completo queda
+\[
+ |F_T(s)|=\left|A(s)\int_0^{1/T}\theta_{\mu\chi}(t)t^{s-1}\dd t\right|
+ \ll\int_0^{1/T}\frac{t}{e^t-1}\dd t\le T^{-1}.
+\]
+En $\Ree s=1/2$, \eqref{eq:torcido-cola} da $|A|\le2J_T(\chi)$ y
+$|B_T|\le J_T(\mu\chi)$. Supongamos que $J_T(\chi)+J_T(\mu\chi)\le T^{2\eta}$.
+Entonces $|F_T|\ll T^{4\eta}$ en este borde. El
+\href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/Lib/Analytic/QuadraticTwist/ZeroFreeTwist.lean\#L22-L69}{teorema de las tres rectas de Hadamard},
+con $u=(\Ree s-1/2)/(3/2)$, da para $\Ree s\ge1/2+9\eta$ en la franja
+\[
+ |F_T(s)|\ll T^{4\eta(1-u)-u}\le T^{-2\eta},
+ \qquad u\ge6\eta.
+\]
+Pero en un cero de $L$ se tiene $|F_T|=|\mathcal M_j|^2$. La función
+gamma carece de ceros, de modo que esta última cantidad tiene mínimo
+positivo en $1/2\le\Ree s\le1$, $|\operatorname{Im}s|\le Y$. Por tanto,
+para $X$ suficientemente grande,
+\begin{equation}
+ d\in\mathcal E_\xi(X)\quad\Longrightarrow\quad
+ J_T(\psi\kappa_d)+J_T(\mu\psi\kappa_d)>T^{2\eta}.
+ \label{eq:torcido-deteccion}
+\end{equation}
+
+\clearpage
+
+\paragraph{Del primo variable a una suma de caracteres.}
+Queremos sumar las cantidades de \eqref{eq:torcido-deteccion} sobre $d$.
+Para poder promediar sobre todos los enteros positivos $v\le X$,
+definamos
+\[
+ P_v(n)=\epsilon_v(n)
+ \prod_{\substack{p^e\parallel n\\p\ {\rm impar}}}
+          \left(\frac{-v}{p}\right)^e,\qquad
+ \epsilon_v(n)=
+ \begin{cases}
+  1 & \text{si $n$ es impar},\\
+  \mathbf{1}_{v\ {\rm impar}} & \text{si $n$ es par}.
+ \end{cases}
+\]
+Esta es la convención de la
+\href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/Lib/Analytic/QuadraticTwist/ZeroFreeTwist.lean\#L71-L87}{suma de Jacobi}
+para el factor en $2$. Cuando $v=d$ es primo congruente con $7$ módulo
+$8$, resulta $P_d(n)=\kappa_d(n)$. En efecto, $(2/d)=1$ y para $p$
+impar distinto de $d$ la reciprocidad cuadrática da
+$(p/d)=(-1)^{(p-1)/2}(d/p)=(-d/p)$. Para $p=d$ los dos símbolos valen
+cero. La identidad se extiende por multiplicatividad.
+
+\paragraph{Las dos excepciones.}
+Para $m$ fijo, $v\mapsto P_v(m)$ es, salvo un signo constante, un
+carácter módulo $m$. Es principal precisamente cuando todo primo impar
+aparece en $m$ con exponente par. Si alguno aparece con exponente impar,
+basta tomar una unidad que sea un no cuadrado en ese primo y $1$ en
+los demás factores primos. Así, las excepciones son $m$ cuadrado o
+$2m$ cuadrado. Fuera de ellas vale la desigualdad de
+\href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/Lib/Analytic/PolyaVinogradov/PolyaVinogradov.lean\#L26-L37}{Pólya--Vinogradov}
+en la forma
+\begin{equation}
+ \left|\sum_{1\le v\le X}P_v(m)\right|\ll\sqrt m(1+\log m).
+ \label{eq:torcido-pv}
+\end{equation}
+
+Para verla, consideremos primero un carácter primitivo no principal
+de conductor $l$. Por la cuenta de $S(h)$, la inversión de Fourier
+tiene término constante nulo y coeficientes de módulo a lo sumo
+$l^{-1/2}$. La progresión geométrica de frecuencia $h/l$ suma en módulo
+a lo sumo $l/\min(h,l-h)$ para $1\le h<l$. Sumando se obtiene
+$O(\sqrt l(1+\log l))$. Si el carácter es inducido, sea $r$ el producto
+de los primos que dividen $m$ y no dividen $l$. Se impone $(v,r)=1$
+mediante $\sum_{e\mid(v,r)}\mu(e)$. En cada suma se sustituye $v=ew$
+y se aplica la misma cota hasta $X/e$. Hay a lo sumo $2\sqrt r$
+divisores y $lr\mid m$, lo que prueba \eqref{eq:torcido-pv}.
+
+\paragraph{El segundo momento.}
+Con $|c(n)|\le1$, $X\le T^2$ y $t\ge1/T$, probaremos la
+\href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/Lib/Analytic/QuadraticTwist/ZeroFreeTwist.lean\#L89-L140}{estimación media}
+\begin{equation}
+ \sum_{1\le v\le X}|\theta_{cP_v}(t)|^2
+ \ll_{j,\eta}T^2t^{-1-2\eta}.
+ \label{eq:torcido-momento}
+\end{equation}
+El decaimiento gaussiano permite desarrollar el cuadrado y permutar
+las sumas. Como $P_v(n)P_v(m)=P_v(nm)$, el miembro izquierdo está
+acotado por
+\[
+ \sum_{n,m\ge1}|g_j(nt)g_j(mt)|
+                \left|\sum_{1\le v\le X}P_v(nm)\right|.
+\]
+Para cada $b>0$ se tiene $|g_j(u)|\ll_b u^{-b}$ en $u>0$.
+Usaremos dos valores de $b$ según el par $(n,m)$.
+
+Si $knm$ es cuadrado para $k=1$ o $2$, los enteros $kn$ y $m$ tienen
+la misma parte libre de cuadrados. Escribamos $kn=ar^2$, $m=aw^2$,
+con $a$ libre de cuadrados. Para la suma interior basta la cota $X$.
+Tomando $b=1/2+\eta$ y ampliando la suma a todas las ternas positivas,
+la contribución para cada $k$ queda acotada, salvo una constante, por
+\[
+ X t^{-1-2\eta} k^{1/2+\eta}
+ \sum_{a,r,w\ge1}(arw)^{-1-2\eta}\ll_\eta T^2 t^{-1-2\eta}.
+\]
+
+\clearpage
+
+Para los otros pares aplicamos \eqref{eq:torcido-pv} con $b=3/2+\eta$
+en la cota gaussiana. Su contribución es a lo sumo un múltiplo de
+\[
+ t^{-3-2\eta}\sum_{n,m\ge1}\frac{1+\log(nm)}{(nm)^{1+\eta}}
+ \ll_\eta t^{-3-2\eta}\le T^2t^{-1-2\eta}.
+\]
+La serie converge al separar $\log(nm)=\log n+\log m$ y en la última
+desigualdad usamos $t^{-2}\le T^2$. Esto prueba \eqref{eq:torcido-momento}.
+
+Por Cauchy--Schwarz, la suma de los módulos se acota por $\sqrt X$
+veces la raíz del segundo momento. Al integrar,
+\begin{equation}
+ \sum_{1\le v\le X} J_T(cP_v)
+ \ll_{j,\eta} T^2\int_{1/T}^\infty t^{-1-\eta}\dd t
+ =\frac{T^{2+\eta}}{\eta}.
+ \label{eq:torcido-media}
+\end{equation}
+
+\paragraph{Del promedio a un solo primo.}
+Apliquemos \eqref{eq:torcido-media} primero a $c=\psi$ y después a
+$c=\mu\psi$. En ambos casos los coeficientes tienen módulo a lo sumo
+uno. Como todas las integrales son no negativas, podemos restringir
+la suma a los primos excepcionales. Allí $P_d=\kappa_d$ y
+\eqref{eq:torcido-deteccion} implica
+\[
+ T^{2\eta}\#\mathcal E_\xi(X)\ll_{j,\eta}T^{2+\eta}.
+\]
+Dividiendo por $T^{2\eta}$ obtenemos $T^{2-\eta}=(fX)^{1-\eta/2}$
+como cota salvo una constante. Queda probada \eqref{eq:torcido-densidad}.
+
+Elijamos ahora $0<9\eta<\min(1,\beta-1/2)$. Hay solo $\varphi(M)$
+caracteres y $M$ está fijo. Por tanto, la unión $\mathcal E$ de todos
+sus conjuntos excepcionales, sin limitar el tamaño del primo, contiene
+$O_{M,Y,\eta}(X^{1-\eta/2})$ primos hasta $X$. En el intervalo
+$2^k<d\le2^{k+1}$ su contribución a $\sum_{d\in\mathcal E}(\log d)/d$
+es $O((k+1)2^{-k\eta/2})$. Esta serie converge.
+
+\paragraph{Por qué la clase prescrita no se agota.}
+Para $s>1$ real la ortogonalidad y el producto de Euler dan, al tender
+$s$ a $1$ por la derecha,
+\begin{equation}
+ \sum_{\substack{p\ {\rm primo}\\p\equiv a\bmod M}}\frac{\log p}{p^s}
+ =\frac1{\varphi(M)}\sum_{\xi\bmod M}\overline{\xi(a)}
+       \left(-\frac{L'}{L}(s,\xi)\right)+O(1)
+ =\frac1{\varphi(M)(s-1)}+O(1).
+ \label{eq:torcido-divergencia}
+\end{equation}
+En efecto, las potencias de exponente al menos dos aportan a lo sumo
+$\sum_{n\ge2}(\log n)/(n(n-1))$. El único polo procede del carácter
+principal y los demás cocientes son regulares en $1$. Así, la suma
+de $(\log p)/p$ en la clase diverge. Fuera de $\mathcal E$ quedan
+infinitos primos de esa clase. Cualquiera de ellos satisface
+\eqref{eq:torcido-simultaneo}.
+
+\paragraph{Regreso al supuesto cero.}
+En el §\ref{subsec:guia-grh} tomamos $a=M/2-1$ e $Y=|\operatorname{Im}\rho|$.
+El mismo primo excluye los ceros de los torcidos en el segmento real
+que exige \eqref{eq:landau-signos} y en $\rho$. Solo entonces utilizamos
+\eqref{eq:guia-grh-cota} con su umbral $X_d$. Landau anula el residuo
+en $\rho$, mientras que \eqref{eq:guia-grh-residuo} y
+\eqref{eq:guia-grh-inducido} lo hacen distinto de cero. La contradicción
+depende aún de la cota aritmética. La elección de $d$ vale para la
+altura fijada y puede cambiar al aumentar $Y$.

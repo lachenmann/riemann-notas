@@ -1,0 +1,104 @@
+\subsection{La transformada del error y sus residuos}
+\label{subsec:guia-transformada}
+
+\fuente{Edición compacta de \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Endgame/PrimeError.lean\#L66-L111}{\texttt{grh-lean}, revisión \texttt{72fead1}, \texttt{PrimeError.lean}, líneas 66--111}. Reconstruimos \texttt{isPolar\_primeError} para los dos módulos del §\ref{subsec:guia-dos-escalas}.}
+
+¿Por qué se resta precisamente $C_{d,M}$ en \eqref{eq:guia-grh-error}?
+La suma sobre potencias de primos da lugar a dos términos singulares
+en $s=1$. El coeficiente de $(s-1)^{-2}$ explica la resta del logaritmo.
+El de $(s-1)^{-1}$ fija la constante.
+
+\paragraph{La serie antes de introducir el peso.}
+Sea $M\ge1$ y sea $d\equiv7\pmod8$ un primo que no divide a $M$.
+Con $\kappa_d(n)=(n/d)$, símbolo de Legendre, escribamos
+\[
+ \lambda_{d,M}(n)=\mathbf{1}_{n\equiv1\bmod M}\Lambda(n)(1-\kappa_d(n)),
+ \qquad F(s)=\sum_{n\ge1}\frac{\lambda_{d,M}(n)}{n^s}.
+\]
+Para $\Ree s>1$, la ortogonalidad de los caracteres y la derivación
+logarítmica del producto de Euler dan
+\[
+ \varphi(M)F(s)=\sum_{\xi\bmod M}
+ \left(\frac{L'}{L}(s,\xi\kappa_d)-\frac{L'}{L}(s,\xi)\right).
+\]
+En efecto, $-L'/L$ tiene coeficientes $\Lambda(n)\xi(n)$. El promedio
+selecciona la clase de $1$, incluso cuando $M=1$. Todo torcido es
+no principal. Por el teorema chino del resto hay una unidad que vale
+$1$ módulo $M$ y es un no cuadrado módulo $d$. El torcido vale $-1$
+en ella.
+
+\paragraph{Una sola corrección.}
+Para el único carácter principal, $\widetilde L_\xi=(s-1)L(s,\xi)$
+por prolongación, con valor $\varphi(M)/M$ en $1$. Para los demás
+caracteres y todos los torcidos se conserva la función original.
+Por tanto, al pasar a $B_\xi=\widetilde L_\xi'/\widetilde L_\xi$
+hay que restituir $1/(s-1)$ en la suma. Pongamos
+\begin{equation}
+ D(s)=\frac{\sum_{\xi\bmod M}(B_{\xi\kappa_d}(s)-B_\xi(s))-1}{\varphi(M)}.
+ \qquad F(s)=D(s)+\frac{s}{\varphi(M)(s-1)}.
+ \label{eq:polar-serie}
+\end{equation}
+La segunda igualdad se sigue de $s/(s-1)=1+1/(s-1)$. Así aparece
+el $-1$ fuera de la suma. La no anulación clásica de las funciones
+corregidas en $\Ree s\ge1$ hace que $D$ sea holomorfa allí. Para
+$s>1$ real, $F(s)$ es real. Por continuidad, $D(1)$ también lo es.
+Se sigue que $C_{d,M}=\Ree D(1)=D(1)$.
+
+\paragraph{El peso y las dos partes singulares.}
+Sea $E(v)=R_{d,M}(e^v)$. En la suma de \eqref{eq:guia-grh-error} cada
+término entra en $v=\log n$ con valor cero. Como en cada intervalo
+compacto solo intervienen finitos términos, $E$ es continua y, en
+particular, medible. Para $v\ge0$, de $0\le\lambda_{d,M}(n)\le2n$
+se obtiene $|E(v)|\le 2e^v+v+|C_{d,M}|$. La integral que sigue converge
+absolutamente para $\Ree s>2$. La misma cota para la suma de los valores
+absolutos permite integrar término a término. Para $n\ge1$,
+\[
+ \int_{\log n}^{\infty}\left(\frac1n-e^{-v}\right)e^{(1-s)v}\dd v
+ =n^{-s}\left(\frac1{s-1}-\frac1s\right)=\frac{n^{-s}}{s(s-1)}.
+\]
+La diferencia de fracciones explica por qué la variable $s$ aparece
+dos veces en el denominador. La parte $1/n$ del peso produce el factor
+$1/(s-1)$ y la parte $1/x$ aporta $1/s$. El mismo límite inferior
+$\log n$ hace que ambas lleven el coeficiente $n^{-s}$.
+
+\clearpage
+
+Las integrales de $v$ y de $1$ con el mismo factor exponencial son
+$(s-1)^{-2}$ y $(s-1)^{-1}$. Sustituyendo \eqref{eq:polar-serie},
+\begin{equation}
+ \begin{aligned}
+ \Phi(s)&=\int_0^\infty E(v)e^{(1-s)v}\dd v\\
+ &=\frac{F(s)}{s(s-1)}-\frac1{\varphi(M)(s-1)^2}
+                  -\frac{C_{d,M}}{s-1}\\
+ &=\frac{D(s)/s-D(1)}{s-1}.
+ \end{aligned}
+ \label{eq:polar-integral}
+\end{equation}
+El último cociente da la continuación meromorfa. En $1$ la singularidad
+es evitable y el valor prolongado es $D'(1)-D(1)$. En particular,
+$(s-1)\Phi(s)$ se prolonga con valor cero en ese punto.
+
+\paragraph{El signo del residuo.}
+Si $\Ree\rho>0$ y $\rho\ne1$, escribamos localmente
+$\widetilde L_\xi(s)=(s-\rho)^{m_\xi(\rho)}U(s)$ con $U(\rho)\ne0$
+y $U$ holomorfa. Entonces $B_\xi=m_\xi(\rho)/(s-\rho)+U'/U$.
+La misma cuenta vale para cada torcido. Solo puede quedar un polo
+simple, cuyo residuo es
+\[
+ \frac{\sum_\xi(m_{\xi\kappa_d}(\rho)-m_\xi(\rho))}
+ {\varphi(M)\rho(\rho-1)}
+ =\frac{\sum_\xi(m_\xi(\rho)-m_{\xi\kappa_d}(\rho))}
+ {\varphi(M)\rho(1-\rho)}.
+\]
+Así se recupera \eqref{eq:guia-grh-residuo}, con residuo cero en
+los puntos regulares. En $1$ ya obtuvimos el cero por separado.
+Para $M=1$ la única pareja es la de $\zeta$ corregida y $L(s,\kappa_d)$.
+Esto proporciona también la segunda transformada del §\ref{subsec:guia-dos-escalas}.
+
+\paragraph{Un caso que conviene distinguir.}
+Si en un punto coinciden un cero simple de una función original y otro
+simple de un torcido, y todas las demás funciones son allí no nulas,
+la diferencia de multiplicidades es cero. La transformada es regular
+en ese punto aunque las dos derivadas logarítmicas tengan polo. Por eso,
+para detectar el supuesto cero de partida, habrá que controlar también
+las funciones que se restan.

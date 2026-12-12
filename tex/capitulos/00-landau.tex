@@ -1,0 +1,86 @@
+\subsection{De la cota unilateral a la desaparición de los polos}
+\label{subsec:guia-landau}
+
+\fuente{Edición compacta de \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/Lib/Analytic/Landau/PolarLandau.lean\#L31-L36}{\texttt{grh-lean}, revisión \texttt{72fead1}, definición de \texttt{IsPolar}} y \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/Lib/Analytic/Landau/PolarLandau.lean\#L84-L136}{\texttt{IsPolar.landau}, líneas 84--136}.}
+
+El signo de un residuo en el eje real terminará por excluir polos
+fuera de ese eje. El paso intermedio consiste en representar una
+función auxiliar como integral respecto de una medida positiva.
+Su dominio de convergencia absoluta es un semiplano entero.
+
+\paragraph{El enunciado.}
+Sea $E$ real y medible, con $|E(v)|\le Ce^v$ para $v\ge0$.
+Supongamos que la integral del primer renglón de \eqref{eq:polar-integral}, definida para $\Ree s>2$, admite continuación meromorfa $\Phi$
+con polos a lo sumo simples en $\Ree s>0$. Denotemos por $r$ sus
+residuos, con valor cero en los puntos regulares. Sean $\beta>0$
+e $Y\ge0$ tales que
+\begin{equation}
+ E(v)\le e^{(\beta-1)v}\quad(v\ge Y),\qquad
+ \Ree r(u)\ge0\quad(u\in\R,\ u>\beta).
+ \label{eq:landau-signos}
+\end{equation}
+Probaremos que $r(\rho)=0$ siempre que $\Ree\rho>\beta$.
+
+\clearpage
+
+\paragraph{Cómo absorber el intervalo inicial.}
+Tomemos $K=\max(1,Ce^{2Y})$. En $0\le v\le Y$ se tiene
+$E(v)e^v\le Ce^{2Y}\le K e^{\beta v}$. Para $v\ge Y$ basta la primera
+desigualdad de \eqref{eq:landau-signos}. Así, en todo el semieje,
+\[
+ \dd\mu(v)=\bigl(K e^{\beta v}-E(v)e^v\bigr)\dd v
+\]
+define una medida positiva. Para $\Ree s>\max(2,\beta)$ se cumple
+\begin{equation}
+ P(s)=\int_0^\infty e^{-sv}\dd\mu(v)
+ =\frac{K}{s-\beta}-\Phi(s)=:\Psi(s).
+ \label{eq:landau-positiva}
+\end{equation}
+Denotemos por $\alpha$ el ínfimo de los reales donde la integral es
+finita. Puede ocurrir que $\alpha=-\infty$. Como $v\ge0$, la convergencia
+en un real implica la convergencia absoluta a su derecha. Allí la integral
+es holomorfa. En efecto, en cada compacto de $\Ree s>\alpha$ se puede
+elegir un punto de convergencia real $b$ a su izquierda y dominar cada
+$v^k e^{-(\Ree s)v}$ por un múltiplo de $e^{-bv}$.
+
+\paragraph{El único obstáculo posible.}
+Por identidad de funciones meromorfas, $P=\Psi$ en
+$\Ree s>\max(\alpha,\beta)$. Si $\alpha\le\beta$, allí
+$\Phi(s)=K/(s-\beta)-P(s)$ es holomorfa y hemos terminado.
+Supongamos, pues, $\alpha>\beta$. En este caso $\alpha$ es finito.
+Para $u>\alpha$ real tenemos $(u-\alpha)P(u)\ge0$. Por consiguiente,
+\[
+ 0\le\lim_{u\downarrow\alpha}(u-\alpha)P(u)
+    =\lim_{u\downarrow\alpha}(u-\alpha)\Psi(u)=-r(\alpha).
+\]
+El límite existe porque el polo es a lo sumo simple, y es real porque
+se ha tomado por la derecha sobre el eje real. La segunda condición
+de \eqref{eq:landau-signos} fuerza $r(\alpha)=0$. La función $\Psi$
+es, por tanto, holomorfa en algún disco de centro $\alpha$ y radio $R>0$.
+
+\paragraph{Un desarrollo de Taylor que atraviesa la abscisa.}
+Elijamos $h>0$ con $3h<R$ y $h<\alpha-\beta$. El disco de centro
+$z=\alpha+h$ y radio $R-h$ está contenido en el anterior y contiene
+a $\sigma=\alpha-h$. En $z$, las derivadas de $\Psi$ son las de $P$.
+Como $\sigma-z=-2h$, los dos signos alternados se cancelan y resulta
+\begin{equation}
+ \begin{aligned}
+ \Psi(\sigma)
+ &=\sum_{k=0}^{\infty}\frac{(2h)^k}{k!}
+           \int_0^\infty v^k e^{-zv}\dd\mu(v)\\
+ &=\int_0^\infty e^{-zv}\sum_{k=0}^\infty\frac{(2hv)^k}{k!}\dd\mu(v)
+ =\int_0^\infty e^{-\sigma v}\dd\mu(v).
+ \end{aligned}
+ \label{eq:landau-taylor}
+\end{equation}
+La primera serie converge por holomorfía. El intercambio se justifica
+por convergencia monótona, aun antes de saber si la última integral
+es finita. Acabamos de probar que lo es en $\sigma<\alpha$, contradicción.
+
+\paragraph{Por qué hace falta el signo.}
+Si $0<\beta<a<1$ y $E(v)=-e^{(a-1)v}$, la cota superior se cumple
+para todo $v\ge0$, pero $\Phi(s)=-1/(s-a)$ tiene residuo $-1$.
+Para el error del §\ref{subsec:guia-transformada}, el denominador
+$u(1-u)$ es positivo cuando $\beta<u<1$. Basta impedir que los torcidos
+aporten ceros en ese intervalo para tener el signo requerido. También
+deberemos excluir sus ceros en el punto $\rho$ del §\ref{subsec:guia-grh}.

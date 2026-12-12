@@ -1,5 +1,17 @@
 # Estado del cuaderno
 
+## H9.25–27 — Transformada, lema de Landau y torcidos, 11 de diciembre de 2026
+
+**D01.** El [§0.28](tex/capitulos/00-transformada.tex), pp. 62–63, demuestra la fórmula de la transformada para M y 1. Explica por qué se resta una sola unidad en la media de las derivadas logarítmicas y cómo se cancelan el polo doble y el simple.
+
+**D02.** El [§0.29](tex/capitulos/00-landau.tex), pp. 63–64, desarrolla el lema de Landau para una cota unilateral eventual. El signo excluye el polo real en la abscisa de convergencia y la positividad permite atravesarla mediante Taylor.
+
+**D03.** El [§0.30](tex/capitulos/00-torcidos.tex), pp. 65–68, desarrolla la estimación de densidad y la selección del primo común a todos los caracteres hasta la altura fijada. La cota de la suma sobre primos del §0.17 sigue dependiendo de la comparación aritmética.
+
+**Control.** PDF de 377 páginas, 13 ecuaciones nuevas y 2034 enlaces internos con destino válido. Se conserva la numeración de las 1160 etiquetas previas. Las notas y las fuentes avanzan siete páginas sin cambio de contenido. Se cotejaron las fuentes de la revisión 72fead1 sin volver a ejecutar Lean.
+
+**Para continuar**, quedan 17 grupos de exposición en el [§0.27](tex/capitulos/00-inventario.tex). D04 exige ventanas logarítmicas para módulos crecientes. La divergencia en una clase fija de D03 resulta insuficiente para ello. Seguir con D05 y estudiar D06 en paralelo.
+
 ## H9.21–24 — Cota inferior, revisión del argumento e inventario, 11 de diciembre de 2026
 
 **H9.21.** El [§0.23](tex/capitulos/00-altura-base.tex), pp. 48–50, reconstruye `Data.heightLe_volume_rows`. El cambio de base desaparece del cociente de determinantes. El emparejamiento mixto controla los conjugados. Las dos inmersiones locales comparten el carácter y explican el coste 2δ. Completar la base cuesta a lo sumo Db.
@@ -14,7 +26,7 @@
 
 El PDF de 370 páginas conserva la numeración de las 1138 etiquetas y añade 22. Los 1994 enlaces internos tienen destino válido. Se compararon las 26 notas y las fuentes, que avanzan catorce páginas sin cambios de texto salvo los folios. Las pequeñas variaciones tipográficas horizontales son menores de 0,12 puntos.
 
-**Para continuar**, desarrollar [D01, `isPolar_primeError`](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Endgame/PrimeError.lean#L69). Tratar los módulos M y 1, la singularidad removible en 1 y el signo de los residuos. Después, D02 y D03.
+**Objetivo de H9.24 cumplido en H9.25–27.** Desarrollar [D01, `isPolar_primeError`](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Endgame/PrimeError.lean#L69). Tratar los módulos M y 1, la singularidad removible en 1 y el signo de los residuos. Después, D02 y D03.
 
 ## H9.19 y H9.20 — Formas cortas y elección de las traslaciones, 11 de diciembre de 2026
 

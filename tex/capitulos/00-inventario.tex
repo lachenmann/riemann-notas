@@ -1,20 +1,19 @@
-\subsection{Inventario de las dependencias pendientes}
+\subsection{Inventario de las dependencias}
 
 \label{subsec:guia-inventario}
 
 \paragraph{Análisis y elección de los datos.}
 
-El inventario recoge veinte grupos de resultados que la reconstrucción
-de los §§0.17--0.26 recibe de la edición compacta. Los enlaces remiten
-a las declaraciones de la revisión \texttt{72fead1}. Se agrupan los
-lemas que cumplen una misma función. La unidad de recuento es una
-tarea de exposición matemática.
+De las veinte tareas de exposición de los §§0.17--0.26, tres se
+desarrollan en los apartados que siguen y diecisiete quedan pendientes.
+Los enlaces remiten a la revisión \texttt{72fead1}. Los identificadores
+se conservan para facilitar el cotejo.
 
-\textbf{D01. \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Endgame/PrimeError.lean\#L69}{Transformada del error}.} \textcolor{grisnota}{§§0.17--0.18.} Para los módulos $M$ y $1$, obtener la continuación de la transformada de $R_{d,M}(e^v)$ y de su análoga para $1$. Comprobar el crecimiento, la eliminación del polo en $1$ y el residuo con la diferencia de multiplicidades.\par\nobreak{\setlength{\parskip}{0pt}\footnotesize\raggedright \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Endgame/PrimeError.lean\#L69}{\texttt{isPolar\_primeError}}\par}
+\textbf{D01. \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Endgame/PrimeError.lean\#L69}{Transformada del error}.} \textcolor{grisnota}{Desarrollada en §\ref{subsec:guia-transformada}.} Para ambos módulos se obtiene la continuación meromorfa, se elimina la singularidad en $1$ y se calcula la diferencia de multiplicidades.\par\nobreak{\setlength{\parskip}{0pt}\footnotesize\raggedright \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Endgame/PrimeError.lean\#L69}{\texttt{isPolar\_primeError}}\par}
 
-\textbf{D02. \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/Lib/Analytic/Landau/PolarLandau.lean\#L88}{Lema de Landau}.} \textcolor{grisnota}{§0.17.} Deducir la anulación de todos los residuos en $\Ree s>\beta$ a partir de la cota unilateral eventual y el signo de la parte real del residuo en cada real mayor que $\beta$. La selección por momentos del §0.18 ya está demostrada.\par\nobreak{\setlength{\parskip}{0pt}\footnotesize\raggedright \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/Lib/Analytic/Landau/PolarLandau.lean\#L88}{\texttt{IsPolar.landau}}\par}
+\textbf{D02. \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/Lib/Analytic/Landau/PolarLandau.lean\#L88}{Lema de Landau}.} \textcolor{grisnota}{Desarrollada en §\ref{subsec:guia-landau}.} La positividad de una medida y el desarrollo de Taylor en un punto de convergencia permiten excluir los polos a la derecha de la abscisa prescrita.\par\nobreak{\setlength{\parskip}{0pt}\footnotesize\raggedright \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/Lib/Analytic/Landau/PolarLandau.lean\#L88}{\texttt{IsPolar.landau}}\par}
 
-\textbf{D03. \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/Lib/Analytic/QuadraticTwist/ZeroFreeTwist.lean\#L193}{Elección del primo del torcido}.} \textcolor{grisnota}{§0.17.} Desde la densidad de ceros, elegir un solo primo $d\equiv M/2-1$ módulo $M$ que sirva a todos los caracteres del módulo en el rectángulo de altura $|\operatorname{Im}\rho|$.\par\nobreak{\setlength{\parskip}{0pt}\footnotesize\raggedright \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/Lib/Analytic/QuadraticTwist/ZeroFreeTwist.lean\#L193}{\texttt{exists\_entireL\_quadTwist\_ne\_zero}} \enspace{}·\enspace \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/Lib/Analytic/QuadraticTwist/ZeroFreeTwist.lean\#L147}{\texttt{zero\_density\_quadTwist}}\par}
+\textbf{D03. \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/Lib/Analytic/QuadraticTwist/ZeroFreeTwist.lean\#L193}{Elección del primo del torcido}.} \textcolor{grisnota}{Desarrollada en §\ref{subsec:guia-torcidos}.} La estimación de densidad y la divergencia en una progresión fija dan un primo común a todos los caracteres hasta la altura prescrita.\par\nobreak{\setlength{\parskip}{0pt}\footnotesize\raggedright \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/Lib/Analytic/QuadraticTwist/ZeroFreeTwist.lean\#L193}{\texttt{exists\_entireL\_quadTwist\_ne\_zero}} \enspace{}·\enspace \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/Lib/Analytic/QuadraticTwist/ZeroFreeTwist.lean\#L147}{\texttt{zero\_density\_quadTwist}}\par}
 
 \textbf{D04. \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/Lib/Analytic/Primes/AuxiliaryPrimes.lean\#L69}{Primos en progresiones}.} \textcolor{grisnota}{§§0.18 y 0.20.} Obtener primos en ventanas logarítmicas para potencias crecientes del módulo. Justificar a la vez la elección de $g_0,g_1$, la condición de norma sobre su producto y la disponibilidad del primo de nivel para cada extremo permitido.\par\nobreak{\setlength{\parskip}{0pt}\footnotesize\raggedright \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/Lib/Analytic/Primes/AuxiliaryPrimes.lean\#L69}{\texttt{exists\_prime\_modEq\_one\_log\_mem}} \enspace{}·\enspace \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Data/DataExist.lean\#L41}{\texttt{exists\_mul\_principal}}\par}
 
@@ -25,7 +24,8 @@ tarea de exposición matemática.
 \paragraph{Resultados clásicos.}
 Los §§0.4, 0.7 y 0.17 conservan como referencias la continuación y las
 ecuaciones funcionales, los hechos sobre gamma y la no anulación clásica
-en $\Ree s\ge1$ tras corregir el polo. Las Notas~1, 3 y 4 preparan D01--D03.
+en $\Ree s\ge1$ tras corregir el polo. El §\ref{subsec:guia-torcidos} usa además la
+reciprocidad cuadrática, la fórmula de Poisson y las tres rectas de Hadamard.
 El criterio de ventanas para $H_\psi$ tiene coeficientes y cuantificadores
 distintos. Las Notas~9 y 10 preparan la elección de parámetros.
 
@@ -81,8 +81,8 @@ siguientes permiten aplicar esos cálculos a los levantamientos concretos.
 \textbf{D20. \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Selmer/FitTwistsExist.lean\#L24}{Caracteres con pocas congruencias}.} \textcolor{grisnota}{§§0.23--0.25.} Construir una familia que satisfaga simultáneamente la coprimalidad, los presupuestos de denominadores para las $m$ potencias y las alturas de los cocientes ramificados. Las dos comparaciones deben admitir la misma familia.\par\nobreak{\setlength{\parskip}{0pt}\footnotesize\raggedright \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Selmer/FitTwistsExist.lean\#L24}{\texttt{exists\_isFitFamily}} \enspace{}·\enspace \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Selmer/FitTwists.lean\#L256}{\texttt{IsFitFamily}}\par}
 
 \paragraph{Orden de lectura.}
-Conviene comenzar por D01 y D02, que comparten la transformada, y seguir
-con D03. En la parte aritmética, D20 usa construcciones de filas y
+D04 trata módulos crecientes, a diferencia de la progresión fija de D03.
+Conviene abordar D04 antes de D05. D06 puede estudiarse en paralelo. En la parte aritmética, D20 usa construcciones de filas y
 estimaciones de Selmer. Las Notas~6, 8 y 11--26 sirven de antecedentes.
 Para trasladar sus comparaciones a esta edición hace falta identificar
 los módulos y demostrar la uniformidad de las cotas al variar los datos.
