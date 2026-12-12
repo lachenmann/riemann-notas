@@ -1,0 +1,47 @@
+# Seguimiento de Riemann explicado
+
+**12 de diciembre de 2026 · Punto de partida para retomar el proyecto**
+
+La edición de referencia es [H9.80](https://github.com/lachenmann/riemann-notas/tree/1a51942527d6c1a0ee5627a8585fb9bd3bc640a0). El manuscrito se mantiene sin cambios. Al retomar el trabajo, leer estas entradas y consultar el [estado del cuaderno](ESTADO.md). La cuestión pendiente en la [Nota 26](tex/capitulos/26-levantamientos-locales-filas-y-control-uniforme.tex) es cómo satisfacer simultáneamente las cotas de (26.32), p. 522, al variar la familia theta (§26.18, p. 524).
+
+## 1. Rubinstein · Teorema C y determinante de Gram
+
+**Cotejo concluido.** H9.75–76 ya distingue los determinantes. No se propone una aclaración.
+
+Michael O. Rubinstein, [*An outline of the shortened proof of the Riemann hypothesis*, v1.5.14, §8, p. 25, ecuación (8.7)](https://math.uwaterloo.ca/~mrubinst/alpoge_claude_grh/outline_versions/rh-outline-v1.5.14.pdf#page=25), 11 de diciembre de 2026. En el esquema, la fórmula del producto se aplica al determinante de Gram sin torcer de una base completa. La conclusión del teorema C acota por abajo el parámetro de la cota de covolumen. No da por separado una cota inferior para la norma aritmética del determinante inicial de orden $n$.
+
+| Paso | Cotejo con H9.80 |
+| --- | --- |
+| Familia original | El [§0.19](tex/capitulos/00-covolumen.tex), p. 37, llama $C_\sigma(y)$ al cuadrado del covolumen de las $n$ filas levantadas y transformadas por $\sigma$. La cota $C_\sigma(y)\le e^V$ se exige para todo $\sigma$. |
+| Base completa | El [§0.23](tex/capitulos/00-altura-base.tex), pp. 48–49, añade $\nu=D-n$ filas y forma $X=(y,z)$. El [§0.78](tex/capitulos/00-auditoria-gram.tex), p. 218, designa por $H_X=\det G_1(X)$ el determinante de orden $D$. Corresponde al $\widetilde H$ de Rubinstein. |
+
+**Dónde interviene Fischer.** En cada conjugada, Fischer separa los dos bloques de la matriz de Gram y Hadamard acota el bloque añadido. Con la notación del §0.78 resulta
+
+$$
+C_\sigma(X)\le C_\sigma(y)\,C_\sigma(z)
+\le \exp(V+\nu\beta_0).
+$$
+
+Formar el producto hermitiano antes de aplicar $\sigma$ puede cambiar el resultado. Si $c$ es la conjugación compleja, el §0.78 usa Cauchy–Schwarz para pasar de las dos familias transformadas al conjugado del determinante fijo,
+
+$$
+|\sigma(H_X)|^2\le C_{c\sigma c}(X)\,C_\sigma(X)
+\le \exp\bigl(2(V+\nu\beta_0)\bigr).
+$$
+
+**Dónde interviene la fórmula del producto.** La [exposición de las alturas](tex/capitulos/00-formas-largas.tex), pp. 54–56, y el [§0.79](tex/capitulos/00-auditoria-producto.tex), p. 221, explicitan un paso adicional en la edición compacta. El determinante de la base completa interviene en la primera estimación de altura. Al combinar los testigos de $a$ y $a^{-2}$, se cancelan los cocientes en cada lugar. La fórmula del producto se aplica al testigo algebraico $H_1^2H_2$ de la unidad. Así se distingue el papel de $H_X$ del que cumple el testigo final.
+
+## 2. OpenAI · Zetas de Dedekind · 12 de diciembre de 2026
+
+**Vía externa.** Registro del 12 de diciembre. La [ficha del preprint *The extended Riemann hypothesis for Dedekind zeta functions*](https://github.com/openai/math/blob/2c4c41bc/preprints/The-extended-Riemann-hypothesis-for-Dedekind-zeta-functions-December-11-2026/README.md) fecha la edición el 11 de diciembre de 2026.
+
+**Objetivo.** Para todo cuerpo de números $K$, cada cero de $\zeta_K$ en la franja abierta $0<\operatorname{Re}s<1$ tiene parte real $1/2$. El caso $K=\mathbb Q$ recupera la hipótesis de Riemann.
+
+**Cuantificadores en Lean.** En la revisión `2c4c41bc`, la [línea 81](https://github.com/openai/math/blob/2c4c41bc/lean/ComparatorChallenges/ExtendedRiemannHypothesis.lean#L81) corresponde a los caracteres primitivos de Dirichlet. El [bloque ERH, líneas 89–112](https://github.com/openai/math/blob/2c4c41bc/lean/ComparatorChallenges/ExtendedRiemannHypothesis.lean#L89-L112) considera toda función $Z\colon\mathbb C\to\mathbb C$ holomorfa fuera de $1$ que coincida con la serie de Dedekind de $K$ cuando $\operatorname{Re}s>1$. Para cada continuación de ese tipo exige
+
+$$
+0<\operatorname{Re}s<1 \quad\text{y}\quad Z(s)=0
+\quad\Longrightarrow\quad \operatorname{Re}s=\tfrac12.
+$$
+
+**Alcance del cotejo.** El archivo de enunciados de `ComparatorChallenges` deja la prueba de `extended_riemann_hypothesis` con `sorry`. Esto describe únicamente el archivo enlazado. En este cotejo no se localizó una reproducción independiente ni se estableció un vínculo con las cotas de (26.32) discutidas en el §26.18. La construcción uniforme de los certificados sigue pendiente en las notas.

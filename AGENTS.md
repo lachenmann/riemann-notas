@@ -1,6 +1,6 @@
 # Instrucciones del cuaderno de estudio
 
-Este proyecto reúne notas personales de Alevi Peña. Las instrucciones expresas del usuario y sus correcciones autorales prevalecen. Antes de continuar, leer `README.md`, `ESTADO.md` y las notas que afecte el cambio.
+Este proyecto reúne notas personales de Alevi Peña. Las instrucciones expresas del usuario y sus correcciones autorales prevalecen. Al retomar el proyecto, empezar por [Seguimiento-Riemann.md](Seguimiento-Riemann.md). Leer después `README.md`, `ESTADO.md` y las notas que afecte el cambio.
 
 ## Texto y matemáticas
 
