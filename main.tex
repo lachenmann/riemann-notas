@@ -24,57 +24,49 @@ demasiado grande, las formas serían tan cortas que el volumen de sus
 levantamientos quedaría por debajo de una cota aritmética. El paso
 decisivo consiste en hacer las dos estimaciones para la misma familia.
 
-\paragraph{Cómo leer el argumento.}
-Los §§0.4 y 0.7 deducen RH y GRH de la no anulación en un semiplano. El
-§\ref{subsec:guia-grh} parte de un supuesto cero y determina la
-estimación que bastaría para excluirlo.
+\paragraph{Por dónde empezar.}
+Los §§\ref{subsec:guia-primos}--\ref{subsec:guia-ejercicios} introducen las funciones $L$, los caracteres y las
+herramientas lineales del cuaderno. Para estudiar el argumento desde
+la pregunta que lo motiva, conviene leer primero el §\ref{subsec:guia-grh} y volver
+después a los §§\ref{subsec:guia-rh} y \ref{subsec:guia-reflexion}. Allí se explica qué ceros hay que excluir
+y cómo se usa la ecuación funcional.
 
-Los §§\ref{subsec:guia-dos-escalas} y \ref{subsec:guia-covolumen}
-reducen esa estimación a una comparación de volúmenes.
-Los §§\ref{subsec:guia-altura-fila}--\ref{subsec:guia-suficiencia}
-construyen la familia para la cota superior. Los
-§§\ref{subsec:guia-altura-base}--\ref{subsec:guia-formas-largas}
-explican la cota inferior. El §\ref{subsec:guia-cierre} recorre las
-implicaciones en sentido directo y el §\ref{subsec:guia-inventario}
-ordena las dependencias. Los §§\ref{subsec:guia-transformada}--\ref{subsec:guia-torcidos}
-demuestran los tres resultados analíticos del §\ref{subsec:guia-grh}.
-Los §§\ref{subsec:guia-primos-ventanas}--\ref{subsec:guia-torre} construyen los datos
-y explican el papel de la torre ciclotómica. Los
-§§\ref{subsec:guia-generadores}--\ref{subsec:guia-divisibilidad} muestran cómo
-las mismas columnas proporcionan una cota de norma en el infinito y
-divisibilidad en los lugares finitos. Los
-§§\ref{subsec:guia-proyeccion}--\ref{subsec:guia-momentos} explican la proyección
-sobre las filas y por qué pocas traslaciones bastan para generar casi
-todo el espacio. Los §§\ref{subsec:guia-filas-auxiliares}--\ref{subsec:guia-inyectividad}
-completan la base y explican por qué los determinantes que se comparan
-son positivos y tienen el mismo orden. Los
-§§\ref{subsec:guia-volumen-cadena}--\ref{subsec:guia-familia} factorizan el volumen y eligen los caracteres.
-Los §§\ref{subsec:guia-pendientes-locales}--\ref{subsec:guia-numero-clases}
-estudian el denominador y la forma de prueba de Hecke.
-Los §§\ref{subsec:guia-punto-grande}--\ref{subsec:guia-periodos-productos}
-desarrollan la separación y los períodos. Los
-§§\ref{subsec:guia-doblamiento}--\ref{subsec:guia-normalizacion-rallis}
-deducen la serie de Rallis y los factores de nivel. Los
-§§\ref{subsec:guia-rigidez}--\ref{subsec:guia-determinantes-firmas}
-comparan trazas y determinantes. Los §§\ref{subsec:guia-descensos}--\ref{subsec:guia-coste-intercambios}
-reconstruyen los descensos y el coste de los intercambios.
-Los §§\ref{subsec:guia-entradas-analisis}--\ref{subsec:guia-auditoria-producto}
-revisan las hipótesis y siguen su uso hasta la exclusión de un cero.
+\paragraph{Primer recorrido. La edición compacta.}
+La sección inicial sigue la formalización de Levent Alpöge en la
+revisión \texttt{72fead1}. Los siguientes tramos permiten leer
+el argumento en dos pasadas, primero las implicaciones y después
+las demostraciones de los resultados que intervienen en ellas.
 
-\paragraph{Dos recorridos de estudio.}
-La sección inicial sigue la edición compacta del desarrollo Lean de
-Levent Alpöge. Las veintiséis notas que siguen estudian las exposiciones
-A y B, con sus propias notaciones y métodos. Las Notas~1--4 tratan la
-parte analítica y los caracteres. Las Notas~5--10 estudian marcos,
-periodos, geometría, denominadores y parámetros. Las Notas~11--24
-desarrollan las comparaciones aritméticas y homológicas.
-Las Notas~25 y 26 vuelven a los levantamientos theta, los retículos
-y las condiciones locales.
+\begin{center}
+\small
+\begin{tabularx}{\linewidth}{@{}lY@{}}
+\toprule
+\textbf{Apartados} & \textbf{Pregunta de lectura}\\
+\midrule
+§§\ref{subsec:guia-grh}--\ref{subsec:guia-covolumen} & ¿Qué estimación sobre primos bastaría para excluir un cero?\\
+§§\ref{subsec:guia-altura-fila}--\ref{subsec:guia-suficiencia} & ¿Cómo se eligen muchas filas con norma e índice controlados?\\
+§§\ref{subsec:guia-altura-base}--\ref{subsec:guia-cierre} & ¿Qué impide que su covolumen sea demasiado pequeño?\\
+§§\ref{subsec:guia-inventario}--\ref{subsec:guia-familia} & ¿De qué veinte deducciones depende el argumento?\\
+§§\ref{subsec:guia-pendientes-locales}--\ref{subsec:guia-coste-intercambios} & ¿Cómo se controlan los denominadores y los levantamientos?\\
+§§\ref{subsec:guia-entradas-analisis}--\ref{subsec:guia-auditoria-producto} & ¿Qué resultados se citan y dónde se usan sus hipótesis?\\
+\bottomrule
+\end{tabularx}
+\end{center}
 
-\paragraph{Alcance.}
-El cuaderno distingue las demostraciones que ofrece al lector de los
-resultados que recibe de las fuentes. El alcance de la verificación formal y del cotejo expositivo se precisa en el
-§\ref{subsec:guia-cierre} y en el inventario del §\ref{subsec:guia-inventario}.
+\paragraph{Segundo recorrido. Las veintiséis notas.}
+Las exposiciones A y B conducen a una suma de caracteres y a una
+cota unilateral en ventanas. Las Notas \ref{sec:sumas}--\ref{sec:caracteres} desarrollan el criterio
+analítico y las identidades de caracteres. Las Notas \ref{sec:marcos}--\ref{sec:auxiliares} estudian
+marcos, periodos, geometría, denominadores y parámetros. Las Notas \ref{sec:galois}--\ref{sec:estabilidad-integral}
+tratan las comparaciones aritméticas y homológicas. Las Notas \ref{sec:theta-integral} y \ref{sec:levantamientos-uniformes}
+vuelven a los levantamientos theta y a las condiciones locales.
+
+\paragraph{Cómo comparar los recorridos.}
+La \hyperref[fin:mapa]{concordancia final} reúne los pasajes sobre
+una misma pregunta. Distingue las \hyperref[fin:ventanas]{dos cotas
+unilaterales} y precisa el \hyperref[fin:alcance]{alcance de la
+verificación formal}. La realización uniforme de los certificados
+de la Nota \ref{sec:levantamientos-uniformes} queda abierta en el segundo recorrido.
 
 \clearpage
 \begingroup
@@ -140,4 +132,6 @@ resultados que recibe de las fuentes. El alcance de la verificación formal y de
 \input{tex/capitulos/26-levantamientos-locales-filas-y-control-uniforme}
 \clearpage
 \input{tex/referencias}
+\clearpage
+\input{tex/concordancia}
 \end{document}

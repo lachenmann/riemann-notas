@@ -1,0 +1,204 @@
+\section*{Concordancia de los dos recorridos}
+\label{fin:mapa}
+\addcontentsline{toc}{section}{Concordancia de los dos recorridos}
+
+\subsection*{Una pregunta, dos lugares de lectura}
+Para seguir el argumento desde un cero supuesto, léanse los §§\ref{subsec:guia-grh}--\ref{subsec:guia-cierre}.
+Para entender por qué intervienen las ventanas en las exposiciones A y B,
+conviene partir de \eqref{eq:hpsi} y leer la Nota \ref{sec:ventanas}. El cuadro agrupa
+pasajes que responden a preguntas afines. Cada columna conserva sus
+propias hipótesis.
+
+\begin{center}
+\small
+\renewcommand{\arraystretch}{1.2}
+\begin{tabularx}{\linewidth}{@{}YYY@{}}
+\toprule
+\textbf{Pregunta} & \textbf{Edición compacta} & \textbf{Notas de estudio}\\
+\midrule
+¿Qué huella deja un cero? &
+§§\ref{subsec:guia-grh} y \ref{subsec:guia-transformada}. Residuos de la diferencia de multiplicidades. &
+Notas \ref{sec:sumas} y \ref{sec:caracteres}. Residuos y selección de caracteres con pesos positivos.\\
+¿Dónde se necesita la cota superior? &
+§§\ref{subsec:guia-dos-escalas}, \ref{subsec:guia-landau} y \ref{subsec:guia-auditoria-escalas}. Elección de la segunda escala y lema de Landau. &
+Notas \ref{sec:ventanas} y \ref{sec:parametros}. Una ventana entera y un umbral común para los errores.\\
+¿Cómo se fijan los primos auxiliares? &
+§§\ref{subsec:guia-torcidos}--\ref{subsec:guia-torre}. El torcido, las progresiones y los datos de la torre. &
+Notas \ref{sec:parametros} y \ref{sec:auxiliares}. Elección de la pareja y uniformidad al cambiar la progresión.\\
+¿Qué se mide al proyectar? &
+§§\ref{subsec:guia-cortas}--\ref{subsec:guia-suficiencia} y \ref{subsec:guia-generadores}--\ref{subsec:guia-momentos}. Norma, índice y dimensión de las imágenes. &
+Notas \ref{sec:proyecciones} y \ref{sec:marcos}--\ref{sec:geometria}. Coste integral de proyectar, marcos y pendientes.\\
+¿Dónde aparecen los denominadores? &
+§§\ref{subsec:guia-determinantes}--\ref{subsec:guia-numero-clases}. Emparejamientos, caracteres auxiliares y valores de Hecke. &
+Notas \ref{sec:cohomologia} y \ref{sec:galois}--\ref{sec:finitud-uniforme}. Congruencias, clases de Selmer y control local.\\
+¿Cómo se comparan los volúmenes? &
+§§\ref{subsec:guia-altura-base}--\ref{subsec:guia-formas-largas} y \ref{subsec:guia-auditoria-gram}--\ref{subsec:guia-auditoria-producto}. Una familia de filas y dos cotas de altura. &
+Notas \ref{sec:periodos}, \ref{sec:theta-integral} y \ref{sec:levantamientos-uniformes}. Periodos, retículos, filtración del defecto y costes locales.\\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+\paragraph{Seguir una dependencia.}
+Por ejemplo, la cota del §\ref{subsec:guia-razon-volumen} presupone que los dos levantamientos
+que se comparan tienen la misma dimensión de partida. En el §\ref{subsec:guia-inventario}
+esa cuestión pertenece a D16. El §\ref{subsec:guia-determinantes-firmas} pasa de la igualdad de trazas
+a la igualdad de dimensiones evaluando en la identidad. El §\ref{subsec:guia-entradas-levantamientos}
+indica en qué momento se necesita además la positividad de esa
+dimensión. Para comprobar la cancelación, se puede volver directamente
+a \eqref{eq:auditoria-compresion}.
+
+\paragraph{La capa fija.}
+Las Notas \ref{sec:capa-fija}--\ref{sec:estabilidad-integral} desarrollan la estimación para una capa fija. En
+particular, la Nota \ref{sec:transporte-selmer} explica el alcance de la constante $C_K=111$
+y la Nota \ref{sec:estabilidad-integral} reúne los resultados de estabilidad. Al pasar a las
+Notas \ref{sec:theta-integral} y \ref{sec:levantamientos-uniformes} vuelven a variar los datos locales. Las cantidades que
+hay que acotar simultáneamente están enumeradas en
+\eqref{eq:lu-datos-uniformes}. La última página muestra un ejemplo
+de por qué importa fijar las cotas antes de variar los datos.
+
+\clearpage
+\subsection*{Dos sumas y dos usos de una ventana}
+\label{fin:ventanas}
+\addcontentsline{toc}{subsection}{Dos sumas y dos usos de una ventana}
+
+\paragraph{Una misma transformación.}
+Sea $R_{d,M}$ el error de \eqref{eq:guia-grh-error}. El §\ref{subsec:guia-grh}
+integra $E(v)=R_{d,M}(e^v)$ contra $e^{(1-s)v}$. Si $x=e^v$,
+entonces $\dd v=\dd x/x$ y, en el semiplano inicial $\Ree s>2$,
+\[
+ \int_0^\infty E(v)e^{(1-s)v}\dd v
+ =\int_1^\infty R_{d,M}(x)x^{-s}\dd x
+ =\int_1^\infty \bigl[xR_{d,M}(x)\bigr]x^{-s-1}\dd x .
+\]
+Por eso, al comparar con la transformada de la Nota \ref{sec:sumas}, conviene
+escribir $xR_{d,M}(x)$. El factor $x$ explica la unidad de diferencia
+entre los exponentes $\beta-1$ y $\beta$.
+
+\paragraph{Dos combinaciones distintas.}
+En la Nota \ref{sec:sumas}, $G_\chi$ es la suma corregida de un solo carácter.
+La combinación $H_\psi$ de \eqref{eq:hpsi} corresponde a
+$\mathcal G_\psi$ en B. En el caso auxiliar $M=1$ del §\ref{subsec:guia-grh}, para
+el carácter cuadrático $\kappa_d$ de orden dos, tenemos
+\[
+ xR_{d,1}=G_1-G_{\kappa_d},\qquad
+ H_{\kappa_d}=G_1+\tfrac17 G_{\kappa_d}.
+\]
+Si un punto $\rho$ de la franja fuera un cero simple de ambas
+funciones $L$, los residuos de las dos transformadas individuales
+valdrían $1/[\rho(1-\rho)]$ por \eqref{eq:residuo}. La primera
+combinación daría cero y la segunda daría $8/[7\rho(1-\rho)]$.
+Esto explica la precaución de D03 con los ceros de los torcidos.
+Los pesos positivos de $H_\psi$ impiden esa cancelación, pero dejan
+abierto el signo de $H_\psi(x)$.
+
+\paragraph{El argumento libre y el argumento elegido.}
+En el §\ref{subsec:guia-dos-escalas} se fija un $x$ grande cualquiera. Se elige \emph{un}
+$u$ en $[\tau,\tau^2]$, con $\tau=10^6\log x$, y se pone $x_1=e^u$.
+El resultado de \eqref{eq:guia-grh-cota} se refiere al $x$ inicial.
+Para cada primo admisible $d$ la cota vale en toda una semirrecta.
+
+En las Notas \ref{sec:sumas} y \ref{sec:ventanas}, dada $\eta>0$, se buscan valores arbitrariamente
+grandes de $Y$ para los que $H_\psi(x)\le x^{1/2+\eta}$ en
+\emph{todo} $[Y,Y^{3/2}]$. Para un supuesto cero con parte real
+$\sigma>1/2$ en la franja, se toma $0<\eta<\sigma-1/2$.
+En la Proposición~\ref{vent-corolario} se usan entonces
+$\theta=1/2+\eta$, $\delta=1/2$ y $C=1$. El cambio $U=\log Y$
+produce el intervalo completo $[U,3U/2]$. Un solo punto favorable
+de ese intervalo dejaría sin controlar la integral de \eqref{vent-hipotesis}.
+
+\paragraph{Dos símbolos que se reutilizan.}
+En los §§\ref{subsec:guia-altura-base} y \ref{subsec:guia-auditoria-gram}, $G_1(X)$ es la matriz de Gram de una base
+levantada con el carácter trivial. En la Nota \ref{sec:sumas}, $G_1(x)$ es una
+función real de una variable real. El argumento y la definición local
+distinguen las dos notaciones.
+
+También $B_0$ cambia de sentido. En el §\ref{subsec:guia-razon-volumen} se reparte el presupuesto
+$\mathcal B$ entre $m$ pasos y $k$ direcciones. En la Nota \ref{sec:levantamientos-uniformes} se
+toma el mayor de los costes locales normalizados de las columnas.
+Con los símbolos de cada pasaje, las definiciones son
+\[
+ \begin{aligned}
+ \text{§\ref{subsec:guia-razon-volumen}}\qquad & B_0=\mathcal B/(mk),\\
+ \text{§\ref{subsec:lu-presupuesto}}\qquad &
+ B_0=\max_{w\in\mathcal C} h_{0,w}/e_{\mathcal O}.
+ \end{aligned}
+\]
+En la segunda línea, el máximo del conjunto vacío se toma igual a
+cero. Sustituir una definición por la otra introduciría una comparación
+entre dos estimaciones que el cuaderno no ha establecido.
+
+\paragraph{El factor dos de las pendientes.}
+Al pasar del §\ref{subsec:guia-reticulos} a la Nota \ref{sec:marcos} cambia la normalización de la pendiente.
+Para un subretículo de índice $J$ en rango $r>0$ sobre $\Q$, con la
+misma métrica, la pendiente usual disminuye en $(\log J)/r$.
+La de \eqref{eq:marcos-normalizacion} disminuye en $2(\log J)/r$
+por \eqref{eq:marcos-coste-indice}. Este factor se aplica al pasar
+a pendientes. El índice sigue valiendo $J$.
+
+\clearpage
+\subsection*{Qué se verificó y qué queda abierto}
+\label{fin:alcance}
+\addcontentsline{toc}{subsection}{Qué se verificó y qué queda abierto}
+
+\paragraph{La edición compacta.}
+El registro de H9.12 corresponde a \texttt{grh-compact} de
+\href{https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact}{\texttt{lsernau/grh-lean}}, revisión
+\texttt{72fead1}, con Lean~4.35.0. Consigna la reproducción con
+\texttt{leanchecker} de 794 módulos propios. Para cada una de las cinco
+declaraciones registra los axiomas \texttt{propext},
+\texttt{Classical.choice} y \texttt{Quot.sound}. Los enlaces siguientes
+permiten cotejar los \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/Statements.lean\#L3-L16}{enunciados}
+y las \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/Main.lean\#L4-L13}{declaraciones de salida}.
+
+\begin{description}[style=nextline,leftmargin=1.1em]
+\item[\texttt{riemannHypothesis} y \texttt{riemannZeta\_eq\_zero\_re}]
+Ambas declaraciones dan $\Ree s=1/2$ para todo cero de $\zeta$
+con $s\ne1$ y $s\notin\{-2,-4,\ldots\}$. El §\ref{subsec:guia-rh} trata también
+$s=0$, donde $\zeta(0)=-1/2$.
+\item[\texttt{LFunction\_ne\_zero\_of\_half\_lt\_re}]
+Para todo módulo $q\ge1$ y todo carácter, $L(s,\chi)\ne0$ si
+$\Ree s>1/2$ y se cumple $\chi\ne\chi_{0,q}$ o $s\ne1$.
+Esto permite $s=1$ para los caracteres no principales.
+Véase \eqref{eq:cierre-semiplano}.
+\item[\texttt{LFunction\_eq\_zero\_re}]
+Los ceros en $0<\Ree s<1$ tienen parte real $1/2$, también para
+caracteres inducidos. Los factores retirados en
+\eqref{eq:intro-inducido} no se anulan en esa franja.
+\item[\texttt{LFunction\_eq\_zero\_re\_of\_isPrimitive}]
+La misma conclusión se restringe a los caracteres primitivos.
+El §\ref{subsec:guia-reflexion} desarrolla el paso por la ecuación funcional.
+\end{description}
+
+\paragraph{El alcance del texto.}
+El registro formal se refiere a esa revisión del código. Las veinte
+deducciones D01--D20, sus ejemplos y sus explicaciones en español
+se han cotejado por lectura. Los §§\ref{subsec:guia-entradas-analisis}--\ref{subsec:guia-entradas-caracteres} identifican las entradas
+que se siguen citando. El espejo~\cite{lean} de las notas corresponde
+a otra revisión, \texttt{7cbf7a0}. Este cierre editorial conserva la
+distinción y no añade una ejecución de Lean.
+
+\paragraph{La cuestión abierta en la Nota \ref{sec:levantamientos-uniformes}.}
+La Proposición~\ref{prop:lu-presupuesto} deduce
+\eqref{eq:lu-presupuesto-uniforme} de \eqref{eq:lu-datos-uniformes}.
+Para ver qué significa esta condición, volvamos a la
+Proposición~\ref{prop:lu-smith}. En rango completo, por
+\eqref{eq:lu-menores}, basta exhibir un menor con valoración acotada
+para acotar la longitud de los invariantes. Si los datos varían,
+el menor que sirve de testigo también puede variar.
+
+Tomemos como ejemplo algebraico las matrices de una columna
+\[
+ B_n=\begin{pmatrix}\varpi^n\\\varpi^{n+1}\end{pmatrix},
+ \qquad
+ B'_n=\begin{pmatrix}\varpi^n\\\varpi^2\end{pmatrix}
+ \qquad(n\ge1).
+\]
+Las dos tienen rango uno. En la primera, el mínimo de las valoraciones
+es $n$. En la segunda es $\min(n,2)\le2$. El rango garantiza finitud
+en cada caso. Solo la segunda familia admite una cota común.
+
+Para la familia theta, la pregunta del §\ref{subsec:lu-frontera} es
+qué menores se pueden producir con ese control, junto con bases
+locales compatibles y condiciones de periodos para las filas. El
+ejemplo ilustra la exigencia de uniformidad. La construcción de
+esos datos aritméticos queda abierta en el recorrido de las notas.

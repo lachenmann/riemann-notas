@@ -2,7 +2,7 @@
 \label{sec:rango-homologico-ciclos}
 \fuente{A93, Proposición 9.4, pp.~67--74, en especial (9.8)--(9.16) y el Lema 9.6. Cotejo localizado del espejo Lean fijado en la revisión \texttt{7cbf7a0c}.}
 
-En la Nota 15, la potencia $Q^{r_2}$, con $Q=\ell^\nu$, desaparecía al comparar dos conteos. La Nota 16 acota los órdenes de torsión que sobreviven a esa cancelación. Falta explicar por qué el rango que interviene en el primer conteo es $r_2$, por qué sus dos órdenes de torsión pueden medirse en un solo tamaño matricial y cómo una relación entre divisores produce una evaluación sobre un ciclo. Estas tres preguntas tienen respuestas distintas. La primera utiliza una separación de clases homológicas y sus pesos; la segunda exige estabilidad integral; la tercera combina álgebra de ideales, homotopías de cadenas y reducción a cuerpos finitos.
+En la Nota \ref{sec:capa-fija}, la potencia $Q^{r_2}$, con $Q=\ell^\nu$, desaparecía al comparar dos conteos. La Nota \ref{sec:torsion-integral} acota los órdenes de torsión que sobreviven a esa cancelación. Falta explicar por qué el rango que interviene en el primer conteo es $r_2$, por qué sus dos órdenes de torsión pueden medirse en un solo tamaño matricial y cómo una relación entre divisores produce una evaluación sobre un ciclo. Estas tres preguntas tienen respuestas distintas. La primera utiliza una separación de clases homológicas y sus pesos; la segunda exige estabilidad integral; la tercera combina álgebra de ideales, homotopías de cadenas y reducción a cuerpos finitos.
 
 En esta nota desarrollamos las deducciones lineales y las construcciones integrales de retículos y prismas. Las entradas profundas de separación, descomposición de evaluaciones, estabilidad homológica y existencia de las familias de evaluación se indican en el punto donde se utilizan. La realización por bloques se desarrolla mediante un cambio semilineal de coordenadas y la clasificación de Steinitz. El cotejo de declaraciones Lean no equivale a una nueva ejecución del comprobador ni a una reconstrucción de toda su clausura de dependencias.
 
@@ -48,7 +48,7 @@ En particular, para $t=k$, el funcional se anula en la imagen filtrada si $2\le 
 El caso $t=0$ usa el producto vacío, igual a uno. Aplicar $a_{w,b^{t+1}N}$ a la diferencia \eqref{eq:rh-filtro} multiplica el valor anterior por $b^w-b^{t+2}$. Esto prueba la fórmula por inducción. Si $2\le w\le k+1$, el factor correspondiente a $i=w-2$ vale cero.
 \end{proof}
 
-El filtro elimina las evaluaciones de pesos superiores indicadas. Para peso uno, el producto es $b^k\prod_{i=1}^k(1-b^i)$. Cuando $b=\ell$ sus factores $1-\ell^i$ son unidades módulo $Q=\ell^\nu$, aunque $\ell^k$ no tiene por qué serlo. El mismo cálculo vale para evaluaciones en módulos sobre $\Z/Q$. De aquí procede exactamente la pérdida $\ell^k$ de la Nota 15. El caso $b=1$ también satisface la fórmula: para $k\ge1$ la imagen filtrada es cero. No hemos construido un idempotente ni dividido por el producto de factores.
+El filtro elimina las evaluaciones de pesos superiores indicadas. Para peso uno, el producto es $b^k\prod_{i=1}^k(1-b^i)$. Cuando $b=\ell$ sus factores $1-\ell^i$ son unidades módulo $Q=\ell^\nu$, aunque $\ell^k$ no tiene por qué serlo. El mismo cálculo vale para evaluaciones en módulos sobre $\Z/Q$. De aquí procede exactamente la pérdida $\ell^k$ de la Nota \ref{sec:capa-fija}. El caso $b=1$ también satisface la fórmula: para $k\ge1$ la imagen filtrada es cero. No hemos construido un idempotente ni dividido por el producto de factores.
 
 \subsection{Separar clases con un número finito de funcionales}
 
@@ -103,11 +103,11 @@ Supongamos la estabilidad integral anterior. Para todo $N\ge N_0=2(k+1)+4$ y tod
 Para el grado $k$ se cumple $N_0\ge2k+4$, y para $k+1$ se cumple la igualdad $N_0=2(k+1)+4$. Además $b^kN\ge N_0$. Un isomorfismo de grupos abelianos restringe a un isomorfismo de sus subgrupos de torsión: preserva las relaciones $ax=0$ y su inversa también. Se obtienen ambas igualdades.
 \end{proof}
 
-Un isomorfismo racional no basta: la inclusión $\Z\to\Z\oplus\Z/\ell^a$, $x\mapsto(x,0)$, se vuelve un isomorfismo sobre $\Q$, pero el grupo de llegada tiene torsión de orden $\ell^a$. Incluso el índice de una imagen libre puede ser arbitrario. La Nota 16 suministra una cota para la torsión en el tamaño $N_0$; para utilizarla en la Nota 15 necesitamos el transporte \eqref{eq:rh-ordenes} o una estimación alternativa igualmente uniforme.
+Un isomorfismo racional no basta: la inclusión $\Z\to\Z\oplus\Z/\ell^a$, $x\mapsto(x,0)$, se vuelve un isomorfismo sobre $\Q$, pero el grupo de llegada tiene torsión de orden $\ell^a$. Incluso el índice de una imagen libre puede ser arbitrario. La Nota \ref{sec:torsion-integral} suministra una cota para la torsión en el tamaño $N_0$; para utilizarla en la Nota \ref{sec:capa-fija} necesitamos el transporte \eqref{eq:rh-ordenes} o una estimación alternativa igualmente uniforme.
 
 \subsection{La cuenta homológica recuperada}
 
-Consideremos las familias primitivas de la Nota 15, con valores en un $\Z/Q$-módulo $B$. Sobre ciclos, la estabilización conserva su evaluación $\Phi_N$ y la repetición por $\ell$ bloques la multiplica por $\ell$. Las fronteras tienen evaluación cero.
+Consideremos las familias primitivas de la Nota \ref{sec:capa-fija}, con valores en un $\Z/Q$-módulo $B$. Sobre ciclos, la estabilización conserva su evaluación $\Phi_N$ y la repetición por $\ell$ bloques la multiplica por $\ell$. Las fronteras tienen evaluación cero.
 
 \begin{teorema}[Cota de valores filtrados]
 \label{thm:rh-valores}
@@ -118,7 +118,7 @@ Bajo las entradas de la Proposición~\ref{prop:rh-rango} y la estabilidad integr
 \end{equation}
 \end{teorema}
 \begin{proof}
-Elegimos un representante por cada valor y estabilizamos todos al mismo tamaño $N\ge N_0$. El Bockstein toma valores en $H_k(N)[Q]$, de cardinalidad a lo sumo $T_{N_0,k}$. La diferencia de dos ciclos de la misma fibra admite un levantamiento a un ciclo integral por la sucesión exacta de la Nota 15. Sobre la homología integral, el filtro multiplica la evaluación por $\ell^k$ veces una unidad módulo $Q$; por tanto cada valor de la diferencia multiplicada por $\ell^k$ se obtiene evaluando un elemento de $J_{N,\ell}$. El rango de este subgrupo es a lo sumo $r_2$ y su torsión está contenida en la de $H_{k+1}(\ell^kN)$. El conteo por generadores de un subconjunto finito de la Nota 15 acota las diferencias en una fibra por $Q^{r_2}T_{N_0,k+1}$. Multiplicar por el número de fibras prueba \eqref{eq:rh-conteo}.
+Elegimos un representante por cada valor y estabilizamos todos al mismo tamaño $N\ge N_0$. El Bockstein toma valores en $H_k(N)[Q]$, de cardinalidad a lo sumo $T_{N_0,k}$. La diferencia de dos ciclos de la misma fibra admite un levantamiento a un ciclo integral por la sucesión exacta de la Nota \ref{sec:capa-fija}. Sobre la homología integral, el filtro multiplica la evaluación por $\ell^k$ veces una unidad módulo $Q$; por tanto cada valor de la diferencia multiplicada por $\ell^k$ se obtiene evaluando un elemento de $J_{N,\ell}$. El rango de este subgrupo es a lo sumo $r_2$ y su torsión está contenida en la de $H_{k+1}(\ell^kN)$. El conteo por generadores de un subconjunto finito de la Nota \ref{sec:capa-fija} acota las diferencias en una fibra por $Q^{r_2}T_{N_0,k+1}$. Multiplicar por el número de fibras prueba \eqref{eq:rh-conteo}.
 \end{proof}
 
 Así se recupera el exponente exacto de la altura. No se requiere que $B$ sea finito; puede ser el producto de todas las evaluaciones de reducción. Tampoco se necesita estabilizar simultáneamente una familia infinita de ciclos: el tamaño común se elige para el conjunto finito que se cuenta.
@@ -174,7 +174,7 @@ Si $\beta=P_E^*(\gamma^{-1})\cdot\alpha$, entonces
 La aplicación divisor es un homomorfismo equivariante: $\operatorname{div}(\gamma^{-i}\alpha)=\gamma^{-i}\operatorname{div}(\alpha)$. Aplicar $P_E^*(\gamma^{-1})$ a \eqref{eq:rh-divisor} da el resultado porque $P_E^*(T)(T-a)=P_M(T)$.
 \end{proof}
 
-Por el lema de distribución de la Nota 15 (A93, Lema 9.6) existe una función entera $\eta$ sobre $C_Q^2$ cuyas imágenes por $f_t(x,y)=x+ty$ son cero para $t\ne t_0$ y, para $t=t_0$, iguales a $\sum_i p_i\delta_{\kappa^i}$, con $p_i$ los coeficientes de $P_M$. Para construir los retículos con un mismo divisor en cada fibra hay que distinguir las potencias de $\gamma$ que aparecen en el divisor del elemento $\beta$ y las potencias de $\kappa$ que identifican las fibras. Ambas están relacionadas por la acción sobre $\zeta$. En particular, la fibra de $1$ no es en general la única fibra de $\eta$ con suma distinta de cero. Los bloques sobre $L$, no los bloques escalares sobre $F$ tomados aisladamente, son los que permiten combinar estas potencias mediante el transporte semilineal. El siguiente lema identifica la condición de determinantes que deben satisfacer esos bloques.
+Por el lema de distribución de la Nota \ref{sec:capa-fija} (A93, Lema 9.6) existe una función entera $\eta$ sobre $C_Q^2$ cuyas imágenes por $f_t(x,y)=x+ty$ son cero para $t\ne t_0$ y, para $t=t_0$, iguales a $\sum_i p_i\delta_{\kappa^i}$, con $p_i$ los coeficientes de $P_M$. Para construir los retículos con un mismo divisor en cada fibra hay que distinguir las potencias de $\gamma$ que aparecen en el divisor del elemento $\beta$ y las potencias de $\kappa$ que identifican las fibras. Ambas están relacionadas por la acción sobre $\zeta$. En particular, la fibra de $1$ no es en general la única fibra de $\eta$ con suma distinta de cero. Los bloques sobre $L$, no los bloques escalares sobre $F$ tomados aisladamente, son los que permiten combinar estas potencias mediante el transporte semilineal. El siguiente lema identifica la condición de determinantes que deben satisfacer esos bloques.
 
 \subsection{Realización de un determinante por retículos}
 
@@ -214,7 +214,7 @@ Sean $G$ un grupo, $H\le G$, $\rho:U\to G$ un homomorfismo, $d_t:C_Q\to U$ y $g_
 \end{equation}
 \end{proposicion}
 \begin{proof}
-Usamos el prisma $P_g$ de la Nota 15, con $\partial P_g+P_g\partial=(\operatorname{conj}_{g^{-1}})_*-1$. Pongamos $c_t=(\rho d_t)_*c_E$ y $W=\rho_*w$; son cadenas de $H$ y $\partial W=\sum_t n_tc_t$. Cada $P_{g_t}c_t$ es ciclo por la conmutación supuesta. El prisma multiplicativo, aplicado a un ciclo, satisface módulo fronteras
+Usamos el prisma $P_g$ de la Nota \ref{sec:capa-fija}, con $\partial P_g+P_g\partial=(\operatorname{conj}_{g^{-1}})_*-1$. Pongamos $c_t=(\rho d_t)_*c_E$ y $W=\rho_*w$; son cadenas de $H$ y $\partial W=\sum_t n_tc_t$. Cada $P_{g_t}c_t$ es ciclo por la conmutación supuesta. El prisma multiplicativo, aplicado a un ciclo, satisface módulo fronteras
 \[
  P_{g_t h_t}c_t\equiv P_{g_t}c_t+P_{h_t}(\operatorname{conj}_{g_t^{-1}})_*c_t
  =P_{g_t}c_t+P_{h_t}c_t.
@@ -290,7 +290,7 @@ En un subgrupo estable bajo $\gamma$ donde esas reducciones existen, se tiene $W
 En $W(\gamma^{-1}\delta)$ reindexamos $j-1$ módulo $d$. El coeficiente nuevo es $a^{j'+1}$; para $j'=d-1$ se sustituye $a^d$ por uno en $A$, que es legítimo. Por tanto se obtiene $aW(\delta)$. Como $W$ es un homomorfismo a un grupo aditivo, aplicar el polinomio $P_E^*(\gamma^{-1})$ equivale a multiplicar su valor por $P_E^*(a)=D_E$. Finalmente $W(\alpha)=v_r(N_a(\alpha))$ por la definición de $v_r$.
 \end{proof}
 
-La orientación inversa de $\gamma$ en la relación de divisores es decisiva. Con $\gamma$ en vez de $\gamma^{-1}$, el peso sería $a^{-1}$ módulo $Q$ y el mismo interpolador no estaría justificado. La fórmula \eqref{eq:rh-norma} explica la aparición de $D_E$ sin suponer que sea invertible. Su valoración exacta, calculada en la Nota 15, es $2Ec+2v_\ell(E!)$.
+La orientación inversa de $\gamma$ en la relación de divisores es decisiva. Con $\gamma$ en vez de $\gamma^{-1}$, el peso sería $a^{-1}$ módulo $Q$ y el mismo interpolador no estaría justificado. La fórmula \eqref{eq:rh-norma} explica la aparición de $D_E$ sin suponer que sea invertible. Su valoración exacta, calculada en la Nota \ref{sec:capa-fija}, es $2Ec+2v_\ell(E!)$.
 
 \subsection{Los portadores: agrupar una órbita de pesos}
 
@@ -314,7 +314,7 @@ Cada fibra es no vacía porque $f_t$ es sobreyectiva. La Proposición~\ref{prop:
 En las condiciones anteriores, existe un mapa $g_{t_0}\in\operatorname{GL}_L(V)$ que lleva $P$ a $P'$, conmuta con $\rho d_{t_0}$ y, tras un cambio $L$-lineal de coordenadas, es una suma de mapas $F$-lineales. El mapa de la órbita distinguida tiene determinante $\beta=P_E^*(\gamma^{-1})\cdot\alpha$ sobre $F$; los demás tienen determinante uno.
 \end{proposicion}
 \begin{proof}
-La acción de $\gamma$ sobre $\zeta$ tiene orden $d$, pues $\kappa$ tiene orden $\ell^{\nu-c}$ módulo $Q$ (la fórmula de valoración de la Nota 15 lo prueba, también en $\ell=2$ con $c\ge2$). La órbita de $1$ bajo multiplicación por $\kappa$ es $\mathcal U=\{\kappa^j:0\le j<d\}$; todos sus elementos son distintos módulo $Q$. Para cada $x$ con $f_{t_0}(x)=\kappa^j$, cambiamos su coordenada por $\gamma^{-j}$. Este mapa $B$ es $L$-lineal porque $\gamma$ fija $L$. En las demás coordenadas ponemos $B=1$. En la unión de las fibras de $\mathcal U$ la representación conjugada por $B$ es escalar de peso uno: $\gamma^{-j}(\zeta^{\kappa^j u})=\zeta^u$. Además $B(P)=P$ y el nuevo ideal de la coordenada $x$ es $\gamma^{-j}I(\eta(x)D)$.
+La acción de $\gamma$ sobre $\zeta$ tiene orden $d$, pues $\kappa$ tiene orden $\ell^{\nu-c}$ módulo $Q$ (la fórmula de valoración de la Nota \ref{sec:capa-fija} lo prueba, también en $\ell=2$ con $c\ge2$). La órbita de $1$ bajo multiplicación por $\kappa$ es $\mathcal U=\{\kappa^j:0\le j<d\}$; todos sus elementos son distintos módulo $Q$. Para cada $x$ con $f_{t_0}(x)=\kappa^j$, cambiamos su coordenada por $\gamma^{-j}$. Este mapa $B$ es $L$-lineal porque $\gamma$ fija $L$. En las demás coordenadas ponemos $B=1$. En la unión de las fibras de $\mathcal U$ la representación conjugada por $B$ es escalar de peso uno: $\gamma^{-j}(\zeta^{\kappa^j u})=\zeta^u$. Además $B(P)=P$ y el nuevo ideal de la coordenada $x$ es $\gamma^{-j}I(\eta(x)D)$.
 
 El divisor del producto de estos ideales transformados es
 \[
@@ -357,7 +357,7 @@ El denominador $b$ es invertible en $\mathbb F$, así que la reducción de $P[1/
 Para $t\ne t_0$ todos los determinantes son uno. Por naturalidad del prisma y la aditividad de $\theta$, la evaluación es la suma de los valores \eqref{eq:rh-normalizacion} de estos bloques, todos cero porque $v(1)=0$. Para $t=t_0$ conjugamos primero por $B$; este es un isomorfismo $R[1/b]$-lineal y se reduce a un isomorfismo, de manera que la evaluación no cambia. Por la Proposición~\ref{prop:rh-orbita}, en el bloque distinguido la representación tiene peso uno sobre $F$ y el determinante es $\beta$. En las restantes fibras los determinantes son uno. Tras descomponer la fibra de $F$, los pesos distinguidos son $\kappa^j$ y los determinantes $r(\gamma^j\beta)$. La normalización da $(\kappa^j)^E v_r(\gamma^j\beta)=a^j v_r(\gamma^j\beta)$; al sumar se obtiene \eqref{eq:rh-bloques}. Todas las fracciones de la fórmula se reducen como unidades por la elección de $b$.
 \end{proof}
 
-El argumento admite reducciones de grado absoluto superior a uno cuando la restricción a $R$ sigue siendo sobreyectiva. La condición más estrecha de grado absoluto uno, usada en la Nota 15 para detección mediante Chebotarev, garantiza esa sobreyectividad. La elección de $b$ no exige que el primo detector tenga tamaño acotado.
+El argumento admite reducciones de grado absoluto superior a uno cuando la restricción a $R$ sigue siendo sobreyectiva. La condición más estrecha de grado absoluto uno, usada en la Nota \ref{sec:capa-fija} para detección mediante Chebotarev, garantiza esa sobreyectividad. La elección de $b$ no exige que el primo detector tenga tamaño acotado.
 
 \subsection{Ensamblaje de la especialización}
 
@@ -379,7 +379,7 @@ El teorema reconstruye el mecanismo de A93, (9.16), mediante un argumento propio
 
 \subsection{La cancelación de la altura no cambia}
 
-La identidad \eqref{eq:rh-especializacion} tiene exactamente el grado y el coeficiente exigidos por la Nota 15. Aplicando la familia primitiva del Lema~\ref{lem:rh-primitiva}, el Teorema~\ref{thm:rh-valores} y la detección de potencias globales de la Nota 15, se obtiene la cota para todo conjunto finito separado de relaciones
+La identidad \eqref{eq:rh-especializacion} tiene exactamente el grado y el coeficiente exigidos por la Nota \ref{sec:capa-fija}. Aplicando la familia primitiva del Lema~\ref{lem:rh-primitiva}, el Teorema~\ref{thm:rh-valores} y la detección de potencias globales de la Nota \ref{sec:capa-fija}, se obtiene la cota para todo conjunto finito separado de relaciones
 \[
  \#S\le Q^{r_2}T_{4E+6,2E}(L)T_{4E+6,2E+1}(L).
 \]
@@ -431,6 +431,6 @@ En $\Z^2$ tomemos los retículos $P=\Z\oplus 2\Z$ y $P'=3\Z\oplus\Z$. ¿Puede un
 \begin{ejercicio}[El primer torcido]
 Para $E=1$, determinar el parámetro interno de \texttt{zc}, el grado par, el grado del prisma y el tamaño estable. ¿Qué hipótesis de rango subsiste?
 \end{ejercicio}
-\paragraph{Solución.} $j=0$, el ciclo base tiene grado $2$, el prisma grado $3$ y $N_0=10$. Se necesitan $3<r_2$ y $3<\ell^c$ para aplicar las dos entradas correspondientes. No se pueden deducir de la mera existencia de una raíz de orden $\ell$ en $L$. La extensión auxiliar de la Nota 15 es precisamente una entrada que permite imponer esas desigualdades.
+\paragraph{Solución.} $j=0$, el ciclo base tiene grado $2$, el prisma grado $3$ y $N_0=10$. Se necesitan $3<r_2$ y $3<\ell^c$ para aplicar las dos entradas correspondientes. No se pueden deducir de la mera existencia de una raíz de orden $\ell$ en $L$. La extensión auxiliar de la Nota \ref{sec:capa-fija} es precisamente una entrada que permite imponer esas desigualdades.
 
 \paragraph{Continuidad.} Las Notas~\ref{sec:clases-unidades} y~\ref{sec:transporte-selmer} desarrollan la comparación aritmética y la extensión auxiliar. Las Notas~\ref{sec:evaluaciones-finitas}--\ref{sec:estabilidad-integral} desarrollan los proveedores homológicos. Las hipótesis locales de este capítulo se conservan para que cada deducción sea verificable por separado; el ensamblaje no constituye una certificación de GRH.

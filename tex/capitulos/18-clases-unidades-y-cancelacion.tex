@@ -2,7 +2,7 @@
 \label{sec:clases-unidades}
 \fuente{A93, Proposición 9.4, en particular (9.13)--(9.19), pp.~69--72. Cotejo localizado con \texttt{SCount} y \texttt{sCount} del espejo Lean fijado en \texttt{7cbf7a0c}.}
 
-La Nota 15 dedujo la cota de la capa fija desde varias entradas. La Nota 16 desarrolló la estimación de los dos órdenes de torsión homológica. La Nota 17 estudió el rango filtrado, el transporte integral de torsión y la realización de ciclos. El propósito de esta nota es reconstruir la comparación de clases y unidades que convierte el conteo de evaluaciones en una estimación independiente de la altura de la torre.
+La Nota \ref{sec:capa-fija} dedujo la cota de la capa fija desde varias entradas. La Nota \ref{sec:torsion-integral} desarrolló la estimación de los dos órdenes de torsión homológica. La Nota \ref{sec:rango-homologico-ciclos} estudió el rango filtrado, el transporte integral de torsión y la realización de ciclos. El propósito de esta nota es reconstruir la comparación de clases y unidades que convierte el conteo de evaluaciones en una estimación independiente de la altura de la torre.
 
 El factor que permite esa independencia no se obtiene estimando por separado el número de clases de cada cuerpo de la torre. Aparece como el índice exacto de un operador sobre las unidades libres del cuerpo superior. Un segundo argumento, de descenso por Hilbert 90, controla el número de generadores de un grupo auxiliar mediante datos del cuerpo inferior. Los dos argumentos deben utilizar el mismo operador torcido.
 
@@ -21,7 +21,7 @@ Escribimos $I=\operatorname{Div}(F)$ para el grupo libre abeliano sobre los prim
  \delta=\gamma^{-1}-a.
  \label{eq:cu-delta}
 \end{equation}
-En un grupo multiplicativo escribiremos $\delta(x)=\gamma^{-1}(x)x^{-a}$. En un grupo aditivo, $\delta(x)=\gamma^{-1}x-ax$. Esta convención concuerda con la relación $\operatorname{div}\alpha=\delta D$ de las Notas 15 y 17, y con \texttt{DivDel} y \texttt{EqHom} del código.
+En un grupo multiplicativo escribiremos $\delta(x)=\gamma^{-1}(x)x^{-a}$. En un grupo aditivo, $\delta(x)=\gamma^{-1}x-ax$. Esta convención concuerda con la relación $\operatorname{div}\alpha=\delta D$ de las Notas \ref{sec:capa-fija} y \ref{sec:rango-homologico-ciclos}, y con \texttt{DivDel} y \texttt{EqHom} del código.
 
 \begin{lema}[Valoraciones de la capa]
 \label{lem:cu-lte}
@@ -261,7 +261,7 @@ El mapa $S_L\to(\Z/\ell)^{s_\ell(L)}$ formado por las valoraciones en los primos
 La primera flecha es inyectiva: si una unidad es una potencia $\ell$-ésima en $L^\times$, su raíz tiene divisor cero y es una unidad. Por Dirichlet, el grupo de unidades es la suma de un grupo cíclico finito y un grupo libre de rango $r-1$. El cociente por potencias tiene a lo sumo $\ell^r$ elementos. Si $\#\operatorname{Cl}(L)[\ell]=\ell^t$, entonces $2^t\le\ell^t\le h_L$, por lo que $t\le\lfloor\log_2h_L\rfloor$. Esto prueba la primera cota. Finalmente, $s_\ell(L)\le n$ y $r\le n$, lo que da la segunda.
 \end{proof}
 
-El nombre \texttt{SelL} en Lean se refiere a este cociente elemental con divisibilidad de valoraciones fuera de $\ell$. No presupone que sea el Selmer de la representación de Tate de la Nota 15. No identificaremos ambos grupos sin establecer los mapas de comparación.
+El nombre \texttt{SelL} en Lean se refiere a este cociente elemental con divisibilidad de valoraciones fuera de $\ell$. No presupone que sea el Selmer de la representación de Tate de la Nota \ref{sec:capa-fija}. No identificaremos ambos grupos sin establecer los mapas de comparación.
 
 \subsection{Descenso de invariantes: dos datos finitos}
 
@@ -361,7 +361,7 @@ Este teorema reconstruye la comparación de A93, (9.19), desde los teoremas clá
 
 \subsection{Cancelar la altura y conservar la pérdida exacta}
 
-En las Notas 15 y 17 la entrada homológica y la realización de ciclos proporcionan, bajo sus respectivas hipótesis, una cota común
+En las Notas \ref{sec:capa-fija} y \ref{sec:rango-homologico-ciclos} la entrada homológica y la realización de ciclos proporcionan, bajo sus respectivas hipótesis, una cota común
 \begin{equation}
  B=Q^r T_{4E+6,2E}(L)T_{4E+6,2E+1}(L),
  \label{eq:cu-B}
@@ -375,16 +375,16 @@ para los conjuntos separados con $b=B_E$. Aquí $T_{N,j}(L)$ es el orden de la t
 Es la forma de A93, (9.13). Ninguno de los factores del miembro derecho depende de $\nu$. El uso de $r$ en ambos conteos es esencial: una cota homológica con un exponente $r+1$ dejaría un factor $Q$ después de la cancelación.
 
 \paragraph{Un refinamiento que ahora puede justificarse.}
-La Nota 15 calculó la valoración exacta del interpolador
+La Nota \ref{sec:capa-fija} calculó la valoración exacta del interpolador
 $D_E=\prod_{0\le j<2E+1,\ j\ne E}(\kappa^E-\kappa^j)$. El Lema~\ref{lem:cu-lte}, aplicado a las diferencias de exponentes, da
 \begin{equation}
  v_\ell(D_E)=2Ec+2v_\ell(E!),\qquad
  b_{\mathrm{ex}}=2E+2Ec+2v_\ell(E!).
  \label{eq:cu-bexacto}
 \end{equation}
-La segunda cantidad incluye el factor homológico $\ell^{2E}$. Si la evaluación de la Nota 17 produce $D_E v_r(N_a(\alpha))$ y se dispone de las mismas familias de reducción y detección de potencias, la separación se demuestra también para $b=b_{\mathrm{ex}}$. En efecto, de la igualdad de valores multiplicados por $\ell^{2E}$ se deduce la anulación del valor de la norma elevada a $\ell^{b_{\mathrm{ex}}}$, pues $\ell^{2E}D_E$ difiere de esa potencia por una unidad $\ell$-ádica. La detección global de la Nota 15 conserva entonces el mismo $B$.
+La segunda cantidad incluye el factor homológico $\ell^{2E}$. Si la evaluación de la Nota \ref{sec:rango-homologico-ciclos} produce $D_E v_r(N_a(\alpha))$ y se dispone de las mismas familias de reducción y detección de potencias, la separación se demuestra también para $b=b_{\mathrm{ex}}$. En efecto, de la igualdad de valores multiplicados por $\ell^{2E}$ se deduce la anulación del valor de la norma elevada a $\ell^{b_{\mathrm{ex}}}$, pues $\ell^{2E}D_E$ difiere de esa potencia por una unidad $\ell$-ádica. La detección global de la Nota \ref{sec:capa-fija} conserva entonces el mismo $B$.
 
-La comparación que acabamos de demostrar vale para cualquier $b\ge0$. Por ello sí permite, bajo esas mismas hipótesis de evaluación y detección, reemplazar $B_E$ por $b_{\mathrm{ex}}$ en \eqref{eq:cu-final}. Esto completa el argumento adicional que la Nota 15 había dejado pendiente al advertir que no bastaba optimizar el interpolador. No se atribuye esta mejora numérica al enunciado literal de \texttt{SFew}, que conserva el exponente grueso. Tampoco se altera el exponente global $C_K=111$ de las Notas 15--16, cuya deducción utiliza la forma gruesa y las entradas homológicas desarrolladas posteriormente en las Notas~\ref{sec:evaluaciones-finitas}--\ref{sec:estabilidad-integral}.
+La comparación que acabamos de demostrar vale para cualquier $b\ge0$. Por ello sí permite, bajo esas mismas hipótesis de evaluación y detección, reemplazar $B_E$ por $b_{\mathrm{ex}}$ en \eqref{eq:cu-final}. Esto completa el argumento adicional que la Nota \ref{sec:capa-fija} había dejado pendiente al advertir que no bastaba optimizar el interpolador. No se atribuye esta mejora numérica al enunciado literal de \texttt{SFew}, que conserva el exponente grueso. Tampoco se altera el exponente global $C_K=111$ de las Notas \ref{sec:capa-fija}--\ref{sec:torsion-integral}, cuya deducción utiliza la forma gruesa y las entradas homológicas desarrolladas posteriormente en las Notas~\ref{sec:evaluaciones-finitas}--\ref{sec:estabilidad-integral}.
 
 \subsection{Cotejo con el ensamblaje Lean}
 

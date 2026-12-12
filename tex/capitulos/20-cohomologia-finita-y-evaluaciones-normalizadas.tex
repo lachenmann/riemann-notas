@@ -2,9 +2,9 @@
 \label{sec:evaluaciones-finitas}
 \fuente{A93, Proposición 9.4, (9.12) y (9.16), pp.~68--71; cotejo de \texttt{SZc}, \texttt{SPrismMul}, \texttt{SCoc}, \texttt{STrans}, \texttt{SThetaOf} y \texttt{SPhi} en el espejo Lean fijado en \texttt{7cbf7a0c}.}
 
-La construcción de los ciclos aritméticos de la Nota 17 requiere evaluaciones que no solo se anulen sobre fronteras, sino que sean aditivas respecto de las representaciones. Si se fija un cuerpo finito y una forma lineal en las cadenas de su grupo multiplicativo, esa forma no determina de manera inmediata una evaluación en el grupo lineal de cualquier dimensión. El paso que falta es la construcción de una transferencia compatible con las sumas directas.
+La construcción de los ciclos aritméticos de la Nota \ref{sec:rango-homologico-ciclos} requiere evaluaciones que no solo se anulen sobre fronteras, sino que sean aditivas respecto de las representaciones. Si se fija un cuerpo finito y una forma lineal en las cadenas de su grupo multiplicativo, esa forma no determina de manera inmediata una evaluación en el grupo lineal de cualquier dimensión. El paso que falta es la construcción de una transferencia compatible con las sumas directas.
 
-El desarrollo se divide en dos partes. Primero se construye un cociclo sobre el grupo multiplicativo mediante una elevación entera de un logaritmo discreto. Después se transfiere este cociclo a grupos lineales mediante las rectas de un espacio proyectivo. La normalización por el determinante se demuestra por un argumento de matrices elementales y se verifica también directamente mediante la transferencia. Reconstruimos además la identidad multiplicativa del prisma que la Nota 17 utilizaba como entrada. Estos resultados no suponen un cálculo de toda la cohomología de un grupo lineal finito.
+El desarrollo se divide en dos partes. Primero se construye un cociclo sobre el grupo multiplicativo mediante una elevación entera de un logaritmo discreto. Después se transfiere este cociclo a grupos lineales mediante las rectas de un espacio proyectivo. La normalización por el determinante se demuestra por un argumento de matrices elementales y se verifica también directamente mediante la transferencia. Reconstruimos además la identidad multiplicativa del prisma que la Nota \ref{sec:rango-homologico-ciclos} utilizaba como entrada. Estos resultados no suponen un cálculo de toda la cohomología de un grupo lineal finito.
 
 \subsection{Coeficientes, grado y enunciado que se debe obtener}
 
@@ -17,9 +17,9 @@ Como $K$ es cíclico de orden $s-1$, se cumple
 \end{equation}
 La segunda igualdad, y no solamente que $Q$ sea primo con la característica de $\mathbb F$, será la razón de la aditividad.
 
-Para un grupo $G$, se usa el complejo bar inhomogéneo no normalizado $C_m(G,A)$, con símbolos $[g_1|\cdots|g_m]$ y frontera de la Nota 15. En grado cero hay un único símbolo vacío. Una representación $\rho:G\to\operatorname{GL}(V)$, con $V$ un espacio vectorial finito-dimensional sobre $\mathbb F$, induce un mapa de cadenas $\rho_*$. Denotamos por $Z_m$ y $B_m$ los ciclos y las fronteras.
+Para un grupo $G$, se usa el complejo bar inhomogéneo no normalizado $C_m(G,A)$, con símbolos $[g_1|\cdots|g_m]$ y frontera de la Nota \ref{sec:capa-fija}. En grado cero hay un único símbolo vacío. Una representación $\rho:G\to\operatorname{GL}(V)$, con $V$ un espacio vectorial finito-dimensional sobre $\mathbb F$, induce un mapa de cadenas $\rho_*$. Denotamos por $Z_m$ y $B_m$ los ciclos y las fronteras.
 
-En esta nota el parámetro $E$ es el torcido aritmético de A93. En \texttt{HasVal.lean} se escribe un índice interno $e=E-1$: \texttt{zc q e} tiene grado $2e+2=2E$, y el prisma tiene grado $2e+3=2E+1$. Esto concuerda con la Nota 17, incluido $E=1$.
+En esta nota el parámetro $E$ es el torcido aritmético de A93. En \texttt{HasVal.lean} se escribe un índice interno $e=E-1$: \texttt{zc q e} tiene grado $2e+2=2E$, y el prisma tiene grado $2e+3=2E+1$. Esto concuerda con la Nota \ref{sec:rango-homologico-ciclos}, incluido $E=1$.
 
 Se busca una familia de formas $A$-lineales
 \begin{equation}
@@ -61,7 +61,7 @@ Ambas cadenas son ciclos, por naturalidad de la frontera. No se requiere que $x$
 
 \subsection{El prisma y la identidad de dos inserciones}
 
-Para un elemento $g$ de un grupo $G$, sea $f_g(a)=g^{-1}ag$. En el complejo bar, el prisma de la Nota 15 es
+Para un elemento $g$ de un grupo $G$, sea $f_g(a)=g^{-1}ag$. En el complejo bar, el prisma de la Nota \ref{sec:capa-fija} es
 \begin{equation}
  P_g[a_1|\cdots|a_m]=\sum_{i=0}^m(-1)^i
  [a_1|\cdots|a_i|g|f_g(a_{i+1})|\cdots|f_g(a_m)].
@@ -98,7 +98,7 @@ Para comprobar los signos, se agrupan las caras de cada término según su posic
 Las caras que cruzan una inserción cancelan entre cortes consecutivos, pues $a g=g f_g(a)$ y $f_g(a)h=h f_{gh}(a)$. Restan tres tipos. Si $i=0$ y se suprime $g$, el signo es $(-1)^j$ y queda $P_h(f_g)_*$. Si $j=m$ y se suprime $h$, el signo es $(-1)^{i+m+m+2}=(-1)^i$ y queda $P_g$. Cuando $i=j$, la cara que multiplica $g$ y $h$ tiene índice $i+1$, por lo que su signo es $(-1)^{2i+i+1}=-(-1)^i$ y queda $-P_{gh}$. Esto demuestra \eqref{eq:ev-doble-frontera}, también en los casos de bloques vacíos. Si $\partial z=0$, la expresión de \eqref{eq:ev-doble} es $-\partial D_{g,h}z$.
 \end{proof}
 
-La fórmula es una deducción en el complejo no normalizado; no se descartan símbolos con entradas iguales a la identidad. Cubre precisamente el uso de \texttt{SPrismMul} en el pegado de la Nota 17. La prueba formal de ese archivo utiliza un complejo homogéneo y la composición de homotopías; la fórmula anterior ofrece una comprobación inhomogénea propia.
+La fórmula es una deducción en el complejo no normalizado; no se descartan símbolos con entradas iguales a la identidad. Cubre precisamente el uso de \texttt{SPrismMul} en el pegado de la Nota \ref{sec:rango-homologico-ciclos}. La prueba formal de ese archivo utiliza un complejo homogéneo y la composición de homotopías; la fórmula anterior ofrece una comprobación inhomogénea propia.
 
 \subsection{Un cociclo a partir de un logaritmo discreto}
 
@@ -436,24 +436,24 @@ Las formas \eqref{eq:ev-phi} anulan las fronteras, y para todo ciclo $z$ y $n'\g
 La reducción es un mapa de complejos, de modo que conserva fronteras. Para la primera identidad, la representación reducida de la estabilización es la suma directa de la representación original y una representación trivial. Una representación trivial factoriza por el grupo de un elemento. Su complejo bar tiene un generador en cada grado, con frontera multiplicación por $\sum_{i=0}^m(-1)^i$, que vale cero si $m$ es impar y uno si $m$ es par y positivo. Por tanto su homología en grados positivos es cero. La imagen del ciclo por esa representación es una frontera, que la evaluación anula. La aditividad da la primera igualdad. Para la segunda identidad, la representación reducida es suma directa de $d$ copias de la original; aplicar sucesivamente la aditividad da el factor $d$; para $d=0$, la imagen del ciclo es una frontera en el grupo trivial. Las igualdades valen para ciclos, sin exigir que se tenga aditividad sobre todas las cadenas.
 \end{proof}
 
-Ésta es la propiedad \texttt{IsPrimFam} que \texttt{SPhi} construye y que la Nota 15 utiliza en su conteo. No se necesita que $r$ sea sobreyectivo para este lema algebraico. La sobreyectividad y las otras condiciones sobre las reducciones aparecen en la realización aritmética y en el teorema de detección, donde se conservan.
+Ésta es la propiedad \texttt{IsPrimFam} que \texttt{SPhi} construye y que la Nota \ref{sec:capa-fija} utiliza en su conteo. No se necesita que $r$ sea sobreyectivo para este lema algebraico. La sobreyectividad y las otras condiciones sobre las reducciones aparecen en la realización aritmética y en el teorema de detección, donde se conservan.
 
 \subsection{Reunir evaluaciones y conservar la pérdida de filtrado}
 
 Sea una familia, eventualmente infinita, de reducciones y de caracteres aditivos para las que los coeficientes son el mismo $A$. El producto de las formas $\Phi_{n,\alpha}$ tiene destino en el $A$-módulo $B=\prod_\alpha A$. Cada identidad de \eqref{eq:ev-phi-identidades} vale coordenada a coordenada, por lo que el producto sigue siendo primitivo. No se suma sobre todas las reducciones; se toma un producto, que no plantea un problema de convergencia.
 
-Recordemos el filtrado de la Nota 15. En homología integral, después de reducir, las formas inducen $\varphi_n$; para $Q=\ell^\nu$ y $k=2E$, la recurrencia $z_0=z$, $z_{j+1}=\Psi_\ell z_j-\ell^{j+2}\mathrm{st}(z_j)$ satisface
+Recordemos el filtrado de la Nota \ref{sec:capa-fija}. En homología integral, después de reducir, las formas inducen $\varphi_n$; para $Q=\ell^\nu$ y $k=2E$, la recurrencia $z_0=z$, $z_{j+1}=\Psi_\ell z_j-\ell^{j+2}\mathrm{st}(z_j)$ satisface
 \begin{equation}
  \varphi_{\ell^j n}(z_j)=\ell^j\prod_{i=1}^j(1-\ell^i)\varphi_n(z).
  \label{eq:ev-filtrado}
 \end{equation}
 En efecto, la multiplicación en el paso $j$ es $\ell-\ell^{j+2}=\ell(1-\ell^{j+1})$, por \eqref{eq:ev-phi-identidades}. Todos los factores $1-\ell^i$ son unidades en $A$, también para $\ell=2$. Tras $2E$ pasos se ha perdido la potencia $\ell^{2E}$, que es la que debe mantenerse en el conteo de fibras. La existencia de $\theta$ no elimina esa pérdida ni demuestra el rango de la imagen filtrada.
 
-Para la detección de las Notas 15 y 17, en cada cuerpo residual que contiene una raíz primitiva de orden $Q$ se puede elegir $v$ con núcleo $K^Q$. Basta tomar un generador $\omega$ del grupo cíclico $K$ y enviar $\omega^j$ a $j\pmod Q$; está bien definido porque $Q\mid s-1$. El teorema de normalización se aplica a ese $v$, independientemente del valor que tome en la raíz $\zeta$.
+Para la detección de las Notas \ref{sec:capa-fija} y \ref{sec:rango-homologico-ciclos}, en cada cuerpo residual que contiene una raíz primitiva de orden $Q$ se puede elegir $v$ con núcleo $K^Q$. Basta tomar un generador $\omega$ del grupo cíclico $K$ y enviar $\omega^j$ a $j\pmod Q$; está bien definido porque $Q\mid s-1$. El teorema de normalización se aplica a ese $v$, independientemente del valor que tome en la raíz $\zeta$.
 
 \subsection{Cotejo y continuidad de las notas}
 
-La referencia A93, p.~69, requiere una familia sobre cada cuerpo finito que contiene la raíz primitiva, invariante por isomorfismos y aditiva sobre ciclos. La construcción de la presente nota proporciona precisamente esos datos. En la ecuación (9.16) de A93 y en la Nota 17 se puede usar el Teorema~\ref{thm:ev-theta} para justificar la existencia de la evaluación; el Teorema~\ref{thm:ev-primitividad} justifica además su uso en (9.12). La Proposición~\ref{prop:ev-doble} elimina la entrada del prisma multiplicativo recibida en el pegado de la Nota 17.
+La referencia A93, p.~69, requiere una familia sobre cada cuerpo finito que contiene la raíz primitiva, invariante por isomorfismos y aditiva sobre ciclos. La construcción de la presente nota proporciona precisamente esos datos. En la ecuación (9.16) de A93 y en la Nota \ref{sec:rango-homologico-ciclos} se puede usar el Teorema~\ref{thm:ev-theta} para justificar la existencia de la evaluación; el Teorema~\ref{thm:ev-primitividad} justifica además su uso en (9.12). La Proposición~\ref{prop:ev-doble} elimina la entrada del prisma multiplicativo recibida en el pegado de la Nota \ref{sec:rango-homologico-ciclos}.
 
 En el espejo Lean, \texttt{HasVal.lean} define las cadenas y fija el grado de \texttt{zc}, \texttt{IsAdd} y \texttt{HasVal}. \texttt{FirstFace.lean} demuestra que el ciclo base tiene frontera cero. \texttt{FProd.lean} construye el logaritmo entero, el cociclo de acarreo, su producto de copa y la evaluación por inserción. \texttt{STrans.lean} realiza la transferencia proyectiva, prueba la independencia de las coordenadas mediante un producto semidirecto y un prisma, y utiliza el conteo de fibras para obtener la aditividad. Nuestra prueba de independencia usa directamente la homotopía \eqref{eq:ev-homotopia}.
 
@@ -462,7 +462,7 @@ En el espejo Lean, \texttt{HasVal.lean} define las cadenas y fija el grado de \t
 \begin{center}\small
 \begin{tabularx}{\textwidth}{@{}p{.28\textwidth}Y@{}}
 \toprule
-Interfaz & Aportación de la Nota 20\\\midrule
+Interfaz & Aportación de la Nota \ref{sec:evaluaciones-finitas}\\\midrule
 \texttt{SZc}, \texttt{SPrismMul} & Ciclo par y frontera explícita de dos inserciones.\\
 \texttt{SCoc} & Cociclo entero de acarreo, producto de copa y valor escalar exacto.\\
 \texttt{STrans} & Transferencia por rectas, independencia de coordenadas y aditividad.\\

@@ -2,7 +2,7 @@
 \label{sec:detectores-reales}
 \fuente{A93, Proposición 9.4, pp.~67--68; revisión fijada \texttt{7cbf7a0c} del espejo Lean, en particular \texttt{SBStarOdd}, \texttt{SWtOdd}, \texttt{SSurj}, \texttt{RankSpanLe} y \texttt{FinalOdd.lean}.}
 
-Las Notas 15 y 17 emplean una estimación de rango que no concierne a toda la homología impar de un grupo lineal. Se refiere a la imagen de un operador construido mediante estabilizaciones y sumas de bloques. Para acotar su rango hay que comprender qué clases de cohomología pueden distinguir los ciclos de esa imagen. En este bloque construimos las evaluaciones invariantes a partir de productos de trazas, calculamos sus pesos y explicamos por qué en grado impar queda a lo sumo una dirección de peso uno por cada lugar complejo. La detección de todas las clases mediante formas invariantes se separa explícitamente del cálculo de esas formas: es el contenido de la entrada de sobreyectividad \texttt{SSurj}.
+Las Notas \ref{sec:capa-fija} y \ref{sec:rango-homologico-ciclos} emplean una estimación de rango que no concierne a toda la homología impar de un grupo lineal. Se refiere a la imagen de un operador construido mediante estabilizaciones y sumas de bloques. Para acotar su rango hay que comprender qué clases de cohomología pueden distinguir los ciclos de esa imagen. En este bloque construimos las evaluaciones invariantes a partir de productos de trazas, calculamos sus pesos y explicamos por qué en grado impar queda a lo sumo una dirección de peso uno por cada lugar complejo. La detección de todas las clases mediante formas invariantes se separa explícitamente del cálculo de esas formas: es el contenido de la entrada de sobreyectividad \texttt{SSurj}.
 
 \subsection{El objeto que se quiere acotar}
 
@@ -171,7 +171,7 @@ La forma lineal \eqref{eq:dr-eval} se anula sobre fronteras. Su valor sobre cicl
 \begin{proof}
 Para la primera afirmación, las caras de un simple de grado $m+1$ son los simples de los términos de la frontera bar. La primera cara requiere actuar por $g_1^{-1}$ para volver al punto base; la invariancia de $\omega$ conserva su integral. Las demás caras corresponden a multiplicar dos entradas consecutivas o suprimir la última. La fórmula de Stokes da la integral de $d\omega=0$ y, por tanto, anulación sobre fronteras.
 
-Para la independencia del punto base, triangulamos el prisma entre las dos aplicaciones de simples dadas por los vértices $g_0o,\ldots,g_mo$ y $g_0o',\ldots,g_mo'$. Las caras laterales se cancelan sobre un ciclo, por la misma identidad de prisma usada en la Nota 20; la invariancia permite pasar a cadenas bar. La diferencia de las integrales es la integral de $d\omega$ sobre el prisma, que vale cero. Finalmente, una aplicación afín envía el simple parametrizado al simple de los vértices transportados, por lo que el cambio de variables para el pullback da la naturalidad, incluso si $f$ no es inyectiva.
+Para la independencia del punto base, triangulamos el prisma entre las dos aplicaciones de simples dadas por los vértices $g_0o,\ldots,g_mo$ y $g_0o',\ldots,g_mo'$. Las caras laterales se cancelan sobre un ciclo, por la misma identidad de prisma usada en la Nota \ref{sec:evaluaciones-finitas}; la invariancia permite pasar a cadenas bar. La diferencia de las integrales es la integral de $d\omega$ sobre el prisma, que vale cero. Finalmente, una aplicación afín envía el simple parametrizado al simple de los vértices transportados, por lo que el cambio de variables para el pullback da la naturalidad, incluso si $f$ no es inyectiva.
 \end{proof}
 
 El argumento utiliza Stokes en un simple afín compacto; no necesita la finitud de volumen del cociente aritmético. Esto es distinto de la construcción de representantes invariantes de clases arbitrarias.
@@ -217,7 +217,7 @@ En particular, para $t=k=m-1$ se anulan todos los pesos $2,\ldots,m$; el factor 
 La fórmula vale para $t=0$ con producto vacío. Al aplicar el sistema al paso siguiente, la repetición aporta $b^j$ y la estabilización no altera la evaluación. El factor nuevo es $b^j-b^{t+2}$. La inducción da \eqref{eq:dr-filtro-peso}. Si $2\le j\le m$, el índice $i=j-2$ está en $\{0,\ldots,k-1\}$ y el factor correspondiente es cero. Para $j=1$ factorizamos $b$ en cada término.
 \end{proof}
 
-Para $b=1$ y $k\ge1$ el operador de cadenas ya es cero. No hace falta dividir por el factor de peso uno. Para $b>1$ el factor es distinto de cero sobre $\R$. Cuando $b=\ell$ y los coeficientes son $\Z/\ell^\nu\Z$, el producto $\prod(1-\ell^u)$ es invertible, pero el factor $\ell^k$ no se puede cancelar. En la Nota 15 se conserva precisamente esa pérdida.
+Para $b=1$ y $k\ge1$ el operador de cadenas ya es cero. No hace falta dividir por el factor de peso uno. Para $b>1$ el factor es distinto de cero sobre $\R$. Cuando $b=\ell$ y los coeficientes son $\Z/\ell^\nu\Z$, el producto $\prod(1-\ell^u)$ es invertible, pero el factor $\ell^k$ no se puede cancelar. En la Nota \ref{sec:capa-fija} se conserva precisamente esa pérdida.
 
 \subsection{Ciclos reales y rango integral}
 
@@ -251,7 +251,7 @@ Para cerrar la detección no basta que las formas invariantes estén clasificada
 \item Sobreyectividad por formas invariantes: si $L$ es totalmente imaginario y $m<r$, para todo $M$ existe $N\ge M$ tal que cada cociclo real homogéneo invariante de grado $m$ en $G_N$ tiene los mismos valores sobre ciclos que la evaluación de una forma $\mathcal G_N$-invariante sobre $\mathcal P_N$.
 \end{enumerate}
 
-La segunda es una afirmación sobre todas las clases de cohomología en algún rango posterior, no solamente sobre las evaluaciones ya construidas. El orden de cuantificadores es decisivo: se elige $N$ antes del cociclo. Para la deducción de rango que sigue basta la inyección real de la primera entrada; el conteo de torsión de la Nota 15 usa además estabilidad integral.
+La segunda es una afirmación sobre todas las clases de cohomología en algún rango posterior, no solamente sobre las evaluaciones ya construidas. El orden de cuantificadores es decisivo: se elige $N$ antes del cociclo. Para la deducción de rango que sigue basta la inyección real de la primera entrada; el conteo de torsión de la Nota \ref{sec:capa-fija} usa además estabilidad integral.
 
 \begin{teorema}[Deducción de la cota impar filtrada]
 \label{thm:dr-rango}

@@ -2,7 +2,7 @@
 \label{sec:transporte-selmer}
 \fuente{A93, Proposición 9.4, (9.13), (9.19)--(9.20), pp.~69--74; cotejo localizado de \texttt{SSha}, \texttt{SLayer} y \texttt{SFinal} en el espejo Lean fijado en \texttt{7cbf7a0c}.}
 
-La Nota 18 obtuvo una cota uniforme en la altura de una capa ciclotómica para los caracteres equivariantes de su grupo de clases. Todavía es necesario trasladarla al núcleo global de localización. Una vez realizado este paso, se debe imponer mediante una extensión auxiliar la desigualdad entre el grado homológico y el número de lugares complejos, junto con la condición sobre las raíces de la unidad. Finalmente se deben incluir los invariantes locales que aparecen en la dualidad.
+La Nota \ref{sec:clases-unidades} obtuvo una cota uniforme en la altura de una capa ciclotómica para los caracteres equivariantes de su grupo de clases. Todavía es necesario trasladarla al núcleo global de localización. Una vez realizado este paso, se debe imponer mediante una extensión auxiliar la desigualdad entre el grado homológico y el número de lugares complejos, junto con la condición sobre las raíces de la unidad. Finalmente se deben incluir los invariantes locales que aparecen en la dualidad.
 
 Desarrollamos esos tres pasos. Para el transporte utilizamos una vía propia por restricción a capas finitas, compatible con el enunciado de \texttt{SSha}; la prueba del código utiliza la restricción a la torre infinita y una extensión posterior de caracteres. La teoría clásica de cuerpos de clases, la teoría local no ramificada, la fórmula de la diferente y la dualidad de Poitou--Tate se reciben como teoremas. La estimación homológica previa no se sustituye por ninguno de ellos.
 
@@ -21,7 +21,7 @@ El núcleo de localización que se quiere acotar es
  \prod_{v\in S_L}H^1(L_v,A)\right).
  \label{eq:ts-sha}
 \end{equation}
-Escribimos $s_{\ell,E}(L)$ para su longitud, inicialmente en $\N\cup\{\infty\}$. La notación no designa aquí el Selmer finito de Bloch--Kato; la condición local es la anulación de la clase en toda la cohomología de grado uno de cada lugar indicado. Es la convención de A93, (9.1), y de la Nota 8.
+Escribimos $s_{\ell,E}(L)$ para su longitud, inicialmente en $\N\cup\{\infty\}$. La notación no designa aquí el Selmer finito de Bloch--Kato; la condición local es la anulación de la clase en toda la cohomología de grado uno de cada lugar indicado. Es la convención de A93, (9.1), y de la Nota \ref{sec:cohomologia}.
 
 La segunda cantidad es $W_\ell(L,E)=\operatorname{length}_{\Z_\ell}H^2(G_{L,S_L},\Z_\ell(E+1))$. El objetivo no es identificarla sin más con $s_{\ell,E}(L)$, sino demostrar una cota que incluya la corrección local.
 
@@ -33,7 +33,7 @@ Sea $c$ el mayor entero tal que $\mu_{\ell^c}\subset L$. Existe porque el grado 
  \kappa=1+\ell^c,\qquad a=\kappa^E,\qquad d=\ell^{\nu-c}.
  \label{eq:ts-capa}
 \end{equation}
-La Nota 18 distinguió el signo del operador torcido: sobre divisores y clases se emplea $\gamma^{-1}-a$. El signo de $A$ es coherente con ese operador, como se comprobará directamente.
+La Nota \ref{sec:clases-unidades} distinguió el signo del operador torcido: sobre divisores y clases se emplea $\gamma^{-1}-a$. El signo de $A$ es coherente con ese operador, como se comprobará directamente.
 
 \begin{lema}[Imagen del carácter ciclotómico]
 \label{lem:ts-imagen}
@@ -42,7 +42,7 @@ La imagen de $\chi$ sobre $G_{L,S_L}$ es $1+\ell^c\Z_\ell$. Sobre $G_{F_\nu,S_{F
 \begin{proof}
 La imagen es cerrada, por compacidad del grupo de Galois, y está contenida en $1+\ell^c\Z_\ell$. El logaritmo $\ell$-ádico identifica este grupo con $\ell^c\Z_\ell$ bajo las condiciones sobre $c$; las series de logaritmo y exponencial son inversas en esa profundidad. Sus subgrupos cerrados son el trivial y los $\ell^j\Z_\ell$ con $j\ge c$: un subgrupo no trivial contiene un elemento de valoración mínima, y los múltiplos enteros de ese elemento son densos en el ideal que genera. Si la imagen fuese propia, estaría contenida en $1+\ell^{c+1}\Z_\ell$, lo que haría que todas las raíces de orden $\ell^{c+1}$ estuvieran en $L$. Esto contradice la maximalidad de $c$.
 
-La adjunción de raíces de orden potencia de $\ell$ es no ramificada fuera de $\ell$ (se usa la separabilidad residual de $X^{\ell^j}-1$ en las otras características y Hensel, como en la Nota 18). Por ello la imagen no cambia al pasar al cociente $G_{L,S_L}$. El subgrupo que fija $F_\nu$ es el núcleo de la reducción de $\chi$ módulo $Q$, y su imagen es exactamente $1+\ell^\nu\Z_\ell$. El cociente tiene orden $d$. Por el cálculo de valoraciones de la Nota 18, $v_\ell(\kappa^i-1)=c+v_\ell(i)$ para $i\ge1$; por tanto la clase de $\kappa$ módulo $Q$ tiene orden $d$ y genera el cociente. Para $\nu=c$, la extensión es trivial y el generador es la identidad.
+La adjunción de raíces de orden potencia de $\ell$ es no ramificada fuera de $\ell$ (se usa la separabilidad residual de $X^{\ell^j}-1$ en las otras características y Hensel, como en la Nota \ref{sec:clases-unidades}). Por ello la imagen no cambia al pasar al cociente $G_{L,S_L}$. El subgrupo que fija $F_\nu$ es el núcleo de la reducción de $\chi$ módulo $Q$, y su imagen es exactamente $1+\ell^\nu\Z_\ell$. El cociente tiene orden $d$. Por el cálculo de valoraciones de la Nota \ref{sec:clases-unidades}, $v_\ell(\kappa^i-1)=c+v_\ell(i)$ para $i\ge1$; por tanto la clase de $\kappa$ módulo $Q$ tiene orden $d$ y genera el cociente. Para $\nu=c$, la extensión es trivial y el generador es la identidad.
 \end{proof}
 
 En particular, $c$ es una propiedad del cuerpo y no una profundidad que se pueda fijar arbitrariamente. El resultado identifica también el grupo de Galois de cada capa con el cociente correspondiente del grupo maximal no ramificado fuera de $\ell$: las extensiones de $F_\nu$ no ramificadas fuera de esos lugares, junto con sus conjugadas sobre $L$, permanecen no ramificadas fuera de $\ell$.
@@ -59,7 +59,7 @@ Pongamos $v_E=v_\ell(E)$. Si $H_\nu=G_{F_\nu,S_{F_\nu}}\subset G_{L,S_L}$, enton
 En particular, su orden es $\ell^{\nu+v_E}$ y es cíclico.
 \end{proposicion}
 \begin{proof}
-Por el Lema~\ref{lem:ts-imagen}, las potencias enteras de $1+\ell^\nu$ son densas en la imagen de $H_\nu$. Un elemento de $A$ es fijo si y solo si lo fija ese generador topológico, puesto que su estabilizador es cerrado. Esto equivale a que lo anule $(1+\ell^\nu)^{-E}-1$. La valoración de este número es $\nu+v_E$, por la fórmula de la Nota 18 aplicada a $1+\ell^\nu$; cambiar el exponente positivo por el negativo no altera la valoración, pues el factor adicional es una unidad. El grupo de elementos de $\Q_\ell/\Z_\ell$ anulados por $\ell^j$ es $\ell^{-j}\Z_\ell/\Z_\ell\simeq\Z/\ell^j$. De aquí resulta la afirmación.
+Por el Lema~\ref{lem:ts-imagen}, las potencias enteras de $1+\ell^\nu$ son densas en la imagen de $H_\nu$. Un elemento de $A$ es fijo si y solo si lo fija ese generador topológico, puesto que su estabilizador es cerrado. Esto equivale a que lo anule $(1+\ell^\nu)^{-E}-1$. La valoración de este número es $\nu+v_E$, por la fórmula de la Nota \ref{sec:clases-unidades} aplicada a $1+\ell^\nu$; cambiar el exponente positivo por el negativo no altera la valoración, pues el factor adicional es una unidad. El grupo de elementos de $\Q_\ell/\Z_\ell$ anulados por $\ell^j$ es $\ell^{-j}\Z_\ell/\Z_\ell\simeq\Z/\ell^j$. De aquí resulta la afirmación.
 \end{proof}
 
 Obsérvese que el módulo completo $A$ no se vuelve trivial en una capa finita. Sólo se trivializan los elementos de orden acotado. Además, el subgrupo de invariantes puede ser mayor que $A[Q]$ si $\ell$ divide $E$. Conservar esa diferencia es indispensable para calcular el núcleo de la restricción.
@@ -87,7 +87,7 @@ Para toda $\nu\ge c$,
 \end{equation}
 \end{proposicion}
 \begin{proof}
-El generador $\gamma_\nu$ actúa en $M=A^{H_\nu}$ por el escalar $u=\kappa^{-E}$ (se elige un levantamiento de imagen ciclotómica $\kappa$). Por el lema de valoraciones de la Nota 18,
+El generador $\gamma_\nu$ actúa en $M=A^{H_\nu}$ por el escalar $u=\kappa^{-E}$ (se elige un levantamiento de imagen ciclotómica $\kappa$). Por el lema de valoraciones de la Nota \ref{sec:clases-unidades},
 \begin{equation}
  v_\ell(u-1)=c+v_E,\qquad v_\ell(u^d-1)=\nu+v_E.
  \label{eq:ts-val}
@@ -100,7 +100,7 @@ La norma $\mathcal N$ sobre $M$ es la multiplicación por el entero $\ell$-ádic
 La primera igualdad sigue de la valoración de $\mathcal N$; la segunda, de la multiplicación por $\ell^{c+v_E}$ en el grupo cíclico de orden $\ell^{\nu+v_E}$. Si $\nu=c$, ambos grupos son cero y la norma vale uno. Aplicar el Lema~\ref{lem:ts-ciclica} concluye.
 \end{proof}
 
-La norma del lema es una norma de operadores de cohomología cíclica. No debe confundirse con la norma ponderada de elementos de $F_\nu^\times$ utilizada en la Nota 18, aunque ambas se calculen mediante identidades geométricas.
+La norma del lema es una norma de operadores de cohomología cíclica. No debe confundirse con la norma ponderada de elementos de $F_\nu^\times$ utilizada en la Nota \ref{sec:clases-unidades}, aunque ambas se calculen mediante identidades geométricas.
 
 \subsection{Restricción inyectiva y monotonía de Selmer}
 
@@ -197,7 +197,7 @@ Sea $T$ un subconjunto finito de clases distintas en $\operatorname{Sha}_{\ell,E
 Si el núcleo de localización tuviese más de $B$ elementos, podríamos escoger $B+1$ elementos distintos, contradiciendo la cota. Es, por tanto, finito. Como es un grupo abeliano $\ell$-primario (cada cociclo tiene valores de orden acotado), su orden es $\ell^s$ y su longitud sobre $\Z_\ell$ es $s$: los factores simples son $\Z/\ell$. Aplicando el mismo conteo al grupo entero obtenemos \eqref{eq:ts-ssha}.
 \end{proof}
 
-Este es el contenido de la entrada \texttt{SSha} que utiliza la Nota 15. La prueba formal cotejada obtiene el control mediante la torre infinita; nuestra vía finita utiliza la Proposición~\ref{prop:ts-nucleo}, que elimina el núcleo de la restricción ya en cada capa. Ambas requieren la hipótesis $E\ge1$. La cota $B$ es uniforme; una cota que creciera con $\nu$ no permitiría la conclusión.
+Este es el contenido de la entrada \texttt{SSha} que utiliza la Nota \ref{sec:capa-fija}. La prueba formal cotejada obtiene el control mediante la torre infinita; nuestra vía finita utiliza la Proposición~\ref{prop:ts-nucleo}, que elimina el núcleo de la restricción ya en cada capa. Ambas requieren la hipótesis $E\ge1$. La cota $B$ es uniforme; una cota que creciera con $\nu$ no permitiría la conclusión.
 
 \subsection{Aplicación de la comparación de la Nota 18}
 
@@ -207,13 +207,13 @@ Supongamos de momento que $2E+1<\ell^c$ y $2E+1<r$. Sea
  g_L=2n+\lfloor\log_2 h_L\rfloor+2,
  \label{eq:ts-param}
 \end{equation}
-donde $h_L=\#\operatorname{Cl}(L)$ y $T_{N,j}(L)$ es el orden de la torsión integral de $H_j(\operatorname{GL}_N(\mathcal O_L),\Z)$. Recibimos de las Notas 15, 17 y 18, bajo las entradas de evaluación y rango allí indicadas, el resultado para cada capa:
+donde $h_L=\#\operatorname{Cl}(L)$ y $T_{N,j}(L)$ es el orden de la torsión integral de $H_j(\operatorname{GL}_N(\mathcal O_L),\Z)$. Recibimos de las Notas \ref{sec:capa-fija}, \ref{sec:rango-homologico-ciclos} y \ref{sec:clases-unidades}, bajo las entradas de evaluación y rango allí indicadas, el resultado para cada capa:
 \begin{equation}
  \#X_\nu\le T_{N,2E+1}(L)T_{N,2E}(L)
  \ell^{(B_E+v_E)g_L+c+v_E}.
  \label{eq:ts-clases}
 \end{equation}
-La Nota 18 justificó la comparación aritmética que interviene en esta cota. La producción del conteo de evaluaciones sigue dependiendo de las entradas homológicas y de las familias de evaluación de la Nota 17. Por el Teorema~\ref{thm:ts-ssha} el mismo miembro derecho acota $\ell^{s_{\ell,E}(L)}$. El refinamiento del exponente de separación de la Nota 18 también se transporta si se verifican sus hipótesis.
+La Nota \ref{sec:clases-unidades} justificó la comparación aritmética que interviene en esta cota. La producción del conteo de evaluaciones sigue dependiendo de las entradas homológicas y de las familias de evaluación de la Nota \ref{sec:rango-homologico-ciclos}. Por el Teorema~\ref{thm:ts-ssha} el mismo miembro derecho acota $\ell^{s_{\ell,E}(L)}$. El refinamiento del exponente de separación de la Nota \ref{sec:clases-unidades} también se transporta si se verifican sus hipótesis.
 
 El resultado tiene aún dos desigualdades de rango y raíces que pueden fallar en un cuerpo pequeño. La siguiente construcción las impone usando solamente una capa de la torre ya estudiada, de modo que la inyección de Selmer se conserva.
 
@@ -322,7 +322,7 @@ Por consiguiente, si $s_{\ell,E}(L)$ es finito,
 El carácter ciclotómico local sobre $G_{\Q_\ell}$ tiene imagen $\Z_\ell^\times$: las extensiones ciclotómicas de $\Q_\ell$ tienen sus grados completos, como se sigue de la irreducibilidad local del polinomio ciclotómico de orden potencia de $\ell$ (tras la traslación de la variable por uno se aplica Eisenstein). La imagen $U$ de $G_{L_v}$ tiene índice $h\le n_v$: la aplicación a cocientes de conjuntos de clases laterales es sobreyectiva, pues el índice de $G_{L_v}$ en $G_{\Q_\ell}$ es $n_v$. Como $\Z_\ell^\times$ es abeliano, todo elemento elevado a $h$ pertenece a $U$.
 
 En particular, $(1+\ell^2)^h\in U$. Un elemento fijo de $A$ está anulado por
-$ (1+\ell^2)^{-hE}-1$, cuya valoración es $2+v_\ell(h)+v_E$ por el cálculo de la Nota 18. La profundidad dos permite emplear exactamente el mismo argumento cuando $\ell=2$. El grupo de elementos de $A$ anulados por ese escalar tiene longitud $2+v_\ell(h)+v_E$. Puesto que $\ell^{v_\ell(h)}\le h\le n_v$, resulta \eqref{eq:ts-local}.
+$ (1+\ell^2)^{-hE}-1$, cuya valoración es $2+v_\ell(h)+v_E$ por el cálculo de la Nota \ref{sec:clases-unidades}. La profundidad dos permite emplear exactamente el mismo argumento cuando $\ell=2$. El grupo de elementos de $A$ anulados por ese escalar tiene longitud $2+v_\ell(h)+v_E$. Puesto que $\ell^{v_\ell(h)}\le h\le n_v$, resulta \eqref{eq:ts-local}.
 
 Hay a lo sumo $n$ lugares sobre $\ell$, y cada $n_v\le n$ (de hecho $\sum_v n_v=n$). La Proposición~\ref{prop:ts-dualidad} da \eqref{eq:ts-localtotal}, incluyendo la finitud de $W_\ell(L,E)$. La desigualdad inferior es la longitud de un cociente de invariantes locales, no una afirmación de signo sobre una diferencia arbitraria.
 \end{proof}
@@ -333,7 +333,7 @@ A93, (9.20), utiliza $E$ en lugar de $v_E$. Puesto que $v_E\le E$ para $E\ge1$, 
 
 \begin{teorema}[Cota de la capa fija tras el transporte]
 \label{thm:ts-lemmaK}
-Supongamos que las entradas homológicas y de evaluación de las Notas 15 y 17 producen la cota \eqref{eq:ts-clases} en todo cuerpo y capa requeridos, y que la cota integral de torsión de la Nota 16 está disponible con exponente absoluto $C_T\ge1$:
+Supongamos que las entradas homológicas y de evaluación de las Notas \ref{sec:capa-fija} y \ref{sec:rango-homologico-ciclos} producen la cota \eqref{eq:ts-clases} en todo cuerpo y capa requeridos, y que la cota integral de torsión de la Nota \ref{sec:torsion-integral} está disponible con exponente absoluto $C_T\ge1$:
 \begin{equation}
  \log T_{4E+6,j}(K)\le
  \exp\bigl((2E[K:\Q])^{C_T}\log(2|\operatorname{disc}K|)\bigr),
@@ -347,7 +347,7 @@ Bajo las entradas clásicas de reciprocidad y dualidad anteriores, para todo $L$
  C_K=\max(5C_T+9,29)+2.
  \label{eq:ts-final}
 \end{equation}
-En particular, con $C_T=20$ de la Nota 16 puede tomarse $C_K=111$, bajo esas entradas restantes.
+En particular, con $C_T=20$ de la Nota \ref{sec:torsion-integral} puede tomarse $C_K=111$, bajo esas entradas restantes.
 \end{teorema}
 \begin{proof}
 Elegimos $L'$ por la Proposición~\ref{prop:ts-extension}; esta elección impone los dos umbrales de \eqref{eq:ts-rango}, de modo que \eqref{eq:ts-clases} se aplica a todas sus capas. El Teorema~\ref{thm:ts-ssha} y la inyección de la Proposición~\ref{prop:ts-extension} dan la cota finita
@@ -358,7 +358,7 @@ Elegimos $L'$ por la Proposición~\ref{prop:ts-extension}; esta elección impone
  &\quad+\bigl((B'_E+v_E)g_{L'}+c'+v_E\bigr)\log\ell,
  \end{aligned}
 \]
-con $B'_E=2E+(2E+1)(c'+2E+1)$. El miembro derecho es independiente de la altura de las capas de $L'$. Sólo queda controlar la dependencia de los datos del cuerpo auxiliar. Repetimos los presupuestos de la Nota 15 para explicitar que ahora sus entradas aritméticas se han construido.
+con $B'_E=2E+(2E+1)(c'+2E+1)$. El miembro derecho es independiente de la altura de las capas de $L'$. Sólo queda controlar la dependencia de los datos del cuerpo auxiliar. Repetimos los presupuestos de la Nota \ref{sec:capa-fija} para explicitar que ahora sus entradas aritméticas se han construido.
 
 Pongamos $u=2En\ge4$ (pues $L$ es totalmente imaginario y $n\ge2$), $Y=\log(2D)>1/2$ y $Y'=\log(2D')$. Por \eqref{eq:ts-grado}, $d'\le8u$, $n'\le4u^2$, $2En'\le u^5$ y $\ell^{c'}\le u^5$. La última se sigue de $2n'\le8u^2\le u^5$. Por \eqref{eq:ts-discaux},
 \[
@@ -370,7 +370,7 @@ Pongamos $u=2En\ge4$ (pues $L$ es totalmente imaginario y $n\ge2$), $Y=\log(2D)>
 \]
 En la penúltima desigualdad usamos $\log u\le u$ y $Y>1/2$; en la última $u^6\ge64$. Así cada logaritmo de torsión en \eqref{eq:ts-tors}, para $K=L'$, es a lo sumo $\exp(u^{5C_T+9}Y)$.
 
-La cota de clases de la Nota 15, obtenida por Minkowski y conteo de ideales, da $\log h_{L'}\le2(n')^2Y'\le32u^{13}Y$. Como $1/\log2<2$, resulta
+La cota de clases de la Nota \ref{sec:capa-fija}, obtenida por Minkowski y conteo de ideales, da $\log h_{L'}\le2(n')^2Y'\le32u^{13}Y$. Como $1/\log2<2$, resulta
 \[
  g_{L'}\le8u^2+2+64u^{13}Y\le81u^{13}Y\le u^{20}Y.
 \]
@@ -394,7 +394,7 @@ Por la Proposición~\ref{prop:ts-local}, la longitud de $H^2$ es finita. Multipl
 La identidad entre cardinalidad y longitud para módulos finitos sobre $\Z_\ell$ concluye \eqref{eq:ts-final}. Sustituir $20$ en la fórmula da $\max(109,29)+2=111$.
 \end{proof}
 
-La constante se fija antes de variar los campos y las capas. No se afirma que $111$ sea el menor exponente posible ni que coincida con la constante construida por el código: \texttt{sNum} realiza otra absorción, y \texttt{sFinal} la incrementa al introducir los invariantes locales. Nuestra deducción conserva el presupuesto ya demostrado en la Nota 15.
+La constante se fija antes de variar los campos y las capas. No se afirma que $111$ sea el menor exponente posible ni que coincida con la constante construida por el código: \texttt{sNum} realiza otra absorción, y \texttt{sFinal} la incrementa al introducir los invariantes locales. Nuestra deducción conserva el presupuesto ya demostrado en la Nota \ref{sec:capa-fija}.
 
 \subsection{Cotejo localizado y balance de dependencias}
 
@@ -405,18 +405,18 @@ En \texttt{SLayerCut.lean}, \texttt{goal\_of} elige $m=\lceil\log_\ell(4E+4)\rce
 \begin{center}\small
 \begin{tabularx}{\textwidth}{@{}p{.31\textwidth}Y@{}}
 \toprule
-Entrada de la Nota 15 & Desarrollo en las Notas 16--24\\\midrule
-Torsión en todos los primos & Nota 16: deducción desde retracto de Ash y bases acotadas.\\
+Entrada de la Nota \ref{sec:capa-fija} & Desarrollo en las Notas \ref{sec:torsion-integral}--\ref{sec:estabilidad-integral}\\\midrule
+Torsión en todos los primos & Nota \ref{sec:torsion-integral}: deducción desde retracto de Ash y bases acotadas.\\
 Rango filtrado y estabilidad & Nota~\ref{sec:rango-homologico-ciclos}: deducción; proveedores en Notas~\ref{sec:detectores-reales}--\ref{sec:estabilidad-integral}.\\
 Ciclos y evaluación & Nota~\ref{sec:rango-homologico-ciclos}: realización; Nota~\ref{sec:evaluaciones-finitas}: evaluaciones normalizadas.\\
-Clases y unidades & Nota 18: comparación demostrada desde los resultados clásicos especificados.\\
+Clases y unidades & Nota \ref{sec:clases-unidades}: comparación demostrada desde los resultados clásicos especificados.\\
 Transporte a Selmer & Teorema~\ref{thm:ts-ssha}: deducción desde reciprocidad y la cota uniforme de clases.\\
 Extensión auxiliar & Proposición~\ref{prop:ts-extension} y Lema~\ref{lem:ts-discriminante}: deducción ciclotómica.\\
 Dualidad y absorción & Proposiciones~\ref{prop:ts-dualidad}--\ref{prop:ts-local} y Teorema~\ref{thm:ts-lemmaK}, desde dualidad clásica y entradas anteriores.\\\bottomrule
 \end{tabularx}
 \end{center}
 
-El cierre es el de las deducciones de capa fija bajo las entradas indicadas. Las Notas~\ref{sec:evaluaciones-finitas}--\ref{sec:estabilidad-integral} desarrollan los proveedores homológicos. Siguen separados los controles de generadores en familias variables de la Nota 14 y la comparación integral theta de las Notas 12--13. La cota de capa fija por sí sola no produce la ventana común de sumas aritméticas.
+El cierre es el de las deducciones de capa fija bajo las entradas indicadas. Las Notas~\ref{sec:evaluaciones-finitas}--\ref{sec:estabilidad-integral} desarrollan los proveedores homológicos. Siguen separados los controles de generadores en familias variables de la Nota \ref{sec:finitud-uniforme} y la comparación integral theta de las Notas \ref{sec:congruencias-selmer}--\ref{sec:construccion-selmer}. La cota de capa fija por sí sola no produce la ventana común de sumas aritméticas.
 
 \subsection{Ejercicios con soluciones}
 

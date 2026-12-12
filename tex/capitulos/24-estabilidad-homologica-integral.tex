@@ -2,7 +2,7 @@
 \label{sec:estabilidad-integral}
 \fuente{A93, Proposición 9.4, p.~68; van der Kallen, 1980; Randal-Williams y Wahl, §5.3; espejo Lean fijado en \texttt{7cbf7a0c}, cadena \texttt{KStability}, \texttt{SStab}, \texttt{BStarOdd}, \texttt{BOdd}.}
 
-Las Notas 17 y 21--23 necesitan la estabilidad de la homología integral de los grupos lineales. En el argumento de rango se emplea su cambio a coeficientes reales; en la cuenta de caracteres se necesita, además, conservar la torsión. En esta nota desarrollamos el mecanismo que da el umbral $N\ge 2m+4$ y reintegramos ambas consecuencias. No utilizaremos la validez de la hipótesis de Riemann, ni una fórmula de rango de la teoría $K$ racional, para justificar la estabilidad.
+Las Notas \ref{sec:rango-homologico-ciclos} y \ref{sec:detectores-reales}--\ref{sec:alturas-reduccion} necesitan la estabilidad de la homología integral de los grupos lineales. En el argumento de rango se emplea su cambio a coeficientes reales; en la cuenta de caracteres se necesita, además, conservar la torsión. En esta nota desarrollamos el mecanismo que da el umbral $N\ge 2m+4$ y reintegramos ambas consecuencias. No utilizaremos la validez de la hipótesis de Riemann, ni una fórmula de rango de la teoría $K$ racional, para justificar la estabilidad.
 
 La entrada topológica clásica será la conectividad del complejo ordenado de sucesiones unimodulares de van der Kallen. Se enuncia con precisión en el §24.3. A partir de ella se demuestra la exactitud del complejo de pares escindidos, mediante eliminación de prefijos y un doble complejo, y después la estabilidad por el argumento de Quillen. Como control independiente, el Teorema 5.11 de Randal-Williams y Wahl da directamente el mismo rango de isomorfismos. No se pretende demostrar desde sus primeros principios la conectividad unimodular de van der Kallen, el lema de Shapiro, el teorema de Steinitz ni la teoría general de sucesiones espectrales. Este límite no constituye una nueva hipótesis de la propuesta de Riemann: son resultados matemáticos clásicos identificados.
 
@@ -325,7 +325,7 @@ No se exige que un ciclo de tamaño $N$ sea literalmente la imagen de una cadena
 
 \subsection{Finitud homológica en un tamaño de referencia}
 
-La entrada \texttt{SFin} de la Nota 22 es distinta de la estabilidad. Afirma que en cada tamaño existe una familia finita de ciclos reales cuyas clases generan toda la homología real. No exige una base de cadenas de soporte uniformemente acotado. Se puede justificar cualitativamente por el teorema clásico de Borel--Serre, independiente de la estimación cuantitativa de torsión.
+La entrada \texttt{SFin} de la Nota \ref{sec:sobreyectividad-hecke} es distinta de la estabilidad. Afirma que en cada tamaño existe una familia finita de ciclos reales cuyas clases generan toda la homología real. No exige una base de cadenas de soporte uniformemente acotado. Se puede justificar cualitativamente por el teorema clásico de Borel--Serre, independiente de la estimación cuantitativa de torsión.
 
 \begin{proposicion}[Finitud de la generación y existencia de representantes]
 \label{prop:ehi-fin}
@@ -339,20 +339,20 @@ La homología integral de $\Gamma'$ es finitamente generada en todos los grados 
 Por cambio de base plano, $H_m(G_n;\R)$ es de dimensión finita. Elegimos una base y un ciclo real por cada vector de ella. Cada ciclo real difiere de una combinación lineal finita de esos representantes por una frontera, exactamente la afirmación de \texttt{SFin}. No se ha obtenido de este argumento una cota explícita del orden de torsión.
 \end{proof}
 
-El espejo construye la misma entrada cualitativa en \texttt{FiniteIndexCase/SFinOf.lean} desde generación finita integral y el puente de cambio de base. Para la cota cuantitativa de la Nota 15 sigue siendo necesario conservar la estimación independiente de la Nota 16.
+El espejo construye la misma entrada cualitativa en \texttt{FiniteIndexCase/SFinOf.lean} desde generación finita integral y el puente de cambio de base. Para la cota cuantitativa de la Nota \ref{sec:capa-fija} sigue siendo necesario conservar la estimación independiente de la Nota \ref{sec:torsion-integral}.
 
 \subsection{Cierre lógico de la sobreyectividad y el rango impar}
 
-Fijemos un cuerpo totalmente imaginario $L$, $r=r_2(L)$, $m=k+1$ y $k$ par, con $m<r$. Usamos las entradas ya desarrolladas en las Notas 21--23: descomposición de formas por pesos, los representantes de Whitney, contracción y promedio de Hecke, altura, partición y momentos. La Proposición~\ref{prop:ehi-fin} suministra la finitud de la homología en el tamaño de referencia; la estimación cuantitativa de la Nota 16 es necesaria para la cuenta posterior. La Proposición~\ref{prop:ehi-real} proporciona ahora la entrada estable de la Nota 22. Fijados $L,m$ y el tamaño inicial $n_0$, elegimos el umbral de Hecke $N_0$ y luego
+Fijemos un cuerpo totalmente imaginario $L$, $r=r_2(L)$, $m=k+1$ y $k$ par, con $m<r$. Usamos las entradas ya desarrolladas en las Notas \ref{sec:detectores-reales}--\ref{sec:alturas-reduccion}: descomposición de formas por pesos, los representantes de Whitney, contracción y promedio de Hecke, altura, partición y momentos. La Proposición~\ref{prop:ehi-fin} suministra la finitud de la homología en el tamaño de referencia; la estimación cuantitativa de la Nota \ref{sec:torsion-integral} es necesaria para la cuenta posterior. La Proposición~\ref{prop:ehi-real} proporciona ahora la entrada estable de la Nota \ref{sec:sobreyectividad-hecke}. Fijados $L,m$ y el tamaño inicial $n_0$, elegimos el umbral de Hecke $N_0$ y luego
 \begin{equation}
  N\ge\max\{n_0,3,2m+2,2m+4,N_0\}.
  \label{eq:ehi-threshold}
 \end{equation}
-La elección es anterior a la del cociclo: el exponente uno de la Nota 23 permite integrar el cuadrado de un representante cuyo crecimiento es $h_N^m$. La conclusión de la Nota 22 es la entrada de sobreyectividad \texttt{SSurj}: todo cociclo de grado $m$ en ese tamaño tiene los mismos valores sobre ciclos que la integración de una forma invariante por el grupo arquimediano.
+La elección es anterior a la del cociclo: el exponente uno de la Nota \ref{sec:alturas-reduccion} permite integrar el cuadrado de un representante cuyo crecimiento es $h_N^m$. La conclusión de la Nota \ref{sec:sobreyectividad-hecke} es la entrada de sobreyectividad \texttt{SSurj}: todo cociclo de grado $m$ en ese tamaño tiene los mismos valores sobre ciclos que la integración de una forma invariante por el grupo arquimediano.
 
 \begin{proposicion}[Rango de la homología filtrada]
 \label{prop:ehi-bodd}
-Bajo los resultados desarrollados en las Notas 21--23, para $n\ge2m+4$, $m=k+1<r$, $k$ par y $b\ge1$, sea $J_{n,b}$ la imagen del operador $z_k$ de la Nota 17, definido por
+Bajo los resultados desarrollados en las Notas \ref{sec:detectores-reales}--\ref{sec:alturas-reduccion}, para $n\ge2m+4$, $m=k+1<r$, $k$ par y $b\ge1$, sea $J_{n,b}$ la imagen del operador $z_k$ de la Nota \ref{sec:rango-homologico-ciclos}, definido por
 \begin{equation}
  z_0(x)=x,\qquad z_{t+1}(x)=(\psi_b)_*z_t(x)-b^{t+2}(\iota)_*z_t(x).
  \label{eq:ehi-zseq}
@@ -364,17 +364,17 @@ Aquí $z_t(x)\in H_m(G_{b^tn};\Z)$, $\psi_b$ repite $b$ bloques y $\iota$ estabi
 \end{equation}
 \end{proposicion}
 \begin{proof}
-Sea $C$ el espacio real de ciclos generado por los representantes filtrados de longitud $m$ en tamaño $b^kn$. Por el cambio de base de la Nota 21, sus clases contienen la imagen real de $J_{n,b}$. Una familia de evaluaciones de peso $j$ es estable y al repetir $b$ bloques se multiplica por $b^j$. Iterando \eqref{eq:ehi-zseq}, su valor en un ciclo filtrado se multiplica por
+Sea $C$ el espacio real de ciclos generado por los representantes filtrados de longitud $m$ en tamaño $b^kn$. Por el cambio de base de la Nota \ref{sec:detectores-reales}, sus clases contienen la imagen real de $J_{n,b}$. Una familia de evaluaciones de peso $j$ es estable y al repetir $b$ bloques se multiplica por $b^j$. Iterando \eqref{eq:ehi-zseq}, su valor en un ciclo filtrado se multiplica por
 \begin{equation}
  \prod_{t=0}^{k-1}(b^j-b^{t+2}).
  \label{eq:ehi-product}
 \end{equation}
 Si $2\le j\le k+1=m$, el factor $t=j-2$ es cero; luego todo peso superior a uno se anula en $C$. Esta afirmación incluye $b=1$ (y el producto vacío si $k=0$).
 
-Las evaluaciones de peso uno de la Nota 21 son a lo sumo una por lugar complejo; sean $T:C\to\R^r$ su aplicación conjunta y $\pi:C\to H_m(G_{b^kn};\R)$ la aplicación de clase. Si $T(y)=0$ y $\pi(y)\ne0$, la Proposición~\ref{prop:ehi-real} conserva la clase no nula al estabilizar a un tamaño $N$ que cumple \eqref{eq:ehi-threshold}, tomando $n_0=b^kn$. Por separación algebraica de la homología real hay un cociclo no nulo sobre la clase. La sobreyectividad de la Nota 22 lo representa por una forma invariante. La descomposición de la Nota 21 en evaluaciones de pesos $1,\ldots,m$ da valor cero: los términos de peso uno se anulan por $T(y)=0$ y los otros por \eqref{eq:ehi-product}, usando estabilidad de las evaluaciones. Contradicción. Por tanto $\ker T\subseteq\ker\pi$ y $\pi$ factoriza por $T(C)$. Resulta $\dim_\R\pi(C)\le r$. Como $\R$ es plana y la dimensión de $\R\otimes_\Z J_{n,b}$ es el rango entero de $J_{n,b}$, se deduce \eqref{eq:ehi-bodd}.
+Las evaluaciones de peso uno de la Nota \ref{sec:detectores-reales} son a lo sumo una por lugar complejo; sean $T:C\to\R^r$ su aplicación conjunta y $\pi:C\to H_m(G_{b^kn};\R)$ la aplicación de clase. Si $T(y)=0$ y $\pi(y)\ne0$, la Proposición~\ref{prop:ehi-real} conserva la clase no nula al estabilizar a un tamaño $N$ que cumple \eqref{eq:ehi-threshold}, tomando $n_0=b^kn$. Por separación algebraica de la homología real hay un cociclo no nulo sobre la clase. La sobreyectividad de la Nota \ref{sec:sobreyectividad-hecke} lo representa por una forma invariante. La descomposición de la Nota \ref{sec:detectores-reales} en evaluaciones de pesos $1,\ldots,m$ da valor cero: los términos de peso uno se anulan por $T(y)=0$ y los otros por \eqref{eq:ehi-product}, usando estabilidad de las evaluaciones. Contradicción. Por tanto $\ker T\subseteq\ker\pi$ y $\pi$ factoriza por $T(C)$. Resulta $\dim_\R\pi(C)\le r$. Como $\R$ es plana y la dimensión de $\R\otimes_\Z J_{n,b}$ es el rango entero de $J_{n,b}$, se deduce \eqref{eq:ehi-bodd}.
 \end{proof}
 
-Esta deducción cierra la dependencia de estabilidad que quedaba abierta en la reconstrucción de \texttt{BOdd}. Su alcance es el de las premisas ya desarrolladas; no es una auditoría independiente de su validez global. La condición $m<r_2(L)$ no desaparece: se garantiza en la capa auxiliar de la Nota 19. En el espejo hay dos copias del filtro, una en \texttt{PositivityTheory.KB} y otra en \texttt{UpperTheory.V.ZK}. El archivo \texttt{TorsionIntegers/Bridge.lean} demuestra por inducción la igualdad de los tamaños y recurrencias y transporta el rango; \texttt{BOdd.lean} expone esa conclusión como \texttt{bOdd}.
+Esta deducción cierra la dependencia de estabilidad que quedaba abierta en la reconstrucción de \texttt{BOdd}. Su alcance es el de las premisas ya desarrolladas; no es una auditoría independiente de su validez global. La condición $m<r_2(L)$ no desaparece: se garantiza en la capa auxiliar de la Nota \ref{sec:transporte-selmer}. En el espejo hay dos copias del filtro, una en \texttt{PositivityTheory.KB} y otra en \texttt{UpperTheory.V.ZK}. El archivo \texttt{TorsionIntegers/Bridge.lean} demuestra por inducción la igualdad de los tamaños y recurrencias y transporta el rango; \texttt{BOdd.lean} expone esa conclusión como \texttt{bOdd}.
 
 \subsection{Reinserción en la cuenta de la capa fija}
 
@@ -383,7 +383,7 @@ En la notación aritmética $E\ge1$ de A93, $k=2E$, $m=k+1=2E+1$. Se fija el tam
  n_*=2m+4=4E+6.
  \label{eq:ehi-nstar}
 \end{equation}
-Para un conjunto finito de valores de evaluaciones primitivas reducidas de la Nota 17, trasladamos todos los ciclos a un tamaño común $n\ge n_*$, elegido además mayor o igual que todos sus tamaños originales. Su filtro vive en $b^kn\ge n_*$. Por la Proposición~\ref{prop:ehi-iter}, la torsión en grado $m$ de ese tamaño es la de $G_{n_*}$; la de grado $m-1$ en tamaño $n$ también coincide con la de $G_{n_*}$. Se requiere que estas torsiones sean finitas, tal como se controla en la Nota 16.
+Para un conjunto finito de valores de evaluaciones primitivas reducidas de la Nota \ref{sec:rango-homologico-ciclos}, trasladamos todos los ciclos a un tamaño común $n\ge n_*$, elegido además mayor o igual que todos sus tamaños originales. Su filtro vive en $b^kn\ge n_*$. Por la Proposición~\ref{prop:ehi-iter}, la torsión en grado $m$ de ese tamaño es la de $G_{n_*}$; la de grado $m-1$ en tamaño $n$ también coincide con la de $G_{n_*}$. Se requiere que estas torsiones sean finitas, tal como se controla en la Nota \ref{sec:torsion-integral}.
 
 \begin{lema}[Cuenta de una imagen de exponente finito]
 \label{lem:ehi-count}
@@ -400,12 +400,12 @@ La parte de coeficientes finitos se obtiene mediante el Bockstein. La sucesión 
  \xrightarrow{\beta}H_{m-1}(G_n;\Z)[Q]\to0.
  \label{eq:ehi-bock}
 \end{equation}
-El último término tiene cardinal a lo sumo $\# H_{m-1}(G_{n_*};\Z)_{\rm tors}$. No se afirma que el Bockstein sea nulo. En cada fibra, dos clases difieren por una clase levantable a coeficientes enteros; la diferencia de evaluaciones multiplicadas por $b^k$ queda en la imagen de la evaluación del filtro, como se desarrolló en la Nota 17. La identidad que se utiliza allí es $\prod_{t=0}^{k-1}(b-b^{t+2})=b^k\prod_{i=1}^{k}(1-b^i)$: para $b=\ell$ primo el segundo producto es una unidad módulo $Q=\ell^\nu$. El Lema~\ref{lem:ehi-count} y \eqref{eq:ehi-bodd} acotan las imágenes de las fibras. De este modo recuperamos el presupuesto de \texttt{SUpper} para cada conjunto finito $S$ de los valores considerados:
+El último término tiene cardinal a lo sumo $\# H_{m-1}(G_{n_*};\Z)_{\rm tors}$. No se afirma que el Bockstein sea nulo. En cada fibra, dos clases difieren por una clase levantable a coeficientes enteros; la diferencia de evaluaciones multiplicadas por $b^k$ queda en la imagen de la evaluación del filtro, como se desarrolló en la Nota \ref{sec:rango-homologico-ciclos}. La identidad que se utiliza allí es $\prod_{t=0}^{k-1}(b-b^{t+2})=b^k\prod_{i=1}^{k}(1-b^i)$: para $b=\ell$ primo el segundo producto es una unidad módulo $Q=\ell^\nu$. El Lema~\ref{lem:ehi-count} y \eqref{eq:ehi-bodd} acotan las imágenes de las fibras. De este modo recuperamos el presupuesto de \texttt{SUpper} para cada conjunto finito $S$ de los valores considerados:
 \begin{equation}
  \#S\le Q^{r_2(L)} T_{m}(n_*,L)T_{m-1}(n_*,L),
  \label{eq:ehi-upper}
 \end{equation}
-con $T_i(n,L)=\#H_i(\operatorname{GL}_n(\mathcal O_L);\Z)_{\rm tors}$. Esta es exactamente la potencia de altura que cancela la contribución de unidades en la Nota 18. No se ha introducido un nuevo factor dependiente de $\nu$ al cerrar la estabilidad.
+con $T_i(n,L)=\#H_i(\operatorname{GL}_n(\mathcal O_L);\Z)_{\rm tors}$. Esta es exactamente la potencia de altura que cancela la contribución de unidades en la Nota \ref{sec:clases-unidades}. No se ha introducido un nuevo factor dependiente de $\nu$ al cerrar la estabilidad.
 
 \subsection{Estado de la reconstrucción y alcance de la auditoría}
 
@@ -417,14 +417,14 @@ El teorema de estabilidad queda justificado por una ruta clásica independiente 
 Componente & Alcance en la edición candidata\\\midrule
 Estabilidad integral & Teorema~\ref{thm:ehi-stability}, desde conectividad clásica; control bibliográfico directo.\\
 Estabilidad real & Proposición~\ref{prop:ehi-real}.\\
-\texttt{SSurj} & Ensamblaje de las Notas 22--23, con estabilidad ahora suministrada.\\
+\texttt{SSurj} & Ensamblaje de las Notas \ref{sec:sobreyectividad-hecke}--\ref{sec:alturas-reduccion}, con estabilidad ahora suministrada.\\
 \texttt{BOdd} & Proposición~\ref{prop:ehi-bodd}, desde las entradas de los borradores anteriores.\\
 \texttt{SUpper} & Transporte de torsión, rango y Bockstein; preservado el presupuesto de \eqref{eq:ehi-upper}.\\
 \texttt{LemmaK} & Teorema~\ref{thm:ts-lemmaK}, con $C_T=20$ y $C_K=111$ bajo las entradas declaradas; auditoría localizada, no certificación global.\\\bottomrule
 \end{tabularx}
 \end{center}
 
-La auditoría acumulada de las Notas 17--24 comprobó la concordancia de índices, los presupuestos de torsión y las absorciones, y revisó los mecanismos de realización integral, clases y unidades, Selmer y sobreyectividad. Las hipótesis de los enunciados condicionales permanecen explícitas, con referencias a sus desarrollos posteriores. El exponente $C_K=111$ conserva la ruta del cuaderno. No se ha ejecutado Lean ni comprobado la totalidad de la clausura transitiva de los resultados importados; no se afirma un cierre de GRH. Los controles de la familia theta integral y de las torres variables siguen siendo tareas distintas. La publicación requiere además compilar y revisar el manuscrito completo.
+La auditoría acumulada de las Notas \ref{sec:rango-homologico-ciclos}--\ref{sec:estabilidad-integral} comprobó la concordancia de índices, los presupuestos de torsión y las absorciones, y revisó los mecanismos de realización integral, clases y unidades, Selmer y sobreyectividad. Las hipótesis de los enunciados condicionales permanecen explícitas, con referencias a sus desarrollos posteriores. El exponente $C_K=111$ conserva la ruta del cuaderno. No se ha ejecutado Lean ni comprobado la totalidad de la clausura transitiva de los resultados importados; no se afirma un cierre de GRH. Los controles de la familia theta integral y de las torres variables siguen siendo tareas distintas. El §\ref{subsec:lu-frontera} delimita la cuestión de uniformidad que sigue abierta.
 
 \subsection{Referencias precisas}
 
@@ -462,4 +462,4 @@ Para $E=4$ y un primo $\ell=3$, determinar $k$, $m$, $n_*$ y el menor número de
 \end{ejercicio}
 \paragraph{Solución.} $k=8$, $m=9$, $n_*=22$. Se exige $r_2(L)>9$, es decir, al menos 10. El tamaño final es $3^8\cdot22=144342$; pese a su magnitud, los subgrupos de torsión en grados 9 y 8 que interesan se transportan desde el tamaño 22. No se estima la torsión de nuevo en cada tamaño de la torre matricial.
 
-\paragraph{Continuidad.} La reconstrucción de la capa fija se ha ensamblado en las Notas 15--24 con los alcances especificados. La tarea editorial inmediata es verificar la compilación conjunta con las notas publicadas y sus referencias. La tarea matemática ulterior es la comparación integral de la familia theta y el control uniforme de las torres variables.
+\paragraph{Continuidad.} La reconstrucción de la capa fija se ha ensamblado en las Notas \ref{sec:capa-fija}--\ref{sec:estabilidad-integral} con los alcances especificados. La Nota~\ref{sec:theta-integral} desarrolla la comparación integral theta. La Nota~\ref{sec:levantamientos-uniformes} precisa qué datos locales se deben controlar al variar la torre.

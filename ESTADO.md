@@ -1,5 +1,15 @@
 # Estado del cuaderno
 
+## H9.77–80 — Cierre editorial provisional, 12 de diciembre de 2026
+
+**Lectura.** La portada enlaza el argumento de la edición compacta con las 26 notas de estudio. La [concordancia](tex/concordancia.tex) reúne las preguntas comunes en la p. 531, compara las sumas, las dos cotas unilaterales y las convenciones de notación en la p. 532 y precisa el alcance de los cinco enunciados en la p. 533.
+
+**Inventario.** Las veinte deducciones D01–D20 están desarrolladas en español. Las 28 entradas de los §§0.72–0.75 explicitan las hipótesis y el uso de resultados que se siguen citando. El cotejo de la edición compacta `72fead1` fue estático. La reproducción formal de los 794 módulos propios corresponde a H9.12. El espejo `7cbf7a0` se identifica por separado en la bibliografía de las notas.
+
+**Control editorial.** Se conservaron el número y la página de las 1481 etiquetas previas. Se comprobaron los 2992 destinos de enlaces internos y las rutas e intervalos de 840 enlaces distintos a 216 archivos Lean. El PDF tiene 533 páginas.
+
+**Para continuar.** En el §26.18 de la [Nota 26](tex/capitulos/26-levantamientos-locales-filas-y-control-uniforme.tex) queda por realizar simultáneamente las condiciones de (26.32) para la familia theta variable. El ejemplo de la p. 533 explica por qué conocer el rango en cada caso deja sin controlar la valoración de los menores al variar los datos.
+
 ## H9.73–76 — Auditoría transversal, 12 de diciembre de 2026
 
 **Recorrido.** El [§0.76](tex/capitulos/00-auditoria-escalas.tex), pp. 214–215, calcula el desplazamiento de la ventana de nivel. El [§0.77](tex/capitulos/00-auditoria-filas.tex), pp. 216–217, sigue el racional y las filas desde las columnas hasta el índice y la cota de norma. El [§0.78](tex/capitulos/00-auditoria-gram.tex), pp. 218–219, distingue los determinantes y sus dimensiones. El [§0.79](tex/capitulos/00-auditoria-producto.tex), pp. 220–221, verifica las potencias del carácter, el signo del término de las dimensiones que faltan y la vuelta al criterio unilateral.
@@ -8,7 +18,7 @@
 
 **Control y alcance.** La edición de 530 páginas conserva la numeración de las 1472 etiquetas anteriores. Se comprobaron los 2722 enlaces internos, las 38 referencias directas y la coincidencia de los 17 enlaces de la auditoría con el inventario. Se ensayaron el redondeo, los determinantes y los exponentes con aritmética exacta. Se cotejó la revisión `72fead1` sin volver a ejecutar Lean.
 
-**Para continuar.** H9.77–80, cierre editorial provisional. Unificar las remisiones y las convenciones de lectura. Distinguir la reproducción formal de H9.12, las deducciones del cuaderno y las entradas que se siguen citando. En el recorrido de la Nota 26 sigue abierta la realización uniforme de los certificados.
+**Situación al término de H9.76.** Quedaba por unificar las remisiones y las convenciones de lectura y por distinguir los resultados reproducidos en H9.12 de las deducciones y las citas del cuaderno.
 
 ## H9.69–72 — Revisión de las entradas especializadas, 12 de diciembre de 2026
 

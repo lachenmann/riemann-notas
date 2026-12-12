@@ -5,6 +5,7 @@
 \clearpage
 
 \subsection{Fuentes y modo de lectura}
+\label{subsec:guia-fuentes}
 
 Llamaremos \textbf{A} a \emph{Dirichlet L-functions and the critical line},
 el documento de 55 páginas, y \textbf{B} a la nota preliminar de Robin Zhang,
@@ -18,7 +19,7 @@ pp.~54--56, del ejemplar \textbf{B76}, de 76 páginas
 \cite{fuenteB76}. Las referencias anteriores a B conservan
 el ejemplar de 73 páginas.
 
-B ofrece una lectura progresiva y antecedentes; A precisa las hipótesis,
+B presenta los antecedentes. A precisa las hipótesis,
 normalizaciones, estimaciones uniformes y nombres de declaraciones Lean.
 Los estudiamos conjuntamente. C complementa las dos cotas de torre
 en §\ref{subsec:cohom-fuente-c}, donde se distingue la revisión que cita.
@@ -29,7 +30,7 @@ primitivo de conductor $1$. Las formas automorfas intervienen como objetos
 auxiliares; su presencia no convierte el enunciado en una afirmación sobre
 todas las funciones $L$ automorfas. Véanse A, p.~1, y B, p.~3.
 
-En estas notas distinguimos tres estados de trabajo:
+El cuaderno distingue tres grados de desarrollo.
 \begin{description}
   \item[Desarrollado aquí.] Se incluye el cálculo o la demostración del paso.
   \item[Resultado de la fuente.] Se identifica el enunciado que utilizamos,
@@ -43,6 +44,7 @@ afirmar una traducción completamente fiel de todo el código. Nuestros
 cotejos entre A y B tampoco constituyen una auditoría de ese código.
 
 \subsection{La arquitectura en seis bloques}
+\label{subsec:guia-arquitectura}
 
 \begin{enumerate}[label=\textbf{\arabic*.}]
   \item \textbf{Detectar ceros con una transformada.}
@@ -54,11 +56,9 @@ cotejos entre A y B tampoco constituyen una auditoría de ese código.
     arbitrariamente lejanas excluye esos polos.
   \item \textbf{Extraer los caracteres adecuados.}
     La ortogonalidad de caracteres de un grupo de Galois abeliano expresa
-    condiciones sobre Frobenius como sumas de caracteres. Los pesos y
-    promedios seleccionados conservan una combinación positiva de las
-    funciones corregidas. La Nota~\ref{sec:caracteres} demuestra la identidad
-    finita, incorpora la inercia y explica los coeficientes retenidos.
-    Referencias: A, §4; B, §3.
+    condiciones sobre Frobenius como sumas de caracteres. La Nota~\ref{sec:caracteres}
+    incorpora la inercia, prueba la identidad finita y explica por qué
+    los pesos retenidos son positivos (A, §4 y B, §3).
   \item \textbf{Comparar divisibilidad y normas de periodos.}
     Los periodos automorfos normalizados dan aplicaciones entre retículos.
     La divisibilidad permite ampliar los dominios sin perder la integridad
@@ -107,13 +107,15 @@ cotejos entre A y B tampoco constituyen una auditoría de ese código.
 \end{enumerate}
 
 \subsection{Notación común y primeras metas}
+\label{subsec:guia-notacion}
 
-Reservamos $G_\chi$ para la suma corregida de un carácter y $H_\psi$ para la
-combinación positiva de las potencias de $\psi$. En B esta última se llama
-$\mathcal G_\psi$. Usaremos $o$ para el orden del carácter, a fin de no
-confundirlo con rangos de espacios automorfos. Las letras $m$ y $p$ designan,
-respectivamente, una longitud de torre o una multiplicidad según se indique,
-y un primo.
+En las notas, $G_\chi$ es la suma corregida de un carácter.
+En $H_\psi$ se combinan las sumas de \eqref{eq:hpsi} con
+coeficientes positivos. Esto no determina el signo de $H_\psi(x)$.
+B llama $\mathcal G_\psi$ a esta combinación. Escribimos $o$ para el
+orden del carácter y $p$ para un primo. Según el contexto, $m$ cuenta
+pasos de la torre o una multiplicidad. Véase la
+\hyperref[fin:ventanas]{comparación de las dos sumas}.
 
 \begin{center}
 \small
@@ -135,19 +137,16 @@ Ventana común y realización & Props.~11.1--11.2, pp.~49--52 & Prop.~6.3, pp.~6
 \end{tabularx}
 \end{center}
 
-Las veintiséis notas recorren esta ruta: las Notas~1--4 desarrollan
-Mellin, denominadores, ventanas y caracteres; las Notas~5--7,
-marcos, periodos y normas; la Nota~8, cohomología y torres;
-las Notas~9--11, parámetros, primos y Galois. Las Notas~12--13
-construyen clases de Selmer; las Notas~14--16 pasan de la finitud
-a la torsión integral. Las Notas~17--24 reconstruyen los proveedores
-de la cota de capa fija, de los ciclos a la estabilidad.
-La Nota~25 desarrolla la comparación integral por retículos,
-ideales y bloques. La Nota~26 construye levantamientos locales,
-identifica las filas y cuantifica los núcleos y la uniformidad.
-Cada bloque
-identifica sus entradas clásicas y especializadas. Los cotejos
-localizados de Lean no equivalen a su ejecución.
+Las Notas~\ref{sec:sumas}--\ref{sec:caracteres} desarrollan Mellin, denominadores, ventanas y caracteres; las Notas~\ref{sec:marcos}--\ref{sec:geometria},
+marcos, periodos y normas; la Nota~\ref{sec:cohomologia}, cohomología y torres;
+las Notas~\ref{sec:parametros}--\ref{sec:galois}, parámetros, primos y Galois. Las Notas~\ref{sec:congruencias-selmer}--\ref{sec:construccion-selmer}
+construyen clases de Selmer; las Notas~\ref{sec:finitud-uniforme}--\ref{sec:torsion-integral} pasan de la finitud
+a la torsión integral. Las Notas~\ref{sec:rango-homologico-ciclos}--\ref{sec:estabilidad-integral} justifican los pasos de la cota
+de capa fija, de los ciclos a la estabilidad.
+La Nota~\ref{sec:theta-integral} compara retículos, ideales y bloques. La Nota~\ref{sec:levantamientos-uniformes} construye
+levantamientos locales y acota los errores bajo hipótesis uniformes.
+Su realización en la familia variable queda abierta
+(§\ref{subsec:lu-frontera}).
 
 \clearpage
 \subsection{La versión larga A93: guía de cotejo}

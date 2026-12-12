@@ -10,6 +10,17 @@ Las notas utilizan dos exposiciones de base, A/B, la versión ampliada A93 y una
 | B76 | Robin Zhang, mismo título. 22 de noviembre de 2026. 76 páginas; cotejo localizado de §§5.1–5.2 para la Nota 12. | [PDF en la web de Robin Zhang](https://www.ihes.fr/~rzhang/files/GRH%20note.pdf) |
 | C | riemann-rev, *Twisted cokernels in a cyclotomic tower*, «Deformalization 1». 22 páginas; consulta: 23 de noviembre de 2026. | [PDF público](https://nasqret.github.io/riemann-rev/digests/tower-bound.pdf) · [Edición fijada](https://github.com/nasqret/riemann-rev/blob/198e87ac146b38a2b31e15faa3ba81c4bc4dd497/digests/tower-bound/editions/tower-bound-c054c66c84bc.pdf) |
 
+## Las dos revisiones de Lean
+
+La guía inicial y las veintiséis notas siguen recorridos distintos. La [concordancia](../tex/concordancia.tex) permite localizar las diferencias entre las sumas, las ventanas y los resultados que se usan en cada uno.
+
+| Recorrido | Revisión fijada | Alcance |
+| --- | --- | --- |
+| Guía, D01–D20 y auditoría | [lsernau/grh-lean, 72fead1](https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact) | La reproducción formal registrada en H9.12 usó Lean 4.35.0. El trabajo posterior reconstruye y coteja los argumentos en español. |
+| Notas y referencia [L] | [CocoSgt/riemann-hypothesis-lean, 7cbf7a0](https://github.com/CocoSgt/riemann-hypothesis-lean/tree/7cbf7a0c32fca1badf05931879a37c3f8a2b03b4) | Las lecturas localizadas identifican declaraciones, pruebas y condiciones de aplicación. La reproducción de H9.12 corresponde exclusivamente a la primera fila. |
+
+En la edición compacta, [Statements.lean](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/Statements.lean#L3-L16) precisa las hipótesis. [Main.lean](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/Main.lean#L4-L13) presenta las cinco declaraciones. El [registro acumulativo](../REGISTRO.json) conserva la identificación de la reproducción, las versiones y los controles del texto.
+
 ## Identificación de versiones
 
 Los hashes siguientes identifican los ejemplares utilizados en las notas. La conservación de A/B se comprobó byte por byte el 22 de noviembre de 2026. C se recuperó el 23 de noviembre: la descarga pública y la edición del commit fijado coinciden byte por byte.

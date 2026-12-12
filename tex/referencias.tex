@@ -78,16 +78,14 @@ Sus verificaciones declaradas se atribuyen a la fuente;
 esta incorporación no incluye una nueva ejecución de Lean.
 
 \bibitem[L]{lean}
-Desarrollo Lean de Levent Alpöge. Código consultado mediante el
+Desarrollo Lean de Levent Alpöge. Para las notas se utilizó el
 \href{https://github.com/CocoSgt/riemann-hypothesis-lean/tree/7cbf7a0c32fca1badf05931879a37c3f8a2b03b4}{espejo de CocoSgt}, revisión \texttt{7cbf7a0}.
 El registro del proyecto conserva el identificador completo, las rutas
 y los hashes de los archivos recuperados. La configuración declara
 Lean~4.33.1 y la revisión de Mathlib identificada en ese registro.
-El cotejo de esta entrega se limita a las interfaces y pasos señalados
-en las Notas~\ref{sec:ventanas}, \ref{sec:caracteres},
-\ref{sec:marcos}, \ref{sec:periodos}, \ref{sec:geometria},
-\ref{sec:cohomologia}, \ref{sec:parametros}, \ref{sec:auxiliares}
-y~\ref{sec:galois}.
+Los cotejos de este espejo se delimitan en cada nota y en
+el registro del proyecto. La \hyperref[fin:alcance]{edición compacta}
+(\texttt{72fead1}) corresponde a la guía y tiene otro registro de verificación.
 El tramo de marcos comprende la lectura localizada de 14 archivos sobre
 la desigualdad lineal, las pendientes y su transferencia; no verifica las
 entradas de la construcción automorfa. No incluyó compilación ni ejecución
@@ -126,7 +124,8 @@ caracteres de la adjunta no se identifican entre sí.
 La ampliación de la Proposición~\ref{prop:gal-todos} es propia
 del cuaderno y no se declara verificada en Lean.
 
-El cotejo de la Nota~\ref{sec:levantamientos-uniformes} documenta
+La Nota~\ref{sec:theta-integral} coteja 27 archivos completos y diez de forma selectiva.
+La Nota~\ref{sec:levantamientos-uniformes} documenta
 23 archivos únicos: 15 leídos completos, siete selectivamente
 y uno solo en su cabecera e inventario. Los 4206 renglones
 registrados conservan los productores de levantamientos,
@@ -395,14 +394,13 @@ al variar los primos auxiliares se identifica por separado.
 \linespread{0.97}\selectfont
 \subsection*{Estado de la entrega}
 
-La introducción define los objetos analíticos y aritméticos necesarios
-para comenzar el cuaderno. Incluye pruebas del producto de Euler, una
-continuación de zeta al semiplano $\Ree s>0$, la extracción de clases
-por caracteres y el paso de ceros a polos, además de seis ejercicios
-resueltos. La continuación global, las ecuaciones funcionales y los
-teoremas clásicos sobre distribución de primos se identifican como
-resultados citados. El vocabulario de retículos y Frobenius prepara las
-notas técnicas y explicita la diferencia de normalización de pendientes.
+Los §§\ref{subsec:guia-primos}--\ref{subsec:guia-ejercicios} reúnen los fundamentos y seis ejercicios resueltos.
+Los §§\ref{subsec:guia-grh}--\ref{subsec:guia-cierre} reconstruyen la deducción para las funciones $L$
+de Dirichlet. El §\ref{subsec:guia-inventario} ordena las veinte dependencias desarrolladas
+en los §§\ref{subsec:guia-transformada}--\ref{subsec:guia-coste-intercambios}. Los §§\ref{subsec:guia-entradas-analisis}--\ref{subsec:guia-auditoria-producto} precisan qué se recibe de las
+fuentes y siguen su uso hasta la cota unilateral. La
+\hyperref[fin:mapa]{concordancia} permite comparar esta lectura con las
+veintiséis notas cuyo estado se detalla a continuación.
 
 Se han desarrollado la transformada de Mellin de la suma suavizada,
 las correcciones en $s=1$, el cálculo del residuo en un cero, el ejemplo
@@ -519,20 +517,18 @@ desarrollan la separación por pesos, la sobreyectividad por Hecke,
 la altura y la estabilidad integral. La bibliografía clásica de esos
 argumentos se identifica en las notas, en particular en la última.
 Se conserva la deducción de $C_K=111$ bajo sus entradas explícitas.
-La revisión acumulada no sustituye una auditoría exhaustiva de las
-premisas matemáticas ni una ejecución de Lean. Las realizaciones
-integrales de la familia theta, los generadores en bases variables y
-las estimaciones analíticas uniformes permanecen como tareas distintas.
-No se certifica la demostración completa de la hipótesis.
+Para pasar a la familia theta variable aún hay que controlar
+las realizaciones integrales y los generadores en bases variables.
+La lectura de las notas conserva además las hipótesis de las
+estimaciones analíticas uniformes.
+
 La Nota~\ref{sec:theta-integral} construye cocientes y filtraciones
 de retículos, completa la comparación de ideales por parejas y
 reconstruye el mecanismo de presentaciones y determinantes del
 módulo de columnas. Conserva por separado los bloques automorfo,
 trivial y negativos, los núcleos locales y la normalización por
 ramificación. Su lectura localizada de Lean no incluye ejecución.
-La producción uniforme de los datos locales, la identificación
-de filas y el control en bases variables siguen siendo tareas
-adicionales, delimitadas en esa nota.
+
 
 La Nota~\ref{sec:levantamientos-uniformes} desarrolla trece resultados
 con demostración y seis ejercicios resueltos. Construye cociclos

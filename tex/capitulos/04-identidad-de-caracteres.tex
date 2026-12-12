@@ -1,11 +1,11 @@
 \section{Identidad de caracteres y cancelación del término principal}
 \label{sec:caracteres}
 
-Esta nota reconstruye el enlace entre una condición de Frobenius y las sumas corregidas de la Nota~\ref{sec:sumas}. La identidad principal expresa una suma aritmética no negativa, después de sustraer su término principal, como combinación de las funciones $G_\chi$. Después estudiamos los promedios finitos que seleccionan caracteres y explican el coeficiente positivo de $H_\psi$.
+Esta nota reconstruye el enlace entre una condición de Frobenius y las sumas corregidas de la Nota~\ref{sec:sumas}. La suma aritmética inicial es no negativa. Al restar su término principal queda una combinación de funciones $G_\chi$. Estudiamos los promedios finitos que seleccionan los caracteres y dan los pesos positivos de $H_\psi$.
 
 \fuente{A, §4, especialmente Proposición~4.2 y ecuaciones (4.5)--(4.6), pp.~13--17; B, §3, especialmente Proposición~3.1, pp.~19--23. Las barras de conjugación y los signos se comprobaron también en las páginas renderizadas de ambos PDF. El cotejo con la revisión fijada de Lean se identifica al final.}
 
-La parte finita se demuestra aquí, incluido el fundamento de la ortogonalidad. La interpretación mediante extensiones abelianas y caracteres primitivos se señala como entrada clásica. La comparación con periodos automorfos y la producción de las ventanas permanecen como desarrollos posteriores. El resultado analítico que utilizará esas ventanas está en la Nota~\ref{sec:ventanas}.
+La parte finita se demuestra aquí, incluido el fundamento de la ortogonalidad. La interpretación mediante extensiones abelianas y caracteres primitivos se señala como entrada clásica. Las Notas~\ref{sec:periodos} y \ref{sec:parametros} estudian la comparación con periodos y las condiciones para obtener las ventanas que exige la Nota~\ref{sec:ventanas}.
 
 \subsection{Caracteres de un grupo abeliano finito}
 
@@ -683,6 +683,6 @@ Además, Lean lleva un entero de corte $N$ y exige $a/w_\rho\le N$ para $\rho\in
 
 El registro acumulativo del repositorio conserva las rutas, declaraciones, hashes y el alcance de lectura de los archivos recuperados. Este cotejo no incluyó compilación ni ejecución de Lean, una auditoría de todas las dependencias ni una comparación integral del espejo con la distribución original de Alpöge.
 
-\paragraph{Estado del tramo.} Quedan demostradas la ortogonalidad finita, la identidad con inercia, la cancelación del término principal, el ejemplo local y las consecuencias finitas de los dos promedios. La estimación aritmética completa y la cota geométrica permanecen identificadas como entradas. El siguiente desarrollo será la desigualdad de marcos y su paso a pendientes medias, que participa en el control de ese exceso. Los pendientes se mantienen en el registro de trabajo del cuaderno.
+\paragraph{Estado del tramo.} Quedan demostradas la ortogonalidad finita, la identidad con inercia, la cancelación del término principal, el ejemplo local y las consecuencias finitas de los dos promedios. La estimación aritmética completa y la cota geométrica permanecen identificadas como entradas. La Nota~\ref{sec:marcos} demuestra la desigualdad de marcos y su paso a pendientes medias. La Nota~\ref{sec:geometria} estudia las condiciones geométricas del marco.
 \par
 \endgroup

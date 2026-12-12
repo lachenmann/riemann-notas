@@ -1,12 +1,29 @@
 # Hipótesis de Riemann — Notas de estudio
 
-Cuaderno de estudio en español, iniciado por Alevi Peña, sobre dos exposiciones de la propuesta de Alpöge para la hipótesis generalizada de Riemann de las funciones $L$ de Dirichlet, con una versión ampliada de la fuente A y una lectura complementaria sobre las cotas de torre. El objetivo es reconstruir los argumentos, explicar sus dependencias y contrastarlos con las fuentes y con declaraciones concretas del desarrollo Lean. Se reciben correcciones, preguntas y contribuciones expositivas.
+Cuaderno de estudio en español, iniciado por Alevi Peña, sobre la propuesta de Alpöge para la hipótesis generalizada de Riemann de las funciones $L$ de Dirichlet. Reúne la reconstrucción de la edición compacta en Lean y el estudio de las exposiciones A y B. El objetivo es reconstruir los argumentos, explicar sus dependencias y contrastarlos con las fuentes y con declaraciones concretas del desarrollo Lean. Se reciben correcciones, preguntas y contribuciones expositivas.
 
 **[Leer el PDF](pdf/notas-hipotesis-riemann.pdf) · [Estado del estudio](ESTADO.md) · [Cómo contribuir](CONTRIBUTING.md)**
 
 El manuscrito editable está en LaTeX. Cada tramo distingue las demostraciones desarrolladas en el cuaderno, los resultados recibidos como entradas externas y las cuestiones pendientes. La preparación utiliza asistencia de IA para los borradores, el cotejo localizado y la edición; el alcance de las comprobaciones queda registrado de forma explícita.
 
-**12 de diciembre de 2026.** La [introducción](tex/capitulos/00-introduccion.tex) reconstruye el paso de la no anulación a la localización de los ceros de zeta (§0.4, pp. 17–18) y de las funciones de Dirichlet (§0.7, pp. 20–21). El [§0.17](tex/capitulos/00-reduccion-grh.tex), pp. 29–31, explica la reducción de `New.grh` a una cota unilateral y el papel de los caracteres torcidos. El [§0.18](tex/capitulos/00-dos-escalas.tex), pp. 32–35, deduce esa cota a partir de la desigualdad (⋆), la existencia de datos admisibles y las propiedades analíticas de los errores.
+## Cierre editorial provisional · 12 de diciembre de 2026
+
+La [concordancia final](tex/concordancia.tex), pp. 531–533, reúne los dos recorridos por pregunta, distingue sus cotas unilaterales y precisa el alcance de las cinco declaraciones de la edición compacta. Se conserva la paginación del cuerpo de las notas.
+
+| Para estudiar | Pasaje del PDF |
+| --- | --- |
+| El paso de un cero supuesto a una cota para la suma sobre primos | §§0.17–0.26, pp. 29–58 |
+| Las veinte deducciones directas y sus desarrollos | §§0.27–0.71, pp. 59–202 |
+| Las entradas citadas y las hipótesis que usa cada paso | §§0.72–0.79, pp. 203–221 |
+| La cota superior en ventanas completas y el orden de las elecciones | Notas 1, 3 y 9, pp. 222–224, 228–235 y 302–313 |
+| Las condiciones de uniformidad aún pendientes | Nota 26, §§26.16–26.18, pp. 521–524 |
+
+La [identificación de las revisiones](fuentes/README.md#las-dos-revisiones-de-lean) distingue la reproducción formal de H9.12 de los cotejos de las notas. El cierre editorial no añade una ejecución de Lean.
+
+<details>
+<summary>Recorrido detallado de los §§0.4–0.79</summary>
+
+La [introducción](tex/capitulos/00-introduccion.tex) reconstruye el paso de la no anulación a la localización de los ceros de zeta (§0.4, pp. 16–18) y de las funciones de Dirichlet (§0.7, pp. 20–21). El [§0.17](tex/capitulos/00-reduccion-grh.tex), pp. 29–31, explica la reducción de `New.grh` a una cota unilateral y el papel de los caracteres torcidos. El [§0.18](tex/capitulos/00-dos-escalas.tex), pp. 32–35, deduce esa cota a partir de la desigualdad (⋆), la existencia de datos admisibles y las propiedades analíticas de los errores.
 
 El [§0.19](tex/capitulos/00-covolumen.tex), pp. 36–38, obtiene (⋆) comparando las dos cotas de un mismo covolumen. El [§0.20](tex/capitulos/00-altura-fila.tex), pp. 39–41, explica cómo se elige el primo de nivel para acotar la altura por fila. El [§0.21](tex/capitulos/00-formas-cortas.tex), pp. 42–45, construye el racional que controla la norma y el índice. El [§0.22](tex/capitulos/00-suficiencia.tex), pp. 46–47, elige las traslaciones y completa la deducción de la cota superior del covolumen a partir de las entradas citadas.
 
@@ -40,7 +57,9 @@ Los §§0.72–0.75 revisan las hipótesis y los puntos de aplicación de los re
 
 Los §§0.76–0.79 vuelven desde las veinte deducciones al argumento de los §§0.17–0.26. El [§0.76](tex/capitulos/00-auditoria-escalas.tex) explica qué se conserva al mover la escala y cuándo se elige el nivel. El [§0.77](tex/capitulos/00-auditoria-filas.tex) sigue una misma familia de filas. El [§0.78](tex/capitulos/00-auditoria-gram.tex) distingue los determinantes y el [§0.79](tex/capitulos/00-auditoria-producto.tex) recupera la cota unilateral a partir de las dos alturas.
 
-El [estado del estudio](ESTADO.md) distingue la reproducción formal de H9.12 de las reconstrucciones expositivas de H9.13–76.
+El [estado del estudio](ESTADO.md) distingue la reproducción formal de H9.12 de las reconstrucciones expositivas de H9.13–80.
+
+</details>
 
 **Historial, 24 de noviembre de 2026:** edición preparada de **26 notas en 336 páginas**. La Nota 26, «Levantamientos locales, filas y control uniforme», desarrolla los levantamientos exactos de cociclos, la comparación de filas con torsión, los invariantes por menores y los núcleos del cambio de coeficientes y de base aritmética. Contiene trece resultados demostrados y seis ejercicios resueltos. Proporciona cotas explícitas para los caracteres negativos y conserva las hipótesis de periodos y del bloque automorfo. La base publicada es la edición de 25 notas, commit `e9251948cf0e4fb8bd1e87654afecddaaf849d3a`. No se ejecutó Lean ni se auditó su clausura transitiva; el cuaderno no certifica GRH.
 
@@ -48,9 +67,9 @@ El [estado del estudio](ESTADO.md) distingue la reproducción formal de H9.12 de
 
 **A sigue designando el ejemplar de 55 páginas y B, el de 73 páginas.** A93 y B76 se identifican por separado. La revisión de la Nota 12 cotejó A93, §9, pp. 61–62, y B73/B76, §§5.1–5.2, pp. 53–55/54–56. Demuestra que la clase residual del modelo se anula al pasar al módulo divisible con la acción levantada de los mismos caracteres y añade la comparación condicional con un mapa de núcleo controlado. Se conservan los nueve manifiestos Lean anteriores; la Nota 12 no añadió lecturas ni ejecución de Lean.
 
-## Empezar a leer
+## Archivos del manuscrito
 
-El documento principal es `main.tex`. La [introducción y fundamentos](tex/capitulos/00-introduccion.tex) abre la sección 0, seguida de la guía de lectura; después se encuentran las veintiséis notas desarrolladas:
+El documento principal es `main.tex`. La [introducción y fundamentos](tex/capitulos/00-introduccion.tex) abre la sección 0, seguida de la guía de lectura y de las veintiséis notas.
 
 | Archivo | Contenido |
 | --- | --- |
@@ -83,8 +102,9 @@ El documento principal es `main.tex`. La [introducción y fundamentos](tex/capit
 | [tex/capitulos/25-comparacion-integral-theta-y-defecto-aritmetico.tex](tex/capitulos/25-comparacion-integral-theta-y-defecto-aritmetico.tex) | Defectos de proyección, filtración, ideales de Hecke, compresión de presentaciones, módulos de columnas, condiciones locales y normalización del presupuesto theta. |
 | [tex/capitulos/26-levantamientos-locales-filas-y-control-uniforme.tex](tex/capitulos/26-levantamientos-locales-filas-y-control-uniforme.tex) | Levantamientos exactos, presentación de filas, torsión, invariantes y Bockstein, restricción aritmética y presupuesto uniforme. |
 | `tex/referencias.tex` | Referencias A/A93/B/B76/C, código consultado, bibliografía clásica —incluidos Ribet, Weibel, Milne y el alcance de las cotas de Soulé— y estado matemático de esta entrega. |
+| [tex/concordancia.tex](tex/concordancia.tex) | Comparación de los dos recorridos, notación y alcance de los cinco enunciados. |
 
-El [PDF integrado](pdf/notas-hipotesis-riemann.pdf) reúne las 26 notas en **530 páginas**. La Nota 26 ocupa las pp. 510–524 y las fuentes y el estado, las pp. 525–530. La auditoría ocupa las pp. 214–221. Los §§0.72–0.75 reúnen 28 entradas de lectura sobre D01–D20.
+El [PDF integrado](pdf/notas-hipotesis-riemann.pdf) reúne las 26 notas en **533 páginas**. La Nota 26 ocupa las pp. 510–524 y las fuentes y el estado, las pp. 525–530. La concordancia final ocupa las pp. 531–533. La auditoría ocupa las pp. 214–221. Los §§0.72–0.75 reúnen 28 entradas de lectura sobre D01–D20.
 
 **Historial:** la edición de la Nota 16 contenía 200 páginas.
 
@@ -128,7 +148,7 @@ La versión revisada está en `main.tex`, `tex/` y el PDF de lectura. Los borrad
 
 Los enlaces de consulta son el [PDF de A](https://www.ulam.ai/research/riemann_hypothesis.pdf) y el [PDF de B en la web de Robin Zhang](https://www.ihes.fr/~rzhang/files/GRH%20note.pdf). [fuentes/README.md](fuentes/README.md) identifica los ejemplares mediante sus hashes. **Las citas de B conservan el ejemplar de 73 páginas del 21 de noviembre.** B76 se incorpora como fuente separada de la Nota 12 para los pasajes cotejados de §§5.1–5.2, pp. 54–56; queda pendiente una comparación íntegra de ambas versiones.
 
-La introducción utiliza además la DLMF y textos de Sutherland, Kedlaya, Vaughan y Milne. La Nota 5 añade referencias a Grayson y Bost para la filtración aritmética y las desigualdades de pendientes. La Nota 6 incorpora Gan y Gan–Qiu–Takeda para las convenciones theta y las fórmulas de producto interno. La Nota 7 incorpora Moriwaki y Demailly como antecedentes de volumen aritmético y extensión holomorfa. La Nota 8 añade Stacks para la aditividad de longitudes, Milne para la dualidad global y Ferrero–Washington para la anulación clásica del invariante de Iwasawa. Los datos especializados y las constantes de la propuesta se distinguen de esos resultados clásicos. La Nota 11 añade Chenevier–Harris y Sorensen como antecedentes acotados de existencia y descenso. La Nota 13 añade [Ribet (1976), pp. 151–155](fuentes/README.md#nota-13-de-congruencias-a-selmer), para la entrada residual y su condición local en el ejemplo del primo 37. La Nota 14 añade [Weibel y los localizadores de comparación cohomológica](fuentes/README.md#nota-14-finitud-y-control-uniforme-de-las-longitudes-cohomológicas), junto con las precisiones de menores y Nakayama. La Nota 15 añade [Milne para Minkowski y Chebotarev y Soulé para el alcance de las cotas de torsión](fuentes/README.md#nota-15-cota-cuantitativa-de-la-capa-fija). La Nota 16 añade [Bayer-Fluckiger–Emery–Houriet para la geometría, y Brown y Weibel para el descenso homológico](fuentes/README.md#nota-16-torsión-integral-complejos-y-determinantes). La [bibliografía de fundamentos](fuentes/README.md#bibliografía-de-fundamentos) reúne los antecedentes del cuaderno.
+La introducción utiliza además la DLMF y textos de Sutherland, Kedlaya, Vaughan y Milne. La Nota 5 añade referencias a Grayson y Bost para la filtración aritmética y las desigualdades de pendientes. La Nota 6 incorpora Gan y Gan–Qiu–Takeda para las convenciones theta y las fórmulas de producto interno. La Nota 7 incorpora Moriwaki y Demailly como antecedentes de volumen aritmético y extensión holomorfa. La Nota 8 añade Stacks para la aditividad de longitudes, Milne para la dualidad global y Ferrero–Washington para la anulación clásica del invariante de Iwasawa. Los datos especializados y las constantes de la propuesta se distinguen de esos resultados clásicos. La Nota 11 añade Chenevier–Harris y Sorensen como antecedentes acotados de existencia y descenso. La Nota 13 añade [Ribet (1976), pp. 151–155](fuentes/README.md#nota-13-de-las-congruencias-a-selmer-construcción-y-condiciones-locales), para la entrada residual y su condición local en el ejemplo del primo 37. La Nota 14 añade [Weibel y los localizadores de comparación cohomológica](fuentes/README.md#nota-14-finitud-y-control-uniforme-de-las-longitudes-cohomológicas), junto con las precisiones de menores y Nakayama. La Nota 15 añade [Milne para Minkowski y Chebotarev y Soulé para el alcance de las cotas de torsión](fuentes/README.md#nota-15-cota-cuantitativa-de-la-capa-fija). La Nota 16 añade [Bayer-Fluckiger–Emery–Houriet para la geometría, y Brown y Weibel para el descenso homológico](fuentes/README.md#nota-16-torsión-integral-complejos-y-determinantes). La [bibliografía de fundamentos](fuentes/README.md#bibliografía-de-fundamentos) reúne los antecedentes del cuaderno.
 
 **Código de la guía inicial.** La reconstrucción de H9 sigue la [edición compacta de lsernau/grh-lean](https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src). El registro distingue el control formal de H9.12 del cotejo textual posterior.
 
@@ -148,7 +168,7 @@ Las referencias A/A93/B/B76/C utilizan las páginas impresas y los números de s
 
 ## Continuar el trabajo
 
-La siguiente fase, H9.77–80, corresponde al cierre editorial provisional. Se revisarán las remisiones, las convenciones y el alcance de los dos recorridos. Véase [ESTADO.md](ESTADO.md).
+El [estado del estudio](ESTADO.md) registra el cierre editorial H9.80. La [Nota 26](tex/capitulos/26-levantamientos-locales-filas-y-control-uniforme.tex) distingue las condiciones de (26.32) de las cotas deducidas en (26.33).
 
 El desarrollo aritmético pendiente debe realizar los certificados de la Nota 26 en la familia theta variable: una ventana compatible de saltos y bases locales, los retículos matriciales y las condiciones de periodos de las filas, y menores de valoración controlada en el bloque automorfo. Debe mantener las cotas de separadores, generadores, grados y pérdidas auxiliares al variar la torre. La Nota 26 ya demuestra las consecuencias algebraicas y cohomológicas de esos datos; su realización uniforme sigue siendo el paso especializado pendiente. La cota de capa fija $C_K=111$ conserva su alcance y sus hipótesis.
 

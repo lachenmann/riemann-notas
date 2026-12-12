@@ -15,6 +15,7 @@ señalan como resultados citados. Estos fundamentos tienen un alcance
 propio, independiente de la propuesta que estudia el cuaderno.
 
 \subsection{Primos y funciones de conteo}
+\label{subsec:guia-primos}
 
 Un entero $p\ge2$ es \emph{primo} si sus únicos divisores positivos son
 $1$ y $p$. El teorema fundamental de la aritmética afirma que todo entero
@@ -73,6 +74,7 @@ Estas dependencias importan: una estimación para cada $q$ fijo no proporciona
 por sí sola una estimación uniforme al variar $q$.
 
 \subsection{El vocabulario de análisis complejo}
+\label{subsec:guia-vocabulario}
 
 Escribimos $s=\sigma+it$, con $\sigma,t\in\R$ e $i^2=-1$.
 Su parte real es $\Ree s=\sigma$, su conjugado es $\overline s=\sigma-it$
@@ -130,6 +132,7 @@ tomando valores absolutos y usando que la circunferencia mide $2\pi R$.
 La distancia a una singularidad limita el radio en el que puede aplicarse.
 
 \subsection{La función zeta y el producto de Euler}
+\label{subsec:guia-zeta}
 
 Para $\sigma>1$ se define
 \begin{equation}
@@ -178,6 +181,7 @@ a partir de una función analítica. Su dominio de convergencia es parte del
 enunciado: esta demostración de no anulación se limita a $\sigma>1$.
 
 \subsection{Continuación, ecuación funcional y RH}
+\label{subsec:guia-rh}
 
 Puede verse una primera continuación de $\zeta$ sin desarrollar todavía
 su ecuación funcional. Escribamos $\lfloor x\rfloor$ para la parte entera
@@ -279,7 +283,7 @@ El argumento de
 \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Main.lean\#L198-L204}{\texttt{New.zeta\_zeros\_on\_line}}
 parte de la no anulación de las funciones $L$ de Dirichlet a la derecha
 de la recta crítica, con la excepción del polo del carácter principal.
-Solo utiliza el caso de módulo $1$. Como veremos en el §0.6, la
+Solo utiliza el caso de módulo $1$. Como veremos en el §\ref{subsec:guia-conductor}, la
 función $L$ del único carácter de ese módulo es $\zeta$. Basta, pues,
 suponer que
 \[
@@ -356,6 +360,7 @@ La demostración anterior explica cómo se obtiene RH una vez probada
 la no anulación en el semiplano.
 
 \subsection{Congruencias y caracteres de Dirichlet}
+\label{subsec:guia-congruencias}
 
 La congruencia $a\equiv b\pmod q$ significa $q\mid(a-b)$. Para $q\ge2$,
 las clases coprimas con $q$ forman el grupo multiplicativo
@@ -399,6 +404,7 @@ principal. Estas definiciones y la ortogonalidad se recogen en
 \cite[§27.8]{dlmf-dirichlet}.
 
 \subsection{Conductor, carácter primitivo y función \texorpdfstring{$L$}{L}}
+\label{subsec:guia-conductor}
 
 Si $f\mid q$, un carácter módulo $q$ es \emph{inducido} por uno módulo
 $f$ cuando sus valores en las unidades módulo $q$ se obtienen reduciendo
@@ -462,6 +468,7 @@ En el carácter primitivo principal aparece el polo de $\zeta$, que exige
 una corrección diferente.
 
 \subsection{Ecuación funcional y enunciado de GRH}
+\label{subsec:guia-reflexion}
 
 Sea $\chi$ primitivo de conductor $q>1$. Su \emph{paridad} es
 $a_\chi\in\{0,1\}$, determinada por $\chi(-1)=(-1)^{a_\chi}$.
@@ -582,6 +589,7 @@ ser el polo $1$, el primer cero obliga a que $\beta\le1/2$ y el segundo
 a que $1-\beta\le1/2$. Luego $\beta=1/2$.
 
 \subsection{Ortogonalidad y primos en progresiones}
+\label{subsec:guia-ortogonalidad}
 
 Los caracteres permiten extraer una clase de congruencia mediante una
 identidad finita. El conjunto de caracteres de $U_q$ se denota
@@ -671,6 +679,7 @@ explica el interés de la escala $x^{1/2}$. Por sí sola no justifica sumar
 una serie sobre todos los ceros ni estimar sus cancelaciones.
 
 \subsection{De los ceros a los polos: derivada logarítmica y Mellin}
+\label{subsec:guia-mellin}
 
 El producto de Euler lleva a una identidad que reaparece en todo el
 cuaderno:
@@ -747,10 +756,11 @@ La Nota~\ref{sec:ventanas} desarrolla el criterio analítico que utiliza
 esas ventanas para excluir polos. Una cota superior unilateral en algunos
 intervalos y una estimación global en valor absoluto, como la que aparece
 en \eqref{eq:intro-error-rh}, tienen cuantificadores distintos.
-La producción aritmética de las ventanas pertenece a los pasos de las
-fuentes que siguen por estudiar.
+La Nota~\ref{sec:parametros} reúne las condiciones aritméticas que
+permiten construir estas ventanas.
 
 \subsection{Retículos, índices y pendientes: una entrada lineal}
+\label{subsec:guia-reticulos}
 
 Un \emph{retículo pleno} en un espacio vectorial racional $V$ de dimensión
 $r$ es un subgrupo $M$ generado por una base racional:
@@ -807,6 +817,7 @@ Las definiciones de valoración y anillo local se encuentran en
 \cite[Lecture 1, §§1.3--1.5]{sutherland-algebra}.
 
 \subsection{Cuerpos de números, inercia y Frobenius}
+\label{subsec:guia-frobenius}
 
 Un \emph{cuerpo de números} es una extensión finita $K/\Q$.
 Su grado $[K:\Q]$ es su dimensión como espacio vectorial racional.
@@ -876,6 +887,7 @@ La guía que sigue localiza estos resultados en A y B, y las notas
 distinguen sus hipótesis de los pasos ya demostrados.
 
 \subsection{Ejercicios de lectura y soluciones}
+\label{subsec:guia-ejercicios}
 
 \begin{ejercicio}\label{ej:intro-mangoldt}
 Calcule $\pi(10)$, $\vartheta(10)$ y $\Psi(10)$ e indique qué términos

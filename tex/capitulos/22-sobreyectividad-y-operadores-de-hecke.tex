@@ -2,7 +2,7 @@
 \label{sec:sobreyectividad-hecke}
 \fuente{A93, Proposición 9.4, pp.~67--68; espejo Lean fijado en \texttt{7cbf7a0c}, interfaces \texttt{SSurj}, \texttt{SWhit}, \texttt{SCen}, \texttt{SMean}, \texttt{SLoc}, \texttt{SGap} y \texttt{SHecke}.}
 
-La Nota 21 reduce la cota de rango de la homología impar filtrada a la separación por formas invariantes. Aquí reconstruimos el mecanismo que hace posible esa separación. No basta promediar una forma diferencial: hay que probar que la parte que se sustrae tiene valores nulos en todos los ciclos. El argumento utiliza dos estimaciones en sentidos opuestos. La parte de media cero se contrae analíticamente con razón $3/5$; en cambio, los valores de cohomología estabilizada no pueden decrecer más rápidamente que $(4/5)^t$ si no son nulos.
+La Nota \ref{sec:detectores-reales} reduce la cota de rango de la homología impar filtrada a la separación por formas invariantes. Aquí reconstruimos el mecanismo que hace posible esa separación. No basta promediar una forma diferencial: hay que probar que la parte que se sustrae tiene valores nulos en todos los ciclos. El argumento utiliza dos estimaciones en sentidos opuestos. La parte de media cero se contrae analíticamente con razón $3/5$; en cambio, los valores de cohomología estabilizada no pueden decrecer más rápidamente que $(4/5)^t$ si no son nulos.
 
 Desarrollaremos el representante de Whitney desde una partición de la unidad controlada, la invariancia central, el promedio, la cota local, la contracción y la comparación de clases laterales. Recibiremos como entradas explícitas la construcción cuantitativa de la partición, la integrabilidad de momentos de altura y la estabilidad homológica. Usamos también resultados clásicos identificados en el texto: el teorema de unidades de Dirichlet, Chebotarev (en el cuerpo de clases de Hilbert), la sucesión espectral de Hochschild--Serre, la teoría de Haar y Stokes. No se atribuye a este bloque una prueba independiente de esos teoremas.
 
@@ -19,7 +19,7 @@ La imagen de $\operatorname{SL}_n(R)$ en $S_n$ se denota por $\Lambda_n$. Sean $
  A(g)H=((g_w^{-1})^*H_wg_w^{-1})_w.
  \label{eq:sh-accion}
 \end{equation}
-Es una acción izquierda lineal sobre el espacio real ambiente. Se relaciona con la convención $H\mapsto gHg^*$ de la Nota 21 mediante inversión en el cono. Las evaluaciones cohomológicas se transportan por esta equivalencia: se compara la imagen de cada simple por inversión con el simple afín de los vértices invertidos mediante la homotopía rectilínea, compatible con las caras y equivariante. Stokes da la igualdad sobre ciclos para formas cerradas. No se supone que la inversión lleve un simple afín a otro simple afín.
+Es una acción izquierda lineal sobre el espacio real ambiente. Se relaciona con la convención $H\mapsto gHg^*$ de la Nota \ref{sec:detectores-reales} mediante inversión en el cono. Las evaluaciones cohomológicas se transportan por esta equivalencia: se compara la imagen de cada simple por inversión con el simple afín de los vértices invertidos mediante la homotopía rectilínea, compatible con las caras y equivariante. Stokes da la igualdad sobre ciclos para formas cerradas. No se supone que la inversión lleve un simple afín a otro simple afín.
 
 Para una $m$-forma $\omega$, denotamos por $I\omega$ su integral sobre el simple afín orientado de $m+1$ vértices. Escribimos
 \begin{equation}
@@ -129,7 +129,7 @@ La diferencia $\omega_0=\omega'-\bar\omega$ es cerrada y sus coordenadas en el m
 \begin{proof}
 La cota de crecimiento y el momento $2am$ dan $f_{\omega'}\in L^2(D)$. El volumen finito da integrabilidad $L^1$ por Cauchy--Schwarz. La integral de valores tensoriales es ordinaria en un espacio de dimensión finita. El marco es invariante por traslación izquierda de $\Lambda_N$ y por escalares de $G_N$.
 
-El estabilizador de $o$ es $U=\prod_w U(N)$. Si $u\in U$, se tiene $f_{\omega'}(su)=f_{\omega'}(s)\circ A(u)^{\otimes m}$. Todo $u$ se puede reemplazar, para su acción sobre el cono, por un elemento de $U\cap S_N$: basta dividir cada componente por una raíz $N$-ésima de su determinante, de módulo uno. La medida cociente sobre $\Lambda_N\backslash S_N$ es invariante a derecha. Integrar la identidad demuestra que $M$ es invariante por $U$. La extensión invariante de $M$ al cono, construida en la Nota 21, es $\bar\omega$; está cerrada y su marco vale $M$. Por sustracción, cada coordenada de $f_{\omega_0}$ tiene integral cero. La constante $M$ es cuadrado-integrable sobre un espacio de volumen finito y, por tanto, también lo es la diferencia.
+El estabilizador de $o$ es $U=\prod_w U(N)$. Si $u\in U$, se tiene $f_{\omega'}(su)=f_{\omega'}(s)\circ A(u)^{\otimes m}$. Todo $u$ se puede reemplazar, para su acción sobre el cono, por un elemento de $U\cap S_N$: basta dividir cada componente por una raíz $N$-ésima de su determinante, de módulo uno. La medida cociente sobre $\Lambda_N\backslash S_N$ es invariante a derecha. Integrar la identidad demuestra que $M$ es invariante por $U$. La extensión invariante de $M$ al cono, construida en la Nota \ref{sec:detectores-reales}, es $\bar\omega$; está cerrada y su marco vale $M$. Por sustracción, cada coordenada de $f_{\omega_0}$ tiene integral cero. La constante $M$ es cuadrado-integrable sobre un espacio de volumen finito y, por tanto, también lo es la diferencia.
 \end{proof}
 
 \subsection{El operador de Hecke y sus dos realizaciones}
@@ -363,7 +363,7 @@ La identidad es sobre ciclos; no identifica punto a punto los cociclos de todas 
 
 \subsection{La cota inferior sobre la cohomología estabilizada}
 
-Recibimos estabilidad homológica real para $n\ge2m+4$ y finitud de la dimensión de $H_m(\Gamma_n,\R)$. La finitud puede obtenerse de una cubierta de índice finito con complejo celular finito, como la de la Nota 16, mediante transferencia sobre $\R$. La estabilidad integral, que implica la real por cambio de coeficientes, se justifica en la Nota~\ref{sec:estabilidad-integral}.
+Recibimos estabilidad homológica real para $n\ge2m+4$ y finitud de la dimensión de $H_m(\Gamma_n,\R)$. La finitud puede obtenerse de una cubierta de índice finito con complejo celular finito, como la de la Nota \ref{sec:torsion-integral}, mediante transferencia sobre $\R$. La estabilidad integral, que implica la real por cambio de coeficientes, se justifica en la Nota~\ref{sec:estabilidad-integral}.
 
 \begin{teorema}[El decrecimiento excesivo fuerza la anulación]
 \label{thm:sh-hecke}
