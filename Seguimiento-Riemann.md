@@ -1,6 +1,6 @@
 # Seguimiento de Riemann explicado
 
-**12 de diciembre de 2026 · Punto de partida para retomar el proyecto**
+**13 de diciembre de 2026 · Punto de partida para retomar el proyecto**
 
 La edición de referencia es [H9.80](https://github.com/lachenmann/riemann-notas/tree/1a51942527d6c1a0ee5627a8585fb9bd3bc640a0). El manuscrito se mantiene sin cambios. Al retomar el trabajo, leer estas entradas y consultar el [estado del cuaderno](ESTADO.md). El punto de partida para la investigación de la [Nota 26](tex/capitulos/26-levantamientos-locales-filas-y-control-uniforme.tex) es la entrada 10.
 
@@ -44,7 +44,13 @@ $$
 \quad\Longrightarrow\quad \operatorname{Re}s=\tfrac12.
 $$
 
-**Alcance del cotejo.** El archivo de enunciados de `ComparatorChallenges` deja la prueba de `extended_riemann_hypothesis` con `sorry`. Esto describe únicamente el archivo enlazado. En este cotejo no se localizó una reproducción independiente ni se estableció un vínculo con las cotas de (26.32) discutidas en el §26.18. La construcción uniforme de los certificados sigue pendiente en las notas.
+**Reproducción externa (12 de diciembre de 2026).** [Andrew Sutherland](https://math.mit.edu/`drew/erh/) y [Michael Rubinstein](https://github.com/mrubinst/openai-erh-lean-check) recompilaron por separado la revisión [`0a7d702ba75d`](https://github.com/openai/math/commit/0a7d702ba75db81ba09de7600adeefcd637588c1). En ambas comprobaciones, Comparator aceptó los cinco enunciados de los dos archivos de desafíos. El [control de axiomas](https://github.com/mrubinst/openai-erh-lean-check/blob/d6688059aef3c856f3b6b372d318e895600049f2/index.html#L87-L92) dio en los cinco casos únicamente `propext`, `Classical.choice` y `Quot.sound`.
+
+El [archivo de enunciados](https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/lean/ComparatorChallenges/ExtendedRiemannHypothesis.lean#L89-L112) coincide con el de `2c4c41bc`. El `sorry` de `extended_riemann_hypothesis` ocupa el lugar reservado a la prueba en el desafío. La [solución, `dedekindZeta_criticalLine`](https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/lean/OAI/NumberTheory/ExtendedRiemannHypothesis/Main.lean#L14-L21), construye para cada $K$ una función entera $g$ con $g(1)\ne0$ y $g(s)=(s-1)\zeta_K(s)$ para $\operatorname{Re}s>1$. Demuestra además que todos los ceros de $g$ en la franja abierta están en la recta crítica.
+
+**De la existencia a la unicidad.** El cociente $g(s)/(s-1)$ proporciona una continuación fuera de $1$. Dada cualquier continuación $Z$ del enunciado, el [adaptador, `extended_riemann_hypothesis`](https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/lean/OAI/NumberTheory/ExtendedRiemannHypothesis/FormalConjectures.lean#L245-L262), aplica el principio de identidad en el dominio conexo $\mathbb C\setminus\{1\}$. Como ambas funciones coinciden en un entorno de $2$, se tiene $Z(s)=g(s)/(s-1)$ en todo ese dominio. En la franja abierta $s-1\ne0$, de modo que $Z$ y $g$ tienen allí los mismos ceros.
+
+**Alcance del cotejo.** La reproducción externa verifica los enunciados formales. No sustituye la revisión matemática del preprint ni establece un vínculo con [las cotas de (26.32)](Uniformidad-26-32.md) del §26.18. La construcción uniforme de los certificados sigue pendiente en las notas. H9.80 permanece intacto.
 
 ## 3. Investigación de (26.32) · 12 de diciembre de 2026
 
