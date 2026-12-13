@@ -2,7 +2,7 @@
 
 **12 de diciembre de 2026 · Punto de partida para retomar el proyecto**
 
-La edición de referencia es [H9.80](https://github.com/lachenmann/riemann-notas/tree/1a51942527d6c1a0ee5627a8585fb9bd3bc640a0). El manuscrito se mantiene sin cambios. Al retomar el trabajo, leer estas entradas y consultar el [estado del cuaderno](ESTADO.md). El punto de partida para la investigación de la [Nota 26](tex/capitulos/26-levantamientos-locales-filas-y-control-uniforme.tex) es la entrada 9.
+La edición de referencia es [H9.80](https://github.com/lachenmann/riemann-notas/tree/1a51942527d6c1a0ee5627a8585fb9bd3bc640a0). El manuscrito se mantiene sin cambios. Al retomar el trabajo, leer estas entradas y consultar el [estado del cuaderno](ESTADO.md). El punto de partida para la investigación de la [Nota 26](tex/capitulos/26-levantamientos-locales-filas-y-control-uniforme.tex) es la entrada 10.
 
 ## 1. Rubinstein · Teorema C y determinante de Gram
 
@@ -92,4 +92,12 @@ Con las hipótesis de tamaño del §5, $\mathcal V=o((\log x)^2N_c)$ y $(\log x)
 
 Bajo las hipótesis puntuales, `ErrWindows` y `LargeX`, el §6 demuestra en español que para toda traslación $\Delta_{u_0}\le x^{C_*\varepsilon}\mathcal B$, con $C_*=\max\{e_D+1,e_L+2,3\}$ y $a_E=2xb$ en la Nota 9. Se distingue el enunciado definido en el espejo de la demostración desarrollada aquí. Con las entradas de `StLoss` se puede usar $e_L=0$. Queda abierta la justificación de $e_D\le2$ para la familia concreta. H9.80 permanece intacto.
 
-**Para retomar.** Leer los §§6–7 de la entrada 9. Reconstruir la pérdida finita de `LinkG_at` a `stCore` y `LossF Fm 0`. Separar la cota de $\mathrm{ASK}-G_a$ de la de $\mathrm{IO}$, explicar la elección común de pesos, el papel de `CoverAll` y la alternativa `lossF_of_7W`. Verificar que las dos cotas sirven para cada traslación de la [Nota 9](tex/capitulos/09-parametros-y-ventanas-comunes.tex). Después, rastrear el exponente $e_D$ de la evaluación sin presuponer que vale 2.
+**Continuación.** La entrada 10 reconstruye las dos pérdidas finitas y la elección de pesos para todas las traslaciones.
+
+## 10. Las pérdidas finitas y la elección común de pesos · 12 de diciembre de 2026
+
+**Resultado.** [Las pérdidas finitas y la elección común de pesos](Perdidas-finitas-y-pesos-comunes.md) sigue `LinkG_at`, `stCore` y `lossF_of_core`. Bajo `ChosenTT`, `ChosenBad`, `LinkG` y `CoverAll`, en cada ventana suficientemente lejana hay pesos comunes con $\mathrm{IO}\le Q$ y $\mathrm{ASK}-G_a\le(3C+13)Q$ para cada traslación, donde $Q=\#\mathrm{TT}\,mb$. Se justifica así $e_L=0$. La partida `tPrHigh` conserva $2C(\log4)Q$ en el mayorante.
+
+El §6 distingue la elección de pesos de la realización de cada traslación. El §7 compara `lossF_of_7W` y deduce en español que la proporción de vectores que incumplen `ChW_at` tiende a cero en la caja uniforme de pesos. Con las hipótesis de la entrada 9 queda $C_*=\max\{e_D+1,3\}$. H9.80 permanece intacto.
+
+**Para retomar.** Leer los §§6–8 de la entrada 10 y la comparación de evaluación en [De los defectos a las pendientes](De-los-defectos-a-las-pendientes.md). Rastrear $e_D$ desde `rhs_le_record` en `RecBridge` hasta `arithAt_rec` y `DivisionKernelConstantBounds`. Distinguir la potencia suficiente para la desigualdad local de la que admite la familia completa. Cotejar la especialización $e_D=2$ de la [Nota 9](tex/capitulos/09-parametros-y-ventanas-comunes.tex) sin presuponerla.

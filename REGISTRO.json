@@ -88065,5 +88065,193 @@
       "alcance": "Controles sintéticos con aritmética exacta de índices relativos para retículos diagonales de rangos 1 a 4, cancelación algebraica del retorcimiento y del nivel, promedios de cotas comunes y verificación de las siete partidas y del término espectral del §6. Los controles de presupuesto usan mayorantes racionales de los logaritmos, exponentes eD y eL de 0 a 4 y casos de igualdad en el umbral. No se construyeron familias automorfas."
     },
     "control_editorial": "Enlaces locales e intervalos comprobados contra 38 archivos del espejo a la revisión fijada. 85 intervalos enlazados. Pandoc extrajo las 278 expresiones matemáticas para una composición separada con pdfLaTeX. Sin revisión visual en Obsidian."
+  },
+  "investigacion_perdidas_finitas_pesos_20261212": {
+    "fecha": "2026-12-12",
+    "documento": "Perdidas-finitas-y-pesos-comunes.md",
+    "edicion_de_referencia": "H9.80",
+    "manuscrito_modificado": false,
+    "fuente": "CocoSgt/riemann-hypothesis-lean",
+    "revision": "7cbf7a0c32fca1badf05931879a37c3f8a2b03b4",
+    "alcance": "Reconstrucción de LinkG_at, stCore y LossF Fm 0 bajo ChosenTT, ChosenBad, LinkG y CoverAll. Comparación con lossF_of_7W. La minimización de V y la cota de la proporción de vectores excepcionales son deducciones en español. No se concluye eD≤2. Sin ejecución de Lean ni auditoría transitiva de importaciones.",
+    "archivos": {
+      "src/Formalism/SizeWindowBrackets/ErrorFormsWeakWindowsFalse.lean": {
+        "sha256": "8b8613a5e3934127fb8b52ba402e658414662f63bff8f0e9fb52bedddd1173f2",
+        "rangos": [
+          "87-97"
+        ]
+      },
+      "src/Formalism/SharpRestriction/GlobalSchurBounds/QuadraticLogDerivCongr.lean": {
+        "sha256": "3c863264dc9f4fd63a46d3ee2b5ae5fd6fba7d64a572466ef5388b76830618bf",
+        "rangos": [
+          "262-267",
+          "203-209",
+          "163-163",
+          "1022-1028",
+          "1879-1887"
+        ]
+      },
+      "src/Formalism/LocalToGlobal/GlobalTheory/SuppSat.lean": {
+        "sha256": "47301a06ec1857f3b8e4e50ac7b7b3b0fba9efcbe468b888e18a41824f073f1b",
+        "rangos": [
+          "12-16",
+          "29-35",
+          "32-58"
+        ]
+      },
+      "src/Formalism/RankGapBounds/MeanBoundSecondForm.lean": {
+        "sha256": "3e437728559aa38523941d029f892eeefed7f654d09dd5f4dae6bb0f278a4950",
+        "rangos": [
+          "105-109"
+        ]
+      },
+      "src/Formalism/LocalRingCardinality/DataParams₂.lean": {
+        "sha256": "39d84d7e7db5196715f955ac44f45e61a23fcf4ebd5065ca41444f836efd3099",
+        "rangos": [
+          "203-220"
+        ]
+      },
+      "src/Formalism/SizeWindowBrackets/SecondKindBucket.lean": {
+        "sha256": "029ad56bb74397c851fb0067d41be779dc0c69b3c8b9db4bae3932908e00f56e",
+        "rangos": [
+          "95-96",
+          "13-36",
+          "38-52"
+        ]
+      },
+      "src/Formalism/SizeWindowBrackets/WindowSettingSatisfiable.lean": {
+        "sha256": "77569696749f9fa24ad13bae6181c0e1bac62a243f9313737f1541b481a53c9b",
+        "rangos": [
+          "273-295",
+          "297-301",
+          "95-110",
+          "130-161",
+          "169-189",
+          "189-227",
+          "79-91"
+        ]
+      },
+      "src/Formalism/LocalToGlobal/GlobalTheory/PowFourLtCeilThresholdPrime.lean": {
+        "sha256": "940eebfa0d8e19a862e36af510c31e007e864ddf9f2a3e839918e733012ab31c",
+        "rangos": [
+          "1982-1988",
+          "210-219",
+          "386-395",
+          "253-260",
+          "621-634",
+          "653-666",
+          "687-700",
+          "843-855",
+          "722-734",
+          "1690-1705",
+          "1743-1782",
+          "1783-1811",
+          "1943-1964",
+          "504-515",
+          "1485-1507",
+          "2039-2059",
+          "2098-2129",
+          "2131-2158"
+        ]
+      },
+      "src/Formalism/SharpRestriction/GlobalTheoremInputs.lean": {
+        "sha256": "4d51ccc0586441a159ad6d09ebc0a46b3c462e3c5b296d5a5bd7613266e17bfb",
+        "rangos": [
+          "122-140"
+        ]
+      },
+      "src/Formalism/SizeWindowBrackets/ChainSlopeWindows/AdmissibleSchurLemma.lean": {
+        "sha256": "d4e83fad0408cf330d72d8afe41c37bb3c39143cc31fb8a1a36070d15bc08045",
+        "rangos": [
+          "408-432",
+          "762-774",
+          "1008-1032"
+        ]
+      },
+      "src/Formalism/SharpRestriction/GlobalSchurBounds/Chosen.lean": {
+        "sha256": "6ef10b1eee9e750f3cf2f70e389c7a8b59589997412e50b1b2a4c12ffb07e8f9",
+        "rangos": [
+          "18-36"
+        ]
+      },
+      "src/Formalism/SharpRestriction/GlobalSchurBounds/TopDensityNGeSixteen.lean": {
+        "sha256": "f952a3ad11b8a3e5ae77f196fa3c434780eea7db9905f9a6941148d8e2d299b7",
+        "rangos": [
+          "1772-1795",
+          "1826-1851",
+          "1797-1820",
+          "1853-1856",
+          "1879-1909",
+          "1687-1705",
+          "1714-1756"
+        ]
+      },
+      "src/Formalism/SharpRestriction/GrowthBounds/IsResidueClassZero.lean": {
+        "sha256": "769f9733e1d208e4ee5a9cc89e25123f2ce9182ce295490ff97e569faf87f5a0",
+        "rangos": [
+          "161-171",
+          "276-303",
+          "330-351",
+          "335-351"
+        ]
+      },
+      "src/Formalism/SizeWindowBrackets/ChainSlopeWindows/OneLeThresholdMulPowers.lean": {
+        "sha256": "8e7e5235c4e17ae957475d8aa0346d4087e3848c50be797039b5d621235f899a",
+        "rangos": [
+          "1114-1130",
+          "929-939",
+          "444-526",
+          "779-817",
+          "1131-1153"
+        ]
+      },
+      "src/Formalism/SharpRestriction/FamCore.lean": {
+        "sha256": "b261e12923d7dc47037a7b5b458e61ef59d69545f3b40a904a36e6bf8047ec78",
+        "rangos": [
+          "180-185"
+        ]
+      },
+      "src/Formalism/SizeWindowBrackets/QuotientSlopeBoundsWith.lean": {
+        "sha256": "1bec3441ff655a4bf463b13dc317eec649852fe0b93e5d8dc9dd571cf1660857",
+        "rangos": [
+          "34-39"
+        ]
+      },
+      "src/Formalism/SharpRestriction/GlobalSchurBounds/WeightVectorSmallSharesSeven.lean": {
+        "sha256": "b197e9f1a289e164aaf35530704e14b2d5b937b7434b72c13575d79e2a53c806",
+        "rangos": [
+          "17-33",
+          "44-59"
+        ]
+      },
+      "src/Formalism/SharpRestriction/GlobalSchurBounds/LossesSmallShares.lean": {
+        "sha256": "ba647275567e1662bbc0ae3ebc3e48e0831d354658aeb9071c3cc474a1e6e13e",
+        "rangos": [
+          "357-407",
+          "298-313"
+        ]
+      },
+      "src/Formalism/LocalToGlobal/GlobalTheory/LossRequirementsOfSmallShares.lean": {
+        "sha256": "26e56551dde5c2397897ba3d426b8d1db48c00c2847418fa427aa23b807a60a6",
+        "rangos": [
+          "253-286",
+          "288-329",
+          "173-220",
+          "86-101",
+          "153-167"
+        ]
+      }
+    },
+    "pruebas_aritmeticas": {
+      "marginales": 120,
+      "vectores_sinteticos": 4940,
+      "igualdades_en_el_umbral": 4975,
+      "controles_de_proporcion": 800,
+      "sustituciones_de_miembro": 3952,
+      "casos_de_corte_superior": 6594,
+      "coeficiente_de_epsilon": "10999/1200",
+      "alcance": "Aritmética racional en cajas sintéticas, marginales, umbral estricto, elección común, desigualdad de Markov, extensión por sustitución de miembro y soporte de la parte positiva sobre X doble prima. Se verificó aparte la suma de exponentes de la cota de proporción. No se construyeron familias automorfas."
+    },
+    "control_editorial": "Se comprobaron los enlaces locales y 71 intervalos en 19 archivos del espejo a la revisión fijada. Pandoc extrajo 234 expresiones matemáticas, compuestas por separado con pdfLaTeX. Sin revisión visual en Obsidian."
   }
 }

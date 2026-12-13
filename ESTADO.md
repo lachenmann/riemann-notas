@@ -2,9 +2,9 @@
 
 ## Investigación posterior a H9.80 · 12 de diciembre de 2026
 
-[De los defectos a las pendientes](De-los-defectos-a-las-pendientes.md) identifica el rango que cancela $D^0$ y explica por qué el término de [las longitudes](Selmer-torres-y-ventanas.md) entra una sola vez por paso. Bajo las hipótesis del §6, se demuestra en español la cota por traslación de la Nota 9 con exponente $C_*=\max\{e_D+1,e_L+2,3\}$. La posibilidad de usar $e_L=0$ depende de las hipótesis de la pérdida finita.
+[Las pérdidas finitas y la elección común de pesos](Perdidas-finitas-y-pesos-comunes.md) reconstruye la obtención de $e_L=0$ bajo las hipótesis de selección, ganancia y cubrimiento. Los mismos pesos sirven para cada traslación. Con las hipótesis de [la cota de pendientes](De-los-defectos-a-las-pendientes.md), queda $C_*=\max\{e_D+1,3\}$.
 
-La entrada 9 del [seguimiento](Seguimiento-Riemann.md) remite a las dos cotas de pérdida y a la elección de pesos comunes. Sigue vigente la [distinción de uniformidad en (26.32)](Uniformidad-26-32.md). Cotejo estático del código. H9.80 permanece intacto.
+La entrada 10 del [seguimiento](Seguimiento-Riemann.md) remite a la evaluación y al exponente $e_D$, pendiente para la familia concreta. Se mantiene la [distinción de uniformidad en (26.32)](Uniformidad-26-32.md). Cotejo estático del código. H9.80 permanece intacto.
 
 ## H9.77–80 — Cierre editorial provisional, 12 de diciembre de 2026
 
